@@ -400,6 +400,12 @@ def create_app(
         _allowed: None = Depends(management),
         repository: ChannelRepository = Depends(channels),
     ) -> ChannelRecord:
+        """Add a channel to a language's catalogue.
+
+        A language with no catalogue yet gets a new one, holding a single section whose ID and name
+        are `section_id`. For a language that has a catalogue, `section_id` must name an existing
+        section, or the response is 404 `catalogue_not_found`.
+        """
         try:
             return repository.add(body)
         except ChannelConflictError as error:

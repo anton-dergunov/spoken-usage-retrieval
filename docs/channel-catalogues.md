@@ -16,6 +16,10 @@ channel is worth indexing, so the corpus can be audited by reading the file.
   one file at a time, never overwriting a file the host already has. A language file that is new in
   a release therefore arrives at the host on its next upgrade, while an operator's edits to an
   existing file are kept.
+- **Starting a language.** `channels add` (and `POST /api/v1/channels`) for a language that has no
+  file yet creates `<language>.json` with one section, whose ID and name are the requested
+  `--section` / `section_id`; rename the section by editing the file. Because `channels seed` never
+  overwrites, a packaged catalogue for that language added in a later release will not replace it.
 - **Acervo** runs `channels seed` at container start and a nightly `update`. A newly committed
   catalogue with enabled channels starts costing Acervo's bandwidth and disk at the next pinned
   release, so enable channels deliberately.

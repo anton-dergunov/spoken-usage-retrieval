@@ -5,11 +5,13 @@ import hashlib
 import importlib.util
 import json
 import shutil
+import signal
 import sys
 import tempfile
 from collections.abc import Sequence
 from dataclasses import asdict
 from pathlib import Path
+from types import FrameType
 from typing import Any
 
 import uvicorn
@@ -101,11 +103,30 @@ def _settings(args: argparse.Namespace) -> Settings:
     return base.with_overrides(**overrides)
 
 
+class _Terminated(Exception):
+    pass
+
+
+def _raise_terminated(signum: int, frame: FrameType | None) -> None:
+    raise _Terminated
+
+
 def _serve(args: argparse.Namespace) -> int:
     settings = _settings(args)
     if settings.web_dist is not None and not (settings.web_dist / "index.html").is_file():
         raise ValueError(f"frontend build not found: {settings.web_dist / 'index.html'}")
-    uvicorn.run(create_app(settings), host=settings.host, port=settings.port)
+    # uvicorn shuts down gracefully on SIGINT and SIGTERM, then raises the signal again under the
+    # handler that was there before it started. It swallows the KeyboardInterrupt SIGINT turns
+    # into, but SIGTERM's default action kills the process, so a stop from Docker or systemd would
+    # end in "killed by signal" rather than a clean exit. Owning that earlier handler makes both
+    # signals end the same way.
+    previous = signal.signal(signal.SIGTERM, _raise_terminated)
+    try:
+        uvicorn.run(create_app(settings), host=settings.host, port=settings.port)
+    except _Terminated:
+        pass
+    finally:
+        signal.signal(signal.SIGTERM, previous)
     return 0
 
 

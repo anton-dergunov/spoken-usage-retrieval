@@ -363,9 +363,11 @@ not a side effect of a feature.
   and `create_app(settings)`. Other modules are implementation details.
 - **Foreground processes.** `serve`, `update --once`, `search`, `channels`, `status`, `reindex`,
   `models`, and `doctor` are reusable commands. The package never self-daemonizes; Docker, systemd,
-  or another host owns supervision, scheduling, volumes, URL and credentials.
+  or another host owns supervision, scheduling, volumes, URL and credentials. `serve` shuts down
+  gracefully and exits 0 on SIGINT and on SIGTERM, the signal those supervisors send.
 - **HTTP.** Routes are versioned under `/api/v1`, and [`openapi-v1.json`](openapi-v1.json) is the
-  checked-in snapshot a test holds the application to. The service binds to loopback by default;
+  checked-in snapshot a test holds the application to. A test in the React package holds its
+  hand-written client to the same snapshot: the routes it calls and the response fields it reads. The service binds to loopback by default;
   mutating channel and corpus-operation routes are opt-in and protected by one operator token. No
   accounts or roles. Statistics are shaped for a host's dashboard; the dashboard belongs to the
   host.

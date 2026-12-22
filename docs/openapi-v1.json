@@ -3110,6 +3110,7 @@
         "summary": "List Channels"
       },
       "post": {
+        "description": "Add a channel to a language's catalogue.\n\nA language with no catalogue yet gets a new one, holding a single section whose ID and name\nare `section_id`. For a language that has a catalogue, `section_id` must name an existing\nsection, or the response is 404 `catalogue_not_found`.",
         "operationId": "add_channel_api_v1_channels_post",
         "requestBody": {
           "content": {

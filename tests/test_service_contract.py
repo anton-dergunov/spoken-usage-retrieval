@@ -13,6 +13,7 @@ from speech_retrieval import (
     Settings,
     create_app,
 )
+from speech_retrieval.catalogue import load_catalogue
 from speech_retrieval.channels import ChannelConflictError, ChannelNotFoundError
 from speech_retrieval.contracts import ChannelCreate, ChannelUpdate
 
@@ -121,6 +122,99 @@ def test_channel_repository_add_update_activation_conflicts_and_no_purge(tmp_pat
                 url="https://example.test/third",
             )
         )
+
+
+def test_channel_repository_add_starts_a_catalogue_for_a_new_language(tmp_path):
+    catalogue_dir = tmp_path / "channels"
+    repository = ChannelRepository(catalogue_dir)
+    with pytest.raises(ChannelNotFoundError):
+        repository.list("fr")
+    created = repository.add(
+        ChannelCreate(
+            source_language="fr",
+            section_id="news",
+            id="first-channel",
+            name="First",
+            url="https://example.test/first",
+        )
+    )
+    assert (created.source_language, created.section_id, created.section_name) == (
+        "fr",
+        "news",
+        "news",
+    )
+    catalogue = load_catalogue(catalogue_dir / "fr.json")
+    assert catalogue.language == "fr"
+    assert [(section.id, section.name) for section in catalogue.sections] == [("news", "news")]
+    assert [channel.id for channel in catalogue.channels] == ["first-channel"]
+    assert [record.id for record in repository.list("fr")] == ["first-channel"]
+    assert not list(catalogue_dir.glob("*.tmp"))
+
+    # The file now exists, so a second add follows the ordinary rules for existing catalogues.
+    with pytest.raises(ChannelNotFoundError, match="section"):
+        repository.add(
+            ChannelCreate(
+                source_language="fr",
+                section_id="other",
+                id="second-channel",
+                name="Second",
+                url="https://example.test/second",
+            )
+        )
+
+    regional = repository.add(
+        ChannelCreate(
+            source_language="PT-br",
+            section_id="added",
+            id="regional",
+            name="Regional",
+            url="https://example.test/regional",
+        )
+    )
+    assert regional.source_language == "pt-BR"
+    assert (catalogue_dir / "pt-BR.json").is_file()
+
+    with pytest.raises(ValueError, match="BCP-47"):
+        repository.add(
+            ChannelCreate(
+                source_language="not_a_tag",
+                section_id="added",
+                id="invalid",
+                name="Invalid",
+                url="https://example.test/invalid",
+            )
+        )
+    assert sorted(path.name for path in catalogue_dir.iterdir()) == ["fr.json", "pt-BR.json"]
+
+
+def test_http_add_starts_a_catalogue_and_rejects_an_invalid_language(tmp_path):
+    catalogue_dir = tmp_path / "channels"
+    settings = Settings(
+        data_dir=tmp_path / "data",
+        catalogue_dir=catalogue_dir,
+        enable_channel_mutations=True,
+    )
+    body = {
+        "source_language": "fr",
+        "section_id": "added",
+        "id": "first-channel",
+        "name": "First",
+        "url": "https://example.test/first",
+    }
+    with TestClient(create_app(settings)) as client:
+        created = client.post("/api/v1/channels", json=body)
+        assert created.status_code == 201
+        assert created.json()["section_name"] == "added"
+        assert load_catalogue(catalogue_dir / "fr.json").channels[0].id == "first-channel"
+        listed = client.get("/api/v1/channels", params={"language": "fr"})
+        assert [item["id"] for item in listed.json()] == ["first-channel"]
+        invalid = client.post(
+            "/api/v1/channels",
+            json={**body, "source_language": "not_a_tag", "id": "x", "url": "https://x.test"},
+        )
+        assert invalid.status_code == 400
+        assert invalid.json()["error"]["code"] == "invalid_request"
+    assert [path.name for path in catalogue_dir.iterdir()] == ["fr.json"]
 
 
 def test_versioned_api_health_errors_request_ids_clip_and_management(tmp_path):

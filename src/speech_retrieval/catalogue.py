@@ -278,11 +278,10 @@ def load_catalogue(path: Path) -> Catalogue:
 def packaged_catalogues() -> Path:
     """The default catalogues that travel inside the distribution.
 
-    A deployment mounts an empty directory for the operator's own catalogue and has nowhere to copy
-    a starting point from, because an empty directory cannot be filled through the API:
-    `ChannelRepository` only rewrites a `<language>.json` that already exists, and `load_catalogue`
-    rejects a catalogue with no sections. So the wheel carries these and `seed_catalogues` copies
-    them out once.
+    A deployment mounts an empty directory for the operator's own catalogue. Adding a channel
+    through the API starts a language's file from nothing, but only with the channels the operator
+    types in; the curated lists come from here. So the wheel carries these and `seed_catalogues`
+    copies them out once.
     """
     return Path(__file__).resolve().parent / "catalogues"
 

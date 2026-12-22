@@ -6,7 +6,14 @@ import threading
 from dataclasses import replace
 from pathlib import Path
 
-from .catalogue import Catalogue, CatalogueSection, Channel, canonical_language, load_catalogue
+from .catalogue import (
+    CATALOGUE_SCHEMA_VERSION,
+    Catalogue,
+    CatalogueSection,
+    Channel,
+    canonical_language,
+    load_catalogue,
+)
 from .contracts import ChannelCreate, ChannelRecord, ChannelUpdate
 
 
@@ -29,9 +36,13 @@ class ChannelRepository:
         self.catalogue_dir = Path(catalogue_dir)
         self._lock = threading.RLock()
 
+    def _catalogue_path(self, language: str) -> Path:
+        # Canonicalising first means a malformed tag raises before any file is read or written.
+        return self.catalogue_dir / f"{canonical_language(language)}.json"
+
     def _path(self, language: str) -> Path:
-        language = canonical_language(language)
-        path = self.catalogue_dir / f"{language}.json"
+        path = self._catalogue_path(language)
+        language = path.stem
         if not path.is_file():
             raise ChannelNotFoundError(f"Channel catalogue does not exist: {language}")
         return path
@@ -83,7 +94,22 @@ class ChannelRepository:
 
     def add(self, request: ChannelCreate) -> ChannelRecord:
         with self._lock:
-            path, catalogue = self._load(request.source_language)
+            path = self._catalogue_path(request.source_language)
+            if path.is_file():
+                catalogue = load_catalogue(path)
+            else:
+                # A language with no catalogue yet starts one, holding the single section the
+                # request names. The loader rejects a catalogue without sections, so the section
+                # cannot be left for later; its name is the ID until an operator edits the file.
+                catalogue = Catalogue(
+                    schema_version=CATALOGUE_SCHEMA_VERSION,
+                    language=path.stem,
+                    sections=(
+                        CatalogueSection(
+                            id=request.section_id, name=request.section_id, channels=()
+                        ),
+                    ),
+                )
             if any(channel.id == request.id for channel in catalogue.channels):
                 raise ChannelConflictError(f"Channel ID already exists: {request.id}")
             if any(

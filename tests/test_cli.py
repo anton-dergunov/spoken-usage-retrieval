@@ -233,3 +233,45 @@ def test_doctor_treats_media_tools_as_optional_until_audio_is_enabled(
     enabled = {item["name"]: item for item in json.loads(capsys.readouterr().out)["checks"]}
     assert enabled["ffmpeg"]["status"] == "error"
     assert "required while audio acquisition is enabled" in enabled["ffmpeg"]["message"]
+
+
+def test_channels_add_starts_a_catalogue_for_a_new_language(tmp_path, capsys):
+    catalogue_dir = tmp_path / "channels"
+    arguments = ["channels", "add", "--catalogue-dir", str(catalogue_dir), "--section", "added"]
+    assert (
+        cli.main(
+            [
+                *arguments,
+                *("--language", "fr", "--id", "first", "--name", "First"),
+                *("--url", "https://example.test/first", "--json"),
+            ]
+        )
+        == 0
+    )
+    record = json.loads(capsys.readouterr().out)
+    assert (record["source_language"], record["section_id"]) == ("fr", "added")
+    assert json.loads((catalogue_dir / "fr.json").read_text(encoding="utf-8"))["sections"] == [
+        {
+            "id": "added",
+            "name": "added",
+            "channels": [
+                {
+                    "id": "first",
+                    "name": "First",
+                    "url": "https://example.test/first",
+                    "enabled": False,
+                }
+            ],
+        }
+    ]
+    assert (
+        cli.main(
+            [
+                *arguments,
+                *("--language", "not_a_tag", "--id", "x", "--name", "X"),
+                *("--url", "https://example.test/x"),
+            ]
+        )
+        == 1
+    )
+    assert [path.name for path in catalogue_dir.iterdir()] == ["fr.json"]

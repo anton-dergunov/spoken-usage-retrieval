@@ -12,7 +12,9 @@ import pytest
 from test_index_search_api import indexed_data
 
 
-def test_serve_subprocess_becomes_ready_searches_and_stops_cleanly(tmp_path):
+# SIGINT is Ctrl-C at a terminal; SIGTERM is what Docker and systemd send on stop.
+@pytest.mark.parametrize("stop_signal", [signal.SIGINT, signal.SIGTERM], ids=["sigint", "sigterm"])
+def test_serve_subprocess_becomes_ready_searches_and_stops_cleanly(tmp_path, stop_signal):
     data_dir, catalogue_dir = indexed_data(tmp_path)
     with socket.socket() as listener:
         try:
@@ -55,6 +57,7 @@ def test_serve_subprocess_becomes_ready_searches_and_stops_cleanly(tmp_path):
             result = json.load(response)
         assert result["results"]
     finally:
-        process.send_signal(signal.SIGINT)
-        process.wait(timeout=5)
-    assert process.returncode == 0
+        process.send_signal(stop_signal)
+        _, stderr = process.communicate(timeout=5)
+    assert process.returncode == 0, stderr
+    assert "Application shutdown complete" in stderr
