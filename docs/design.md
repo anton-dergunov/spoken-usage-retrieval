@@ -1,7 +1,7 @@
 # Design
 
 Why this system is built the way it is, what the current implementation actually does, and where the
-open questions are. The [roadmap](plans/README.md) owns what happens next; the
+open questions are. The [roadmap](../plans/README.md) owns what happens next; the
 [experiment index](../experiments/index.md) owns measured findings. This document owns the reasoning
 in between.
 
@@ -254,6 +254,11 @@ the requested and the effective clamped range are recorded, so a request near a 
 distinguishable from an equivalent interior request, and changing the conversion contract makes old
 files unreachable instead of silently reused.
 
+An audio-enabled update that fails to fetch some audio still indexes every valid caption, but
+reports partial failure and exits nonzero, so a requested capability never fails silently. The
+`audio-cache` command reports raw and derived storage per language, channel and video, and prunes
+only after a preview; deleting raw source media needs its own explicit flag.
+
 Acoustic features are separate again: each returns a per-segment record keyed by segment ID, feature
 name, and feature version, with `complete`, `unavailable`, or `failed` status and its own model and
 settings provenance. A missing dependency or missing media is never a numeric zero, and feature
@@ -268,6 +273,13 @@ material, scripted comedy, and journalism, across several regional varieties.
 
 Channel entries are editorial content: each records its varieties, speech styles, and a concrete
 description of retrieval value and limitations, so the corpus can be audited by reading the catalogue.
+The schema, the curation rules, and which languages have a catalogue are in
+[`channel-catalogues.md`](channel-catalogues.md).
+
+Lemma retrieval was worth its false positives: in the
+[ten-language analyzer comparison](../experiments/morphological-retrieval-multilingual/README.md)
+Stanza led coverage-adjusted quality in every language, and compact token positions saved 85.1% of
+index storage with identical results, so production prefers a locally provisioned Stanza pipeline.
 
 ## Measured baseline
 
@@ -316,16 +328,14 @@ horizontal overflow.
 
 What the baseline cannot yet answer. Each linked plan carries the method:
 
-- Is lemma retrieval worth its false positives, and which analyzer should each language use
-  ([Plan 04](plans/04-analyzer-comparison-experiment.md))?
 - How far do caption cue boundaries and caption text diverge from real speech
-  ([Plan 09](plans/09-audio-and-caption-reliability.md))?
+  ([Plan 09](../plans/09-audio-and-caption-reliability.md))?
 - Does forced alignment beat cue timing enough to justify its cost, and for which source classes
-  ([Plan 10](plans/10-forced-alignment.md))?
+  ([Plan 10](../plans/10-forced-alignment.md))?
 - Do retrieved clips actually help a learner, and can any ranker beat the deterministic baseline
-  ([Plan 11](plans/11-evaluation-labeling-and-llm-judge.md),
-  [Plan 12](plans/12-ranking-features-and-diversification.md),
-  [Plan 13](plans/13-learned-multilingual-reranker.md))?
+  ([Plan 11](../plans/11-evaluation-labeling-and-llm-judge.md),
+  [Plan 12](../plans/12-ranking-features-and-diversification.md),
+  [Plan 13](../plans/13-learned-multilingual-reranker.md))?
 - Would embedding retrieval add candidates that exact and lemma lookup miss? Not planned yet; it
   needs the evaluation set before it can be measured at all.
 
@@ -333,6 +343,49 @@ The long-term version of the same question:
 
 > Given a vocabulary item and hundreds of authentic occurrences, can a model rank the examples in
 > approximately the same order as an experienced language teacher?
+
+## Contracts
+
+Decisions that every part of the system relies on. Changing one is a deliberate roadmap revision,
+not a side effect of a feature.
+
+- **Language identity.** Every stored corpus object names its canonical BCP-47 source language
+  (`es`, `pt-BR`, `zh-Hans`), caption provenance, analyzer or model version, and stable
+  segment/object identity. A segment ID derives from provider video ID, source language, track
+  identity, timing and source-text hash. A target language exists only on derived translation
+  requests. A channel's `varieties` are descriptive curator labels, never language identity.
+- **Search.** `Corpus.search` accepts `source_language`, `match_mode`, `order` (`ranked` or a
+  reproducible seeded `random`), and `limit`; a limit always bounds materialized results. Exact
+  search works without external models; `auto` adds morphology when it is available. Results expose
+  the stable segment ID, matched surface and offsets, match type, source provenance, video/channel
+  metadata, timing, and ranking details.
+- **Small public Python surface.** `Corpus`, `Indexer`, `ChannelRepository`, settings, result types,
+  and `create_app(settings)`. Other modules are implementation details.
+- **Foreground processes.** `serve`, `update --once`, `search`, `channels`, `status`, `reindex`,
+  `models`, and `doctor` are reusable commands. The package never self-daemonizes; Docker, systemd,
+  or another host owns supervision, scheduling, volumes, URL and credentials.
+- **HTTP.** Routes are versioned under `/api/v1`, and [`openapi-v1.json`](openapi-v1.json) is the
+  checked-in snapshot a test holds the application to. The service binds to loopback by default;
+  mutating channel and corpus-operation routes are opt-in and protected by one operator token. No
+  accounts or roles. Statistics are shaped for a host's dashboard; the dashboard belongs to the
+  host.
+- **Catalogue activation.** `enabled` controls future discovery, and a disabled channel's cached
+  videos leave search at the next index build. A channel a catalogue no longer lists keeps its
+  clips. Channel mutations never purge acquired data.
+- **Translation** is an asynchronous per-clip enrichment in a caller-chosen target language. It never
+  blocks source playback or indexing. Sentence translation and fixed-token alignment are separately
+  cached stages, so alignment can fail or retry without discarding the text.
+- **Player.** `@spoken-usage-retrieval/react` exports a player, a typed client, and one prefixed
+  stylesheet, with React as a peer dependency. It owns playback, not a modal: the host owns the
+  modal, navigation, and persistence. Optional target-language and alignment props render
+  source-only when absent, and a blind mode (no rank or score) serves the labeling tool.
+- **Honest degradation.** Missing model, missing audio, missing key, and missing alignment each have
+  a documented visible state, never a silently fabricated value.
+- **Evaluation evidence.** Human labels are the only headline evidence. Judge and distant-supervision
+  labels carry explicit provenance and never enter the held-out test set.
+- **Data.** Credentials stay local and untracked. Other artifacts are untracked by default and may be
+  published deliberately when licensing, size, and reproducibility make that reasonable. Project
+  code is MIT; data and model licences are independent of it.
 
 ## Evaluation stance
 

@@ -6,7 +6,7 @@ deliberately **not re-reviewed** — the reviewer judged the ranking stable and 
 English, Russian, and at least one language the reviewer does not speak are **required and not
 started**; they need channel catalogues.
 
-Relates to [Plan 10](../../docs/plans/10-forced-alignment.md).
+Relates to [Plan 10](../../plans/10-forced-alignment.md).
 
 ## Decision this experiment exists to make
 
@@ -217,7 +217,7 @@ Two requirements carry over rather than being optional:
   alignment cannot starve whatever else the box is doing.
 
 These figures are extrapolations from one machine, not measurements on a NAS.
-[Plan 16](../../docs/plans/16-deployment-portability.md) carries the actual porting work.
+[Plan 16](../../plans/16-deployment-portability.md) carries the actual porting work.
 
 ## Listening review (`run-1`)
 
@@ -431,4 +431,4 @@ other language has been measured against audio.
   transliteration where one source character can become several romanized ones.
 - Whether the constant offset should be corrected before rendering.
 - A measured CPU run on the actual target hardware for
-  [Plan 16](../../docs/plans/16-deployment-portability.md), replacing this report's extrapolation.
+  [Plan 16](../../plans/16-deployment-portability.md), replacing this report's extrapolation.

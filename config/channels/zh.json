@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "language": "zh",
+  "description": "Chinese-language YouTube corpus candidates for native Mandarin speech retrieval experiments, emphasizing contemporary conversational language, regional variety, and useful subtitle-indexable speech.",
+  "sections": [
+    {
+      "id": "learning_and_language",
+      "name": "Language learning and language-focused content",
+      "description": "Native Mandarin teaching and interview material that provides unusually clear speech, useful transcripts or subtitles, and coverage from beginner through advanced listening.",
+      "channels": [
+        {
+          "id": "mandarin-corner",
+          "name": "Mandarin Corner",
+          "url": "https://www.youtube.com/@mandarincorner2/videos",
+          "enabled": true,
+          "varieties": [
+            "Mainland China",
+            "Mandarin"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation",
+            "podcast",
+            "language learning"
+          ],
+          "description": "One of the strongest corpus sources: street and in-depth interviews with ordinary speakers, plus conversational audio. Particularly valuable for varied accents, colloquial phrasing and Chinese subtitle-supported retrieval."
+        },
+        {
+          "id": "dashu-mandarin",
+          "name": "Dashu Mandarin",
+          "url": "https://www.youtube.com/@dashumandarin/videos",
+          "enabled": true,
+          "varieties": [
+            "Mainland China",
+            "Taiwan",
+            "Mandarin"
+          ],
+          "speech_style": [
+            "podcast",
+            "interview",
+            "conversation",
+            "language learning"
+          ],
+          "description": "Long-form conversations and guest interviews by speakers from Mainland China and Taiwan. Strong source of natural intermediate-to-advanced speech with unusually explicit Chinese subtitle support."
+        },
+        {
+          "id": "peggy-teaches-chinese",
+          "name": "PeggyTeachesChinese",
+          "url": "https://www.youtube.com/@PeggyTeachesChinese/videos",
+          "enabled": true,
+          "varieties": [
+            "Taiwan",
+            "Taiwanese Mandarin"
+          ],
+          "speech_style": [
+            "street interviews",
+            "travel",
+            "conversation",
+            "language learning"
+          ],
+          "description": "Taiwan-based native speech with a particularly useful Street Mandarin series interviewing random people, plus travel and cultural material. Excellent for colloquial Taiwanese Mandarin."
+        },
+        {
+          "id": "shuoshuochinese",
+          "name": "ShuoshuoChinese 说说中文",
+          "url": "https://www.youtube.com/@shuoshuochinese/videos",
+          "enabled": false,
+          "varieties": [
+            "Mandarin"
+          ],
+          "speech_style": [
+            "explanation",
+            "conversation",
+            "language learning"
+          ],
+          "description": "Native Chinese teacher producing conversational explanations and vocabulary material, including natural expressions and everyday usage. Useful for clear baseline examples and intermediate learners."
+        },
+        {
+          "id": "lazy-chinese",
+          "name": "Lazy Chinese - Comprehensible Input",
+          "url": "https://www.youtube.com/@Lazy-Chinese/videos",
+          "enabled": false,
+          "varieties": [
+            "Taiwan",
+            "Mainland China",
+            "Mandarin"
+          ],
+          "speech_style": [
+            "comprehensible input",
+            "podcast",
+            "conversation",
+            "vlog",
+            "language learning"
+          ],
+          "description": "Slow, clear beginner-to-intermediate Mandarin: podcasts with guests from Taiwan and Mainland China, travel vlogs and simple stories. Recent videos carry creator-authored Simplified and Traditional Chinese subtitles, making it a clean source of everyday vocabulary at learner pace."
+        }
+      ]
+    },
+    {
+      "id": "mainland_conversation_and_vlogs",
+      "name": "Mainland China conversation, vlogs and contemporary life",
+      "description": "Native Mainland Mandarin in lifestyle, interview, storytelling and everyday contexts, prioritizing material that remains useful beyond current events.",
+      "channels": [
+        {
+          "id": "yit",
+          "name": "一条 Yit",
+          "url": "https://www.youtube.com/@yit/videos",
+          "enabled": true,
+          "varieties": [
+            "Mainland China",
+            "Mandarin"
+          ],
+          "speech_style": [
+            "documentary",
+            "interview",
+            "lifestyle",
+            "narration"
+          ],
+          "description": "Large archive of professionally produced Chinese lifestyle and human-interest stories. Strong for contemporary vocabulary, interviews and polished but natural Mainland speech."
+        },
+        {
+          "id": "laogao",
+          "name": "老高與小茉 Mr & Mrs Gao",
+          "url": "https://www.youtube.com/@laogao/videos",
+          "enabled": false,
+          "varieties": [
+            "Mainland China",
+            "Singapore",
+            "Mandarin"
+          ],
+          "speech_style": [
+            "storytelling",
+            "conversation",
+            "popular science",
+            "long-form narration"
+          ],
+          "description": "Very large long-form archive with native Chinese hosts and extensive spoken narration. Particularly useful for sustained discourse, connectors and explanatory constructions, though less spontaneous than interviews."
+        }
+      ]
+    },
+    {
+      "id": "taiwan_conversation_and_life",
+      "name": "Taiwan conversation, entertainment and everyday life",
+      "description": "High-volume Taiwanese Mandarin sources with informal multi-speaker interaction, vlogging and contemporary cultural vocabulary.",
+      "channels": [
+        {
+          "id": "muyao-4",
+          "name": "木曜4超玩",
+          "url": "https://www.youtube.com/@muyao4/videos",
+          "enabled": true,
+          "varieties": [
+            "Taiwan",
+            "Taiwanese Mandarin"
+          ],
+          "speech_style": [
+            "entertainment",
+            "conversation",
+            "street interaction",
+            "reality"
+          ],
+          "description": "Extremely large archive of Taiwanese multi-speaker entertainment and real-world interaction. Excellent for colloquialisms, discourse particles, turn-taking and spontaneous everyday speech."
+        },
+        {
+          "id": "zhiki77",
+          "name": "志祺七七",
+          "url": "https://www.youtube.com/@shasha77/videos",
+          "enabled": false,
+          "varieties": [
+            "Taiwan",
+            "Taiwanese Mandarin"
+          ],
+          "speech_style": [
+            "social commentary",
+            "journalism",
+            "explanation",
+            "podcast"
+          ],
+          "description": "Large Taiwanese Mandarin archive covering social issues and current-life topics. Useful for modern vocabulary and structured spoken argumentation, with a strong regional baseline."
+        },
+        {
+          "id": "joeman",
+          "name": "Joeman",
+          "url": "https://www.youtube.com/@joeman/videos",
+          "enabled": false,
+          "varieties": [
+            "Taiwan",
+            "Taiwanese Mandarin"
+          ],
+          "speech_style": [
+            "vlog",
+            "reviews",
+            "interviews",
+            "conversation"
+          ],
+          "description": "Long-established Taiwanese creator with everyday, consumer and interview content. Useful for informal modern vocabulary and natural conversational phrasing."
+        },
+        {
+          "id": "taiwan-bar",
+          "name": "台灣吧 Taiwan Bar",
+          "url": "https://www.youtube.com/channel/UCRNsHFT7BFoAPBcuAa5sgEQ/videos",
+          "enabled": false,
+          "varieties": [
+            "Taiwan",
+            "Taiwanese Mandarin"
+          ],
+          "speech_style": [
+            "history",
+            "culture",
+            "education",
+            "storytelling"
+          ],
+          "description": "Taiwan-focused history and culture explainers with native Taiwanese Mandarin. Valuable for formal vocabulary and culturally specific expressions."
+        }
+      ]
+    },
+    {
+      "id": "documentary_journalism_and_institutional",
+      "name": "Documentary, journalism and institutional media",
+      "description": "Professionally produced Mandarin with broad topical coverage, interviews and cleaner audio, providing a formal-register complement to casual speech.",
+      "channels": [
+        {
+          "id": "phoenix-tv",
+          "name": "凤凰卫视",
+          "url": "https://www.youtube.com/@PhoenixTV/videos",
+          "enabled": false,
+          "varieties": [
+            "Mandarin",
+            "Greater China"
+          ],
+          "speech_style": [
+            "news",
+            "interviews",
+            "talk show",
+            "documentary"
+          ],
+          "description": "Long-running Chinese-language television source with interviews and discussion formats. Useful for more formal spoken Mandarin and cross-regional Chinese media speech."
+        },
+        {
+          "id": "zaobao",
+          "name": "联合早报 Lianhe Zaobao",
+          "url": "https://www.youtube.com/@zaobaosg/videos",
+          "enabled": false,
+          "varieties": [
+            "Singapore",
+            "Mandarin"
+          ],
+          "speech_style": [
+            "journalism",
+            "interviews",
+            "podcast",
+            "news"
+          ],
+          "description": "Singapore Chinese newspaper's video and podcast output. Useful for Singaporean Mandarin, interviews and contemporary public-language vocabulary."
+        },
+        {
+          "id": "taiwanplus",
+          "name": "TaiwanPlus",
+          "url": "https://www.youtube.com/@TaiwanPlus/videos",
+          "enabled": false,
+          "varieties": [
+            "Taiwan",
+            "Taiwanese Mandarin"
+          ],
+          "speech_style": [
+            "journalism",
+            "documentary",
+            "interviews",
+            "culture"
+          ],
+          "description": "Taiwan-based English and Mandarin media platform with substantial Taiwanese cultural and interview material. Useful as a professionally produced regional source."
+        }
+      ]
+    },
+    {
+      "id": "science_education_and_knowledge",
+      "name": "Science, education and knowledge",
+      "description": "Structured native Mandarin narration and explanations for technical, academic and educated general vocabulary.",
+      "channels": [
+        {
+          "id": "paperclip",
+          "name": "回形针PaperClip",
+          "url": "https://www.youtube.com/@paperclip6992/videos",
+          "enabled": false,
+          "varieties": [
+            "Mainland China",
+            "Mandarin"
+          ],
+          "speech_style": [
+            "science",
+            "technology",
+            "explanation",
+            "documentary"
+          ],
+          "description": "Chinese explanatory videos about technology, science and everyday systems. Useful for precise contemporary vocabulary and well-structured native narration."
+        },
+        {
+          "id": "xiaolin-shuo-finance",
+          "name": "小Lin说",
+          "url": "https://www.youtube.com/@xiaolinduo/videos",
+          "enabled": false,
+          "varieties": [
+            "Mainland China",
+            "Mandarin"
+          ],
+          "speech_style": [
+            "finance",
+            "business",
+            "storytelling",
+            "education"
+          ],
+          "description": "Story-driven explanations of companies, finance and economics. Especially useful for contemporary business language and longer discourse structures."
+        }
+      ]
+    },
+    {
+      "id": "singapore_mandarin",
+      "name": "Singapore Mandarin and Singaporean Chinese life",
+      "description": "Regional sources representing Singaporean Mandarin and local Chinese-speaking life rather than Mainland or Taiwanese norms.",
+      "channels": [
+        {
+          "id": "tiffwithmi",
+          "name": "TiffwithMi",
+          "url": "https://www.youtube.com/@TiffwithMi/videos",
+          "enabled": false,
+          "varieties": [
+            "Singapore",
+            "Mandarin"
+          ],
+          "speech_style": [
+            "vlog",
+            "beauty",
+            "everyday life",
+            "conversation"
+          ],
+          "description": "Singaporean sisters producing Chinese-language lifestyle and slice-of-life videos. Useful for younger Singapore Mandarin and everyday vocabulary."
+        }
+      ]
+    }
+  ]
+}

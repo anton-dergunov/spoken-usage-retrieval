@@ -30,8 +30,8 @@ downloaded, and no audio is downloaded unless it is explicitly enabled.
 - a React viewer that plays only the relevant excerpt, renders progressive subtitles, and lazily
   adds an optional aligned translation in a caller-selected language.
 
-Not yet: curated catalogues beyond Spanish, forced alignment,
-and any learned ranking. Those are the [roadmap](docs/plans/README.md).
+Not yet: reviewed catalogues beyond Spanish, multilingual forced alignment,
+and any learned ranking. Those are the [roadmap](plans/README.md).
 
 ## Quick start
 
@@ -308,8 +308,10 @@ constraints, and the open research questions are in [`docs/design.md`](docs/desi
 ## Corpus configuration
 
 The versioned Spanish catalogue is [`config/channels/es.json`](config/channels/es.json). It preserves
-all 24 curated sources and marks the four executable MVP channels as enabled. Additional catalogues
-use the same schema and a canonical BCP-47 filename under `config/channels/`.
+all 24 curated sources and marks the four executable MVP channels as enabled. A draft Chinese
+catalogue, [`config/channels/zh.json`](config/channels/zh.json), uses the same schema; every catalogue
+is a canonical BCP-47 filename under `config/channels/`. The schema, the curation rules and the
+language tracker are in [`docs/channel-catalogues.md`](docs/channel-catalogues.md).
 
 Source selection optimizes linguistic diversity rather than volume: street interviews, unscripted
 conversation, podcasts, travel, documentary, educational material, scripted comedy, and journalism,
@@ -348,10 +350,10 @@ never be committed.
 
 - [`docs/design.md`](docs/design.md) — architecture, design decisions, measured baseline, known
   constraints, open questions.
-- [`docs/plans/README.md`](docs/plans/README.md) — the ordered roadmap. Foundations and multilingual
-  retrieval first, then an integration-ready service and reusable player, then viewer quality and
-  retrieval science in parallel, then scaling and release. Integration into the host application
-  deliberately comes before the translation, audio, alignment, and ranking research, so that later
-  work improves a system already in real use.
+- [`docs/hosting.md`](docs/hosting.md) — running the service beside a host application.
+- [`docs/channel-catalogues.md`](docs/channel-catalogues.md) — the channel catalogue schema,
+  curation rules, and which languages have one.
+- [`plans/README.md`](plans/README.md) — the roadmap of open work: measurement, ranking, scale and
+  release, plus catalogues for more languages.
 - [`experiments/index.md`](experiments/index.md) — dated, reproducible experiments and their
   findings, including negative results.

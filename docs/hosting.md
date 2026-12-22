@@ -1,8 +1,8 @@
 # Hosting the service
 
 For an application that wants to run this project beside itself and query it — the Acervo
-integration of [Plan 07](plans/07-acervo-integration.md) is the first of these, and this document is
-what it was written against.
+integration is the first of these, and this document is what it was written against. Acervo's side
+is described in its own repository, in `docs/features/spoken-clips.md`.
 
 The package never daemonizes. Process supervision, restart policy, persistent storage, the URL and
 any credentials are the host's, and so is the container: this repository publishes artifacts, and a

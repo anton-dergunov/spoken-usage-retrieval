@@ -1,12 +1,15 @@
 # Plan 09: Audio cache and caption-reliability benchmark
 
-**Status:** In progress — the audio cache, opt-in wiring, scoring, and acoustic features are
-implemented and verified; the benchmark's empirical run is pending an operator authorization
-decision, audio acquisition, an ASR backend, and manual review. See
-[the implementation notes](09-audio-and-caption-reliability-implementation.md) and
-[the experiment](../../experiments/audio-caption-reliability/README.md).
+**Status:** In progress — everything that needs no operator is built and verified: the audio cache,
+opt-in wiring, clip preparation, storage reporting and pruning, disagreement scoring, the four
+acoustic feature helpers, and the experiment harness in
+[`experiments/audio-caption-reliability/`](../experiments/audio-caption-reliability/README.md). Its
+`preflight` against the local cache found 3,758 eligible segments and both 24-segment strata
+satisfiable. What remains is the empirical run, which waits on three operator decisions: the
+authorization basis for downloading audio, the ASR backend and device, and the manual review.
+The design of the cache is in [`docs/design.md`](../docs/design.md) ("Optional audio").
 
-**Depends on:** Plan 07
+**Depends on:** Plan 07 (complete)
 
 ## Outcome
 
@@ -70,31 +73,27 @@ attached would be infrastructure for its own sake.
 - These signals are also what a future "I want clearer speech" search preference would be built on;
   this plan measures them and does not add the preference.
 
-## Implementation work
+## Remaining work
 
-1. Add audio settings and CLI flags, download the smallest suitable audio-only representation into
-   the video's cache, and record provider format, duration, size, checksum, acquisition time, and
-   tool version. Validate completed files before marking them ready, retry temporary failures with
-   bounded backoff, and keep diagnostics for permanent failures.
-2. Add a clip-preparation function that accepts a video, start/end time, and optional padding and
-   returns a cached 16 kHz mono WAV plus a manifest. Report raw and derived storage by
-   language/channel/video and provide a dry-run-capable prune command; raw source deletion requires
-   an explicit separate flag.
-3. Write a versioned experiment configuration listing sampled segment/video IDs, random seed, strata,
-   audio preparation, ASR model/settings, and text normalization.
-4. Run ASR over the fixed clips and save hypotheses, timings, model provenance, runtime, and failures
-   as replaceable experiment outputs.
-5. Align caption and ASR text for scoring and calculate WER or CER with transparent normalization.
-6. Label semantic and boundary discrepancies for representative cases, reusing Plan 11's review
-   format if it already exists.
-7. Report distributions and examples by language, channel, caption provenance, and speech/acoustic
+Steps 1–3 and 8 of the original list (settings and CLI, audio acquisition, clip preparation with
+storage reporting and pruning, the versioned experiment configuration, and the feature helpers) are
+done. What is left:
+
+1. **Operator decisions:** confirm the authorization basis in the experiment configuration (the
+   harness refuses `prepare`/`transcribe` until it is set), install the ASR extra, and choose its
+   device and compute type.
+2. Acquire audio for the frozen sample, run ASR over the fixed clips, and save hypotheses, timings,
+   model provenance, runtime, and failures as replaceable experiment outputs.
+3. Score caption against ASR text with the versioned normalizers (WER, or CER for CJK).
+4. Label semantic and boundary discrepancies for representative cases, reusing Plan 11's review
+   format if it exists by then.
+5. Report distributions and examples by language, channel, caption provenance, and speech/acoustic
    category, keeping per-item results so aggregates can be audited, and end with an explicit
-   recommendation for each tested source class: use directly, attach a score, verify selectively,
-   replace with ASR, or collect more evidence.
-8. Add the four feature functions as independently optional helpers, each returning a value with its
-   own provenance and version, and record the sample review that decides whether each one is
-   trustworthy enough for Plan 12.
-9. Document expected disk use from a measured sample and the legal and provider considerations a
+   recommendation for each source class: use directly, attach a score, verify selectively, replace
+   with ASR, or collect more evidence.
+6. Record the sample review that decides whether each acoustic feature is trustworthy enough for
+   Plan 12.
+7. Document expected disk use from a measured sample and the legal and provider considerations a
    researcher should review for their intended corpus.
 
 ## Public interfaces and data

@@ -21,7 +21,7 @@ like caption units.
   Whisper — multilingual or forced to the target — is not a language filter: on the spike's
   MinuteMandarin clip it labelled 59 of 59 segments Chinese while 158 of 242 s were English, and
   forced decoding translates isolated English into fluent target text.
-- The spike [`experiments/target-language-speech-spans/`](../../experiments/target-language-speech-spans/README.md)
+- The spike [`experiments/target-language-speech-spans/`](../experiments/target-language-speech-spans/README.md)
   built the pipeline, a synthetic code-switched benchmark with exact truth, a blind labelling server
   and a committed label store. **All 735 review units of the four real clips are now labelled**,
   so the pipeline has a real precision number rather than a caption proxy.

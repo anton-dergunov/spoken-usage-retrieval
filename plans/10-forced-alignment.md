@@ -94,7 +94,7 @@ manual-caption material instead of requiring full-corpus alignment.
   breaking playback.
 - A dated experiment report compares candidates against reviewed examples and records why one was
   promoted, limited to certain source classes, or left experimental.
-  Done for Spanish: [`experiments/forced-alignment`](../../experiments/forced-alignment/README.md),
+  Done for Spanish: [`experiments/forced-alignment`](../experiments/forced-alignment/README.md),
   2026-09-08. Authored captions improve from 333 ms to 59 ms median word-start error (98% within
   200 ms); the Apache-2.0 model matches MMS to 4 ms; automatic captions already agree within the
   models' own inter-model noise. The recommendation is therefore **align authored tracks, skip
@@ -118,6 +118,7 @@ What is missing, in order:
 
 1. **Channel catalogues for `en` and `ru`** (`config/channels/en.json`, `config/channels/ru.json`).
    This is the only hard blocker; everything downstream is already automated.
+   [Plan 20](20-starter-language-catalogues.md) produces both, with starter sets enabled.
 2. **A measured run per language.** `config-v1.json` takes a `languages` list and the experiment
    already produces one results table per language, so adding a language is a configuration change,
    not code. `report --markdown` writes the per-language tables ready to paste.

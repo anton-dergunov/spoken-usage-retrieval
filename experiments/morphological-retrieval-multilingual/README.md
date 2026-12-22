@@ -269,7 +269,7 @@ The token-position prototype preserves semantics and saves 85.1% across complete
 Wiktionary-derived candidates remain deferred. Any analyzer or schema change will use a separate implementation plan.
 
 The user accepted the analyzer and token-position recommendations on September 6, 2026. Their
-production implementation is tracked in [Plan 04a](../../docs/plans/04a-production-morphology-promotion.md).
+production implementation shipped as the Stanza-first analyzer selection and the compact token-position index described in [`docs/design.md`](../../docs/design.md) ("Retrieval").
 
 ## Limitations
 

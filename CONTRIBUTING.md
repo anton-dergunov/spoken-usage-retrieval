@@ -2,7 +2,7 @@
 
 Contributions that improve the retrieval baseline, its reproducibility, or its documentation are
 welcome. Before starting a large change, open an issue so its scope can be checked against the
-[roadmap](docs/plans/README.md).
+[roadmap](plans/README.md).
 
 ## Development setup
 

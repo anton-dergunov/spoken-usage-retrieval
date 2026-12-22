@@ -2,7 +2,7 @@
 
 **Status:** Planned
 
-**Depends on:** Plans 06 and 07
+**Depends on:** Plans 06 and 07 (both complete)
 
 ## Outcome
 

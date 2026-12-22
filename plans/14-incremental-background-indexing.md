@@ -2,7 +2,7 @@
 
 **Status:** Planned
 
-**Depends on:** Plan 05, plus Plans 08–10 for the derived stages they add
+**Depends on:** Plans 09–10 for the derived stages they add (Plans 05 and 08 are complete)
 
 ## Outcome
 

@@ -16,7 +16,7 @@ for derived work; predictable resource use does, because the host is running oth
   automatically, which no deployment target will have.
 - Plan 10 measured the CPU-only fallback and found it comfortable: **12.9× realtime on two threads,
   2.18 GB peak RSS** for MMS-300M, essentially the same for the Apache-2.0 XLSR checkpoint. See
-  [the forced-alignment report](../../experiments/forced-alignment/README.md).
+  [the forced-alignment report](../experiments/forced-alignment/README.md).
 - Extrapolating to a 4-core Zen NAS (Ryzen V1500B class, 2.0 GHz, AVX2) gives an estimated 4–5×
   realtime on two threads. That is roughly 100× faster than a "10 minutes per audio-minute" budget
   needs, so **CPU throughput is not the constraint**; memory, thermals, and not disturbing the
