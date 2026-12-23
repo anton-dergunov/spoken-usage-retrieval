@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "language": "hi",
+  "description": "Hindi YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. India first, with regional channels for Uttar Pradesh, Bihar, Madhya Pradesh and Rajasthan, then one Pakistani Urdu podcast. Much Indian speech mixes in English; each description says how much. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "india_podcasts_and_interviews",
+      "name": "India: podcasts and long-form interviews",
+      "description": "Hours of unscripted conversation from India's podcast boom: hosts and guests from business, film, politics, science and literature. The richest source of everyday educated Hindi, discourse markers and the Hindi-English code-mixing typical of urban speakers. Each description says how much English is mixed in.",
+      "channels": [
+        {
+          "id": "raj-shamani",
+          "name": "Raj Shamani (Figuring Out)",
+          "url": "https://www.youtube.com/@rajshamani/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview"
+          ],
+          "description": "Long interviews (one to four hours) with founders, doctors, officials and creators. Hinglish with heavy English business and technology vocabulary, Hindi dominant in Indian-guest episodes. Some recent episodes have foreign guests who speak English (one of the two probes was declared English, with only a translated Hindi track), so only part of the archive is Hindi speech. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "shubhankar-mishra",
+          "name": "Shubhankar Mishra",
+          "url": "https://www.youtube.com/@shubhankarmishraofficial/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview"
+          ],
+          "description": "Former TV anchor's two-hour \"Unplugged\" and \"Unfiltered\" interviews with actors, singers, cricketers and politicians, plus mythology and history episodes. Hindi dominant, with moderate English; a fluent interviewer with a north Indian news-anchor style. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "ranveer-allahbadia",
+          "name": "रणवीर अल्लाहबादिया (Ranveer Allahbadia)",
+          "url": "https://www.youtube.com/@ranveerallahbadia/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview"
+          ],
+          "description": "The Hindi channel of The Ranveer Show: hour-long conversations with actors, scientists, spiritual figures and defence experts. Hindi dominant with frequent English phrases; relaxed Mumbai podcast style. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "puliyabaazi",
+          "name": "पुलियाबाज़ी हिन्दी पॉडकास्ट (Puliyabaazi)",
+          "url": "https://www.youtube.com/@puliyabaazi/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "podcast",
+            "panel discussion"
+          ],
+          "description": "A Hindi policy podcast: three hosts and an expert guest discuss economics, law, cities and technology for about an hour. A deliberate effort to talk about these subjects in Hindi, so it holds formal and semi-formal vocabulary, with English technical terms where Hindi lacks a common one. Studio audio. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "neelesh-misra",
+          "name": "Neelesh Misra",
+          "url": "https://www.youtube.com/@NeeleshMisra/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "storytelling",
+            "interview",
+            "conversation"
+          ],
+          "description": "Writer and radio storyteller's channel: \"Yaad Sheher\" stories read aloud (scripted literary Hindi, about 20 minutes each), \"The Slow Interview\" with actors and musicians, and home-visit conversations. Very little English, careful pronunciation and a literary register; the story episodes are narration rather than spontaneous speech. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        }
+      ]
+    },
+    {
+      "id": "india_street_and_regional_voices",
+      "name": "India: street interviews, rural and regional voices",
+      "description": "Ordinary people speaking on camera: young people in Delhi street interviews, villagers and farmers, and the vox pops and ground reports of the India Today group's state channels. The regional channels add the accents and local vocabulary of the Hindi belt (Uttar Pradesh, Bihar, Madhya Pradesh, Rajasthan); how much dialect a given video holds varies, and reporters speak standard Hindi.",
+      "channels": [
+        {
+          "id": "jeheranium",
+          "name": "Jeheranium",
+          "url": "https://www.youtube.com/@Jeheranium/videos",
+          "enabled": false,
+          "varieties": [
+            "India",
+            "Delhi"
+          ],
+          "speech_style": [
+            "street interviews",
+            "panel discussion"
+          ],
+          "description": "Delhi street interviews and \"Uncut\" panels where young men and women argue about dating, relationships and body standards. Fast colloquial Delhi Hindi with moderate English and slang. Videos are short (five to twelve minutes), and the newest probed upload is from April 2026. Some videos are declared English (en-US) although the audio is Hindi, with original-language Hindi automatic captions. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "gaon-connection",
+          "name": "Gaon Connection TV",
+          "url": "https://www.youtube.com/@GaonConnectionTV/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "documentary",
+            "ground reports",
+            "interviews"
+          ],
+          "description": "Rural India's media house: eight-to-ten-minute reports on farmers, village schools, women's groups and local crafts, with villagers speaking for themselves. Hindi with little English, rural speakers from several states, outdoor audio. Clean in the check."
+        },
+        {
+          "id": "up-tak",
+          "name": "UP Tak",
+          "url": "https://www.youtube.com/@UPTakofficial/videos",
+          "enabled": false,
+          "varieties": [
+            "India",
+            "Uttar Pradesh"
+          ],
+          "speech_style": [
+            "news",
+            "vox pops",
+            "ground reports"
+          ],
+          "description": "The India Today group's Uttar Pradesh channel: political news, a bus-yatra series of vox pops across the state, and interviews with women and workers about local schemes. Hindi with little English; speakers from western UP, Awadh and Purvanchal. Clean in the check."
+        },
+        {
+          "id": "bihar-tak",
+          "name": "Bihar Tak",
+          "url": "https://www.youtube.com/@BiharTak/videos",
+          "enabled": false,
+          "varieties": [
+            "India",
+            "Bihar"
+          ],
+          "speech_style": [
+            "news",
+            "vox pops",
+            "ground reports"
+          ],
+          "description": "The India Today group's Bihar channel: crime and political news, reporters' explainers and street reactions. Bihari Hindi with little English, with Bhojpuri or Magahi colouring in some interviewees' speech. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "mp-tak",
+          "name": "MP Tak",
+          "url": "https://www.youtube.com/@MPTak/videos",
+          "enabled": false,
+          "varieties": [
+            "India",
+            "Madhya Pradesh"
+          ],
+          "speech_style": [
+            "news",
+            "interviews",
+            "ground reports"
+          ],
+          "description": "The India Today group's Madhya Pradesh channel: political analysis, profiles and local stories, five to fifteen minutes long. Standard Hindi of central India with little English. Clean in the check."
+        },
+        {
+          "id": "rajasthan-tak",
+          "name": "Rajasthan Tak",
+          "url": "https://www.youtube.com/@RajasthanTakofficial/videos",
+          "enabled": false,
+          "varieties": [
+            "India",
+            "Rajasthan"
+          ],
+          "speech_style": [
+            "news",
+            "interviews",
+            "ground reports"
+          ],
+          "description": "The India Today group's Rajasthan channel: crime, local politics and interviews with Rajasthani politicians, some videos over 20 minutes. Hindi with little English and a Rajasthani accent among speakers. Clean in the check."
+        }
+      ]
+    },
+    {
+      "id": "india_news_and_documentary",
+      "name": "India: news, journalism and documentary",
+      "description": "Controlled, clearly articulated Hindi from newsrooms, an international broadcaster's Hindi service and Parliament. Useful for formal vocabulary and as a baseline against conversational sources. Indian TV news is noisy and opinionated, so only a few channels are kept.",
+      "channels": [
+        {
+          "id": "the-lallantop",
+          "name": "The Lallantop",
+          "url": "https://www.youtube.com/@TheLallantop/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "news",
+            "interviews",
+            "ground reports",
+            "talk show"
+          ],
+          "description": "Digital Hindi newsroom: daily news shows, parliament coverage, ground reports from villages and towns, and the long \"Guest in the Newsroom\" interviews. Conversational, idiomatic north Indian Hindi with light English; a mix of studio and field audio. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "dw-hindi",
+          "name": "DW हिन्दी",
+          "url": "https://www.youtube.com/@dwhindi/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "news",
+            "documentary",
+            "reportage"
+          ],
+          "description": "Deutsche Welle's Hindi service: five-to-fifteen-minute reports on science, environment, society and world news, with Indian and international interviewees. Formal, carefully narrated Hindi with very little English; creator-authored Hindi captions on both probes. Foreign interviewees are likely voiced over in Hindi. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "ndtv-india",
+          "name": "NDTV India",
+          "url": "https://www.youtube.com/@ndtvindia/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "news",
+            "debate",
+            "reportage"
+          ],
+          "description": "NDTV's Hindi channel: anchored shows, debates and field reports, often with members of the public. Hindi news register with some English terms; studio cross-talk in debates. About 5 % of the listing is Shorts. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "sansad-tv",
+          "name": "Sansad TV",
+          "url": "https://www.youtube.com/@SansadTV/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "parliamentary debate",
+            "documentary",
+            "discussion"
+          ],
+          "description": "Parliament's channel: full Question Hour and debate sessions from the Lok Sabha and Rajya Sabha, daily summaries and documentary series. Members speak Hindi or English and switch between them, so not every video is Hindi; when they speak Hindi it is a formal, rhetorical register with speakers from every state. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "khabargaon",
+          "name": "Khabargaon",
+          "url": "https://www.youtube.com/@Khabargaon/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "news explainers",
+            "ground reports"
+          ],
+          "description": "Digital news channel of explainers and reports, around 25 minutes each, on Indian politics, world affairs and tribal and rural issues. Narrated Hindi with light English; mostly a presenter talking, with some field interviews. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        }
+      ]
+    },
+    {
+      "id": "india_science_and_explainers",
+      "name": "India: science, history and explainers",
+      "description": "Educational speech about subjects other than the language: history, geopolitics, science and technology. Structured monologue with an educated vocabulary, from a scripted YouTube narrator to a classroom teacher.",
+      "channels": [
+        {
+          "id": "dhruv-rathee",
+          "name": "Dhruv Rathee",
+          "url": "https://www.youtube.com/@dhruvrathee/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "explainer",
+            "science",
+            "history"
+          ],
+          "description": "Twenty-to-thirty-minute scripted explainers on history, politics, science and technology. Clear, scripted Hindi with many English terms, read by one narrator; a large archive. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "nitish-rajput",
+          "name": "Nitish Rajput",
+          "url": "https://www.youtube.com/@NitishRajput/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "explainer",
+            "history",
+            "investigation"
+          ],
+          "description": "Long explainers on history, aviation disasters, espionage and Indian current affairs, up to 45 minutes. Scripted Hindi narration with light English; creator-authored Hindi captions on one probe. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "khan-gs-research-centre",
+          "name": "Khan GS Research Centre",
+          "url": "https://www.youtube.com/@khangsresearchcentre1685/videos",
+          "enabled": false,
+          "varieties": [
+            "India",
+            "Bihar"
+          ],
+          "speech_style": [
+            "classroom lecture",
+            "current affairs",
+            "science"
+          ],
+          "description": "Khan Sir of Patna explaining weapons, aviation, geopolitics and festivals to a classroom, about ten minutes a video. Lively, unscripted teacher's Hindi with a Bihari accent, humour and asides to students, and little English. A general-knowledge class, not about the language; the newest probed upload is from September 2026. Clean in the check."
+        }
+      ]
+    },
+    {
+      "id": "india_vlogs_travel_and_food",
+      "name": "India: vlogs, travel and food",
+      "description": "Everyday speech recorded in real situations: family vlogs, travel with locals, street-food walks and home cooking. Informal and domestic vocabulary that news and podcasts miss, with variable outdoor acoustics.",
+      "channels": [
+        {
+          "id": "flying-beast",
+          "name": "Flying Beast",
+          "url": "https://www.youtube.com/@FlyingBeast320/videos",
+          "enabled": false,
+          "varieties": [
+            "India",
+            "Delhi"
+          ],
+          "speech_style": [
+            "vlog",
+            "family",
+            "travel"
+          ],
+          "description": "Pilot Gaurav Taneja's family vlogs from the Delhi region: home life, children, weddings and trips. Hindi dominant with moderate English, casual family talk, often filmed handheld. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "sourav-joshi-vlogs",
+          "name": "Sourav Joshi Vlogs",
+          "url": "https://www.youtube.com/@souravjvlogs/videos",
+          "enabled": false,
+          "varieties": [
+            "India",
+            "Uttarakhand"
+          ],
+          "speech_style": [
+            "vlog",
+            "family"
+          ],
+          "description": "Daily family vlogs from Haldwani in Uttarakhand: brothers, parents, friends and celebrity visits, about 15 minutes each. Simple, colloquial Hindi with light English and a Pahadi family setting. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "nomadic-indian",
+          "name": "Nomadic Indian",
+          "url": "https://www.youtube.com/@NomadicIndian/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog"
+          ],
+          "description": "Hour-long solo travel films (recently Mongolia and Japan), narrated in Hindi to camera. Hindi narration with light English; conversations with locals are often in English or the local language, so the narration carries most of the Hindi. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "delhi-food-walks",
+          "name": "Delhi Food Walks",
+          "url": "https://www.youtube.com/@delhifoodwalks/videos",
+          "enabled": false,
+          "varieties": [
+            "India",
+            "Delhi"
+          ],
+          "speech_style": [
+            "food",
+            "travel",
+            "interviews"
+          ],
+          "description": "Food walks across Delhi and other Indian cities, talking with stall owners, cooks and home chefs, 20 to 40 minutes each. Hindi with moderate English from the host; vendors speak local Hindi. Street noise. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "nisha-madhulika",
+          "name": "NishaMadhulika",
+          "url": "https://www.youtube.com/@nishamadhulika/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "cooking",
+            "instruction"
+          ],
+          "description": "One of the oldest Hindi cooking channels: an older home cook explaining recipes step by step, four to six minutes each. Slow, clear standard Hindi with little English, rich in kitchen and food vocabulary; a single speaker. Creator-authored Hindi captions on one probe. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        }
+      ]
+    },
+    {
+      "id": "india_comedy_and_drama",
+      "name": "India: comedy, sketches and drama",
+      "description": "Scripted dialogue from web series, sketch comedy, stand-up and a long-running TV sitcom. Everyday situations, family talk, slang and humour, performed by native actors with clean audio.",
+      "channels": [
+        {
+          "id": "the-viral-fever",
+          "name": "The Viral Fever (TVF)",
+          "url": "https://www.youtube.com/@TheViralFever/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "web series",
+            "scripted drama",
+            "comedy"
+          ],
+          "description": "TVF's web series (Cubicles, Family Kirana Store, Saas Bahu Achaar), full 30-minute episodes. Natural scripted dialogue; office series lean on English, small-town and family series are Hindi dominant. Creator-authored Hindi captions on both probes. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "harsh-beniwal",
+          "name": "Harsh Beniwal",
+          "url": "https://www.youtube.com/@TheHarshBeniwal/videos",
+          "enabled": false,
+          "varieties": [
+            "India",
+            "Delhi"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "web series"
+          ],
+          "description": "Delhi sketch comedy, 20-to-40-minute episodes about friends, family and school. Rough colloquial Delhi Hindi with slang, swearing and little English. The newest probed upload is from April 2026. Clean in the check."
+        },
+        {
+          "id": "zakir-khan",
+          "name": "Zakir Khan",
+          "url": "https://www.youtube.com/@ZakirKhan/videos",
+          "enabled": false,
+          "varieties": [
+            "India",
+            "Madhya Pradesh"
+          ],
+          "speech_style": [
+            "stand-up comedy",
+            "conversation",
+            "vlog"
+          ],
+          "description": "Stand-up sets, conversations with actors and occasional vlogs from the Indore-born comedian. Hindi-Urdu storytelling with little English. About 15 % of the listing is Shorts, and some uploads are clips promoting Netflix specials. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "dice-media",
+          "name": "Dice Media",
+          "url": "https://www.youtube.com/@DiceMediaIndia/videos",
+          "enabled": false,
+          "varieties": [
+            "India"
+          ],
+          "speech_style": [
+            "web series",
+            "scripted drama"
+          ],
+          "description": "Pocket Aces' web series (Please Find Attached, Adulting, Unbachelored) and travel-food shows, including multi-hour binge uploads. Urban, young Hinglish with notable English. About 10 % of the listing is Shorts, and the newest probed upload is from June 2026. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        },
+        {
+          "id": "taarak-mehta-ka-ooltah-chashmah",
+          "name": "Taarak Mehta Ka Ooltah Chashmah",
+          "url": "https://www.youtube.com/@TaarakMehtaKaOoltahChashmah/videos",
+          "enabled": false,
+          "varieties": [
+            "India",
+            "Mumbai"
+          ],
+          "speech_style": [
+            "sitcom",
+            "scripted comedy"
+          ],
+          "description": "India's longest-running TV sitcom, set in a Mumbai housing society: full 20-minute episodes with neighbours from Gujarati, Marathi, Punjabi, Bengali and south Indian families. Plain family Hindi with little English and character accents. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        }
+      ]
+    },
+    {
+      "id": "pakistan_urdu",
+      "name": "Pakistan (Hindi-Urdu)",
+      "description": "A single Pakistani channel for comparison: Urdu shares Hindi's grammar and everyday vocabulary, differing mainly in formal and Perso-Arabic words. YouTube transcribes it as Hindi.",
+      "channels": [
+        {
+          "id": "nadir-ali-podcast",
+          "name": "Nadir Ali Podcast",
+          "url": "https://www.youtube.com/@Nadiraliofficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Pakistan"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview"
+          ],
+          "description": "Pakistani entertainer's podcast: hour-long talks with actors, cricketers, doctors and religious scholars. Pakistani Urdu with light English. Both probes are declared Hindi with Hindi automatic captions in Devanagari, so it is searchable alongside the Indian channels. Most listed titles are in Latin script (romanised Hindi or English), so the title heuristic flags titles-other-language; the probed audio is Hindi."
+        }
+      ]
+    }
+  ]
+}
