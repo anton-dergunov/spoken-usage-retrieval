@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "language": "it",
+  "description": "Italian YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Italy first, with northern, central and southern speakers, then Swiss Italian. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "italy_conversation_and_podcasts",
+      "name": "Italy: street interviews, podcasts and conversation",
+      "description": "Unscripted Italian from Italy: passers-by on the street, talk radio with listeners phoning in, and the long video-podcast interviews that are now one of Italy's biggest YouTube formats. The core source of colloquial phrasing, discourse markers and natural turn-taking.",
+      "channels": [
+        {
+          "id": "easy-italian",
+          "name": "Easy Italian",
+          "url": "https://www.youtube.com/@EasyItalian/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation",
+            "language learning"
+          ],
+          "description": "Street interviews with passers-by in Italian cities on everyday topics, plus hosts' conversations. About half the recent uploads are \"Super Easy Italian\" episodes in slow speech that explain words and grammar, which are about the language rather than examples of use; the only learner channel kept. Titles are in English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "il-milanese-imbruttito",
+          "name": "Il Milanese Imbruttito",
+          "url": "https://www.youtube.com/@IlMilaneseImbruttito/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy",
+            "Milan"
+          ],
+          "speech_style": [
+            "street interviews",
+            "vox pop",
+            "comedy"
+          ],
+          "description": "Vox-pop formats filmed in Milan's squares (\"Broccoland\", \"Vox Pop Imbruttito\") in which passers-by answer cheeky questions, plus sketches parodying the Milanese work ethic. Fast northern colloquial speech outdoors, with street noise."
+        },
+        {
+          "id": "muschio-selvaggio",
+          "name": "Muschio Selvaggio",
+          "url": "https://www.youtube.com/@MuschioSelvaggio1/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "humour"
+          ],
+          "description": "One of the longest-running Italian video podcasts: hour-long informal episodes with guests from music, entertainment and the internet, and recurring comic series. Young, slangy, overlapping speech."
+        },
+        {
+          "id": "bsmt",
+          "name": "The BSMT by Gianluca Gazzoli",
+          "url": "https://www.youtube.com/@bsmt_basement/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "conversation"
+          ],
+          "description": "Gianluca Gazzoli's \"Passa dal BSMT\": interviews of one to two hours with athletes, actors, musicians and directors about their lives and careers. Relaxed studio speech with creator-authored Italian captions."
+        },
+        {
+          "id": "tintoria",
+          "name": "Tintoria Podcast",
+          "url": "https://www.youtube.com/@tintoriapodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "comedy"
+          ],
+          "description": "Comedians Daniele Tinti and Stefano Rapone talk with one guest per episode, from TV presenters to historians, for about 90 minutes. Ironic, digressive conversation full of colloquial Italian. Titles are often machine-translated into English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "one-more-time",
+          "name": "Podcast One More Time di Luca Casadei",
+          "url": "https://www.youtube.com/@OneMoreTimePodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "life stories"
+          ],
+          "description": "Luca Casadei's interviews of nearly two hours with public figures and ordinary people about turning points in their lives. Slow, personal and often emotional speech."
+        },
+        {
+          "id": "supernova-ale-cattelan",
+          "name": "SUPERNOVA - Ale Cattelan",
+          "url": "https://www.youtube.com/@StaseraAleCattelan/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "talk show",
+            "celebrity interviews",
+            "conversation"
+          ],
+          "description": "Alessandro Cattelan's interview show with comedians, athletes, politicians and journalists. Witty, fast-paced conversation in standard Italian. Titles are often machine-translated into English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "gurulandia",
+          "name": "Gurulandia - Il Podcast",
+          "url": "https://www.youtube.com/@gurulandia/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "podcast",
+            "interviews",
+            "politics",
+            "sport"
+          ],
+          "description": "Long, provocative conversations with politicians, footballers and media personalities. Informal, argumentative talk; the occasional foreign guest speaks English (one of the two probed videos was declared English)."
+        },
+        {
+          "id": "esse",
+          "name": "esse",
+          "url": "https://www.youtube.com/@essemagazine/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "interviews",
+            "music culture",
+            "urban speech"
+          ],
+          "description": "Music magazine interviews with Italian rappers and artists, often filmed in their own neighbourhoods from Milan to Bari. Young urban speech with regional accents; live music sessions are mixed in. Titles are often machine-translated into English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "radio-24",
+          "name": "Radio 24",
+          "url": "https://www.youtube.com/@Radio24video/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "talk radio",
+            "phone-ins",
+            "debate"
+          ],
+          "description": "Official video clips of Radio 24 programmes, mostly \"La Zanzara\" with Giuseppe Cruciani and David Parenzo: listeners from all over Italy phone in and argue with the hosts and guests. Heated, unfiltered colloquial speech with regional accents, sometimes over phone-line audio."
+        }
+      ]
+    },
+    {
+      "id": "italy_vlogs_travel_and_food",
+      "name": "Italy: vlogs, travel and food",
+      "description": "First-person speech recorded on the move or in the kitchen, mixing narration with real interaction.",
+      "channels": [
+        {
+          "id": "nicolo-balini",
+          "name": "Nicolò Balini (Human Safari)",
+          "url": "https://www.youtube.com/@safariumano/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "travel",
+            "documentary",
+            "vlog"
+          ],
+          "description": "Long travel documentaries from Afghanistan to Latin America by the creator of Human Safari. Italian narration and conversation with his crew; locals mostly speak other languages, so the Italian is the travellers'. Titles are often machine-translated into English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "stefano-tiozzo",
+          "name": "Stefano Tiozzo",
+          "url": "https://www.youtube.com/@StefanoTiozzo/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "monologue"
+          ],
+          "description": "Travel films and reflective talks about books, places and ways of living by a documentary photographer. Calm, articulate single-speaker Italian. Titles are often machine-translated into English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "marcello-ascani",
+          "name": "Marcello Ascani",
+          "url": "https://www.youtube.com/@marcelloascani/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "vlog",
+            "interviews",
+            "business"
+          ],
+          "description": "Milan-based vlogs: factory tours, a day at work in unusual places, and interviews with founders. Conversational Italian about work, technology and money."
+        },
+        {
+          "id": "chef-max-mariola",
+          "name": "Chef Max Mariola",
+          "url": "https://www.youtube.com/@ChefMaxMariola/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy",
+            "Rome"
+          ],
+          "speech_style": [
+            "cooking",
+            "monologue",
+            "humour"
+          ],
+          "description": "A Roman chef cooks and chats at length, with a strong Roman accent and plenty of Roman expressions. Everyday kitchen vocabulary in a lively, informal register. Titles are often machine-translated into English (titles-other-language), but the audio is Italian."
+        }
+      ]
+    },
+    {
+      "id": "italy_journalism_and_broadcasting",
+      "name": "Italy: journalism and public broadcasting",
+      "description": "News, investigation and broadcast clips with many interviewees. A clearer, more controlled complement to conversation. La7, NOVE and Sky TG24 were left out because their videos carry no captions.",
+      "channels": [
+        {
+          "id": "rai",
+          "name": "Rai",
+          "url": "https://www.youtube.com/@rai/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "television",
+            "talk show",
+            "news",
+            "documentary"
+          ],
+          "description": "The public broadcaster's main channel: clips from talk and entertainment shows such as \"BellaMa'\", Rai Cultura history pieces and news reports. Broad range of studio speech; song performances from the shows are mixed in."
+        },
+        {
+          "id": "fanpage",
+          "name": "Fanpage.it",
+          "url": "https://www.youtube.com/@FanpageIt/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "journalism",
+            "interviews",
+            "investigations"
+          ],
+          "description": "Naples-based online newspaper: interviews with politicians and public figures, undercover investigations and reports from the street. A mix of formal and spontaneous speech, much of it from southern Italy. Titles are machine-translated into English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "will-media",
+          "name": "Will Media",
+          "url": "https://www.youtube.com/@willmedia/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "journalism",
+            "explainers",
+            "current affairs"
+          ],
+          "description": "Presenter-led explainers on news, economics, technology and climate for a young audience. Clear, brisk standard Italian. Titles are often machine-translated into English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "il-post",
+          "name": "Il Post",
+          "url": "https://www.youtube.com/@IlPostVideo/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "journalism",
+            "podcast",
+            "talks"
+          ],
+          "description": "Video versions of the newspaper's podcasts and recorded talks with its journalists and guests. Measured, well-structured spoken Italian about politics, science and culture."
+        }
+      ]
+    },
+    {
+      "id": "italy_science_and_education",
+      "name": "Italy: science and education",
+      "description": "Structured native narration and explanation about subjects other than the language, for precise educated vocabulary.",
+      "channels": [
+        {
+          "id": "geopop",
+          "name": "Geopop",
+          "url": "https://www.youtube.com/@geopop/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "science",
+            "explainers",
+            "interviews"
+          ],
+          "description": "Popular science and everyday-science explainers, plus long interviews with writers and experts. Clear presenter Italian. Titles are often machine-translated into English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "barbascura-x",
+          "name": "Barbascura X",
+          "url": "https://www.youtube.com/@BarbascuraX/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "science",
+            "comedy",
+            "monologue"
+          ],
+          "description": "Natural-science monologues by a chemist-comedian, from parasites to otters, some over an hour long. Irreverent, humorous single-speaker Italian with scientific vocabulary."
+        },
+        {
+          "id": "dario-bressanini",
+          "name": "Dario Bressanini",
+          "url": "https://www.youtube.com/@dariobressanini/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "science",
+            "food",
+            "explainers"
+          ],
+          "description": "A chemist explains the science of food and cooking, often while cooking. Precise but conversational Italian. Titles are often machine-translated into English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "nova-lectio",
+          "name": "Nova Lectio",
+          "url": "https://www.youtube.com/@NovaLectio/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "geopolitics",
+            "history",
+            "narration"
+          ],
+          "description": "Narrated explainers on geopolitics, history and current affairs. Polished single-speaker standard Italian with political and historical vocabulary."
+        }
+      ]
+    },
+    {
+      "id": "italy_scripted_comedy",
+      "name": "Italy: scripted comedy, north to south",
+      "description": "Sketch collectives and comedians whose situational dialogue carries regional Italian from Lombardy, Rome, Campania, Apulia and Sicily. Dialect lines occur, but the speech is mostly regional Italian, which YouTube's automatic captions transcribe.",
+      "channels": [
+        {
+          "id": "ipantellas",
+          "name": "iPantellas",
+          "url": "https://www.youtube.com/@ipantellas/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches",
+            "series"
+          ],
+          "description": "Long-running comedy duo: sketch series about neighbours, families and couples. Scripted everyday dialogue in standard colloquial Italian."
+        },
+        {
+          "id": "le-coliche",
+          "name": "Le Coliche",
+          "url": "https://www.youtube.com/@LeColiche/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy",
+            "Rome"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches"
+          ],
+          "description": "The Colica brothers' sketches about everyday situations (\"when you move to Rome\", \"when you adopt a dog\"). Situational dialogue with a Roman accent. Titles are often machine-translated into English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "the-jackal",
+          "name": "The Jackal",
+          "url": "https://www.youtube.com/@_the_jackal/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy",
+            "Naples"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches",
+            "parody"
+          ],
+          "description": "Neapolitan comedy collective: sketches, parodies and short series. Neapolitan-accented Italian with some dialect. Titles are often machine-translated into English (titles-other-language), but the audio is Italian; the newest probed upload is from June 2026."
+        },
+        {
+          "id": "casa-surace",
+          "name": "Casa Surace",
+          "url": "https://www.youtube.com/@CasaSurace/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy",
+            "Southern Italy"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches",
+            "family"
+          ],
+          "description": "Sketches about southern Italian family life and southerners living in the north, made in Campania. Southern-accented dialogue with occasional dialect. Titles are often machine-translated into English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "uccio-de-santis",
+          "name": "Uccio De Santis",
+          "url": "https://www.youtube.com/@UccioDeSantisTv/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy",
+            "Apulia"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches"
+          ],
+          "description": "Compilations of \"Mudù\", the Telenorba sketch show from Bari: short scenes of everyday misunderstandings. Strongly Apulian Italian with Barese words; YouTube's automatic captions handled a probed sketch well."
+        },
+        {
+          "id": "i-soldi-spicci",
+          "name": "I Soldi Spicci",
+          "url": "https://www.youtube.com/@isoldispicci/videos",
+          "enabled": false,
+          "varieties": [
+            "Italy",
+            "Sicily"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches",
+            "stage shows"
+          ],
+          "description": "Palermo comedy duo: couple and family sketches and full stage shows in Palermitan Italian with Sicilian expressions. Comic songs are mixed in, and the newest probed upload is from May 2025."
+        }
+      ]
+    },
+    {
+      "id": "switzerland",
+      "name": "Switzerland",
+      "description": "Swiss Italian from the public broadcaster RSI in Ticino: documentaries, consumer investigations and interviews. Speech is standard Italian with Ticinese accent and some Swiss-specific vocabulary.",
+      "channels": [
+        {
+          "id": "rsi",
+          "name": "Radiotelevisione svizzera (RSI)",
+          "url": "https://www.youtube.com/@Radiotelevisionesvizzera/videos",
+          "enabled": false,
+          "varieties": [
+            "Switzerland"
+          ],
+          "speech_style": [
+            "documentary",
+            "archive",
+            "culture"
+          ],
+          "description": "RSI's main channel: documentaries, science and culture programmes, and archive films from Ticino. Clear broadcaster Italian with many Ticinese interviewees. Titles are often machine-translated into English (titles-other-language), but the audio is Italian."
+        },
+        {
+          "id": "rsi-info",
+          "name": "RSI Info",
+          "url": "https://www.youtube.com/@RSIInfo/videos",
+          "enabled": false,
+          "varieties": [
+            "Switzerland"
+          ],
+          "speech_style": [
+            "investigative journalism",
+            "documentary",
+            "interviews"
+          ],
+          "description": "RSI's current-affairs formats, such as the documentary series \"Falò\" and the consumer investigations of \"Patti chiari\", plus studio interviews. Creator-authored Italian captions on the probed videos."
+        }
+      ]
+    }
+  ]
+}
