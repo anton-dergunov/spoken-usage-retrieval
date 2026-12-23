@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "language": "pt",
+  "description": "Portuguese YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Brazil first (Acervo's starter is pt-BR), then Portugal, Angola and Mozambique. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "brazil_conversation_and_podcasts",
+      "name": "Brazil: podcasts, conversation and street interviews",
+      "description": "Unscripted Brazilian Portuguese from the video-podcast scene and from the street: long, loose conversations with guests from every walk of life, and passers-by answering questions. The core source of colloquial phrasing, slang, discourse markers and natural turn-taking. Most episodes run one to three hours and have only YouTube's automatic captions.",
+      "channels": [
+        {
+          "id": "podpah",
+          "name": "Podpah",
+          "url": "https://www.youtube.com/@Podpah/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil",
+            "São Paulo"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "interviews",
+            "humour"
+          ],
+          "description": "Igão and Mítico's São Paulo video podcast with guests from football, funk, comedy and television, plus spin-offs such as market visits and dating games. Very informal, fast, slang-rich speech among friends; automatic captions only."
+        },
+        {
+          "id": "flow-podcast",
+          "name": "Flow Podcast",
+          "url": "https://www.youtube.com/@FlowPodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil",
+            "São Paulo"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interviews",
+            "conversation"
+          ],
+          "description": "Multi-hour interviews with scientists, politicians, artists and influencers, and recent side shows (weekly news round-ups, car and gaming talk). Relaxed conversational speech over a wide range of topics; automatic captions only. Titles are often machine-translated into English (titles-other-language), but the audio is Portuguese."
+        },
+        {
+          "id": "inteligencia-ltda",
+          "name": "Inteligência Ltda",
+          "url": "https://www.youtube.com/@inteligencialtda/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil",
+            "São Paulo"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interviews",
+            "conversation"
+          ],
+          "description": "Rogério Vilela's long interview podcast with comedians, scientists and public figures. Recent listings also mix in short daily devotional videos and themed series, so not every upload is a conversation. Automatic captions only; titles often machine-translated into English (titles-other-language), audio Portuguese."
+        },
+        {
+          "id": "charla-podcast",
+          "name": "Charla Podcast",
+          "url": "https://www.youtube.com/@CharlaPodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil",
+            "Rio de Janeiro"
+          ],
+          "speech_style": [
+            "podcast",
+            "sports talk",
+            "interviews"
+          ],
+          "description": "Rio football podcast with former players, coaches and commentators, published as full episodes and as clips. Carioca speech and football vocabulary, with plenty of anecdote and banter."
+        },
+        {
+          "id": "marcos-nicolino",
+          "name": "Marcos Nicolino",
+          "url": "https://www.youtube.com/@marcosnicolino/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil"
+          ],
+          "speech_style": [
+            "street interviews",
+            "vox pop",
+            "politics"
+          ],
+          "description": "Street interviews in which ordinary Brazilians answer questions on work, prices and politics. Spontaneous speech from people of many ages and backgrounds, recorded outdoors; the framing is openly partisan. Titles often machine-translated into English (titles-other-language), audio Portuguese."
+        },
+        {
+          "id": "easy-portuguese",
+          "name": "Easy Portuguese",
+          "url": "https://www.youtube.com/@EasyPortugueseVideos/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation",
+            "language learning"
+          ],
+          "description": "Easy Languages' Brazilian channel: street conversations with passers-by on everyday topics. Recent uploads mix those with vocabulary and grammar lessons, which are not useful evidence; the only learner channel kept. English titles (titles-other-language), Portuguese audio."
+        }
+      ]
+    },
+    {
+      "id": "brazil_tv_talk_and_comedy",
+      "name": "Brazil: TV interviews, talk shows and comedy",
+      "description": "Studio interviews and talk shows where guests converse on camera, plus stand-up and scripted sketches for situational dialogue and humour.",
+      "channels": [
+        {
+          "id": "roda-viva",
+          "name": "Roda Viva",
+          "url": "https://www.youtube.com/@rodaviva/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil"
+          ],
+          "speech_style": [
+            "television",
+            "long-form interviews",
+            "debate"
+          ],
+          "description": "TV Cultura's long-running interview programme: one guest questioned by a panel of journalists, as full episodes and clips. Articulate, semi-formal speech on politics, culture and science. Titles often machine-translated into English (titles-other-language), audio Portuguese."
+        },
+        {
+          "id": "the-noite",
+          "name": "The Noite com Danilo Gentili",
+          "url": "https://www.youtube.com/@TheNoite/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil"
+          ],
+          "speech_style": [
+            "talk show",
+            "celebrity interviews",
+            "comedy"
+          ],
+          "description": "SBT late-night talk show: celebrity interviews, comic bits and musical guests, including archive episodes. Light, joking conversation with studio audience noise. Titles often machine-translated into English (titles-other-language), audio Portuguese."
+        },
+        {
+          "id": "multishow",
+          "name": "Multishow",
+          "url": "https://www.youtube.com/@Multishow/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil"
+          ],
+          "speech_style": [
+            "stand-up",
+            "sitcom",
+            "talk show"
+          ],
+          "description": "Globo's entertainment channel: stand-up sets from the Prêmio Multishow de Humor, sitcom compilations (Toma Lá, Dá Cá; Tapas & Beijos) and talk-show clips such as Lady Night. A mix of performed comedy and scripted everyday dialogue."
+        },
+        {
+          "id": "porta-dos-fundos",
+          "name": "Porta dos Fundos",
+          "url": "https://www.youtube.com/@portadosfundos/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil",
+            "Rio de Janeiro"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches",
+            "podcast"
+          ],
+          "description": "Rio de Janeiro's best-known sketch-comedy group: short scripted sketches of everyday situations, and newer talk formats in which the cast chat about the news and their lives. Some uploads are members-only, and one probe could not be read for that reason."
+        }
+      ]
+    },
+    {
+      "id": "brazil_public_broadcasting_and_journalism",
+      "name": "Brazil: public broadcasting and journalism",
+      "description": "Public-broadcaster programmes and news, for clearer and more controlled speech: presenters, reporters, experts and interviewed citizens.",
+      "channels": [
+        {
+          "id": "tv-brasil",
+          "name": "TV Brasil",
+          "url": "https://www.youtube.com/@tvbrasil/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil"
+          ],
+          "speech_style": [
+            "public broadcasting",
+            "talk show",
+            "reportage",
+            "news"
+          ],
+          "description": "EBC's public channel: the studio talk show Sem Censura, the reportage series Caminhos da Reportagem, news bulletins and archive programmes. Full-length episodes with guests from all over Brazil; some uploads are music performances."
+        },
+        {
+          "id": "uol",
+          "name": "UOL",
+          "url": "https://www.youtube.com/@uol/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil"
+          ],
+          "speech_style": [
+            "news",
+            "interviews",
+            "commentary"
+          ],
+          "description": "São Paulo news portal: short news reports with eyewitnesses, columnists' commentary and political interviews. Journalistic register; many uploads are a few minutes long and about a fifth are Shorts."
+        }
+      ]
+    },
+    {
+      "id": "brazil_science_food_and_travel",
+      "name": "Brazil: science, cooking and travel",
+      "description": "Explanation and narration about subjects other than the language, and travel with real interaction, for precise everyday and educated vocabulary.",
+      "channels": [
+        {
+          "id": "manual-do-mundo",
+          "name": "Manual do Mundo",
+          "url": "https://www.youtube.com/@manualdomundo/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil"
+          ],
+          "speech_style": [
+            "science",
+            "experiments",
+            "explainers"
+          ],
+          "description": "Iberê Thenório and Mari Fulfaro's experiments and explainers on how things work. Lively, clear presenter speech with practical and technical vocabulary."
+        },
+        {
+          "id": "ciencia-todo-dia",
+          "name": "Ciência Todo Dia",
+          "url": "https://www.youtube.com/@CienciaTodoDia/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil"
+          ],
+          "speech_style": [
+            "science",
+            "explainers",
+            "narration"
+          ],
+          "description": "Pedro Loos's physics, astronomy and technology explainers. Clear scripted narration with creator-authored Portuguese captions; mostly one speaker."
+        },
+        {
+          "id": "panelinha",
+          "name": "Panelinha",
+          "url": "https://www.youtube.com/@panelinha/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil"
+          ],
+          "speech_style": [
+            "cooking",
+            "instruction",
+            "conversation"
+          ],
+          "description": "Rita Lobo's cooking channel: recipes explained step by step, plus conversations with doctors and other guests about food and family life. Kitchen and household vocabulary in a calm, clear register."
+        },
+        {
+          "id": "estevam-pelo-mundo",
+          "name": "Estevam Pelo Mundo",
+          "url": "https://www.youtube.com/@Estevam/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "conversation"
+          ],
+          "description": "Long travel documentaries from rarely visited countries, including Angola and Mozambique, with prices, daily life and conversations with locals and other Brazilians. Narration plus spontaneous interaction, often outdoors. Titles often machine-translated into English (titles-other-language), audio Portuguese."
+        }
+      ]
+    },
+    {
+      "id": "brazil_regional",
+      "name": "Brazil: regional voices",
+      "description": "Channels with a strong regional identity, for accents and vocabulary that national São Paulo and Rio media under-represent: the Northeast, Minas Gerais and the far South.",
+      "channels": [
+        {
+          "id": "podcast-nordestino",
+          "name": "Podcast Nordestino",
+          "url": "https://www.youtube.com/@PodcastNordestino/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil",
+            "Northeast Brazil"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "storytelling"
+          ],
+          "description": "Conversations with repentistas, cordel poets, musicians and personalities from the Northeast, published as full episodes and clips. Strong Northeastern accents and regional vocabulary; recited verse is mixed in with the talk."
+        },
+        {
+          "id": "whindersson-nunes",
+          "name": "Whindersson Nunes",
+          "url": "https://www.youtube.com/@whindersson/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil",
+            "Northeast Brazil"
+          ],
+          "speech_style": [
+            "stand-up",
+            "comedy",
+            "storytelling"
+          ],
+          "description": "The Piauí-born comedian's full stand-up specials and observational comedy, and, in recent uploads, sets by other comedians. Performed but loosely told everyday stories, with his Northeastern speech and audience noise."
+        },
+        {
+          "id": "rede-minas",
+          "name": "Rede Minas",
+          "url": "https://www.youtube.com/@redeminas/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil",
+            "Minas Gerais"
+          ],
+          "speech_style": [
+            "public broadcasting",
+            "interviews",
+            "archive"
+          ],
+          "description": "Minas Gerais's public broadcaster: the interview series Conversações with writers and artists, and Rede Minas Memória archive reports from Belo Horizonte. Mineiro speech in a calm, cultural register."
+        },
+        {
+          "id": "guri-de-uruguaiana",
+          "name": "Guri de Uruguaiana",
+          "url": "https://www.youtube.com/@GurideUruguaiana/videos",
+          "enabled": false,
+          "varieties": [
+            "Brazil",
+            "Southern Brazil"
+          ],
+          "speech_style": [
+            "podcast",
+            "comedy",
+            "conversation"
+          ],
+          "description": "Comedian Jair Kobe's channel, now mainly the Matecast, a long interview podcast with guests from Rio Grande do Sul. Gaúcho accent and vocabulary in relaxed conversation; episodes run over an hour. Titles often machine-translated into English (titles-other-language), audio Portuguese."
+        }
+      ]
+    },
+    {
+      "id": "portugal",
+      "name": "Portugal",
+      "description": "European Portuguese from public and private broadcasters, radio, the press and comedians: news, long interviews, reality television and satire. European pronunciation and vocabulary that the Brazilian channels lack.",
+      "channels": [
+        {
+          "id": "rtp-noticias",
+          "name": "RTP Notícias",
+          "url": "https://www.youtube.com/@RTPNoticias/videos",
+          "enabled": false,
+          "varieties": [
+            "Portugal"
+          ],
+          "speech_style": [
+            "public broadcasting",
+            "news",
+            "reportage",
+            "commentary"
+          ],
+          "description": "The public broadcaster's news channel: reports from around the country, commentary programmes and studio debates. Clear, standard European Portuguese."
+        },
+        {
+          "id": "sic",
+          "name": "SIC",
+          "url": "https://www.youtube.com/@sic.oficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Portugal"
+          ],
+          "speech_style": [
+            "television",
+            "long-form interviews",
+            "satire"
+          ],
+          "description": "The private broadcaster's channel: long interviews such as Alta Definição, cultural conversations, and Ricardo Araújo Pereira's satire Isto É Gozar Com Quem Trabalha. Conversational and articulate European Portuguese."
+        },
+        {
+          "id": "tvi-reality",
+          "name": "TVI Reality",
+          "url": "https://www.youtube.com/@tvireality/videos",
+          "enabled": false,
+          "varieties": [
+            "Portugal"
+          ],
+          "speech_style": [
+            "reality television",
+            "conversation",
+            "arguments"
+          ],
+          "description": "Clips from TVI's Big Brother: housemates arguing, gossiping and joking. Highly spontaneous, emotional everyday speech with overlapping talk and room noise; clips are a few minutes long."
+        },
+        {
+          "id": "renascenca",
+          "name": "Renascença",
+          "url": "https://www.youtube.com/@renascencavmais/videos",
+          "enabled": false,
+          "varieties": [
+            "Portugal"
+          ],
+          "speech_style": [
+            "radio",
+            "interviews",
+            "comedy",
+            "news"
+          ],
+          "description": "Rádio Renascença's video channel: interviews, news explainers, and comedy segments such as Joana Marques's Extremamente Desagradável. Radio-studio speech, both formal and joking."
+        },
+        {
+          "id": "publico",
+          "name": "Público",
+          "url": "https://www.youtube.com/@jornalpublicovideos/videos",
+          "enabled": false,
+          "varieties": [
+            "Portugal"
+          ],
+          "speech_style": [
+            "journalism",
+            "podcast",
+            "interviews"
+          ],
+          "description": "The daily newspaper's videos: news podcasts, political interviews and reportage. Journalists' and guests' conversational European Portuguese on current affairs."
+        },
+        {
+          "id": "maluco-beleza",
+          "name": "Maluco Beleza",
+          "url": "https://www.youtube.com/@MalucoBelezaShow/videos",
+          "enabled": false,
+          "varieties": [
+            "Portugal"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interviews",
+            "conversation"
+          ],
+          "description": "Rui Unas's interview podcast with comedians, chefs, musicians, scientists and politicians, split into parts of 20 to 40 minutes. Informal, humorous conversation. No upload since February 2024, but a large archive."
+        },
+        {
+          "id": "diogo-bataguas",
+          "name": "Diogo Batáguas",
+          "url": "https://www.youtube.com/@BataguasD/videos",
+          "enabled": false,
+          "varieties": [
+            "Portugal"
+          ],
+          "speech_style": [
+            "comedy",
+            "satire",
+            "monologue"
+          ],
+          "description": "The comedian's weekly Conteúdo do Batáguas, a comic review of Portuguese news and television, plus longer specials. Fast, colloquial speech with slang; mostly one speaker."
+        }
+      ]
+    },
+    {
+      "id": "angola_and_mozambique",
+      "name": "Angola and Mozambique",
+      "description": "African Portuguese from the public broadcaster of Angola and a private news channel in Mozambique, for vocabulary and pronunciation that neither Brazil nor Portugal covers.",
+      "channels": [
+        {
+          "id": "tpa",
+          "name": "TPA – Televisão Pública de Angola",
+          "url": "https://www.youtube.com/@TPA_OFICIAL/videos",
+          "enabled": false,
+          "varieties": [
+            "Angola"
+          ],
+          "speech_style": [
+            "public broadcasting",
+            "news",
+            "interviews",
+            "podcast"
+          ],
+          "description": "Angola's public broadcaster: full news bulletins, special interviews, debates and a podcast. Angolan Portuguese in formal and semi-formal registers; programmes are often an hour long. Titles often machine-translated into English (titles-other-language), audio Portuguese."
+        },
+        {
+          "id": "stv-noticias",
+          "name": "STV Notícias",
+          "url": "https://www.youtube.com/@STVNotícias/videos",
+          "enabled": false,
+          "varieties": [
+            "Mozambique"
+          ],
+          "speech_style": [
+            "news",
+            "reportage",
+            "court hearings"
+          ],
+          "description": "Mozambican private news channel: reports, press conferences, reactions in the street and long recordings of court hearings. Mozambican Portuguese from officials, lawyers and ordinary people. Titles often machine-translated into English (titles-other-language), audio Portuguese."
+        }
+      ]
+    }
+  ]
+}
