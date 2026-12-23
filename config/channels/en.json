@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "language": "en",
+  "description": "English YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. United States speech first, then the United Kingdom, Canada, Australia, New Zealand and Ireland. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "us_interviews_and_conversation",
+      "name": "United States: street interviews, podcasts and conversation",
+      "description": "Unscripted or lightly structured American English from ordinary people, guests and hosts; the main source of colloquialisms, discourse markers and fast natural speech.",
+      "channels": [
+        {
+          "id": "channel-5",
+          "name": "Channel 5 with Andrew Callaghan",
+          "url": "https://www.youtube.com/@Channel5YouTube/videos",
+          "enabled": true,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "street interviews",
+            "documentary",
+            "conversation"
+          ],
+          "description": "Long-form street journalism: Andrew Callaghan interviews ordinary Americans at rallies, festivals and in their neighbourhoods, plus a podcast with guests. Very spontaneous speech across regions, ages and social backgrounds, often in noisy outdoor conditions; topics are frequently political or edgy."
+        },
+        {
+          "id": "jubilee",
+          "name": "Jubilee",
+          "url": "https://www.youtube.com/@jubilee/videos",
+          "enabled": false,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "group debate",
+            "conversation",
+            "interview"
+          ],
+          "description": "Hour-long group formats (\"1 vs 20\", \"Surrounded\", \"Middle Ground\") where ordinary Americans argue and explain themselves face to face. Rich in spontaneous argumentative speech with overlapping turns. The titles-other-language flag is a misreading of English titles by the checker's heuristic; the audio and captions are English."
+        },
+        {
+          "id": "hot-ones",
+          "name": "First We Feast (Hot Ones)",
+          "url": "https://www.youtube.com/@FirstWeFeast/videos",
+          "enabled": false,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "interview",
+            "talk show",
+            "conversation"
+          ],
+          "description": "Hot Ones celebrity interviews over increasingly spicy wings: relaxed, humorous conversation with clean studio audio. Guests are mostly American, with some British and other international guests."
+        },
+        {
+          "id": "armchair-expert",
+          "name": "Armchair Expert with Dax Shepard",
+          "url": "https://www.youtube.com/@armchairexpertpod/videos",
+          "enabled": false,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "podcast",
+            "interview",
+            "long-form conversation"
+          ],
+          "description": "Multi-hour podcast conversations between Dax Shepard, Monica Padman and actors, writers and scientists. A large volume of informal, digressive American English with clear audio."
+        },
+        {
+          "id": "good-mythical-morning",
+          "name": "Good Mythical Morning",
+          "url": "https://www.youtube.com/@GoodMythicalMorning/videos",
+          "enabled": true,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "conversation",
+            "comedy",
+            "talk show"
+          ],
+          "description": "Daily unscripted banter between Rhett and Link (North Carolina) and guests around food tests and games. Casual, playful American English with clean studio sound; both probed videos carry creator-authored captions."
+        }
+      ]
+    },
+    {
+      "id": "us_talk_shows_and_comedy",
+      "name": "United States: talk shows and scripted comedy",
+      "description": "Professionally produced American English: monologues, celebrity interviews and sketches, with idioms, wordplay and contemporary references.",
+      "channels": [
+        {
+          "id": "late-night-with-seth-meyers",
+          "name": "Late Night with Seth Meyers",
+          "url": "https://www.youtube.com/@LateNightSeth/videos",
+          "enabled": false,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "talk show",
+            "monologue",
+            "interview"
+          ],
+          "description": "Scripted political commentary (\"A Closer Look\") alongside unscripted guest interviews, with creator-authored captions on many videos. Clear, fast broadcast English; the monologue segments are written rather than spontaneous."
+        },
+        {
+          "id": "saturday-night-live",
+          "name": "Saturday Night Live",
+          "url": "https://www.youtube.com/@SaturdayNightLive/videos",
+          "enabled": false,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "scripted dialogue"
+          ],
+          "description": "Sketches and Weekend Update segments with creator-authored captions. Scripted, but full of colloquial dialogue, impressions and current slang; audience laughter overlaps some lines."
+        }
+      ]
+    },
+    {
+      "id": "us_vlogs_and_travel",
+      "name": "United States: vlogs and travel",
+      "description": "American creators narrating their own days and trips, with real interactions with strangers, staff and friends.",
+      "channels": [
+        {
+          "id": "ryan-trahan",
+          "name": "Ryan Trahan",
+          "url": "https://www.youtube.com/@ryan/videos",
+          "enabled": false,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "vlog",
+            "travel",
+            "challenge"
+          ],
+          "description": "Challenge and travel vlogs (penny challenges, road trips across America) mixing energetic self-narration with conversations with people he meets. Young, informal American English."
+        },
+        {
+          "id": "kara-and-nate",
+          "name": "Kara and Nate",
+          "url": "https://www.youtube.com/@KaraandNate/videos",
+          "enabled": false,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "conversation"
+          ],
+          "description": "A married American couple's long travel series (such as the Mongol Rally), with their running conversation and exchanges with locals. Much of the local interaction is with non-native speakers, so the hosts carry most of the native speech."
+        }
+      ]
+    },
+    {
+      "id": "us_journalism_documentary_and_education",
+      "name": "United States: journalism, documentary and education",
+      "description": "Clear, controlled American English from broadcasters, documentary makers and educators, with interviews that bring in ordinary speakers.",
+      "channels": [
+        {
+          "id": "frontline-pbs",
+          "name": "FRONTLINE PBS",
+          "url": "https://www.youtube.com/@frontline/videos",
+          "enabled": true,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "documentary",
+            "journalism",
+            "interview"
+          ],
+          "description": "Full investigative documentaries from PBS: measured narration plus long interviews with officials, experts and affected people. Clean, formal-to-neutral register with creator-authored captions on both probed videos."
+        },
+        {
+          "id": "npr",
+          "name": "NPR",
+          "url": "https://www.youtube.com/@NPR/videos",
+          "enabled": false,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "public radio",
+            "interview",
+            "journalism"
+          ],
+          "description": "Video versions of NPR interviews and segments (Newsmakers, Sources & Methods, correspondents' explainers). Articulate public-radio English and long-form interviews with newsmakers; captions are YouTube's English ASR. Tiny Desk concerts live on a separate channel."
+        },
+        {
+          "id": "60-minutes",
+          "name": "60 Minutes",
+          "url": "https://www.youtube.com/@60minutes/videos",
+          "enabled": false,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "journalism",
+            "interview",
+            "documentary"
+          ],
+          "description": "CBS news-magazine segments: correspondent narration and interviews with public figures and ordinary people. Polished broadcast English; about a third of recent uploads are short clips."
+        },
+        {
+          "id": "wired",
+          "name": "WIRED",
+          "url": "https://www.youtube.com/@WIRED/videos",
+          "enabled": false,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "interview",
+            "explainer",
+            "Q&A"
+          ],
+          "description": "Recurring formats where experts and celebrities answer questions (Tech Support, Autocomplete Interview, Fact Checks). Semi-spontaneous explanatory speech with technical vocabulary; most speakers are American, some are not."
+        },
+        {
+          "id": "smarter-every-day",
+          "name": "Smarter Every Day",
+          "url": "https://www.youtube.com/@smartereveryday/videos",
+          "enabled": false,
+          "varieties": [
+            "United States"
+          ],
+          "speech_style": [
+            "educational",
+            "documentary",
+            "conversation"
+          ],
+          "description": "Destin Sandlin (Alabama) visits engineers, scientists and military crews and talks science with them on location, with creator-authored captions on both probed videos. Curious, unscripted exchanges with specialists in a Southern US voice; uploads are long but infrequent."
+        }
+      ]
+    },
+    {
+      "id": "united_kingdom",
+      "name": "United Kingdom",
+      "description": "British English across broadcasting, long-form interviews, comedy and vlogs.",
+      "channels": [
+        {
+          "id": "bbc-news",
+          "name": "BBC News",
+          "url": "https://www.youtube.com/@BBCNews/videos",
+          "enabled": false,
+          "varieties": [
+            "United Kingdom"
+          ],
+          "speech_style": [
+            "news",
+            "journalism",
+            "interview"
+          ],
+          "description": "BBC reports, explainers and investigations with presenter narration and interviews. Clear standard British broadcast English; reports from abroad include many non-native interviewees."
+        },
+        {
+          "id": "the-diary-of-a-ceo",
+          "name": "The Diary Of A CEO",
+          "url": "https://www.youtube.com/@TheDiaryOfACEO/videos",
+          "enabled": false,
+          "varieties": [
+            "United Kingdom",
+            "international"
+          ],
+          "speech_style": [
+            "podcast",
+            "interview",
+            "long-form conversation"
+          ],
+          "description": "Steven Bartlett's multi-hour interviews with entrepreneurs, scientists and athletes. The host is British; guests are a mix of British, American and other speakers, so label speakers by video rather than by channel."
+        },
+        {
+          "id": "taskmaster",
+          "name": "Taskmaster",
+          "url": "https://www.youtube.com/@Taskmaster/videos",
+          "enabled": false,
+          "varieties": [
+            "United Kingdom"
+          ],
+          "speech_style": [
+            "comedy",
+            "game show",
+            "conversation"
+          ],
+          "description": "Full episodes, outtakes and a companion podcast of the British comedy panel show: quick, largely improvised banter between comedians with a wide range of British accents."
+        },
+        {
+          "id": "jolly",
+          "name": "JOLLY",
+          "url": "https://www.youtube.com/@jolly/videos",
+          "enabled": false,
+          "varieties": [
+            "United Kingdom"
+          ],
+          "speech_style": [
+            "vlog",
+            "food",
+            "conversation"
+          ],
+          "description": "Josh and Ollie, two British friends, trying food and places with friends and guests. Relaxed, humorous British conversation with creator-authored captions; some older videos include Korean speech."
+        },
+        {
+          "id": "tom-scott",
+          "name": "Tom Scott",
+          "url": "https://www.youtube.com/@TomScottGo/videos",
+          "enabled": false,
+          "varieties": [
+            "United Kingdom"
+          ],
+          "speech_style": [
+            "educational",
+            "monologue",
+            "travel"
+          ],
+          "description": "Short on-location explanations of places, engineering and history, plus the Lateral quiz with guests. Very clear British English with creator-authored captions; the solo videos are scripted."
+        }
+      ]
+    },
+    {
+      "id": "canada",
+      "name": "Canada",
+      "description": "Canadian English from public broadcasting and an unscripted tech-media company.",
+      "channels": [
+        {
+          "id": "cbc-news",
+          "name": "CBC News",
+          "url": "https://www.youtube.com/@CBCNews/videos",
+          "enabled": false,
+          "varieties": [
+            "Canada"
+          ],
+          "speech_style": [
+            "news",
+            "journalism",
+            "interview"
+          ],
+          "description": "Reports, explainers and interview programmes (The Current, Cost of Living) from Canada's public broadcaster. Standard Canadian broadcast English and interviews with Canadians across provinces."
+        },
+        {
+          "id": "linus-tech-tips",
+          "name": "Linus Tech Tips",
+          "url": "https://www.youtube.com/@LinusTechTips/videos",
+          "enabled": false,
+          "varieties": [
+            "Canada"
+          ],
+          "speech_style": [
+            "conversation",
+            "review",
+            "vlog"
+          ],
+          "description": "Tech reviews, builds and behind-the-scenes videos from a Vancouver team, much of it unscripted banter between colleagues. Informal Canadian English dense in technical vocabulary."
+        }
+      ]
+    },
+    {
+      "id": "australia_and_new_zealand",
+      "name": "Australia and New Zealand",
+      "description": "Australian and New Zealand English from public broadcasters, studio discussions with ordinary people, and political talk.",
+      "channels": [
+        {
+          "id": "sbs-insight",
+          "name": "SBS Insight",
+          "url": "https://www.youtube.com/@SBSInsight/videos",
+          "enabled": true,
+          "varieties": [
+            "Australia"
+          ],
+          "speech_style": [
+            "studio discussion",
+            "personal testimony",
+            "interview"
+          ],
+          "description": "Studio discussions in which ordinary Australians tell their own stories about health, family, work and society. Spontaneous first-person speech across ages and backgrounds, recorded cleanly, with creator-authored captions on both probed videos."
+        },
+        {
+          "id": "abc-news-in-depth",
+          "name": "ABC News In-depth",
+          "url": "https://www.youtube.com/@ABCNewsIndepth/videos",
+          "enabled": false,
+          "varieties": [
+            "Australia"
+          ],
+          "speech_style": [
+            "journalism",
+            "documentary",
+            "interview"
+          ],
+          "description": "Long-form reports from the Australian Broadcasting Corporation (7.30, Four Corners, Australian Story, ABC archives). Australian broadcast English plus interviews with people across the country, including remote communities."
+        },
+        {
+          "id": "rnz",
+          "name": "RNZ",
+          "url": "https://www.youtube.com/@rnznewzealand/videos",
+          "enabled": false,
+          "varieties": [
+            "New Zealand"
+          ],
+          "speech_style": [
+            "news",
+            "documentary",
+            "interview"
+          ],
+          "description": "New Zealand's public broadcaster: news interviews, investigative series and youth-presented documentaries such as Pacific Dark. New Zealand English, including Māori and Pasifika speakers; some content contains te reo Māori."
+        },
+        {
+          "id": "the-spinoff",
+          "name": "The Spinoff",
+          "url": "https://www.youtube.com/@thespinofftv/videos",
+          "enabled": false,
+          "varieties": [
+            "New Zealand"
+          ],
+          "speech_style": [
+            "podcast",
+            "political talk",
+            "interview"
+          ],
+          "description": "Video podcasts and interviews from a New Zealand online magazine, mostly politics and current affairs. Informal studio conversation in New Zealand English."
+        }
+      ]
+    },
+    {
+      "id": "ireland",
+      "name": "Ireland",
+      "description": "Irish English from sketch comedy and a popular conversational podcast.",
+      "channels": [
+        {
+          "id": "foil-arms-and-hog",
+          "name": "Foil Arms and Hog",
+          "url": "https://www.youtube.com/@foilarmsandhog/videos",
+          "enabled": false,
+          "varieties": [
+            "Ireland"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "scripted dialogue"
+          ],
+          "description": "Dublin sketch trio playing everyday Irish situations, with creator-authored captions. Scripted but rich in Irish idiom and accent; most sketches are only a few minutes long, so the long-form share is small."
+        },
+        {
+          "id": "the-2-johnnies",
+          "name": "The 2 Johnnies",
+          "url": "https://www.youtube.com/@The2Johnnies/videos",
+          "enabled": false,
+          "varieties": [
+            "Ireland"
+          ],
+          "speech_style": [
+            "podcast",
+            "interview",
+            "comedy"
+          ],
+          "description": "A Tipperary comedy duo's podcast interviews with Irish athletes, musicians and broadcasters, plus live shows. Strongly rural Irish English and casual banter; about a quarter of uploads are Shorts."
+        }
+      ]
+    },
+    {
+      "id": "international",
+      "name": "International and mixed-speaker channels",
+      "description": "Long-form English with hosts and guests from several countries; useful volume, but the speaker's variety varies by video.",
+      "channels": [
+        {
+          "id": "lex-fridman",
+          "name": "Lex Fridman",
+          "url": "https://www.youtube.com/@lexfridman/videos",
+          "enabled": false,
+          "varieties": [
+            "international"
+          ],
+          "speech_style": [
+            "podcast",
+            "interview",
+            "long-form conversation"
+          ],
+          "description": "Multi-hour interviews with scientists, engineers and public figures, with creator-authored captions. The host is a non-native speaker and guests come from everywhere, so only some speakers are native; the value is the volume of careful, technical conversation."
+        },
+        {
+          "id": "veritasium",
+          "name": "Veritasium",
+          "url": "https://www.youtube.com/@veritasium/videos",
+          "enabled": false,
+          "varieties": [
+            "international"
+          ],
+          "speech_style": [
+            "educational",
+            "documentary",
+            "interview"
+          ],
+          "description": "Science documentaries by Derek Muller (Australian-Canadian) and a team of presenters, with interviews with researchers and creator-authored captions. Clear explanatory English with mixed accents."
+        }
+      ]
+    },
+    {
+      "id": "learner_street_interviews",
+      "name": "Learner-oriented street interviews",
+      "description": "Native speakers recorded for learners; kept for clear everyday conversation, not as a primary source.",
+      "channels": [
+        {
+          "id": "easy-english",
+          "name": "Easy English",
+          "url": "https://www.youtube.com/@EasyEnglishVideos/videos",
+          "enabled": false,
+          "varieties": [
+            "United Kingdom"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation",
+            "language learning"
+          ],
+          "description": "The Easy Languages series for English: street interviews and conversations with people in Britain. The native speech is genuine, but recent uploads also include podcast episodes that explain expressions to learners, so search hits there can be talk about the language."
+        }
+      ]
+    }
+  ]
+}
