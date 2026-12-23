@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "language": "ru",
+  "description": "Russian YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Speech from Russia comes first, with Russian-speaking communities in Kazakhstan, Belarus and Estonia. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "street_and_everyday",
+      "name": "Street interviews and everyday conversation",
+      "description": "Ordinary people in Russian cities answering questions on the street: short, spontaneous turns, everyday vocabulary and outdoor acoustics.",
+      "channels": [
+        {
+          "id": "easy-russian",
+          "name": "Easy Russian",
+          "url": "https://www.youtube.com/@EasyRussianVideos/videos",
+          "enabled": true,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation",
+            "language learning"
+          ],
+          "description": "Street interviews and casual conversations with ordinary people in Moscow and other Russian cities on everyday topics such as money, renting, work and dating. Learner-oriented framing with English titles (`titles-other-language`), but the speech is unscripted native Russian; a minority of episodes are presenter explanations rather than interviews."
+        },
+        {
+          "id": "slovo-molvim",
+          "name": "Слово молвим",
+          "url": "https://www.youtube.com/@Слово_молвим/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "street interviews",
+            "vox pop"
+          ],
+          "description": "Street polls in Saint Petersburg on current events and everyday questions (living with parents, prices, laws). Many short answers from passers-by of all ages, recorded outdoors. Titles are shown in English to non-Russian viewers (`titles-other-language`); the audio and captions are Russian."
+        },
+        {
+          "id": "vekshito",
+          "name": "VEKSHITO",
+          "url": "https://www.youtube.com/@vekshito/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "street interviews",
+            "quiz",
+            "conversation"
+          ],
+          "description": "Street quizzes in which passers-by answer school questions in history, geography and literature for small prizes. Lively, spontaneous banter with ordinary Russians, though answers are short and the format repeats. Titles are shown in English to non-Russian viewers (`titles-other-language`); the audio and captions are Russian."
+        }
+      ]
+    },
+    {
+      "id": "long_form_interviews_and_podcasts",
+      "name": "Long-form interviews and podcasts",
+      "description": "Hours of semi-structured conversation per episode: colloquial phrasing, discourse markers, storytelling and argument from guests of many professions.",
+      "channels": [
+        {
+          "id": "ostorozhno-sobchak",
+          "name": "Осторожно: Собчак",
+          "url": "https://www.youtube.com/@sobchak/videos",
+          "enabled": true,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "long-form interviews",
+            "conversation"
+          ],
+          "description": "Ksenia Sobchak's long interviews (often two to three hours) with actors, musicians, business people and public figures based in Russia. Rich in personal storytelling and informal speech in studio conditions; topics are mostly biography and show business rather than politics."
+        },
+        {
+          "id": "a-pogovorit",
+          "name": "А поговорить?",
+          "url": "https://www.youtube.com/@apogovorit/videos",
+          "enabled": true,
+          "varieties": [
+            "Russia",
+            "international"
+          ],
+          "speech_style": [
+            "long-form interviews",
+            "conversation"
+          ],
+          "description": "Irina Shikhman's interviews of one to two hours with actors, athletes, economists, doctors and other public figures, plus documentary-style episodes. Clean studio audio; a probed recent episode had creator-authored Russian captions. Some premieres are members-only and cannot be fetched."
+        },
+        {
+          "id": "vdud",
+          "name": "вДудь",
+          "url": "https://www.youtube.com/@vdud/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia",
+            "international"
+          ],
+          "speech_style": [
+            "long-form interviews",
+            "documentary",
+            "conversation"
+          ],
+          "description": "Yuri Dud's very long interviews and travel documentaries with Russian-speaking musicians, entrepreneurs, scientists and public figures, many of them now living abroad. Large archive of natural, often informal speech; recent episodes are frequently about politics and the war."
+        },
+        {
+          "id": "skazhi-gordeevoy",
+          "name": "Скажи Гордеевой",
+          "url": "https://www.youtube.com/@skazhigordeevoy/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia",
+            "international"
+          ],
+          "speech_style": [
+            "long-form interviews",
+            "conversation"
+          ],
+          "description": "Katerina Gordeeva's calm, in-depth interviews with actors, writers, doctors and other public figures, many of whom have left Russia. Careful, articulate speech and personal life stories. Titles are shown in English to non-Russian viewers (`titles-other-language`); both probes carried Russian original-language captions."
+        },
+        {
+          "id": "kuji-podcast",
+          "name": "Kuji Podcast",
+          "url": "https://www.youtube.com/@KuJiPodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form conversation",
+            "humour"
+          ],
+          "description": "Long conversational podcast hosted by comedians Timur Karginov and Andrey Kolomeets with scientists, writers and entertainers. Relaxed, humorous and informal speech with frequent digressions."
+        }
+      ]
+    },
+    {
+      "id": "comedy_and_talk_shows",
+      "name": "Comedy, improvisation and talk shows",
+      "description": "Stand-up, improvisation and comedic talk formats: fast, slang-rich and expressive speech, with laughter and audience noise.",
+      "channels": [
+        {
+          "id": "chto-bylo-dalshe",
+          "name": "Что было дальше?",
+          "url": "https://www.youtube.com/@chbdchbdchbd/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "talk show",
+            "comedy",
+            "improvisation",
+            "conversation"
+          ],
+          "description": "Full episodes of the comedians' talk show in which celebrity guests tell stories and the panel improvises around them; two to three and a half hours each. Very colloquial, overlapping, slang-heavy speech. The latest probed upload is from December 2025, and the dedicated channel lists only 13 videos."
+        },
+        {
+          "id": "stand-up-club-1",
+          "name": "Stand-Up Club #1",
+          "url": "https://www.youtube.com/@standupclubru/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "stand-up comedy",
+            "crowd work",
+            "monologue"
+          ],
+          "description": "Hour-long stand-up sets and crowd-work evenings from the Moscow club. Contemporary informal Russian, slang and profanity, with conversations between comedians and audience members; laughter often overlaps the speech."
+        },
+        {
+          "id": "comedy-club",
+          "name": "Comedy Club",
+          "url": "https://www.youtube.com/@ComedyClubRussia/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches",
+            "stage performance"
+          ],
+          "description": "Stage sketches and monologues from the long-running TNT show, mostly seven to fifteen minutes. Scripted but colloquial dialogue about everyday situations such as mortgages, family and work, performed before a live audience."
+        },
+        {
+          "id": "improvizatsiya",
+          "name": "Импровизация",
+          "url": "https://www.youtube.com/@improvizacia_tnt/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "improvisation",
+            "comedy",
+            "conversation"
+          ],
+          "description": "Improvised comedy scenes with four resident comedians and celebrity guests, about 50 minutes per episode. Spontaneous dialogue in invented everyday situations. No upload since December 2022 in the probes, but a large archive of full episodes."
+        },
+        {
+          "id": "chicken-curry",
+          "name": "Чикен Карри",
+          "url": "https://www.youtube.com/@chickencurryshow/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "comedy",
+            "role-play game",
+            "conversation"
+          ],
+          "description": "Comedians and musicians play a tabletop role-playing game hosted by Alexander Gudkov, two hours per episode. Unscripted, joking group conversation. One probed video was age-restricted and could not be read without signing in, so some episodes may be unavailable to the pipeline."
+        }
+      ]
+    },
+    {
+      "id": "scripted_comedy_and_series",
+      "name": "Scripted comedy and series",
+      "description": "Written dialogue performed by actors: everyday situational speech, idioms and humour in a controlled acoustic setting.",
+      "channels": [
+        {
+          "id": "lapenko",
+          "name": "Лапенко",
+          "url": "https://www.youtube.com/@LapenkoAnton/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "web series",
+            "sketches"
+          ],
+          "description": "Anton Lapenko's comedy web series «Внутри Лапенко», stylised as late-Soviet television, with recurring characters and stylised but natural dialogue. About half of the recent uploads are short clips, and recent long videos include songs by the series' fictional band."
+        },
+        {
+          "id": "mosfilm",
+          "name": "Мосфильм",
+          "url": "https://www.youtube.com/@MosfilmRuOfficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "feature films",
+            "drama",
+            "comedy"
+          ],
+          "description": "Full-length feature films from the Mosfilm studio, mostly Soviet-era comedies and dramas with some later productions. The catalogue's main source of acted drama dialogue; the register is older than contemporary speech. Titles are shown in English to non-Russian viewers (`titles-other-language`); the audio and captions are Russian."
+        },
+        {
+          "id": "sts",
+          "name": "СТС",
+          "url": "https://www.youtube.com/@ctctv/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "scripted series",
+            "sitcom",
+            "reality",
+            "entertainment"
+          ],
+          "description": "The national entertainment channel's uploads, including full episodes of the sitcom «Кухня» compiled into long videos and reality and travel shows such as «100 мест, где поесть». Scripted everyday dialogue alongside unscripted presenters and guests. The latest probed upload is from December 2025."
+        }
+      ]
+    },
+    {
+      "id": "travel_and_vlogs",
+      "name": "Travel, vlogs and real-world interaction",
+      "description": "Presenters talking to people they meet while travelling or exploring cities: narration mixed with spontaneous conversation in real situations.",
+      "channels": [
+        {
+          "id": "pognali",
+          "name": "Погнали (Дима Масленников)",
+          "url": "https://www.youtube.com/@pognalishow/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "conversation"
+          ],
+          "description": "Dima Maslennikov's travel show, often in Russian regions and neighbouring countries, with long videos of the team talking among themselves and with locals. Informal, humorous speech recorded on location."
+        },
+        {
+          "id": "zhizn-drugikh",
+          "name": "Жизнь других",
+          "url": "https://www.youtube.com/@the_life_of_others/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia",
+            "international"
+          ],
+          "speech_style": [
+            "travel",
+            "interviews",
+            "conversation"
+          ],
+          "description": "Zhanna Badoeva's travel series visiting Russian-speaking people who live in other countries, with long conversations in their homes and towns. Clear speech from both host and residents; titles are shown in English to non-Russian viewers (`titles-other-language`)."
+        },
+        {
+          "id": "varlamov",
+          "name": "Варламов",
+          "url": "https://www.youtube.com/@varlamov/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia",
+            "international"
+          ],
+          "speech_style": [
+            "urbanism",
+            "travel",
+            "vlog",
+            "commentary"
+          ],
+          "description": "Ilya Varlamov's videos on cities, architecture and travel, plus long news commentary streams. Mostly fluent monologue with some on-location interviews; much recent output is political commentary recorded abroad."
+        }
+      ]
+    },
+    {
+      "id": "documentary_and_journalism",
+      "name": "Documentary, journalism and broadcasters",
+      "description": "Edited reportage and broadcaster content: clearer, more controlled speech from journalists alongside interviews with ordinary people.",
+      "channels": [
+        {
+          "id": "nastoyashchee-vremya-dok",
+          "name": "Настоящее Время. Док",
+          "url": "https://www.youtube.com/@CurrentTimeDoc/videos",
+          "enabled": true,
+          "varieties": [
+            "Russia",
+            "international"
+          ],
+          "speech_style": [
+            "documentary",
+            "interviews",
+            "reportage"
+          ],
+          "description": "Documentary films of the Russian-language Current Time network, mostly portraits of ordinary people in Russian towns and villages, with some from Belarus and Central Asia. Clear narration and long, unhurried interviews in real homes and workplaces."
+        },
+        {
+          "id": "redaktsiya",
+          "name": "Редакция",
+          "url": "https://www.youtube.com/@redactsiya/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia",
+            "international"
+          ],
+          "speech_style": [
+            "journalism",
+            "documentary",
+            "explainers"
+          ],
+          "description": "Alexey Pivovarov's journalistic documentaries on history and contemporary society, and a weekly news review. Clear, well-paced narration with interviews. Titles are shown in English to non-Russian viewers (`titles-other-language`); the audio and captions are Russian."
+        },
+        {
+          "id": "topless",
+          "name": "Топлес",
+          "url": "https://www.youtube.com/@toplesofficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "journalism",
+            "documentary",
+            "interviews"
+          ],
+          "description": "Business and society journalism made in Russia: reports on how companies, money and everyday economics work, with interviews of entrepreneurs and workers. Structured narration with natural interview speech."
+        },
+        {
+          "id": "telekanal-kultura",
+          "name": "Телеканал Культура",
+          "url": "https://www.youtube.com/@SMOTRIM_KULTURA/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "television",
+            "interviews",
+            "culture"
+          ],
+          "description": "The state culture channel's clips, such as short interviews with theatre staff, musicians and museum workers. Clear, standard speech; a third of the listed uploads are Shorts, and the long videos are mostly five to eight minutes."
+        }
+      ]
+    },
+    {
+      "id": "science_and_education",
+      "name": "Science and education",
+      "description": "Lectures and conversations about science, history and culture: educated vocabulary in sustained, structured speech, not about the language itself.",
+      "channels": [
+        {
+          "id": "antropogenez",
+          "name": "Антропогенез.ру",
+          "url": "https://www.youtube.com/@AntropogenezRu/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "popular science",
+            "lectures",
+            "conversation"
+          ],
+          "description": "Talks and panel discussions with Russian biologists, anthropologists and physicians from the «Учёные против мифов» forums and the portal's own studio. Educated but conversational speech in front of audiences; titles are shown in English to non-Russian viewers (`titles-other-language`)."
+        },
+        {
+          "id": "postnauka",
+          "name": "ПостНаука",
+          "url": "https://www.youtube.com/@postnauka/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "popular science",
+            "interviews",
+            "lectures"
+          ],
+          "description": "Long conversations and lectures with Russian scientists on physics, biology, medicine and the humanities. Precise academic vocabulary in a calm interview setting. Titles are shown in English to non-Russian viewers (`titles-other-language`); the audio and captions are Russian."
+        },
+        {
+          "id": "arzamas",
+          "name": "Arzamas",
+          "url": "https://www.youtube.com/@Arzamaschannel/videos",
+          "enabled": false,
+          "varieties": [
+            "Russia"
+          ],
+          "speech_style": [
+            "lectures",
+            "culture",
+            "history"
+          ],
+          "description": "Lectures and talks on history, art and literature by Russian scholars. Carefully structured, educated speech; largely monologue. Titles are shown in English to non-Russian viewers (`titles-other-language`); the audio and captions are Russian."
+        }
+      ]
+    },
+    {
+      "id": "other_countries",
+      "name": "Russian-speaking communities outside Russia",
+      "description": "Native Russian from Kazakhstan, Belarus and Estonia: regional vocabulary and accents in interviews and local media.",
+      "channels": [
+        {
+          "id": "timur-balymbetov",
+          "name": "Тимур Балымбетов",
+          "url": "https://www.youtube.com/@balymbetov/videos",
+          "enabled": false,
+          "varieties": [
+            "Kazakhstan"
+          ],
+          "speech_style": [
+            "long-form interviews",
+            "podcast",
+            "conversation"
+          ],
+          "description": "Kazakhstani interviews and the «Екеуара» couples podcast: families, doctors and public figures from Kazakhstan talking about relationships, parenting and social issues. Natural Kazakhstani Russian."
+        },
+        {
+          "id": "onliner",
+          "name": "Onliner",
+          "url": "https://www.youtube.com/@onlinerby/videos",
+          "enabled": false,
+          "varieties": [
+            "Belarus"
+          ],
+          "speech_style": [
+            "interviews",
+            "reportage",
+            "lifestyle"
+          ],
+          "description": "Video from the Minsk news portal: interviews with Belarusian craftspeople, lawyers, investors and workers, and reports on everyday life and prices. Natural Belarusian Russian."
+        },
+        {
+          "id": "etv-plus",
+          "name": "ETV+",
+          "url": "https://www.youtube.com/@ETVPlussTV/videos",
+          "enabled": false,
+          "varieties": [
+            "Estonia"
+          ],
+          "speech_style": [
+            "television",
+            "reportage",
+            "interviews"
+          ],
+          "description": "Russian-language channel of Estonian public broadcasting: short regional reports and conversations with Russian speakers in Narva, Tallinn and elsewhere. Clear broadcaster speech mixed with residents; reports are short, mostly five to twelve minutes."
+        }
+      ]
+    }
+  ]
+}
