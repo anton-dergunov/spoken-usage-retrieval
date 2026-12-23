@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "language": "de",
+  "description": "German YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Germany first, then Austria and Switzerland. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "germany_conversation_and_podcasts",
+      "name": "Germany: street interviews, podcasts and conversation",
+      "description": "Unscripted German from Germany: ordinary people interviewed on the street or about their lives, debates between people who disagree, and long podcast conversations. The core source of colloquial phrasing, discourse markers and natural turn-taking.",
+      "channels": [
+        {
+          "id": "easy-german",
+          "name": "Easy German",
+          "url": "https://www.youtube.com/@EasyGerman/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation",
+            "language learning"
+          ],
+          "description": "Street interviews with passers-by, mostly in Berlin, on everyday topics, plus hosts' conversations. Learner-oriented framing, but the speakers are ordinary natives talking freely; the only learner channel kept."
+        },
+        {
+          "id": "lohnt-sich-das",
+          "name": "Lohnt sich das?",
+          "url": "https://www.youtube.com/@Lohntsichdas/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "interviews",
+            "everyday life",
+            "work"
+          ],
+          "description": "BR interviews with working people about their jobs, income and life choices, from seasonal workers to prosecutors. Natural, personal speech from a wide range of professions, with creator-authored captions."
+        },
+        {
+          "id": "unbubble",
+          "name": "unbubble",
+          "url": "https://www.youtube.com/@unbubble/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "debate",
+            "discussion",
+            "conversation"
+          ],
+          "description": "ZDF/funk formats such as \"13 Fragen\" in which ordinary people with opposing views argue a social question face to face. Spontaneous argumentative speech with creator-authored German captions. Titles are often machine-translated into English (titles-other-language), but the audio is German."
+        },
+        {
+          "id": "hotel-matze",
+          "name": "Hotel Matze",
+          "url": "https://www.youtube.com/@HotelMatze/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "conversation"
+          ],
+          "description": "Long, personal conversations between Matze Hielscher and guests from culture, business and public life. Hours of relaxed, reflective standard German in studio sound."
+        },
+        {
+          "id": "jung-naiv",
+          "name": "Jung & Naiv",
+          "url": "https://www.youtube.com/@tilojung/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "press conferences",
+            "politics"
+          ],
+          "description": "Tilo Jung's multi-hour political interviews and complete federal government press conferences (BPK). Unedited spoken German from politicians, spokespeople and journalists. Titles are often machine-translated into English (titles-other-language), but the audio is German."
+        },
+        {
+          "id": "die-nervigen",
+          "name": "Die Nervigen Podcast",
+          "url": "https://www.youtube.com/@DieNervigenPodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "humour"
+          ],
+          "description": "Informal two-host comedy podcast with about 200 episodes; the hosts announced a pause in October 2026, but the archive stays. Fast, slangy, overlapping everyday speech; titles are often shown in English (titles-other-language), but the audio is German."
+        }
+      ]
+    },
+    {
+      "id": "germany_tv_talk_and_comedy",
+      "name": "Germany: TV talk, entertainment and comedy",
+      "description": "Talk and entertainment formats where people converse on camera, plus satire and scripted sketches for situational dialogue.",
+      "channels": [
+        {
+          "id": "pierre-m-krause",
+          "name": "Der Pierre M. Krause Kanal",
+          "url": "https://www.youtube.com/@PMKShow/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "talk show",
+            "celebrity interviews",
+            "conversation"
+          ],
+          "description": "SWR host Pierre M. Krause's channel, including \"Kurzstrecke\", in which he drives celebrities around and they chat, and his studio show. Light, humorous everyday conversation with creator-authored captions."
+        },
+        {
+          "id": "bares-fuer-rares",
+          "name": "Bares für Rares",
+          "url": "https://www.youtube.com/@baresfuerrares/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "television",
+            "dialogue",
+            "negotiation"
+          ],
+          "description": "ZDF antiques show: sellers from all over Germany talk with an appraiser and then haggle with dealers. Everyday dialogue between ordinary people of all ages and regions."
+        },
+        {
+          "id": "heute-show",
+          "name": "ZDF heute-show",
+          "url": "https://www.youtube.com/@heuteshow/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "satire",
+            "comedy",
+            "news parody"
+          ],
+          "description": "ZDF's weekly news satire: host monologue, sketches and field reports with interviews. Scripted but lively standard German about politics and current affairs."
+        },
+        {
+          "id": "browser-ballett",
+          "name": "Browser Ballett",
+          "url": "https://www.youtube.com/@BrowserBallett/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches",
+            "satire"
+          ],
+          "description": "Scripted satirical sketches (funk/rbb) on politics and everyday life, acted as short situational dialogues, with creator-authored captions. The newest probed upload is from July 2025, so the channel may have stopped, but the sketch archive is large."
+        }
+      ]
+    },
+    {
+      "id": "germany_vlogs_and_travel",
+      "name": "Germany: vlogs, travel and outdoor",
+      "description": "First-person speech recorded on the move, mixing narration with real interaction.",
+      "channels": [
+        {
+          "id": "tomatolix",
+          "name": "Tomatolix",
+          "url": "https://www.youtube.com/@tomatolix/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "vlog",
+            "travel",
+            "experiences",
+            "interviews"
+          ],
+          "description": "Long experience and travel videos in which the creator tries jobs, places and challenges and talks with the people he meets. Casual narration plus spontaneous conversation."
+        },
+        {
+          "id": "fritz-meinecke",
+          "name": "Fritz Meinecke",
+          "url": "https://www.youtube.com/@FritzMeinecke/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "vlog",
+            "outdoor",
+            "narration"
+          ],
+          "description": "Bushcraft, survival and ultra-cycling vlogs and documentaries. Relaxed spoken narration outdoors, useful for practical and nature vocabulary; mostly one speaker, often with wind and field noise. Titles are often machine-translated into English (titles-other-language), but the audio is German."
+        }
+      ]
+    },
+    {
+      "id": "germany_documentary_and_journalism",
+      "name": "Germany: documentary, reportage and news",
+      "description": "Public-broadcaster and magazine journalism with large archives: reportage with many interviewees, documentaries and news. A clearer, more controlled complement to conversation.",
+      "channels": [
+        {
+          "id": "y-kollektiv",
+          "name": "Y-Kollektiv",
+          "url": "https://www.youtube.com/@ykollektiv/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "reportage",
+            "documentary",
+            "interviews"
+          ],
+          "description": "Radio Bremen/funk reportage in which young reporters spend time with people in unusual situations. Lots of spontaneous interviewee speech and reporter narration, with creator-authored captions."
+        },
+        {
+          "id": "strg-f",
+          "name": "STRG_F",
+          "url": "https://www.youtube.com/@STRG_F/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "investigative journalism",
+            "reportage",
+            "interviews"
+          ],
+          "description": "NDR/funk investigative reportage. Interviews with experts, insiders and affected people, framed by reporter narration; more structured than Y-Kollektiv."
+        },
+        {
+          "id": "37-grad",
+          "name": "37 Grad",
+          "url": "https://www.youtube.com/@37Grad/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "documentary",
+            "everyday life",
+            "interviews"
+          ],
+          "description": "ZDF documentaries following ordinary people through work, family and illness. Long stretches of natural, emotional speech from non-media people across Germany."
+        },
+        {
+          "id": "spiegel-tv",
+          "name": "SPIEGEL TV & DER SPIEGEL",
+          "url": "https://www.youtube.com/@derspiegel/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "reportage",
+            "documentary",
+            "interviews"
+          ],
+          "description": "SPIEGEL TV reportage and DER SPIEGEL interviews: police, nightlife, social milieus and long conversations. Rough, real-world speech from many walks of life alongside formal interviews."
+        },
+        {
+          "id": "galileo",
+          "name": "Galileo",
+          "url": "https://www.youtube.com/@GalileoOffiziell/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "reportage",
+            "popular science",
+            "everyday life"
+          ],
+          "description": "ProSieben's knowledge magazine: food, jobs, technology and travel reports. Clear presenter narration with short interviews."
+        },
+        {
+          "id": "tagesschau",
+          "name": "tagesschau",
+          "url": "https://www.youtube.com/@tagesschau/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "news",
+            "interviews",
+            "reportage"
+          ],
+          "description": "ARD's news brand. The clearest and most controlled spoken standard German in the catalogue, with reports, interviews and press statements, and creator-authored captions on some videos."
+        }
+      ]
+    },
+    {
+      "id": "germany_science_and_education",
+      "name": "Germany: science and education",
+      "description": "Structured native narration and explanation about subjects other than the language, for precise educated vocabulary.",
+      "channels": [
+        {
+          "id": "terra-x-history",
+          "name": "Terra X History",
+          "url": "https://www.youtube.com/@TerraXHistory/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "documentary",
+            "history",
+            "narration"
+          ],
+          "description": "ZDF history documentaries and explainers. Polished narration with historian interviews and creator-authored captions; formal register."
+        },
+        {
+          "id": "quarks",
+          "name": "Quarks",
+          "url": "https://www.youtube.com/@Quarks/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "science",
+            "explainers",
+            "reportage"
+          ],
+          "description": "WDR science journalism on health, nutrition, climate and technology. Clear presenter speech and expert interviews in an accessible register."
+        },
+        {
+          "id": "mrwissen2go",
+          "name": "MrWissen2go",
+          "url": "https://www.youtube.com/@MrWissen2go/videos",
+          "enabled": false,
+          "varieties": [
+            "Germany"
+          ],
+          "speech_style": [
+            "politics",
+            "explainers",
+            "monologue"
+          ],
+          "description": "Mirko Drotschmann's explainers on politics and current affairs (funk). Fast, clear single-speaker standard German with political vocabulary."
+        }
+      ]
+    },
+    {
+      "id": "austria",
+      "name": "Austria",
+      "description": "Austrian German from the public broadcaster ORF and private media: news, interviews, late-night satire and live science comedy. Austrian vocabulary and pronunciation that German-produced channels lack.",
+      "channels": [
+        {
+          "id": "zeit-im-bild",
+          "name": "Zeit im Bild",
+          "url": "https://www.youtube.com/@ORFZeitimBild/videos",
+          "enabled": false,
+          "varieties": [
+            "Austria"
+          ],
+          "speech_style": [
+            "news",
+            "interviews",
+            "analysis"
+          ],
+          "description": "ORF's news brand: ZIB2 studio interviews, ORF III and Ö1 talks with politicians and experts. Formal and semi-formal Austrian German."
+        },
+        {
+          "id": "orf-on",
+          "name": "ORF ON",
+          "url": "https://www.youtube.com/@orfon/videos",
+          "enabled": false,
+          "varieties": [
+            "Austria"
+          ],
+          "speech_style": [
+            "television",
+            "talk show",
+            "comedy",
+            "interviews"
+          ],
+          "description": "Clips from ORF programmes, including the late-night talk show \"Willkommen Österreich\" with Stermann and Grissemann, cabaret and reportage. Austrian conversational and comic speech with creator-authored captions; trailers for ORF series are mixed in."
+        },
+        {
+          "id": "gute-nacht-oesterreich",
+          "name": "Gute Nacht Österreich mit Peter Klien",
+          "url": "https://www.youtube.com/@gutenachtoesterreich/videos",
+          "enabled": false,
+          "varieties": [
+            "Austria"
+          ],
+          "speech_style": [
+            "satire",
+            "late-night",
+            "street interviews"
+          ],
+          "description": "ORF late-night satire, full episodes; Peter Klien's field segments confront politicians and passers-by. Colloquial and comic Austrian German."
+        },
+        {
+          "id": "servustv",
+          "name": "ServusTV On",
+          "url": "https://www.youtube.com/@ServusTV/videos",
+          "enabled": false,
+          "varieties": [
+            "Austria",
+            "Germany"
+          ],
+          "speech_style": [
+            "talk show",
+            "debate",
+            "documentary"
+          ],
+          "description": "Austrian private broadcaster: the debate show \"Talk im Hangar-7\", reportage and commentary formats, some produced for its German audience. Long multi-speaker discussions with Austrian and German guests; the commentary formats are opinionated monologues."
+        },
+        {
+          "id": "science-busters",
+          "name": "Science Busters",
+          "url": "https://www.youtube.com/@science_busters/videos",
+          "enabled": false,
+          "varieties": [
+            "Austria"
+          ],
+          "speech_style": [
+            "science",
+            "comedy",
+            "live show",
+            "podcast"
+          ],
+          "description": "Viennese science cabaret and podcast with physicists and comedians. Informal, humorous Austrian German about science, often recorded live with an audience."
+        }
+      ]
+    },
+    {
+      "id": "switzerland",
+      "name": "Switzerland",
+      "description": "Swiss sources chosen for Swiss Standard German. Swiss German dialect usually comes with Standard German subtitles that are effectively translations, and YouTube's ASR handles dialect poorly, so dialect-heavy channels are limited to one and labelled.",
+      "channels": [
+        {
+          "id": "srf-kultur-sternstunden",
+          "name": "SRF Kultur Sternstunden",
+          "url": "https://www.youtube.com/@srfkultursternstunden/videos",
+          "enabled": false,
+          "varieties": [
+            "Switzerland"
+          ],
+          "speech_style": [
+            "long-form conversation",
+            "philosophy",
+            "interviews"
+          ],
+          "description": "SRF's \"Sternstunde Philosophie\" and related one-hour conversations with thinkers and writers, conducted in Standard German. Sustained, articulate discussion with a Swiss and German mix of speakers."
+        },
+        {
+          "id": "nzz-format",
+          "name": "NZZ Format",
+          "url": "https://www.youtube.com/@nzz_format/videos",
+          "enabled": false,
+          "varieties": [
+            "Switzerland"
+          ],
+          "speech_style": [
+            "documentary",
+            "science",
+            "narration"
+          ],
+          "description": "Weekly NZZ documentaries on science, medicine and society. Swiss Standard German narration with expert interviews; Swiss interviewees occasionally speak dialect."
+        },
+        {
+          "id": "srf-news",
+          "name": "SRF News & Hintergründe",
+          "url": "https://www.youtube.com/@srfnews/videos",
+          "enabled": false,
+          "varieties": [
+            "Switzerland"
+          ],
+          "speech_style": [
+            "news",
+            "consumer reports",
+            "interviews"
+          ],
+          "description": "SRF news, background and consumer reports. Presenters speak Swiss Standard German, but interviews with Swiss people are often in dialect with Standard German captions; those passages are not verbatim."
+        },
+        {
+          "id": "srf-dok",
+          "name": "SRF Dokus & Reportagen",
+          "url": "https://www.youtube.com/@srfdoku/videos",
+          "enabled": false,
+          "varieties": [
+            "Switzerland"
+          ],
+          "speech_style": [
+            "documentary",
+            "reportage",
+            "interviews"
+          ],
+          "description": "Large archive of SRF documentaries and reportages. Many films are largely in Swiss German dialect, whose creator-authored captions are Standard German translations rather than transcripts, so this channel is the least verbatim source in the file; titles are often shown in English (titles-other-language)."
+        }
+      ]
+    }
+  ]
+}
