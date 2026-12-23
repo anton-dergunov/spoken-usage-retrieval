@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "language": "ar",
+  "description": "Arabic YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Modern Standard Arabic first (Acervo's starter is ar and teaches MSA vocabulary), then one section per dialect group (Egypt, Levant, Gulf, Iraq, Maghreb) so dialects can be included or left out as a block. Each description says whether the speech is MSA, dialect or mixed. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "msa_news_and_documentary",
+      "name": "Modern Standard Arabic: news, documentary and reportage",
+      "description": "Pan-Arab broadcasters whose presenters, narrators and reporters speak Modern Standard Arabic, the register of Acervo's ar starter. Clear, controlled speech with educated vocabulary on politics, society, history and science; interviewees often answer in their own dialect, so the speech is MSA with dialect inserts. YouTube's Arabic ASR handles MSA far better than dialect.",
+      "channels": [
+        {
+          "id": "al-jazeera-documentary",
+          "name": "Al Jazeera Documentary (الجزيرة الوثائقية)",
+          "url": "https://www.youtube.com/@aljazeeradocumentary/videos",
+          "enabled": false,
+          "varieties": [
+            "Modern Standard Arabic",
+            "international"
+          ],
+          "speech_style": [
+            "documentary",
+            "narration",
+            "interviews"
+          ],
+          "description": "Full-length documentaries (25–50 minutes) on Arab history, society and current events, narrated in MSA with interviews in many dialects. Mixed: MSA narration, dialect interviews. Some films feature French- or foreign-language speakers with Arabic voice-over or subtitles; one of the two probed videos was declared French and had no Arabic source captions."
+        },
+        {
+          "id": "al-jazeera-arabic",
+          "name": "Al Jazeera Arabic (قناة الجزيرة)",
+          "url": "https://www.youtube.com/@aljazeera/videos",
+          "enabled": false,
+          "varieties": [
+            "Modern Standard Arabic"
+          ],
+          "speech_style": [
+            "news",
+            "analysis",
+            "interviews"
+          ],
+          "description": "The main Al Jazeera channel: news segments, analysis with studio guests and long interviews. Formal MSA from presenters and most guests; many uploads are short clips of a few minutes. Automatic Arabic captions."
+        },
+        {
+          "id": "aj-plus-arabi",
+          "name": "AJ+ عربي",
+          "url": "https://www.youtube.com/@ajplusarabi/videos",
+          "enabled": false,
+          "varieties": [
+            "Modern Standard Arabic",
+            "international"
+          ],
+          "speech_style": [
+            "explainers",
+            "short documentary",
+            "reportage"
+          ],
+          "description": "Short documentaries and explainers on social issues across the Arab world, with an MSA presenter or narrator and ordinary people interviewed in their own dialects. Mixed: MSA narration, dialect interviews. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are Arabic."
+        },
+        {
+          "id": "dw-arabic",
+          "name": "DW عربية",
+          "url": "https://www.youtube.com/@dwarabic/videos",
+          "enabled": false,
+          "varieties": [
+            "Modern Standard Arabic"
+          ],
+          "speech_style": [
+            "news",
+            "talk show",
+            "debate",
+            "science reports"
+          ],
+          "description": "Deutsche Welle's Arabic service: debate and talk programmes (مسائية, في عمق), news magazines and science and health reports. Studio discussion in MSA with guests from across the region, some slipping into dialect. Automatic Arabic captions."
+        }
+      ]
+    },
+    {
+      "id": "msa_podcasts_and_education",
+      "name": "Modern Standard Arabic: podcasts, interviews and education",
+      "description": "Long-form interviews and explainers in which hosts speak MSA or a light 'white' Arabic close to it, for extended, educated speech on economics, politics, history and science. Guests from many countries answer in MSA or their own dialect.",
+      "channels": [
+        {
+          "id": "asharq-podcasts",
+          "name": "Asharq Podcasts (الشرق بودكاست)",
+          "url": "https://www.youtube.com/@asharqpodcasts/videos",
+          "enabled": false,
+          "varieties": [
+            "Modern Standard Arabic",
+            "international"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "analysis"
+          ],
+          "description": "Asharq's video podcasts: one- to two-hour interviews with politicians, economists and writers from Egypt, Syria, the Gulf and elsewhere, plus science episodes. Mixed: hosts mostly MSA, guests in MSA or their own dialect. Automatic Arabic captions."
+        },
+        {
+          "id": "atheer",
+          "name": "Atheer (أثير)",
+          "url": "https://www.youtube.com/@AtheerPlatform/videos",
+          "enabled": false,
+          "varieties": [
+            "Modern Standard Arabic",
+            "international"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "life stories"
+          ],
+          "description": "Al Jazeera's podcast platform: long interviews and testimonies (بعد البث, حكايات إفريقية), some running nearly three hours, with thinkers, officials and witnesses of recent events. Mixed MSA and guests' dialects (Gulf, Levantine, Sudanese and others)."
+        },
+        {
+          "id": "al-mokhbir-al-eqtisadi",
+          "name": "Al Mokhbir Al Eqtisadi (المخبر الاقتصادي)",
+          "url": "https://www.youtube.com/@MokhbirEqtisadi/videos",
+          "enabled": false,
+          "varieties": [
+            "Modern Standard Arabic"
+          ],
+          "speech_style": [
+            "economics",
+            "explainers",
+            "narration"
+          ],
+          "description": "Half-hour narrated explainers on economics, business history and geopolitics. Fluent, carefully scripted MSA from a single narrator, rich in economic and political vocabulary; no spontaneous speech."
+        }
+      ]
+    },
+    {
+      "id": "egypt",
+      "name": "Egypt",
+      "description": "Egyptian Arabic, the most widely understood dialect, from science comedy, podcasts, satire, street interviews, a celebrity talk show and a family vlog. Mostly dialect; YouTube's automatic captions are the only captions found and are weaker on dialect than on MSA.",
+      "channels": [
+        {
+          "id": "aj-plus-kibreet",
+          "name": "AJ+ كبريت (El Dahih)",
+          "url": "https://www.youtube.com/@AJpluskibreet/videos",
+          "enabled": false,
+          "varieties": [
+            "Egypt",
+            "Modern Standard Arabic"
+          ],
+          "speech_style": [
+            "science",
+            "explainers",
+            "comedy",
+            "monologue"
+          ],
+          "description": "Home of El Dahih (الدحيح), Ahmed El Ghandour's hugely popular science and history show in fast, joking Egyptian colloquial, alongside MSA-leaning series such as المخبر الاقتصادي+. Mixed: Egyptian dialect in El Dahih, MSA in other series. Scripted monologue with educated vocabulary."
+        },
+        {
+          "id": "tpp-network",
+          "name": "TPP Network",
+          "url": "https://www.youtube.com/@tpp.network/videos",
+          "enabled": false,
+          "varieties": [
+            "Egypt"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "humour"
+          ],
+          "description": "An Egyptian podcast network (كفاية بقى, نقطة, محدش قالنا and others): relaxed conversations between hosts and guests on relationships, society and pop culture. Informal Cairene dialect with natural turn-taking; some uploads are short clips."
+        },
+        {
+          "id": "joe-show",
+          "name": "Joe Show (جو شو)",
+          "url": "https://www.youtube.com/@JoeShowAlaraby/videos",
+          "enabled": false,
+          "varieties": [
+            "Egypt"
+          ],
+          "speech_style": [
+            "satire",
+            "monologue",
+            "scripted comedy"
+          ],
+          "description": "Youssef Hussein's weekly satirical show on Al Araby TV, as full 40–55-minute episodes. Scripted, rapid Egyptian dialect with political vocabulary and quoted news clips in MSA."
+        },
+        {
+          "id": "ahmed-rafat",
+          "name": "Ahmed Rafat (مذيع الشارع)",
+          "url": "https://www.youtube.com/@AhmedRafat/videos",
+          "enabled": false,
+          "varieties": [
+            "Egypt"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation"
+          ],
+          "description": "\"The street presenter\": five-minute encounters with passers-by, workers and families in Egypt, often ending in a gift (جبر الخواطر). Spontaneous colloquial speech of ordinary people outdoors; background noise and emotional, sometimes staged moments."
+        },
+        {
+          "id": "el-duplex-abla-fahita",
+          "name": "El Duplex (أبلة فاهيتا)",
+          "url": "https://www.youtube.com/@ElDuplex/videos",
+          "enabled": false,
+          "varieties": [
+            "Egypt"
+          ],
+          "speech_style": [
+            "talk show",
+            "celebrity interviews",
+            "humour"
+          ],
+          "description": "Abla Fahita's puppet-hosted talk show: teasing interviews with Egyptian and Arab actors and singers. Playful, colloquial Egyptian banter in studio sound; guests from other countries usually switch to Egyptian."
+        },
+        {
+          "id": "hamdy-and-wafaa",
+          "name": "Hamdy and Wafaa (يوميات حمدى ووفاء)",
+          "url": "https://www.youtube.com/@hamdyandwafaa/videos",
+          "enabled": false,
+          "varieties": [
+            "Egypt"
+          ],
+          "speech_style": [
+            "vlog",
+            "family",
+            "travel"
+          ],
+          "description": "A family vlog: everyday life, trips, challenges and outings, in hour-long videos. Natural household Egyptian speech between parents and children; titles are often in English, the speech is Arabic."
+        }
+      ]
+    },
+    {
+      "id": "levant",
+      "name": "Levant: Lebanon, Syria, Jordan and Palestine",
+      "description": "Levantine Arabic from a Lebanese broadcaster, Syrian testimony interviews, a Jordanian travel vlogger and sketch channel, and a Palestinian long-form podcast. Mostly dialect; two channels here have creator-authored Arabic captions.",
+      "channels": [
+        {
+          "id": "mtv-lebanon",
+          "name": "MTV Lebanon",
+          "url": "https://www.youtube.com/@mtvlebanon/videos",
+          "enabled": false,
+          "varieties": [
+            "Levant",
+            "Lebanon"
+          ],
+          "speech_style": [
+            "talk show",
+            "interviews",
+            "reality TV"
+          ],
+          "description": "Full episodes and segments of Lebanese talk and entertainment shows, studio interviews and audience phone-ins. Lebanese dialect with typical French and English code-switching; some uploads are music performances or reality shows. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are Arabic."
+        },
+        {
+          "id": "dafeen",
+          "name": "Dafeen (دفين)",
+          "url": "https://www.youtube.com/@dafeenplatform/videos",
+          "enabled": false,
+          "varieties": [
+            "Levant",
+            "Syria"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "testimony",
+            "life stories"
+          ],
+          "description": "Two-hour interviews with Syrians about prison, the revolution, exile and the fall of the Assad government, from former officials to activists and artists. Personal, spontaneous Syrian dialect with some MSA from politicians. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are Arabic."
+        },
+        {
+          "id": "joe-hattab",
+          "name": "Joe HaTTab",
+          "url": "https://www.youtube.com/@JoeHattab/videos",
+          "enabled": false,
+          "varieties": [
+            "Levant",
+            "Jordan"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "narration"
+          ],
+          "description": "The Jordanian travel creator's half-hour films from around the world, with creator-authored Arabic captions. His narration is clear, light Jordanian dialect close to MSA; people he meets abroad often speak English or their own language. The titles-other-language flag comes from English titles; the probed videos are Arabic with authored captions."
+        },
+        {
+          "id": "roya-comedy",
+          "name": "Roya Comedy",
+          "url": "https://www.youtube.com/@RoyaComedy/videos",
+          "enabled": false,
+          "varieties": [
+            "Levant",
+            "Jordan"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "scripted comedy",
+            "family"
+          ],
+          "description": "Ten-minute sketches from the Jordanian broadcaster Roya about family life, work and neighbours. Scripted but natural everyday Jordanian dialect with lots of domestic vocabulary."
+        },
+        {
+          "id": "ahmad-biqawi",
+          "name": "Ahmad Biqawi (بودكاست تقارب)",
+          "url": "https://www.youtube.com/@biqawi/videos",
+          "enabled": false,
+          "varieties": [
+            "Levant",
+            "Palestine"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "politics",
+            "society"
+          ],
+          "description": "Taqarob, a Palestinian interview podcast (over 240 episodes) with politicians, artists, former prisoners and activists, often three to four hours long, with creator-authored Arabic captions. Mostly Palestinian dialect, with some MSA from politicians and academics."
+        }
+      ]
+    },
+    {
+      "id": "gulf",
+      "name": "Gulf: Saudi Arabia, Kuwait and the UAE",
+      "description": "Gulf Arabic from the region's biggest podcast network, Saudi comedy and storytelling, a Kuwaiti interview podcast and Dubai's public broadcaster. Mostly dialect; Dubai TV mixes MSA programmes with Emirati speech.",
+      "channels": [
+        {
+          "id": "thmanyah-podcasts",
+          "name": "Thmanyah (إذاعة ثمانية)",
+          "url": "https://www.youtube.com/@thmanyahPodcasts/videos",
+          "enabled": false,
+          "varieties": [
+            "Gulf",
+            "Saudi Arabia",
+            "international"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "news podcast"
+          ],
+          "description": "Thmanyah's podcasts, among them فنجان (Fnjan), the news podcast الفجر, سوالف بزنس and a film podcast: one- to two-hour conversations with guests from across the Arab world. Mostly Saudi dialect from hosts and guests, with MSA-leaning news episodes and guests in their own dialects."
+        },
+        {
+          "id": "thmanyah-exit",
+          "name": "Thmanyah Exit (مخرج ثمانية)",
+          "url": "https://www.youtube.com/@thmanyahexit/videos",
+          "enabled": false,
+          "varieties": [
+            "Gulf",
+            "Saudi Arabia"
+          ],
+          "speech_style": [
+            "comedy",
+            "podcast",
+            "stand-up"
+          ],
+          "description": "Thmanyah's comedy arm: stand-up tours, comic chat podcasts (وش كنّا نقول؟, سري للغاية) and improvised panels with Saudi comedians. Fast, joking Saudi dialect among friends, in hour-long episodes."
+        },
+        {
+          "id": "swalif-tariq",
+          "name": "Swalif Tariq (سوالف طريق – أبو طلال الحمراني)",
+          "url": "https://www.youtube.com/@falhmrany/videos",
+          "enabled": false,
+          "varieties": [
+            "Gulf",
+            "Saudi Arabia"
+          ],
+          "speech_style": [
+            "storytelling",
+            "monologue"
+          ],
+          "description": "Abu Talal Al-Hamrani's long-running storytelling series (over 2,100 episodes) of crime, mystery and life stories, told in 30–45-minute monologues. A single Saudi narrator in rich, colloquial narrative style; no dialogue."
+        },
+        {
+          "id": "ghamd-podcast",
+          "name": "Ghamd Podcast (بودكاست غمد)",
+          "url": "https://www.youtube.com/@Gamdkwt/videos",
+          "enabled": false,
+          "varieties": [
+            "Gulf",
+            "Kuwait"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "life stories"
+          ],
+          "description": "A Kuwaiti interview podcast with doctors, athletes, crime experts and people with unusual life stories, in two-hour episodes. Kuwaiti dialect from host and guests, with some MSA terminology from specialists."
+        },
+        {
+          "id": "dubai-tv",
+          "name": "Dubai TV (تلفزيون دبي)",
+          "url": "https://www.youtube.com/@dubai_tv/videos",
+          "enabled": false,
+          "varieties": [
+            "Gulf",
+            "UAE",
+            "Modern Standard Arabic"
+          ],
+          "speech_style": [
+            "public broadcasting",
+            "magazine",
+            "interviews",
+            "business"
+          ],
+          "description": "The Dubai public broadcaster's programmes: magazine and business shows, interviews with Emirati figures and the pitch show شارك تانك. Mixed: MSA presenters in news and business segments, Emirati and other Gulf dialects in interviews."
+        }
+      ]
+    },
+    {
+      "id": "iraq",
+      "name": "Iraq",
+      "description": "Iraqi Arabic from the region's best-known satirical show and a long-form Iraqi interview podcast. Mostly dialect.",
+      "channels": [
+        {
+          "id": "albasheer-show",
+          "name": "Albasheer Show (البشير شو)",
+          "url": "https://www.youtube.com/@albasheershow/videos",
+          "enabled": false,
+          "varieties": [
+            "Iraq",
+            "Modern Standard Arabic"
+          ],
+          "speech_style": [
+            "satire",
+            "monologue",
+            "scripted comedy"
+          ],
+          "description": "Ahmed Albasheer's satirical news show about Iraqi politics, as full episodes and segments. Mixed: scripted Iraqi dialect with mock-formal MSA passages and news clips. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are Arabic."
+        },
+        {
+          "id": "podcast-chimansi",
+          "name": "Chi Mansi Podcast (بودكاست شي منسي)",
+          "url": "https://www.youtube.com/@PodcastChimansi/videos",
+          "enabled": false,
+          "varieties": [
+            "Iraq"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "life stories"
+          ],
+          "description": "Two-hour conversations with Iraqi writers, artists, YouTubers and emigrants about their lives, from Baghdad to the diaspora. Relaxed Baghdadi and other Iraqi dialects; short trailer uploads sit between episodes."
+        }
+      ]
+    },
+    {
+      "id": "maghreb",
+      "name": "Maghreb: Morocco, Algeria and Tunisia",
+      "description": "Maghrebi Arabic from a Moroccan news site with street interviews, Moroccan family sketches, an Algerian broadcaster and a Tunisian radio station. These dialects are the hardest for speakers from the East and for YouTube's ASR, and they switch often into French; news segments are in MSA.",
+      "channels": [
+        {
+          "id": "hespress",
+          "name": "Hespress",
+          "url": "https://www.youtube.com/@hespress/videos",
+          "enabled": false,
+          "varieties": [
+            "Maghreb",
+            "Morocco",
+            "Modern Standard Arabic"
+          ],
+          "speech_style": [
+            "news",
+            "street interviews",
+            "reportage"
+          ],
+          "description": "Morocco's largest news site: short reports, protests, market vox pops and interviews. Mixed: MSA narration and officials, Moroccan Darija from people in the street, with outdoor noise. Automatic captions only, weak on Darija."
+        },
+        {
+          "id": "zyad-comedy",
+          "name": "Zyad Comedy",
+          "url": "https://www.youtube.com/@zyadcomedy/videos",
+          "enabled": false,
+          "varieties": [
+            "Maghreb",
+            "Morocco"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "family",
+            "scripted comedy"
+          ],
+          "description": "Zyad El Fadili's family sketch series (Malak and her dad, لفاهم ودمدومة) about school, home and neighbourhood life. Scripted everyday Darija, partly with a child actor. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are Arabic."
+        },
+        {
+          "id": "echorouk-tv",
+          "name": "Echorouk TV (الشروق)",
+          "url": "https://www.youtube.com/@EchoroukTVOfficiel/videos",
+          "enabled": false,
+          "varieties": [
+            "Maghreb",
+            "Algeria",
+            "Modern Standard Arabic"
+          ],
+          "speech_style": [
+            "television",
+            "interviews",
+            "podcast",
+            "talk show"
+          ],
+          "description": "The Algerian private broadcaster's interviews, talk-show segments and a podcast with actors and public figures. Mixed: Algerian dialect with French insertions in interviews, MSA in news and religious segments."
+        },
+        {
+          "id": "mosaique-fm",
+          "name": "Mosaique FM",
+          "url": "https://www.youtube.com/@MosaiqueFm/videos",
+          "enabled": false,
+          "varieties": [
+            "Maghreb",
+            "Tunisia"
+          ],
+          "speech_style": [
+            "radio",
+            "interviews",
+            "podcast"
+          ],
+          "description": "Tunisia's leading private radio, filmed: interviews with historians, musicians, actors and politicians, and the Noujoum podcast. Tunisian dialect with frequent French code-switching and some MSA from academics."
+        }
+      ]
+    },
+    {
+      "id": "learner_street_interviews",
+      "name": "Learner-oriented street interviews",
+      "description": "A learner channel kept only for its native street interviews; its lessons about the language are not examples of use.",
+      "channels": [
+        {
+          "id": "easy-arabic",
+          "name": "Easy Arabic",
+          "url": "https://www.youtube.com/@EasyArabicVideos/videos",
+          "enabled": false,
+          "varieties": [
+            "Egypt",
+            "Levant",
+            "Palestine",
+            "Maghreb",
+            "Tunisia"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation",
+            "language learning"
+          ],
+          "description": "The Easy Languages series: street interviews with Egyptians, Palestinians and Tunisians about everyday topics, with on-screen subtitles burned into the video. Natural dialect from passers-by, but the channel also has 'Super Easy Arabic' lessons about the language and slowed conversations that should be skipped. The titles-other-language flag comes from English titles by design; the audio is Arabic. Newest probed upload January 2026."
+        }
+      ]
+    }
+  ]
+}
