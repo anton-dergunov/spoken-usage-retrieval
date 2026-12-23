@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "language": "pl",
+  "description": "Polish YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Poland throughout, with regional sources from Silesia, Podhale and Podlasie last. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "poland_street_interviews",
+      "name": "Poland: street interviews",
+      "description": "Unscripted Polish from ordinary people answering questions on the street, at markets and outside stadiums. The core source of colloquial phrasing, hesitation and natural turn-taking, recorded outdoors with traffic and crowd noise.",
+      "channels": [
+        {
+          "id": "jakzarabiam",
+          "name": "JakZARABIAM",
+          "url": "https://www.youtube.com/@jakzarabiam/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "street interviews",
+            "work",
+            "everyday life"
+          ],
+          "description": "Street interviews in Warsaw, Wrocław, Poznań and smaller towns in which passers-by, market traders, pensioners and young people talk about their jobs, pay and savings. Half-hour episodes of frank, everyday speech from many ages and backgrounds."
+        },
+        {
+          "id": "matura-to-bzdura",
+          "name": "MaturaToBzdura",
+          "url": "https://www.youtube.com/@MaturaToBzdura/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "street interviews",
+            "quiz",
+            "humour"
+          ],
+          "description": "Street quizzes in which passers-by, often young people, answer simple questions on geography, maths, law or holidays. Short, spontaneous answers, guesses and banter with the hosts; the format is playful rather than a discussion."
+        },
+        {
+          "id": "easy-polish",
+          "name": "Easy Polish",
+          "url": "https://www.youtube.com/@EasyPolish/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation",
+            "language learning"
+          ],
+          "description": "Street interviews with passers-by on everyday topics, plus the hosts' conversations. Learner-oriented framing with English titles (titles-other-language), but the speakers are ordinary natives talking freely; the only learner channel kept."
+        }
+      ]
+    },
+    {
+      "id": "poland_podcasts_and_interviews",
+      "name": "Poland: podcasts and long-form interviews",
+      "description": "Long conversations between a host and guests from culture, sport, science, business and public life. Hours of educated but conversational Polish in studio sound.",
+      "channels": [
+        {
+          "id": "zurnalista",
+          "name": "Żurnalista",
+          "url": "https://www.youtube.com/@zurnalistapl/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "podcast",
+            "conversation"
+          ],
+          "description": "An anonymous host's two- to three-hour interviews with celebrities, athletes, journalists and business people. Relaxed, personal storytelling in clear studio sound."
+        },
+        {
+          "id": "kanal-zero",
+          "name": "Kanał Zero",
+          "url": "https://www.youtube.com/@KanalZeroPL/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "talk show",
+            "commentary"
+          ],
+          "description": "Krzysztof Stanowski's online channel: interviews with politicians and public figures, news and commentary formats with several presenters, and reports. Lively, often combative conversation; the two probed recent uploads were 11 and 16 minutes long."
+        },
+        {
+          "id": "imponderabilia",
+          "name": "Imponderabilia",
+          "url": "https://www.youtube.com/@ImponderabiliaTV/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "podcast",
+            "conversation"
+          ],
+          "description": "Karol Paciorek's long conversations, often over two hours, with scientists, creators, entrepreneurs and politicians. Unhurried, reflective standard Polish with a wide range of topics and vocabulary."
+        },
+        {
+          "id": "7-metrow-pod-ziemia",
+          "name": "7 metrów pod ziemią",
+          "url": "https://www.youtube.com/@7metrówpodziemią/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "life stories",
+            "conversation"
+          ],
+          "description": "Rafał Gębura's hour-long interviews with people about unusual or difficult life experiences: addiction, prison, illness, unusual jobs. Personal, emotional narration from ordinary people rather than celebrities."
+        },
+        {
+          "id": "wojewodzki-wojewodzki",
+          "name": "Wojewódzki Wojewódzki",
+          "url": "https://www.youtube.com/@WojewódzkiWojewódzki/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "podcast",
+            "celebrity"
+          ],
+          "description": "Kuba Wojewódzki's interview podcast: two-hour conversations with actors, musicians and other public figures. Quick, ironic, colloquial exchanges from a veteran talk-show host."
+        },
+        {
+          "id": "radio-357-talk",
+          "name": "Radio 357 TALK",
+          "url": "https://www.youtube.com/@Radio357TALK/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "radio",
+            "interviews",
+            "conversation"
+          ],
+          "description": "The talk programmes of a listener-funded internet radio station, filmed in the studio: hour-long interviews with writers, comedians, scientists and politicians. Polished radio conversation with clear sound."
+        }
+      ]
+    },
+    {
+      "id": "poland_stand_up_and_cabaret",
+      "name": "Poland: stand-up and cabaret",
+      "description": "Full stand-up recordings and cabaret sketches, two of Polish YouTube's largest comedy genres. Humour, wordplay, everyday situations and audience laughter.",
+      "channels": [
+        {
+          "id": "kacper-rucinski",
+          "name": "Kacper Ruciński",
+          "url": "https://www.youtube.com/@KacperRucinskiStandUp/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "stand-up",
+            "comedy",
+            "monologue"
+          ],
+          "description": "Full hour-long stand-up recordings by one of the best-known Polish comedians. Fast, colloquial storytelling about family and everyday life over audience laughter; a small archive of about 26 videos."
+        },
+        {
+          "id": "rafal-paczes",
+          "name": "Rafał Pacześ",
+          "url": "https://www.youtube.com/@RafalPaczes/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "stand-up",
+            "comedy",
+            "conversation"
+          ],
+          "description": "Full stand-up specials, some over 90 minutes, plus the \"Dygresje\" conversations with other comedians. Earthy, colloquial humour about life in small-town Poland."
+        },
+        {
+          "id": "kabaret-skeczow-meczacych",
+          "name": "Kabaret Skeczów Męczących (KSM TV)",
+          "url": "https://www.youtube.com/@KSM_TV/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "cabaret",
+            "sketch comedy",
+            "stage"
+          ],
+          "description": "The cabaret group's channel: individual sketches and full programmes, some nearly two hours long. Stage dialogue about families, offices, politics and holidays, with audience laughter; about a fifth of the listing is Shorts."
+        },
+        {
+          "id": "neo-nowka",
+          "name": "Kabaret Neo-Nówka",
+          "url": "https://www.youtube.com/@kabaretNeoNowka/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "cabaret",
+            "sketch comedy",
+            "stage"
+          ],
+          "description": "The official channel of a popular cabaret group: sketches of eight to twelve minutes about weddings, priests, nursery schools and family Christmas. Exaggerated everyday dialogue with stage sound; newest probed upload June 2026."
+        }
+      ]
+    },
+    {
+      "id": "poland_sketches_and_series",
+      "name": "Poland: sketch comedy and series",
+      "description": "Scripted dialogue from web sketches, a political web series and television sitcoms posted as full episodes. Everyday situational language: families, friends, neighbours and offices.",
+      "channels": [
+        {
+          "id": "abstrachuje",
+          "name": "AbstrachujeTV",
+          "url": "https://www.youtube.com/@abstrachujetv/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "web series",
+            "dialogue"
+          ],
+          "description": "One of the longest-running Polish sketch channels: short scripted scenes about relationships, work, school and Polish habits. Fast, slangy dialogue among young adults."
+        },
+        {
+          "id": "polsat",
+          "name": "Polsat",
+          "url": "https://www.youtube.com/@Polsat/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "sitcom",
+            "cabaret",
+            "entertainment"
+          ],
+          "description": "The broadcaster's official channel, with full episodes of sitcoms such as \"Rodzina zastępcza\" and \"Świat według Kiepskich\", and long cabaret compilations. Rich everyday dialogue, but music performances and trailers are mixed in."
+        },
+        {
+          "id": "ucho-prezesa",
+          "name": "Ucho Prezesa",
+          "url": "https://www.youtube.com/@UchoPrezesa/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "web series",
+            "political satire",
+            "dialogue"
+          ],
+          "description": "Robert Górski's political satire mini-series set in a party leader's office, with creator-authored Polish captions. Witty office dialogue full of political idiom; the newest probed upload is from November 2022, but the archive is large."
+        }
+      ]
+    },
+    {
+      "id": "poland_news_and_journalism",
+      "name": "Poland: news and journalism",
+      "description": "News channels, a morning interview programme and investigative reportage from private and public broadcasters and a news portal. A clearer, more controlled complement to conversation, with politicians, experts and ordinary people as interviewees.",
+      "channels": [
+        {
+          "id": "tvn24",
+          "name": "TVN24",
+          "url": "https://www.youtube.com/@TVN24/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "news",
+            "interviews",
+            "debate"
+          ],
+          "description": "The private all-news channel: news reports, studio interviews and political discussions. Formal and semi-formal speech from presenters, politicians and experts, with street voices in reports."
+        },
+        {
+          "id": "tvp-info",
+          "name": "TVP Info",
+          "url": "https://www.youtube.com/@tvpinfo/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "news",
+            "interviews",
+            "debate"
+          ],
+          "description": "The public broadcaster's news channel: reports, studio interviews and panel discussions on politics and current affairs. Formal news register, with live broadcasts mixed into the uploads."
+        },
+        {
+          "id": "onet-rano",
+          "name": "Onet Rano",
+          "url": "https://www.youtube.com/@OnetRano/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "interviews",
+            "morning show",
+            "current affairs"
+          ],
+          "description": "The news portal Onet's morning programme: one-to-one interviews with politicians, journalists and experts, uploaded as full segments. Conversational current-affairs speech in studio sound."
+        },
+        {
+          "id": "uwaga-tvn",
+          "name": "Uwaga! TVN",
+          "url": "https://www.youtube.com/@UwagaTVN/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "reportage",
+            "investigative journalism",
+            "interviews"
+          ],
+          "description": "TVN's investigative reportage programme: stories of neglect, fraud and local conflicts told through interviews with ordinary people, families and officials across Poland. Emotional, unscripted testimony recorded on location."
+        }
+      ]
+    },
+    {
+      "id": "poland_science_and_education",
+      "name": "Poland: science and education",
+      "description": "Explanation and discussion about subjects other than the language, for precise, educated vocabulary in natural delivery.",
+      "channels": [
+        {
+          "id": "uwaga-naukowy-belkot",
+          "name": "Uwaga! Naukowy Bełkot",
+          "url": "https://www.youtube.com/@naukowy.belkot/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "science",
+            "explainers",
+            "monologue"
+          ],
+          "description": "Dawid Myśliwiec's popular-science explainers on biology, physics, medicine and myths. Lively scripted single-speaker narration rich in scientific vocabulary."
+        },
+        {
+          "id": "nauka-to-lubie",
+          "name": "Nauka. To lubię",
+          "url": "https://www.youtube.com/@naukatolubie/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "science",
+            "explainers",
+            "interviews"
+          ],
+          "description": "Tomasz Rożek's science channel: explainers and documentaries on physics, energy, space and technology, plus conversation series with researchers. Clear, measured narration; one probed video carried creator-authored captions."
+        },
+        {
+          "id": "radio-naukowe",
+          "name": "Radio Naukowe",
+          "url": "https://www.youtube.com/@RadioNaukowe/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "science",
+            "podcast",
+            "long-form interview"
+          ],
+          "description": "Karolina Głowacka's science podcast: hour-long conversations with researchers in history, biology, physics and social science. Unscripted expert explanation in studio sound."
+        }
+      ]
+    },
+    {
+      "id": "poland_vlogs_travel_and_food",
+      "name": "Poland: vlogs, travel and food",
+      "description": "First-person speech in restaurants, kitchens and on the road, mixing the creator's narration with real interaction.",
+      "channels": [
+        {
+          "id": "ksiazulo",
+          "name": "Książulo",
+          "url": "https://www.youtube.com/@ksiazulo/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "food reviews",
+            "vlog",
+            "everyday life"
+          ],
+          "description": "Food-review vlogs from restaurants, kebab shops and markets around Poland, with creator-authored Polish captions. Casual, slangy commentary and exchanges with staff."
+        },
+        {
+          "id": "kuchnia-lidla",
+          "name": "Kuchnia Lidla",
+          "url": "https://www.youtube.com/@KuchniaLidla/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "cooking",
+            "recipes",
+            "conversation"
+          ],
+          "description": "A supermarket's cooking channel with chefs such as Karol Okrasa, Kinga Paruzel and Paweł Małecki preparing recipes, plus cooking contests, with creator-authored Polish captions. Kitchen vocabulary in clear, friendly presentation; partly promotional."
+        },
+        {
+          "id": "busem-przez-swiat",
+          "name": "Busem Przez Świat",
+          "url": "https://www.youtube.com/@BusemPrzezSwiat/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "conversation"
+          ],
+          "description": "A couple's camper-van trips through Poland and Europe, and between trips their life in the countryside: keeping ducks and chickens, building and gardening. Relaxed everyday Polish in their running conversation; abroad, some interaction is in other languages."
+        }
+      ]
+    },
+    {
+      "id": "poland_regional_speech",
+      "name": "Poland: regional speech",
+      "description": "Sources with a clear regional identity: Silesian speech (ślōnskŏ gŏdka) from a regional broadcaster and a home cook, highlander Podhale from a local internet television, and the rural Podlasie speech of two farmers. Speakers switch between dialect and standard Polish, and ASR captions of dialect speech will be less accurate.",
+      "channels": [
+        {
+          "id": "tvp3-katowice",
+          "name": "TVP3 Katowice",
+          "url": "https://www.youtube.com/@tvp3_katowice/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland",
+            "Silesia"
+          ],
+          "speech_style": [
+            "regional news",
+            "street interviews",
+            "interviews"
+          ],
+          "description": "The public broadcaster's Silesian regional channel: local news reports plus \"Papyn pyto\" street interviews and \"Dej pozór\" conversations, conducted partly in Silesian. A mix of standard Polish and Silesian dialect from residents of the region."
+        },
+        {
+          "id": "pan-babcia",
+          "name": "Pan Babcia",
+          "url": "https://www.youtube.com/@Antyki90/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland",
+            "Silesia"
+          ],
+          "speech_style": [
+            "cooking",
+            "dialect",
+            "everyday life"
+          ],
+          "description": "Michał Froehlich's Silesian home cooking in his grandmother's apron, with friends, talking in Silesian (ślōnskŏ gŏdka) about traditional dishes and village customs. Strong dialect in a homely kitchen setting; a small archive of about 20 videos."
+        },
+        {
+          "id": "telewizja-podhale",
+          "name": "Telewizja Podhale",
+          "url": "https://www.youtube.com/@tvpodhale/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland",
+            "Podhale"
+          ],
+          "speech_style": [
+            "regional news",
+            "interviews",
+            "events"
+          ],
+          "description": "Internet television for Podhale, Orawa, Spisz and the Pieniny: reports from local events, councils, schools and folk contests, with interviews with residents. Highlander accents and, at storytelling contests, Podhale dialect; much is standard Polish from officials."
+        },
+        {
+          "id": "gienek-i-andrzej-plutycze",
+          "name": "Gienek i Andrzej Plutycze",
+          "url": "https://www.youtube.com/@GienekiAndrzejPlutycze/videos",
+          "enabled": false,
+          "varieties": [
+            "Poland",
+            "Podlasie"
+          ],
+          "speech_style": [
+            "farm vlog",
+            "everyday life",
+            "dialect"
+          ],
+          "description": "Two farmers from Plutycze in Podlasie, known from the TV documentary series \"Rolnicy. Podlasie\", filming farm work, repairs and visits. Rural north-eastern speech with regional features, unscripted and often outdoors."
+        }
+      ]
+    }
+  ]
+}
