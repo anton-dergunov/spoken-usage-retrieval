@@ -165,7 +165,10 @@ def test_no_source_captions_and_inactive():
 
 def test_paced_runner_backs_off_on_429_then_succeeds():
     sleeps: list[float] = []
-    responses = [AcquisitionError("HTTP Error 429: Too Many Requests"), "{}"]
+    responses: list[AcquisitionError | str] = [
+        AcquisitionError("HTTP Error 429: Too Many Requests"),
+        "{}",
+    ]
 
     def flaky(arguments: Sequence[str]) -> str:
         response = responses.pop(0)
