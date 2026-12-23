@@ -103,3 +103,13 @@ def test_migrated_spanish_catalogue_preserves_breadth_and_mvp_activation():
         "luisito-comunica",
         "luzu-tv",
     }
+
+
+REPOSITORY_CATALOGUES = sorted((Path(__file__).parents[1] / "config" / "channels").glob("*.json"))
+
+
+@pytest.mark.parametrize("path", REPOSITORY_CATALOGUES, ids=lambda path: path.name)
+def test_every_repository_catalogue_loads_and_is_named_by_its_language(path):
+    catalogue = load_catalogue(path)
+    assert path.stem == catalogue.language
+    assert catalogue.channels

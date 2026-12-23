@@ -165,7 +165,10 @@ def test_explicit_index_analyzer_is_recorded_and_reused_by_python_and_http_queri
     assert report["languages"]["es"]["analyzer"]["name"] == expected_name
     status = corpus.status()
     assert status["analyzer_selection"] == selection
-    assert status["languages"][0]["analyzer"]["name"] == expected_name
+    # Every packaged catalogue language is listed, sorted, so look Spanish up rather than
+    # assuming it comes first.
+    spanish = next(item for item in status["languages"] if item["source_language"] == "es")
+    assert spanish["analyzer"]["name"] == expected_name
 
     result = corpus.search("casas", source_language="es", match_mode="exact")
     assert result["total_occurrences"] == 1
