@@ -91,6 +91,23 @@ These are what made the Spanish catalogue good, and they apply to every language
   embedding and upload activity change over time.
 - Enable a small complementary starter set, normally about four channels; leave the rest disabled.
 
+## Checking channels
+
+`scripts/check_channels.py` runs the live check from the curation rules, from metadata only:
+
+```bash
+uv run python scripts/check_channels.py config/channels/de.json --output data/channel-checks/de
+uv run python scripts/check_channels.py candidates.txt --language de --output data/channel-checks/de
+```
+
+For each channel it reads one listing of recent uploads and probes two recent long videos, then
+flags channels that are `unreachable`, `empty`, `inactive`, `shorts-or-music`, `wrong-language` (by
+the spoken language yt-dlp reports) or `no-source-captions` (no creator-authored or original-language
+automatic track). `titles-other-language` is informational. It paces its requests and backs off on
+HTTP 429, and it resumes from `records.jsonl` after an interruption. How Plan 20 used it, and the
+pitfalls found on the way (AI-dubbed audio tracks, translated titles, locale-formatted durations), are
+in [`experiments/channel-catalogues/`](../experiments/channel-catalogues/README.md).
+
 ## Which languages
 
 The wanted set is the languages of Acervo's starter vocabularies (`vocabularies/catalogue.json` in
@@ -98,7 +115,7 @@ the Acervo repository): 20 starters in 19 languages. Spanish has two starters (M
 both are served by `es.json`. Where a starter names a region, that variety comes first in the
 catalogue, but others are included.
 
-Generating the missing catalogues is [Plan 20](../plans/20-starter-language-catalogues.md). The
+Plan 20 generated the 17 missing catalogues in December 2026 ([evidence](../experiments/channel-catalogues/README.md)); they stay “Generated” until the owner reviews them. The corpus is for native speech, so channels mostly *about* the language (grammar and vocabulary lessons, teacher monologues, linguistics outreach) are left out. [Plan 20](../plans/20-starter-language-catalogues.md) holds the run's tracker. The
 manual chat-assistant prompt used for the Chinese draft is kept in
 [`channel-catalogue-prompt.md`](channel-catalogue-prompt.md).
 
@@ -110,23 +127,23 @@ manual chat-assistant prompt used for the Chinese draft is kept in
 | --- | --- | --- | --- | --- |
 | Spanish | es-MX, es-ES | `es.json` | Reviewed | 4 starter channels |
 | Chinese (Mandarin) | zh-CN | `zh.json` | Drafted with a chat assistant, hand-edited | 5 |
-| English | en-US | — | Not started (Plan 20) | starter set planned |
-| Russian | ru | — | Not started (Plan 20) | starter set planned |
-| German | de-DE | — | Not started (Plan 20) | none |
-| French | fr-FR | — | Not started (Plan 20) | none |
-| Italian | it-IT | — | Not started (Plan 20) | none |
-| Portuguese | pt-BR | — | Not started (Plan 20) | none |
-| Japanese | ja-JP | — | Not started (Plan 20) | none |
-| Korean | ko-KR | — | Not started (Plan 20) | none |
-| Arabic | ar | — | Not started (Plan 20) | none |
-| Hindi | hi-IN | — | Not started (Plan 20) | none |
-| Turkish | tr-TR | — | Not started (Plan 20) | none |
-| Vietnamese | vi-VN | — | Not started (Plan 20) | none |
-| Indonesian | id-ID | — | Not started (Plan 20) | none |
-| Polish | pl-PL | — | Not started (Plan 20) | none |
-| Dutch | nl-NL | — | Not started (Plan 20) | none |
-| Greek | el-GR | — | Not started (Plan 20) | none |
-| Thai | th-TH | — | Not started (Plan 20) | none |
+| English | en-US | `en.json` | Generated (Plan 20), 30 channels, not reviewed | 4 starter channels |
+| Russian | ru | `ru.json` | Generated (Plan 20), 30 channels, not reviewed | 4 starter channels |
+| German | de-DE | `de.json` | Generated (Plan 20), 30 channels, not reviewed | none |
+| French | fr-FR | `fr.json` | Generated (Plan 20), 30 channels, not reviewed | none |
+| Italian | it-IT | `it.json` | Generated (Plan 20), 30 channels, not reviewed | none |
+| Portuguese | pt-BR | `pt.json` | Generated (Plan 20), 29 channels, not reviewed | none |
+| Japanese | ja-JP | `ja.json` | Generated (Plan 20), 30 channels, not reviewed | none |
+| Korean | ko-KR | `ko.json` | Generated (Plan 20), 30 channels, not reviewed | none |
+| Arabic | ar | `ar.json` | Generated (Plan 20), 30 channels, not reviewed | none |
+| Hindi | hi-IN | `hi.json` | Generated (Plan 20), 30 channels, not reviewed | none |
+| Turkish | tr-TR | `tr.json` | Generated (Plan 20), 30 channels, not reviewed | none |
+| Vietnamese | vi-VN | `vi.json` | Generated (Plan 20), 30 channels, not reviewed | none |
+| Indonesian | id-ID | `id.json` | Generated (Plan 20), 30 channels, not reviewed | none |
+| Polish | pl-PL | `pl.json` | Generated (Plan 20), 30 channels, not reviewed | none |
+| Dutch | nl-NL | `nl.json` | Generated (Plan 20), 30 channels, not reviewed | none |
+| Greek | el-GR | `el.json` | Generated (Plan 20), 29 channels, not reviewed | none |
+| Thai | th-TH | `th.json` | Generated (Plan 20), 30 channels, not reviewed | none |
 
 A language is searchable by exact match as soon as it has a corpus. Lemma search needs an analyzer
 for it; see the README's “Word forms and optional language models”.

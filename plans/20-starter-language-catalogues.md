@@ -1,6 +1,7 @@
 # Plan 20: Channel catalogues for Acervo's starter languages
 
-**Status:** Planned
+**Status:** In progress — all 17 catalogues generated and checked (2026-12-23); waiting for the
+owner's review, after which this plan can be deleted
 
 **Depends on:** nothing open. Read [`docs/channel-catalogues.md`](../docs/channel-catalogues.md)
 first: it has the schema, the curation rules, what `enabled` does downstream, and the tracker this
@@ -27,6 +28,14 @@ which variety comes first (Brazil for `pt`, the US for `en`); other varieties ar
 
 ## Decisions
 
+- **Native speech, not talk about the language** (owner, 2026-12-22). The corpus is for finding
+  real examples of native speakers using the language, so channels that are mostly *about* the
+  language (grammar and vocabulary lessons, pronunciation, teacher monologues, linguistics outreach)
+  are left out. Learner channels stay only when their content is natives talking, such as street
+  interviews, and never dominate.
+- **Variety labels prepare [Plan 21](21-variety-aware-search.md):** English country or region
+  names, the starter's region first, `international` for mixed channels, listed per language in its
+  evidence README.
 - **About 15–30 channels per language,** in sections with names and descriptions in the style of
   `es.json`, spanning the speech styles listed in the curation rules. Fewer is fine for a language
   where few channels pass the checks. Say so in the report rather than padding the list.
@@ -103,24 +112,24 @@ then de, fr, it, pt, then ja, ko, then the rest.
 
 ## Tracker
 
-- [ ] Checker script and the all-catalogues-load test
-- [ ] en (starter set enabled)
-- [ ] ru (starter set enabled)
-- [ ] de
-- [ ] fr
-- [ ] it
-- [ ] pt
-- [ ] ja
-- [ ] ko
-- [ ] ar
-- [ ] hi
-- [ ] tr
-- [ ] vi
-- [ ] id
-- [ ] pl
-- [ ] nl
-- [ ] el
-- [ ] th
+- [x] Checker script and the all-catalogues-load test (`scripts/check_channels.py`; method in [`experiments/channel-catalogues/BRIEF.md`](../experiments/channel-catalogues/BRIEF.md))
+- [x] en (starter set enabled) — 30 channels, 4 enabled
+- [x] ru (starter set enabled) — 30 channels, 4 enabled
+- [x] de — 30 channels, 0 enabled
+- [x] fr — 30 channels, 0 enabled
+- [x] it — 30 channels, 0 enabled
+- [x] pt — 29 channels, 0 enabled
+- [x] ja — 30 channels, 0 enabled
+- [x] ko — 30 channels, 0 enabled
+- [x] ar — 30 channels, 0 enabled
+- [x] hi — 30 channels, 0 enabled
+- [x] tr — 30 channels, 0 enabled
+- [x] vi — 30 channels, 0 enabled
+- [x] id — 30 channels, 0 enabled
+- [x] pl — 30 channels, 0 enabled
+- [x] nl — 30 channels, 0 enabled
+- [x] el — 29 channels, 0 enabled
+- [x] th — 30 channels, 0 enabled
 
 ## Acceptance
 
