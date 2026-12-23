@@ -1,0 +1,518 @@
+{
+  "schema_version": 1,
+  "language": "ko",
+  "description": "Korean YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. South Korea first, with regional broadcasters for Gyeongsang, Jeolla and Jeju speech, then North Korean defectors. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "talk_and_web_variety",
+      "name": "South Korea: talk shows and web variety",
+      "description": "Long, loosely structured conversation from Korea's web-variety boom: hosts and guests chatting for an hour or more, celebrity interviews and job-experience formats. The core source of colloquial Seoul speech, honorific switching, banter and natural turn-taking. Burned-in on-screen text is common, but every channel kept here has a Korean caption track.",
+      "channels": [
+        {
+          "id": "ddeunddeun",
+          "name": "뜬뜬 DdeunDdeun (핑계고)",
+          "url": "https://www.youtube.com/@ddeunddeun/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "talk show",
+            "long-form conversation",
+            "variety"
+          ],
+          "description": "Yoo Jae-suk's \"핑계고\" episodes: long, unhurried chats with comedians and actors around a table or on road trips, some over two hours. Relaxed colloquial speech with overlapping talk. Creator-authored Korean captions on the probed videos. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "mmtg",
+          "name": "MMTG 문명특급",
+          "url": "https://www.youtube.com/@mmtg_official/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "celebrity interviews",
+            "talk show",
+            "variety"
+          ],
+          "description": "SBS's web-variety channel hosted by Jaejae: interviews and games with singers and actors, often filmed on location. Fast, playful Seoul speech from a host who interviews well. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "zzanbro",
+          "name": "짠한형 신동엽",
+          "url": "https://www.youtube.com/@zzanbro/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "talk show",
+            "conversation",
+            "humour"
+          ],
+          "description": "Shin Dong-yup's drinking talk show: guests from entertainment and sport talk frankly over soju for close to an hour. Informal speech, jokes and innuendo, with some table noise. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "channel-fullmoon",
+          "name": "채널십오야",
+          "url": "https://www.youtube.com/@15ya_egg/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "variety",
+            "travel",
+            "streaming",
+            "conversation"
+          ],
+          "description": "Na Young-seok's channel: travel-variety series, live-stream highlights and game nights with the casts of his shows. Spontaneous group talk among friends. About a quarter of the listing is Shorts and previews. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "workman",
+          "name": "워크맨 Workman",
+          "url": "https://www.youtube.com/@workman/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "work",
+            "street interaction",
+            "variety"
+          ],
+          "description": "A host takes on a different part-time job each episode, from delivery rider to ski-resort staff, and talks with the workers and customers he meets. Everyday workplace speech and service register, recorded on location. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "chimchakman",
+          "name": "침착맨",
+          "url": "https://www.youtube.com/@ChimChakMan_Official/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "streaming",
+            "monologue",
+            "conversation"
+          ],
+          "description": "Edited live streams by the webtoon artist Lee Mal-nyeon: rambling commentary, guest talks with experts and creators, and reading viewer stories. Hours of casual single-speaker and two-person speech. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        }
+      ]
+    },
+    {
+      "id": "interviews_streets_and_podcasts",
+      "name": "South Korea: street talk, interviews and podcasts",
+      "description": "Ordinary people talking about their lives, people met on the street, founders explaining their work, and a long live talk show. A wider range of speakers than the celebrity-led variety channels.",
+      "channels": [
+        {
+          "id": "wassup-man",
+          "name": "와썹맨 Wassup Man",
+          "url": "https://www.youtube.com/@WassupMan/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "street interaction",
+            "vox pop",
+            "vlog"
+          ],
+          "description": "Park Joon-hyung walks through Seoul neighbourhoods such as Euljiro, Seochon and Gangnam and talks with the people he meets. Unscripted street conversation in young urban speech, with crowd and street noise. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "creal",
+          "name": "씨리얼",
+          "url": "https://www.youtube.com/@creal.official/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "interviews",
+            "life stories",
+            "documentary"
+          ],
+          "description": "CBS's short documentaries about ordinary people: a man who stayed at the same McDonald's for 14 years, young people who left Seoul, survivors and workers. Personal testimony in natural speech from many ages and regions. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "eo-korea",
+          "name": "EO Korea",
+          "url": "https://www.youtube.com/@eo_korea/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "interviews",
+            "business",
+            "long-form interview"
+          ],
+          "description": "Interviews and conference talks with Korean founders, engineers and investors about their companies and careers. Articulate, reflective speech with business and technology vocabulary. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "maebulshow",
+          "name": "최욱의 매불쇼",
+          "url": "https://www.youtube.com/@maebulshow/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "podcast",
+            "political talk",
+            "humour",
+            "live show"
+          ],
+          "description": "Choi Wook's daily live talk show from the podcast platform Podbbang: comedians, journalists and politicians discuss the news, uploaded as full episodes and segment replays of 40 minutes or more. Fast, argumentative, humorous speech. Strongly partisan, so its vocabulary leans heavily on current politics. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        }
+      ]
+    },
+    {
+      "id": "vlogs_and_travel",
+      "name": "South Korea: vlogs and travel",
+      "description": "First-person speech recorded on the move or at home, mixing narration with real interaction.",
+      "channels": [
+        {
+          "id": "pani-bottle",
+          "name": "빠니보틀 Pani Bottle",
+          "url": "https://www.youtube.com/@PaniBottle/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "conversation"
+          ],
+          "description": "Korea's best-known budget-travel vlogger: long trips with a self-deprecating running commentary and conversations with fellow Korean travellers and crew. Casual male speech; locals abroad speak other languages."
+        },
+        {
+          "id": "wonji",
+          "name": "원지의하루",
+          "url": "https://www.youtube.com/@im1G/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "monologue"
+          ],
+          "description": "A woman's solo travel vlogs, recently night trains through Central Asia and the Caucasus, plus trips within Korea. Chatty, warm narration to the camera in standard Korean. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "enjoy-couple",
+          "name": "엔조이커플 enjoycouple",
+          "url": "https://www.youtube.com/@enjoycouple/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "vlog",
+            "everyday life",
+            "family",
+            "humour"
+          ],
+          "description": "A comedian couple's family vlogs with their young children: arguments, meals, childcare and home life. Domestic, informal speech between spouses and to small children. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        }
+      ]
+    },
+    {
+      "id": "comedy_and_web_drama",
+      "name": "South Korea: comedy, sketches and web drama",
+      "description": "Scripted and semi-scripted speech: sketch comedy that mimics everyday situations, stand-up, and a web-drama studio. Useful for dialogue patterns, speech levels between characters and slang.",
+      "channels": [
+        {
+          "id": "psick-univ",
+          "name": "피식대학 Psick Univ",
+          "url": "https://www.youtube.com/@피식대학/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "mockumentary",
+            "talk show"
+          ],
+          "description": "A comedy trio's character mockumentaries, parody formats and their talk show \"피식쇼\". Exaggerated but closely observed everyday speech of office workers, students and couples."
+        },
+        {
+          "id": "shortbox",
+          "name": "숏박스",
+          "url": "https://www.youtube.com/@shortbox/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "scripted dialogue"
+          ],
+          "description": "Realistic sketches about long-term couples, families, students and part-time jobs, many 10 to 20 minutes long. Naturalistic scripted dialogue in everyday colloquial Korean."
+        },
+        {
+          "id": "meta-comedy-club",
+          "name": "메타코미디클럽",
+          "url": "https://www.youtube.com/@metacomedyclub/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "stand-up",
+            "comedy",
+            "web series"
+          ],
+          "description": "The Meta Comedy club's channel: live sets from its Hongdae stage and half-hour comedy series by its comedians, such as \"마포의 부장들\" and \"러브데스코미디\". Prepared but conversational speech, often with audience laughter."
+        },
+        {
+          "id": "short-paper",
+          "name": "짧은대본",
+          "url": "https://www.youtube.com/@short_paper/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "web drama",
+            "scripted dialogue"
+          ],
+          "description": "A web-drama studio's short series about romance and friendship in people's twenties. Scripted contemporary dialogue between young speakers. One probed video was members-only, so part of the archive is not downloadable. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        }
+      ]
+    },
+    {
+      "id": "broadcasting_and_documentary",
+      "name": "South Korea: broadcasting, documentary and news",
+      "description": "Public and commercial broadcasters' documentaries, observational programmes and news. Clear narration alongside interviewees of every age, many outside Seoul. A more controlled complement to the conversation sections.",
+      "channels": [
+        {
+          "id": "kbs-human",
+          "name": "KBS HUMAN 뭉클티비",
+          "url": "https://www.youtube.com/@KBSHUMAN/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "documentary",
+            "everyday life",
+            "life stories"
+          ],
+          "description": "Episodes of KBS's observational series such as \"인간극장\": weeks in the life of ordinary families, farmers and small-business owners. Unscripted family speech from many regions and ages, with light narration. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "ebs-documentary",
+          "name": "EBS 다큐 EBSDocumentary",
+          "url": "https://www.youtube.com/@EBSDocumentary/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "documentary",
+            "interviews",
+            "narration"
+          ],
+          "description": "EBS documentaries and programmes such as \"한국기행\": rural Korea, ageing, health and society, with interviews with older people in their own speech. Calm narration and natural interview speech."
+        },
+        {
+          "id": "ebs-extreme-job",
+          "name": "극한직업",
+          "url": "https://www.youtube.com/@EBS_ExtremeJob/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "documentary",
+            "work",
+            "interviews"
+          ],
+          "description": "EBS's series on hard jobs, from gwamegi makers to oyster farmers and snow clearers. Workers talk on the job in their own regional speech; noisy settings and narration. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "sbs-unanswered",
+          "name": "그것이 알고싶다",
+          "url": "https://www.youtube.com/@sbstruth/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "investigative journalism",
+            "documentary",
+            "narration"
+          ],
+          "description": "SBS's long-running investigative programme: unsolved crimes and social scandals, with a host's narration and interviews with witnesses, families and experts. Formal narration with spontaneous testimony. About a fifth of the listing is Shorts. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "ytn",
+          "name": "YTN",
+          "url": "https://www.youtube.com/@ytnnews24/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "news",
+            "reportage",
+            "studio discussion"
+          ],
+          "description": "The 24-hour news channel: reports, live coverage and studio panels. Formal newsreader Korean with reporters, officials and people interviewed on the street. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        }
+      ]
+    },
+    {
+      "id": "science_and_education",
+      "name": "South Korea: science and education",
+      "description": "Structured native explanation about subjects other than the language, for precise educated vocabulary.",
+      "channels": [
+        {
+          "id": "science-cookie",
+          "name": "과학쿠키",
+          "url": "https://www.youtube.com/@snceckie/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "science",
+            "explainers",
+            "monologue"
+          ],
+          "description": "Physics and space explainers by a former science teacher. Clear, scripted single-speaker Korean with technical vocabulary and creator-authored Korean captions. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "unreal-science",
+          "name": "안될과학",
+          "url": "https://www.youtube.com/@Unrealscience/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea"
+          ],
+          "speech_style": [
+            "science",
+            "conversation",
+            "popular science"
+          ],
+          "description": "Science talk with researchers and science communicators, including rocket-launch coverage and long discussions of space and biology. Educated conversational speech. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        }
+      ]
+    },
+    {
+      "id": "regional_broadcasters",
+      "name": "South Korea: regional broadcasters and dialects",
+      "description": "Local stations whose programmes interview residents of Gyeongsang, Jeolla and Jeju: villagers, market traders, fishermen and haenyeo divers, many of them older speakers with strong regional speech. Presenters speak near-standard Korean. YouTube's Korean ASR transcribes dialect imperfectly.",
+      "channels": [
+        {
+          "id": "busan-mbc",
+          "name": "부산MBC",
+          "url": "https://www.youtube.com/@busan_mbc/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea",
+            "Gyeongsang"
+          ],
+          "speech_style": [
+            "documentary",
+            "travel",
+            "interviews"
+          ],
+          "description": "Busan's MBC station: documentaries such as \"무전기 1300\", a journey up the Nakdong River meeting villagers along the way, plus local talk formats. Gyeongsang speech from Busan and the river valley."
+        },
+        {
+          "id": "andong-mbc-plus",
+          "name": "안동MBC PLUS",
+          "url": "https://www.youtube.com/@admbcplus/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea",
+            "Gyeongsang"
+          ],
+          "speech_style": [
+            "travel",
+            "documentary",
+            "everyday life"
+          ],
+          "description": "Andong MBC's local programmes about North Gyeongsang: village stories, local food and travel, school and sports teams. Residents speak northern Gyeongsang dialect. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "kbs-jeonju",
+          "name": "KBS전주 KBS Jeonju",
+          "url": "https://www.youtube.com/@KBSJJ/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea",
+            "Jeolla"
+          ],
+          "speech_style": [
+            "documentary",
+            "interviews",
+            "everyday life"
+          ],
+          "description": "KBS's Jeonbuk station: local documentaries and the series on overcoming regional depopulation, which profiles residents of small towns such as Sunchang and Iksan. Jeolla speech from older and younger residents. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "kbs-jeju",
+          "name": "KBS제주",
+          "url": "https://www.youtube.com/@KBSjeju/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea",
+            "Jeju"
+          ],
+          "speech_style": [
+            "documentary",
+            "everyday life",
+            "interviews"
+          ],
+          "description": "KBS's Jeju station: \"탐나는 제주\" reports on villages, haenyeo divers and local events, and Jeju segments of national programmes. Jeju-accented Korean from islanders, with some Jeju vocabulary from older speakers; short segments of seven to eight minutes on the probes."
+        }
+      ]
+    },
+    {
+      "id": "north_korean_speakers",
+      "name": "North Korean speakers",
+      "description": "Defectors from North Korea talking about their lives, in talk shows and long testimonies. Their speech keeps northern accents and vocabulary to varying degrees after years in the South.",
+      "channels": [
+        {
+          "id": "now-on-my-way",
+          "name": "이제 만나러 갑니다 (이만갑)",
+          "url": "https://www.youtube.com/@channelA_meetnow/videos",
+          "enabled": false,
+          "varieties": [
+            "South Korea",
+            "North Korea"
+          ],
+          "speech_style": [
+            "talk show",
+            "personal testimony",
+            "conversation"
+          ],
+          "description": "Channel A's long-running talk show in which a panel of North Korean defectors talks with South Korean hosts about life in the North and after escape. Hour-long episodes with northern-accented speakers alongside Seoul presenters. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        },
+        {
+          "id": "story-from-north-korea",
+          "name": "북한에서 온 이야기",
+          "url": "https://www.youtube.com/@book-e-story/videos",
+          "enabled": false,
+          "varieties": [
+            "North Korea"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "personal testimony"
+          ],
+          "description": "Long interviews, often over 90 minutes, with defectors including former officials and soldiers about their lives and escapes. Sustained first-person narrative from North Korean speakers; a small archive of about 36 videos. The listing returns English titles (titles-other-language), YouTube's translations of the Korean originals; the audio is Korean."
+        }
+      ]
+    }
+  ]
+}
