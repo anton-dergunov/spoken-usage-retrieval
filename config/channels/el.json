@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "language": "el",
+  "description": "Greek YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Greece first, with Cretan and rural sources, then Cyprus. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "greece_conversation_and_podcasts",
+      "name": "Greece: street interviews, podcasts and long-form interviews",
+      "description": "Unscripted Greek from ordinary people and long conversations between hosts and guests from culture, sport, science and everyday life. The core source of colloquial phrasing, discourse particles and natural turn-taking. Greek YouTube has no large street-interview channel outside the learner series, so the weight here is on podcasts in studio sound.",
+      "channels": [
+        {
+          "id": "easy-greek",
+          "name": "Easy Greek",
+          "url": "https://www.youtube.com/@EasyGreekVideos/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece",
+            "Athens"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation",
+            "language learning"
+          ],
+          "description": "Street interviews with passers-by, mostly in Athens, and hosts' conversations on everyday topics such as coffee, tipping and public transport. Learner-oriented framing with English titles (titles-other-language), and the channel also posts slow lessons and vocabulary videos that add nothing; only its street interviews and conversations are useful. The only learner channel kept."
+        },
+        {
+          "id": "thespeakers",
+          "name": "theSPEAKERS",
+          "url": "https://www.youtube.com/@theSPEAKERS_/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "personal stories"
+          ],
+          "description": "Hour-long interviews with actors, athletes, scientists and entrepreneurs about their work and lives. Educated, relaxed conversational Greek in studio sound."
+        },
+        {
+          "id": "unblock-podcast",
+          "name": "Unblock Podcast",
+          "url": "https://www.youtube.com/@Unblockpodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "music and pop culture"
+          ],
+          "description": "Elina Papila's interviews with musicians, rappers, actors and public figures, about 45 to 60 minutes each. Younger, informal speech with slang and English loanwords; 41 videos listed."
+        },
+        {
+          "id": "k-zone-kyriakos-andronis",
+          "name": "K-ZONE by Kyriakos Andronis",
+          "url": "https://www.youtube.com/@kyriakosandronis/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "personal stories"
+          ],
+          "description": "Long interviews with actors, comedians, scientists and athletes about turning points in their lives. Warm, conversational studio speech; the channel also posts guitar covers and Shorts (about a quarter of the listing) that add nothing."
+        },
+        {
+          "id": "giatioxi-podcast",
+          "name": "GiatiOxi Podcast",
+          "url": "https://www.youtube.com/@GiatiOxiPodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "podcast",
+            "interviews",
+            "health and relationships"
+          ],
+          "description": "Despina Kanakoglou's long-running podcast (over 570 episodes) with psychologists, doctors and other guests on relationships, health and everyday life. Clear, educated conversation; one probed video carried creator-authored Greek captions."
+        },
+        {
+          "id": "brain-drained",
+          "name": "Brain Drained Unfiltered",
+          "url": "https://www.youtube.com/@BrainDrainedGR/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "emigration"
+          ],
+          "description": "Two-hour conversations with Greeks who emigrated for study or work, about leaving Greece and life abroad. Relaxed, frank speech with creator-authored Greek captions on both probes; only 18 videos so far."
+        },
+        {
+          "id": "tukugr",
+          "name": "TukuGr",
+          "url": "https://www.youtube.com/@tukugr/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "podcast",
+            "comedy",
+            "personal stories"
+          ],
+          "description": "Home of the \"Μόνο Ντροπή\" podcast, in which comedians and creators tell their most embarrassing stories, plus film and Marvel commentary. Fast, joking, colloquial speech among young adults."
+        }
+      ]
+    },
+    {
+      "id": "greece_talk_shows_satire_and_comedy",
+      "name": "Greece: satire, talk shows and stand-up",
+      "description": "Television satire and stand-up comedy. Humour, wordplay and lively colloquial delivery, mixed with clips of politicians and television that the shows comment on.",
+      "channels": [
+        {
+          "id": "radio-arvyla",
+          "name": "Ράδιο Αρβύλα",
+          "url": "https://www.youtube.com/@RADIOARVYLAofficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "satire",
+            "talk show",
+            "comedy"
+          ],
+          "description": "The official channel of Antonis Kanakis's satirical news show, with full daily episodes of more than an hour and short topical cuts. Banter among the hosts, sketches and many quoted TV and parliament clips; about a fifth of the listing is Shorts."
+        },
+        {
+          "id": "ellinofreneia",
+          "name": "Ελληνοφρένεια",
+          "url": "https://www.youtube.com/@EllinofreneiaOfficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "satire",
+            "commentary",
+            "comedy"
+          ],
+          "description": "The official channel of the long-running radio and TV satire show, with daily episodes and topical clips. Rapid commentary and parody voices over clips of politicians and news; political in focus, chosen for the volume of lively speech, not for any position."
+        },
+        {
+          "id": "giorgos-xatzipavlou",
+          "name": "Γιώργος Χατζηπαύλου",
+          "url": "https://www.youtube.com/@giorgosxatzipavlou/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "stand-up",
+            "comedy",
+            "podcast"
+          ],
+          "description": "Full stand-up specials of an hour or more and episodes of his comedy podcasts (\"Κάτι Από Πολλά\", \"ΣΠΙΚ!\"). Observational humour about family and everyday life in natural colloquial Greek; the newest special carries creator-authored captions."
+        }
+      ]
+    },
+    {
+      "id": "greece_vlogs_travel_and_cooking",
+      "name": "Greece: vlogs, travel and cooking",
+      "description": "First-person speech on the move or in the kitchen, mixing the creator's narration with real interaction with locals, cooks and passers-by.",
+      "channels": [
+        {
+          "id": "happy-traveller",
+          "name": "Happy Traveller (Ευτύχης Μπλέτσας)",
+          "url": "https://www.youtube.com/@FTBLETSAS/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "interviews with locals"
+          ],
+          "description": "Eftychis Bletsas's own channel with full episodes of his TV travel show Happy Traveller, in Greek regions such as Ioannina and Chalkidiki and abroad, plus vlogs. Lively narration and chats with Greeks he meets; abroad, many interviewees speak other languages."
+        },
+        {
+          "id": "tasos-dousis",
+          "name": "Τάσος Δούσης",
+          "url": "https://www.youtube.com/@TasosDousis/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "travel",
+            "documentary",
+            "narration"
+          ],
+          "description": "Full episodes of the TV travel series \"Οι Εικόνες\", about 45 minutes each. Calm, polished narration in standard Greek with some conversation; much local speech is in other languages."
+        },
+        {
+          "id": "akis-petretzikis",
+          "name": "Άκης Πετρετζίκης",
+          "url": "https://www.youtube.com/@akis_petretzikis/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "cooking",
+            "monologue",
+            "conversation"
+          ],
+          "description": "Greece's best-known YouTube cook, explaining recipes as he works, with longer show formats such as Kitchen Lab TV. Everyday kitchen vocabulary in friendly, informal delivery."
+        },
+        {
+          "id": "i-mikri-ollandeza",
+          "name": "i Mikri Ollandeza",
+          "url": "https://www.youtube.com/@mikriollandeza/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "vlog",
+            "commentary",
+            "pop culture"
+          ],
+          "description": "Danai Georganta's weekly commentary videos on celebrities, influencers, reality TV and viewers' submissions, about half an hour each. Fast, humorous, very colloquial monologue and banter."
+        }
+      ]
+    },
+    {
+      "id": "greece_regional_speech",
+      "name": "Greece: regional and rural speech",
+      "description": "Sources with a clear regional identity: Cretan television and documentaries in which elderly villagers from mountain regions talk about their own lives. Studio speech on regional TV leans standard; the villagers carry genuine local speech.",
+      "channels": [
+        {
+          "id": "kriti-tv",
+          "name": "ΚΡΗΤΗ TV",
+          "url": "https://www.youtube.com/@kriti_tv/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece",
+            "Crete"
+          ],
+          "speech_style": [
+            "regional news",
+            "interviews",
+            "talk show"
+          ],
+          "description": "Crete's regional broadcaster, with short news reports, local interviews and studio guests from its programme \"Κρήτη Σήμερα\". Cretan speakers and accents, often in field reports from villages; most clips are only a few minutes long."
+        },
+        {
+          "id": "greek-village-life",
+          "name": "Greek Village Life",
+          "url": "https://www.youtube.com/@GreekVillageLife/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "documentary",
+            "rural life",
+            "interviews"
+          ],
+          "description": "Portraits of elderly villagers, shepherds and cooks in mountain areas such as Agrafa and Epirus, who tell their life stories and cook traditional food, about 25 minutes each. Spontaneous older and rural speech; regions vary from video to video, so no regional label is set."
+        }
+      ]
+    },
+    {
+      "id": "greece_broadcasters_documentary_and_journalism",
+      "name": "Greece: broadcasters, documentary and journalism",
+      "description": "The public broadcaster, the main private channels, a newspaper and a city magazine. A clearer, more controlled complement to conversation, with many interviewees, studio debate and some series dialogue.",
+      "channels": [
+        {
+          "id": "ert",
+          "name": "ΕΡΤ",
+          "url": "https://www.youtube.com/@ert/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "news",
+            "documentary",
+            "sport"
+          ],
+          "description": "The public broadcaster's main channel: news reports, interviews, archive documentaries such as \"Η Μηχανή του Χρόνου\" and many sports highlights. About a third of the listing is Shorts and the sports clips add little."
+        },
+        {
+          "id": "skai",
+          "name": "ΣΚΑΪ",
+          "url": "https://www.youtube.com/@SKAIgr/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "news",
+            "talk show",
+            "drama series"
+          ],
+          "description": "News, studio interviews, talk-show guests and scenes from the channel's current series (such as \"Μπλε Ώρες\"). Mostly short clips; standard Athenian speech in studio and scripted dialogue."
+        },
+        {
+          "id": "ant1",
+          "name": "ANT1",
+          "url": "https://www.youtube.com/@ant1tv/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "drama series",
+            "sitcom",
+            "entertainment"
+          ],
+          "description": "The private channel's main account: full episodes of classic series such as the sitcom \"Κωνσταντίνου και Ελένης\", entertainment and telethon segments, and documentaries. Scripted everyday dialogue mixed with studio speech and promotions."
+        },
+        {
+          "id": "mega-tv-news",
+          "name": "MEGA TV News",
+          "url": "https://www.youtube.com/@MegaNewsOfficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "documentary",
+            "investigative journalism",
+            "interviews"
+          ],
+          "description": "Full episodes of documentary and investigative programmes such as Pavlos Tsimas's \"Έρευνα\" and \"Αυτόπτης Μάρτυρας\", about an hour each. Careful narration with many interviewees."
+        },
+        {
+          "id": "kathimerini",
+          "name": "Η ΚΑΘΗΜΕΡΙΝΗ",
+          "url": "https://www.youtube.com/@kathimerini/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "journalism",
+            "interviews",
+            "documentary"
+          ],
+          "description": "The newspaper's video channel: interviews with politicians and public figures, short documentaries and reportage. Clear, educated speech; just over half the listing is Shorts (0.57, under the checker's threshold)."
+        },
+        {
+          "id": "lifo-tv",
+          "name": "LiFO TV",
+          "url": "https://www.youtube.com/@LiFOTV/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "journalism",
+            "interviews",
+            "podcast"
+          ],
+          "description": "The Athens magazine's channel: \"Η σκληρή αλήθεια\" discussion podcasts, interviews with writers and artists, and short explainers. Relaxed, opinionated conversation in studio sound."
+        }
+      ]
+    },
+    {
+      "id": "greece_science_history_and_explainers",
+      "name": "Greece: science, history and explainers",
+      "description": "Explanation and discussion about subjects other than the language, for precise, educated vocabulary in natural delivery.",
+      "channels": [
+        {
+          "id": "astronio",
+          "name": "Astronio",
+          "url": "https://www.youtube.com/@Astronio/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "science",
+            "astronomy",
+            "explainers"
+          ],
+          "description": "Astronomy explainers, monthly sky guides and live discussions with Greek scientists. Clear, precise scientific Greek, mostly monologue."
+        },
+        {
+          "id": "practical-thinking",
+          "name": "Πρακτική Σκέψη (Practical Thinking)",
+          "url": "https://www.youtube.com/@praktikiskepsi/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "history",
+            "geopolitics",
+            "narration"
+          ],
+          "description": "History and geopolitics explainers of 20 to 50 minutes by a history graduate of Aristotle University of Thessaloniki. Steady narration rich in historical and political vocabulary."
+        },
+        {
+          "id": "mikeius",
+          "name": "Mikeius",
+          "url": "https://www.youtube.com/@MikeiusOfficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Greece"
+          ],
+          "speech_style": [
+            "business",
+            "history",
+            "explainers"
+          ],
+          "description": "One of the longest-running Greek YouTubers, now posting storytelling explainers on companies, Greek history and science (\"Big Business\", \"Cool Story Bro\"). Lively, humorous monologue with sponsor segments."
+        }
+      ]
+    },
+    {
+      "id": "cyprus",
+      "name": "Cyprus",
+      "description": "Greek Cypriot television, podcasts and YouTube comedy. Cypriot dialect is strongest in sitcoms and sketches; studio guests and podcast speakers mostly use standard Greek with a Cypriot accent and vocabulary. Cyprus's public broadcaster RIK has no channel of its own on YouTube.",
+      "channels": [
+        {
+          "id": "sigma-tv",
+          "name": "Sigma TV",
+          "url": "https://www.youtube.com/@sigmatvcom/videos",
+          "enabled": false,
+          "varieties": [
+            "Cyprus"
+          ],
+          "speech_style": [
+            "sitcom",
+            "dialogue",
+            "Cypriot dialect"
+          ],
+          "description": "Full episodes of the Cypriot sitcom \"Οικογένεια Πουλλάκη\" and other Sigma productions. Scripted family and neighbourhood dialogue in Cypriot dialect, the strongest dialect source in the file."
+        },
+        {
+          "id": "alpha-kyprou",
+          "name": "Alpha Κύπρου",
+          "url": "https://www.youtube.com/@alphacyprus/videos",
+          "enabled": false,
+          "varieties": [
+            "Cyprus"
+          ],
+          "speech_style": [
+            "talk show",
+            "comedy",
+            "debate"
+          ],
+          "description": "Full episodes of the channel's shows: Louis Patsalides's late-night comedy show, the debate programme \"BRAS DE FER\", celebrity interviews and series. A mix of Cypriot dialect in comedy and standard Greek with a Cypriot accent in debate; one probed episode had no captions."
+        },
+        {
+          "id": "netcast-zone",
+          "name": "Netcast Zone",
+          "url": "https://www.youtube.com/@netcastzone/videos",
+          "enabled": false,
+          "varieties": [
+            "Cyprus"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "football"
+          ],
+          "description": "A Cypriot podcast network: long interviews on the Cyprus problem, technology and psychology, and post-match football talk among fans of Cypriot clubs. Mostly standard Greek with Cypriot accents, more dialect in the football shows; a few episodes are in English."
+        },
+        {
+          "id": "2j",
+          "name": "2J",
+          "url": "https://www.youtube.com/@2JOfficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Cyprus"
+          ],
+          "speech_style": [
+            "vlog",
+            "comedy",
+            "sketches"
+          ],
+          "description": "A Cypriot YouTuber's comedy videos, Q&A and parodies, including sketches contrasting Cypriot and mainland Greek. Young, informal speech; how much of it is Cypriot dialect rather than standard Greek varies by video."
+        }
+      ]
+    }
+  ]
+}
