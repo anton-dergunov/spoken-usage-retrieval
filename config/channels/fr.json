@@ -1,0 +1,530 @@
+{
+  "schema_version": 1,
+  "language": "fr",
+  "description": "French YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. France first, then Québec, Belgium, Switzerland and francophone Africa. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "france_interviews_and_podcasts",
+      "name": "France: long-form interviews and podcasts",
+      "description": "Unscripted or lightly structured French from France: long interviews with ordinary and public people, and podcast conversations between friends and guests. The core source of colloquial phrasing, discourse markers and natural turn-taking.",
+      "channels": [
+        {
+          "id": "legend",
+          "name": "LEGEND",
+          "url": "https://www.youtube.com/@legendmedia/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "life stories",
+            "conversation"
+          ],
+          "description": "Guillaume Pley's long interviews with people who have unusual lives (former police officers, survivors, cult members, entrepreneurs), plus some public figures. Hours of personal, spontaneous French in studio sound. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        },
+        {
+          "id": "konbini",
+          "name": "Konbini France",
+          "url": "https://www.youtube.com/@konbini/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "celebrity interviews",
+            "conversation",
+            "pop culture"
+          ],
+          "description": "Short and mid-length interview formats (\"Fast & Curious\", \"Video Club\") with French actors, musicians and creators talking about films, music and their lives. Relaxed, playful speech; interviews with foreign stars are in their own language with French subtitles, so not every video is French. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        },
+        {
+          "id": "zack-en-roue-libre",
+          "name": "ZACK (Zack en roue libre)",
+          "url": "https://www.youtube.com/@ZackNani/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "sport",
+            "food challenges"
+          ],
+          "description": "Zack Nani's podcast with footballers, athletes, journalists and creators, alternating with food-tasting challenges among friends. Informal, fast speech with sport and youth vocabulary. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        },
+        {
+          "id": "un-bon-moment",
+          "name": "Kyan Khojandi (Un bon moment)",
+          "url": "https://www.youtube.com/@kyankhojandi/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "humour"
+          ],
+          "description": "\"Un bon moment\", the long comedic conversation show hosted by Kyan Khojandi and Navo, with actors and comedians as guests (episodes of 80-90 minutes). Relaxed, overlapping talk among friends, rich in jokes and everyday expressions."
+        }
+      ]
+    },
+    {
+      "id": "france_tv_talk_and_comedy",
+      "name": "France: TV talk shows and scripted comedy",
+      "description": "Professionally produced talk and entertainment where guests converse on camera, plus sketches for situational dialogue, wordplay and contemporary references.",
+      "channels": [
+        {
+          "id": "quotidien",
+          "name": "Quotidien",
+          "url": "https://www.youtube.com/@QuotidienTMC/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "talk show",
+            "interviews",
+            "news satire"
+          ],
+          "description": "TMC's daily talk show hosted by Yann Barthès: interviews with French guests, field reports and satirical segments. Lively, controlled studio French with plenty of banter; foreign guests are interpreted."
+        },
+        {
+          "id": "c-a-vous",
+          "name": "C à vous",
+          "url": "https://www.youtube.com/@cavousofficiel/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "talk show",
+            "interviews",
+            "politics"
+          ],
+          "description": "France 5's early-evening talk show around a dinner table: politicians, actors, writers and journalists in conversation, with full episodes. Educated conversational French at a natural pace. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        },
+        {
+          "id": "studio-bagel",
+          "name": "Studio Bagel",
+          "url": "https://www.youtube.com/@StudioBagel/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches",
+            "celebrity interviews"
+          ],
+          "description": "Canal+'s comedy studio: sketches and series with French comedians, and recently the French \"Hot Ones\" interviews with actors and rappers. Scripted everyday dialogue and comic improvisation."
+        }
+      ]
+    },
+    {
+      "id": "france_vlogs_and_travel",
+      "name": "France: vlogs, travel and adventure",
+      "description": "First-person speech recorded on the move by French creators, mixing narration with real interaction with friends, guides and strangers.",
+      "channels": [
+        {
+          "id": "inoxtag",
+          "name": "Inoxtag",
+          "url": "https://www.youtube.com/@inoxtag/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "adventure",
+            "vlog",
+            "conversation"
+          ],
+          "description": "Long adventure and challenge videos (crossing a glacier, a jungle survival, a road trip across the United States) with groups of young French creators. Very informal youth speech, often outdoors with wind and noise; titles are often in English. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        },
+        {
+          "id": "bruno-maltor",
+          "name": "Bruno Maltor",
+          "url": "https://www.youtube.com/@BrunoMaltor/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "interviews"
+          ],
+          "description": "Travel vlogs and short documentaries from Europe and beyond, often meeting French expatriates who explain their daily life. Clear narration plus relaxed conversation. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        }
+      ]
+    },
+    {
+      "id": "france_journalism_and_documentary",
+      "name": "France: journalism, documentary and archives",
+      "description": "Public-broadcaster and digital journalism with many interviewees, and archive footage of ordinary people from past decades. A clearer, more controlled counterpart to the conversational sections.",
+      "channels": [
+        {
+          "id": "brut",
+          "name": "Brut",
+          "url": "https://www.youtube.com/@BrutFR/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "journalism",
+            "portraits",
+            "interviews"
+          ],
+          "description": "Short documentaries and portraits of ordinary people in France (young workers, people in poor housing, disabled athletes), plus interviews and investigations. Natural speech from a wide range of speakers; interviews with foreign figures (such as film directors) are in English with French subtitles. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        },
+        {
+          "id": "envoye-special",
+          "name": "Envoyé spécial",
+          "url": "https://www.youtube.com/@envoyespecial/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "documentary",
+            "reportage",
+            "investigation"
+          ],
+          "description": "France 2's long-running reportage magazine, with full reports on French society and abroad. Many interviewees from all walks of life in real settings; reports from abroad voice over foreign speakers in French. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        },
+        {
+          "id": "ina-societe",
+          "name": "INA Société",
+          "url": "https://www.youtube.com/@Inasociete/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "archive",
+            "documentary",
+            "street interviews"
+          ],
+          "description": "The national audiovisual archive's society channel: television reports and micro-trottoirs from the 1960s to the 2000s (teenagers in 1975, women at 40 in 1979, housing estates in 1998). Ordinary people speaking the French of past decades, useful for dated usage; older recordings have poorer sound."
+        },
+        {
+          "id": "france-culture",
+          "name": "France Culture",
+          "url": "https://www.youtube.com/@FranceCulture/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "radio",
+            "interviews",
+            "discussion"
+          ],
+          "description": "Filmed radio programmes from the public cultural station: interviews with researchers, writers and artists, and documentary series such as \"Les Pieds sur terre\". Formal, educated spoken French at length. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        }
+      ]
+    },
+    {
+      "id": "france_science_and_education",
+      "name": "France: science and education",
+      "description": "Structured native explanation about subjects other than the language, for precise educated vocabulary.",
+      "channels": [
+        {
+          "id": "cest-pas-sorcier",
+          "name": "C'est pas sorcier",
+          "url": "https://www.youtube.com/@Cestpassorcierofficiel/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "science",
+            "education",
+            "dialogue"
+          ],
+          "description": "The classic France 3 science programme (1994-2014), uploaded episode by episode: presenters explain science and technology to each other and to experts on location. Very clear, accessible dialogue rather than a single narrator."
+        },
+        {
+          "id": "nota-bene",
+          "name": "Nota Bene",
+          "url": "https://www.youtube.com/@notabenemovies/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "history",
+            "education",
+            "narration"
+          ],
+          "description": "Benjamin Brillaud's history videos, from ancient China to the Seven Years' War. Lively single-speaker narration with a broad historical vocabulary and creator-authored captions."
+        }
+      ]
+    },
+    {
+      "id": "quebec",
+      "name": "Québec",
+      "description": "Québec French from the public broadcasters and from independent podcasts and comedy, from careful broadcast speech to very colloquial joual-tinged conversation.",
+      "channels": [
+        {
+          "id": "radio-canada-info",
+          "name": "Radio-Canada Info",
+          "url": "https://www.youtube.com/@RadioCanadaInfo/videos",
+          "enabled": false,
+          "varieties": [
+            "Québec"
+          ],
+          "speech_style": [
+            "news",
+            "documentary",
+            "science"
+          ],
+          "description": "Radio-Canada's news and current-affairs channel, including the science programme \"Découverte\" and reports with many Québec interviewees. Clear broadcast French with creator-authored captions."
+        },
+        {
+          "id": "tele-quebec",
+          "name": "Télé-Québec",
+          "url": "https://www.youtube.com/@Tele-Quebec/videos",
+          "enabled": false,
+          "varieties": [
+            "Québec"
+          ],
+          "speech_style": [
+            "documentary",
+            "discussion",
+            "sketches"
+          ],
+          "description": "Québec's public educational broadcaster: segments such as \"Coup de génie\" on local inventors, social reports, discussion and the sketch show \"Kamikazes!\". Varied registers of Québec French with creator-authored captions."
+        },
+        {
+          "id": "rad",
+          "name": "Rad",
+          "url": "https://www.youtube.com/@Radpointca/videos",
+          "enabled": false,
+          "varieties": [
+            "Québec"
+          ],
+          "speech_style": [
+            "journalism",
+            "podcast",
+            "interviews"
+          ],
+          "description": "Radio-Canada's young journalism lab: investigations, reports with young Quebecers and \"Le balado de Rad\" conversations with experts. Contemporary, informal Québec French with creator-authored fr-CA captions. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        },
+        {
+          "id": "sous-ecoute",
+          "name": "Sous Écoute",
+          "url": "https://www.youtube.com/@SousÉcoute/videos",
+          "enabled": false,
+          "varieties": [
+            "Québec"
+          ],
+          "speech_style": [
+            "podcast",
+            "comedy",
+            "conversation"
+          ],
+          "description": "Mike Ward's long-running comedy podcast (over 600 episodes) with two comedian guests per episode, about two hours each. Very colloquial, fast and often crude Québec French with heavy overlap."
+        },
+        {
+          "id": "tout-le-monde-shait",
+          "name": "Tout le monde s'haït",
+          "url": "https://www.youtube.com/@toutlemondeshait/videos",
+          "enabled": false,
+          "varieties": [
+            "Québec"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "humour"
+          ],
+          "description": "A Québec conversation podcast with actors, comedians and singers as guests, episodes of 80-100 minutes. Relaxed, personal and colloquial Québec French."
+        },
+        {
+          "id": "les-appendices",
+          "name": "Les Appendices",
+          "url": "https://www.youtube.com/@LesAppendices/videos",
+          "enabled": false,
+          "varieties": [
+            "Québec"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches",
+            "podcast"
+          ],
+          "description": "The Québec absurd sketch troupe: short sketches from nine TV seasons, plus a newer podcast with guests. Scripted Québec dialogue; about two fifths of the listing are Shorts."
+        }
+      ]
+    },
+    {
+      "id": "belgium",
+      "name": "Belgium",
+      "description": "Belgian French from the public broadcaster RTBF, in magazines, talk and satire. Belgian vocabulary such as septante and nonante appears naturally.",
+      "channels": [
+        {
+          "id": "rtbf",
+          "name": "RTBF",
+          "url": "https://www.youtube.com/@rtbf/videos",
+          "enabled": false,
+          "varieties": [
+            "Belgium"
+          ],
+          "speech_style": [
+            "talk",
+            "magazines",
+            "documentary"
+          ],
+          "description": "RTBF's main channel: portrait interviews (\"Les Capables\"), current-affairs talk, consumer and lifestyle magazines and the Viva for Life charity shows. Belgian presenters and guests at a natural pace. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        },
+        {
+          "id": "le-grand-cactus",
+          "name": "Le Grand Cactus",
+          "url": "https://www.youtube.com/@LeGrandCactusRTBF/videos",
+          "enabled": false,
+          "varieties": [
+            "Belgium"
+          ],
+          "speech_style": [
+            "satire",
+            "sketches",
+            "talk show"
+          ],
+          "description": "RTBF's weekly satirical show: sketches, parodies and fake interviews by Belgian comedians such as Kody and Damien Gillard. Scripted and improvised comic dialogue, full of Belgian references."
+        }
+      ]
+    },
+    {
+      "id": "switzerland",
+      "name": "Switzerland",
+      "description": "Swiss French (Suisse romande) from the public broadcaster RTS, in documentary, youth formats and radio comedy.",
+      "channels": [
+        {
+          "id": "rts",
+          "name": "RTS - Radio Télévision Suisse",
+          "url": "https://www.youtube.com/@RadioTelevisionSuisse/videos",
+          "enabled": false,
+          "varieties": [
+            "Switzerland"
+          ],
+          "speech_style": [
+            "documentary",
+            "reportage",
+            "news"
+          ],
+          "description": "RTS's main channel: full reports from \"Temps présent\" and other magazines, on Swiss mountain huts, homelessness in Geneva or federal politics. Many interviewees from French-speaking Switzerland; foreign speakers are voiced over or subtitled."
+        },
+        {
+          "id": "tataki",
+          "name": "Tataki",
+          "url": "https://www.youtube.com/@Tataki/videos",
+          "enabled": false,
+          "varieties": [
+            "Switzerland"
+          ],
+          "speech_style": [
+            "youth",
+            "debate",
+            "immersion",
+            "conversation"
+          ],
+          "description": "RTS's youth media: immersion reports, the debate format \"YaDébat\", and group conversations about work, dating and growing up. Young Swiss speakers talking freely. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        },
+        {
+          "id": "couleur-3",
+          "name": "RTS Couleur 3",
+          "url": "https://www.youtube.com/@RTSCouleur3/videos",
+          "enabled": false,
+          "varieties": [
+            "Switzerland"
+          ],
+          "speech_style": [
+            "radio",
+            "comedy",
+            "interviews"
+          ],
+          "description": "RTS's youth radio station on video: football talk, live interviews with musicians, and comic sketches such as \"Burokratik\". Informal Swiss French, from studio chat to scripted humour."
+        }
+      ]
+    },
+    {
+      "id": "francophone_africa",
+      "name": "Francophone Africa",
+      "description": "French as spoken in West and Central Africa, from television talk and news to stand-up comedy. Local vocabulary and code-switching with local languages occur.",
+      "channels": [
+        {
+          "id": "nci",
+          "name": "La Nouvelle Chaîne Ivoirienne",
+          "url": "https://www.youtube.com/@LaNouvelleChaîneIvoirienne/videos",
+          "enabled": false,
+          "varieties": [
+            "Côte d'Ivoire"
+          ],
+          "speech_style": [
+            "talk show",
+            "news",
+            "entertainment"
+          ],
+          "description": "Ivorian private television: full episodes of talk shows about everyday life, entertainment and game shows, political debates and the news. Hours of Ivorian French, from studio debate to popular speech. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        },
+        {
+          "id": "le-parlement-du-rire",
+          "name": "Le Parlement du rire",
+          "url": "https://www.youtube.com/@LeParlementDuRireOff/videos",
+          "enabled": false,
+          "varieties": [
+            "Côte d'Ivoire",
+            "Burkina Faso",
+            "Cameroon"
+          ],
+          "speech_style": [
+            "stand-up",
+            "comedy"
+          ],
+          "description": "Canal+ Afrique's comedy show filmed in Abidjan, with stand-up sets by comedians from Côte d'Ivoire and neighbouring countries. Very colloquial West African French with nouchi expressions, in five-minute clips; some code-switching."
+        },
+        {
+          "id": "canal2-international",
+          "name": "Canal2 International",
+          "url": "https://www.youtube.com/@Canal2InternationalOfficiel/videos",
+          "enabled": false,
+          "varieties": [
+            "Cameroon"
+          ],
+          "speech_style": [
+            "news",
+            "press review",
+            "debate"
+          ],
+          "description": "Cameroonian private television: news bulletins, the political debate \"Canal Presse\" and interviews with politicians. Cameroonian French in formal and argumentative registers. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+        }
+      ]
+    },
+    {
+      "id": "learner_street_interviews",
+      "name": "Learner-oriented street interviews",
+      "description": "Native speakers recorded for learners; kept for clear everyday conversation, not as a primary source.",
+      "channels": [
+        {
+          "id": "easy-french",
+          "name": "Easy French",
+          "url": "https://www.youtube.com/@EasyFrench/videos",
+          "enabled": false,
+          "varieties": [
+            "France"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation",
+            "language learning"
+          ],
+          "description": "The Easy Languages series for French: street interviews with passers-by, mostly in Paris, and conversations between the hosts. The interviewees speak freely, but some episodes explain expressions to learners, so search hits there can be talk about the language. Titles are in English (titles-other-language)."
+        }
+      ]
+    }
+  ]
+}
