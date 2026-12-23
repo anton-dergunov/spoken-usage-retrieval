@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "language": "tr",
+  "description": "Turkish YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Turkey first, with regional sources from the Black Sea, Central Anatolia and the Southeast, then Northern Cyprus. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "turkey_street_interviews_and_conversation",
+      "name": "Turkey: street interviews and open conversation",
+      "description": "Unscripted Turkish from ordinary people: passers-by answering questions on the street and young people questioning public figures in front of a live audience. The core source of colloquial phrasing, discourse particles and natural turn-taking, recorded outdoors or in noisy halls.",
+      "channels": [
+        {
+          "id": "easy-turkish",
+          "name": "Easy Turkish",
+          "url": "https://www.youtube.com/@EasyTurkish/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey",
+            "Istanbul"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation",
+            "language learning"
+          ],
+          "description": "Street interviews with passers-by, mostly in Istanbul, on everyday topics such as hobbies, food and holidays, plus hosts' conversations. Learner-oriented framing with English titles (titles-other-language), but the speakers are ordinary natives talking freely; the only learner channel kept."
+        },
+        {
+          "id": "sokak-roportajlari",
+          "name": "Sokak Röportajları",
+          "url": "https://www.youtube.com/@Sokakroportajlari/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey",
+            "Istanbul"
+          ],
+          "speech_style": [
+            "street interviews",
+            "everyday life",
+            "humour"
+          ],
+          "description": "Short street interviews in which passers-by answer light everyday questions (what a word or brand means to them, their name's meaning, holiday plans). Spontaneous, often playful answers from many ages. Newest probed upload March 2024, but a large archive."
+        },
+        {
+          "id": "tuylu-mikrofon",
+          "name": "Tüylü Mikrofon",
+          "url": "https://www.youtube.com/@Tüylümikrofon/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "street interviews",
+            "opinion",
+            "politics"
+          ],
+          "description": "Long street vox pops in which citizens give their views on the economy, prices and current affairs. Emotional, fast, unscripted speech from a wide social range, with traffic and crowd noise. Topics are mostly political; chosen for the volume of ordinary speech, not for any position."
+        },
+        {
+          "id": "babala-tv",
+          "name": "BaBaLa TV",
+          "url": "https://www.youtube.com/@BaBaLaTV/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "debate",
+            "open microphone",
+            "interviews"
+          ],
+          "description": "Home of \"Mevzular Açık Mikrofon\", hours-long sessions in which an audience of young people questions politicians and public figures directly. Spontaneous questions and replies in a live hall, plus some music and car formats that add little."
+        }
+      ]
+    },
+    {
+      "id": "turkey_podcasts_and_interviews",
+      "name": "Turkey: podcasts and long-form interviews",
+      "description": "Long, relaxed conversations between a host and guests from culture, science, sport and public life. Hours of educated but conversational Turkish in studio sound.",
+      "channels": [
+        {
+          "id": "az-once-konustum",
+          "name": "Candaş Tolga Işık ile Az Önce Konuştum",
+          "url": "https://www.youtube.com/@candastolgaileazoncekonustum/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "talk show",
+            "conversation"
+          ],
+          "description": "TV100's late-night interview show: long conversations with actors, athletes, academics and politicians, uploaded as full segments. Clear studio speech with frequent laughter and interruptions."
+        },
+        {
+          "id": "teke-tek-bilim",
+          "name": "Teke Tek Bilim",
+          "url": "https://www.youtube.com/@TekeTekBilim/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "history",
+            "science"
+          ],
+          "description": "Fatih Altaylı's one-to-one interviews with historians and scientists, often over an hour, on history, geology and technology. Rich educated vocabulary in unscripted explanation, with two well-miked speakers."
+        },
+        {
+          "id": "kutsal-motor",
+          "name": "Kutsal Motor",
+          "url": "https://www.youtube.com/@KutsalMotor/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "film and television"
+          ],
+          "description": "A group of friends talking about Turkish series and films, with awards episodes and guests. Informal, joking, fast group conversation among young Istanbul speakers."
+        },
+        {
+          "id": "sinan-canan-acik-beyin",
+          "name": "Prof. Dr. Sinan Canan ile Açık Beyin",
+          "url": "https://www.youtube.com/@ProfDrSinanCananileAcikBeyin/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interview",
+            "personal stories"
+          ],
+          "description": "Neuroscientist Sinan Canan's conversation show with actors, musicians and other guests about their lives and the mind. Personal, reflective speech; the channel also posts cut-down excerpts of the same episodes."
+        }
+      ]
+    },
+    {
+      "id": "turkey_talk_shows_and_comedy",
+      "name": "Turkey: talk shows and stand-up",
+      "description": "Entertainment where people talk on camera: talk shows with guests and stand-up. Humour, wordplay and lively colloquial exchange.",
+      "channels": [
+        {
+          "id": "hayrettin",
+          "name": "Hayrettin",
+          "url": "https://www.youtube.com/@hayrettin/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "talk show",
+            "comedy",
+            "improvisation"
+          ],
+          "description": "Hayrettin's own channel with full episodes of \"Hayrettin ile Kaos Show\", an absurdist talk show with celebrity guests, each over an hour. Fast, playful exchanges and studio laughter."
+        },
+        {
+          "id": "okan-bayulgen-arsiv",
+          "name": "Okan Bayülgen Arşiv",
+          "url": "https://www.youtube.com/@OkanBayulgenArsiv/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "talk show",
+            "late-night",
+            "conversation"
+          ],
+          "description": "Archive of Okan Bayülgen's late-night talk shows (Muhallebi Kralı, Kral Çıplak, Disko Kralı, Zaga), uploaded as segments. Witty, rapid studio conversation with a very wide range of guests over two decades. Presents itself as the archive of all his programmes; whether it is run by the rights holder was not verified."
+        },
+        {
+          "id": "cem-yilmaz",
+          "name": "Cem Yılmaz",
+          "url": "https://www.youtube.com/@cmylmz/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "stand-up",
+            "comedy",
+            "sketches"
+          ],
+          "description": "Official channel of the comedian, with excerpts from his stand-up shows and the Gofrik sketch series. Highly idiomatic, performed monologue. Newest probed upload October 2022, and about a third of the listed videos are Shorts."
+        }
+      ]
+    },
+    {
+      "id": "turkey_series_and_sketches",
+      "name": "Turkey: series and sketch comedy",
+      "description": "Scripted dialogue from popular Istanbul-set series and stage sketches, posted in scenes. Everyday situational language: families, neighbours, couples and work.",
+      "channels": [
+        {
+          "id": "guldur-guldur-show",
+          "name": "Güldür Güldür Show",
+          "url": "https://www.youtube.com/@guldurguldurtv/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "stage",
+            "dialogue"
+          ],
+          "description": "Official channel of the long-running stage sketch show: full episodes and individual sketches about couples, families and regional characters (some imitate Black Sea or Southeast accents). Clear stage dialogue with audience laughter."
+        },
+        {
+          "id": "avrupa-yakasi",
+          "name": "Avrupa Yakası",
+          "url": "https://www.youtube.com/@AvrupaYakasi/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey",
+            "Istanbul"
+          ],
+          "speech_style": [
+            "sitcom",
+            "dialogue",
+            "everyday life"
+          ],
+          "description": "Official channel of the 2000s Istanbul sitcom, with full episodes and scenes. Witty, fast everyday dialogue among neighbours and families of different backgrounds; the speech is now about twenty years old."
+        }
+      ]
+    },
+    {
+      "id": "turkey_regional_speech",
+      "name": "Turkey: regional speech",
+      "description": "Sources with a clear regional identity: series set in the Black Sea region, Central Anatolia and the Southeast, whose characters use local speech and accents, and documentaries in which rural people talk about their own lives. Actors' accents are stylised; the rural documentaries carry genuine local speech.",
+      "channels": [
+        {
+          "id": "sen-anlat-karadeniz",
+          "name": "Sen Anlat Karadeniz",
+          "url": "https://www.youtube.com/@SenAnlatKaradeniz/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey",
+            "Black Sea"
+          ],
+          "speech_style": [
+            "drama series",
+            "dialogue",
+            "regional accent"
+          ],
+          "description": "Official channel of the ATV series set in Trabzon, posted as scenes. Many characters speak with Black Sea features and expressions; dramatic dialogue with music underneath."
+        },
+        {
+          "id": "gonul-dagi",
+          "name": "Gönül Dağı",
+          "url": "https://www.youtube.com/@GonulDagiTRT/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey",
+            "Central Anatolia"
+          ],
+          "speech_style": [
+            "drama series",
+            "dialogue",
+            "regional accent"
+          ],
+          "description": "Official channel of the TRT 1 series about a small Central Anatolian town, posted as scenes. Rural Anatolian accents and idioms in warm, everyday family dialogue; trailers are mixed in."
+        },
+        {
+          "id": "hercai",
+          "name": "Hercai",
+          "url": "https://www.youtube.com/@Hercai/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey",
+            "Southeast Turkey"
+          ],
+          "speech_style": [
+            "drama series",
+            "dialogue",
+            "regional accent"
+          ],
+          "description": "Official channel of the series set in Midyat, Mardin, with full episodes and scenes. Dramatic family dialogue with Southeast-flavoured speech and vocabulary, though most actors use a standard accent."
+        },
+        {
+          "id": "turgut-bayraktar-belgeselleri",
+          "name": "Turgut Bayraktar Belgeselleri",
+          "url": "https://www.youtube.com/@TurgutBayraktarBelgeselleri/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "documentary",
+            "rural life",
+            "interviews"
+          ],
+          "description": "Documentaries about shepherds and villagers, including Black Sea highland herders, who talk about their work and lives in their own words. Rare genuine rural and regional speech, recorded outdoors, with creator-authored Turkish captions."
+        }
+      ]
+    },
+    {
+      "id": "turkey_vlogs_travel_and_cooking",
+      "name": "Turkey: vlogs, travel and cooking",
+      "description": "First-person speech on the move or in the kitchen, mixing the creator's narration with real interaction with sellers, cooks and passers-by.",
+      "channels": [
+        {
+          "id": "orkun-isitmak",
+          "name": "Orkun Işıtmak",
+          "url": "https://www.youtube.com/@orkunisitmak/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "vlog",
+            "travel",
+            "challenges"
+          ],
+          "description": "Long vlogs and challenges, from working in restaurants to travelling in India and Africa, often with friends. Young, energetic Istanbul speech; abroad, some dialogue is in other languages."
+        },
+        {
+          "id": "gezgin-coban",
+          "name": "Gezgin Çoban",
+          "url": "https://www.youtube.com/@gezgincoban/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "travel",
+            "food",
+            "interviews with locals"
+          ],
+          "description": "Mehmet Çoban's city-by-city trips around Turkey (\"24 hours in Bursa, Edirne, Malatya\"), tasting local food and chatting with shopkeepers and residents. A spread of regional speakers in markets and streets."
+        },
+        {
+          "id": "rotasiz-seyyah",
+          "name": "Rotasız Seyyah",
+          "url": "https://www.youtube.com/@rotasizseyyah/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "travel",
+            "narration",
+            "vlog"
+          ],
+          "description": "Travel films from Central Asia, the United States and elsewhere, narrated by the creator with costs and practical detail. Clear, steady narration with creator-authored captions on one probed video; locals often speak other languages."
+        },
+        {
+          "id": "refikanin-mutfagi",
+          "name": "Refika'nın Mutfağı",
+          "url": "https://www.youtube.com/@refikaninmutfagi/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey",
+            "Istanbul"
+          ],
+          "speech_style": [
+            "cooking",
+            "monologue",
+            "conversation"
+          ],
+          "description": "Refika Birgül's cooking videos, talking through recipes with her kitchen team. Warm, lively Istanbul speech and the full vocabulary of Turkish food and cooking."
+        }
+      ]
+    },
+    {
+      "id": "turkey_documentary_and_journalism",
+      "name": "Turkey: documentary and journalism",
+      "description": "Documentaries and news from Turkey's public broadcaster, international public broadcasters' Turkish services and an independent outlet. A clearer, more controlled complement to conversation, with many interviewees.",
+      "channels": [
+        {
+          "id": "trt-belgesel",
+          "name": "TRT Belgesel",
+          "url": "https://www.youtube.com/@trtbelgesel/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "documentary",
+            "narration",
+            "interviews"
+          ],
+          "description": "The public broadcaster's documentary channel: full-length series on nature, cultures, crafts and environment, often hour-long. Careful narration plus interviews with people across Turkey and abroad."
+        },
+        {
+          "id": "bbc-news-turkce",
+          "name": "BBC News Türkçe",
+          "url": "https://www.youtube.com/@bbcnewsturkce/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "news",
+            "reportage",
+            "interviews"
+          ],
+          "description": "The BBC's Turkish service: explainers and reports on Turkey and the world, with interviews and street voices. The two newest probed videos had no captions at all (no-source-captions), but two older ones probed by hand carried creator-authored Turkish captions."
+        },
+        {
+          "id": "dw-turkce",
+          "name": "DW Türkçe",
+          "url": "https://www.youtube.com/@dwturkce/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "news",
+            "reportage",
+            "analysis"
+          ],
+          "description": "Deutsche Welle's Turkish service: reports on Germany, Turkey and international affairs, including the Turkish community in Germany. Clear presenter speech and interviews, with creator-authored Turkish captions."
+        },
+        {
+          "id": "medyascope",
+          "name": "Medyascope",
+          "url": "https://www.youtube.com/@medyascope_tv/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "journalism",
+            "analysis",
+            "interviews",
+            "field reporting"
+          ],
+          "description": "An independent online news outlet: long commentary and interviews with journalists and academics, plus field reports asking residents for their views. Mostly unscripted spoken analysis in studio sound."
+        }
+      ]
+    },
+    {
+      "id": "turkey_science_and_education",
+      "name": "Turkey: science and education",
+      "description": "Explanation and discussion about subjects other than the language, for precise, educated vocabulary in natural delivery.",
+      "channels": [
+        {
+          "id": "baris-ozcan",
+          "name": "Barış Özcan",
+          "url": "https://www.youtube.com/@BarışÖzcan/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "science",
+            "technology",
+            "monologue"
+          ],
+          "description": "Barış Özcan's essay-style videos on science, technology, design and everyday puzzles. Polished but natural single-speaker explanation with rich vocabulary."
+        },
+        {
+          "id": "evrim-agaci",
+          "name": "Evrim Ağacı",
+          "url": "https://www.youtube.com/@evrimagaci/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "science",
+            "explainers",
+            "narration"
+          ],
+          "description": "A popular-science project with explainers on biology, physics, astronomy and technology. Clear scripted narration; a source of scientific terms in context."
+        },
+        {
+          "id": "acik-bilim-tv",
+          "name": "Açık Bilim TV",
+          "url": "https://www.youtube.com/@AçıkBilimTV/videos",
+          "enabled": false,
+          "varieties": [
+            "Turkey"
+          ],
+          "speech_style": [
+            "science",
+            "podcast",
+            "discussion"
+          ],
+          "description": "Science discussion shows such as \"Muhabbet Teorisi\" and \"Yarından Hikayeler\", where scientists and writers talk about research, technology and science fiction. Unscripted group conversation. Newest probed upload July 2023, but a large archive."
+        }
+      ]
+    },
+    {
+      "id": "northern_cyprus",
+      "name": "Northern Cyprus",
+      "description": "Turkish Cypriot media: talk programmes, interviews and vox pops. Speakers often show Cypriot Turkish pronunciation and vocabulary, though studio guests lean towards standard Turkish.",
+      "channels": [
+        {
+          "id": "gundem-kibris",
+          "name": "Gündem Kıbrıs",
+          "url": "https://www.youtube.com/@GundemKibris/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Cyprus"
+          ],
+          "speech_style": [
+            "talk show",
+            "interviews",
+            "street interviews"
+          ],
+          "description": "A Turkish Cypriot news outlet's talk programmes with politicians, doctors and other guests, plus \"Vatandaşa Sorduk\" vox pops with residents. Local speech in studio and street settings."
+        },
+        {
+          "id": "kibris-postasi-tv",
+          "name": "Kıbrıs Postası TV",
+          "url": "https://www.youtube.com/@KbrsPostasTV/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Cyprus"
+          ],
+          "speech_style": [
+            "news",
+            "talk show",
+            "interviews"
+          ],
+          "description": "A Turkish Cypriot newspaper's channel: current-affairs talk shows and interviews, press events and a youth discussion format. Some uploads are multi-hour broadcasts and about a third are Shorts."
+        }
+      ]
+    }
+  ]
+}
