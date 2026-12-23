@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "it",
-  "description": "Italian YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Italy first, with northern, central and southern speakers, then Swiss Italian. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "description": "Italian YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Italy first, with northern, central and southern speakers, then Swiss Italian. Generated and lightly checked in December 2026, then reviewed by the owner.",
   "sections": [
     {
       "id": "italy_conversation_and_podcasts",

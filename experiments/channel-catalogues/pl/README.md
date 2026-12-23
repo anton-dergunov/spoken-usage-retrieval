@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/pl.json`, the Polish catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of Polish talk:
 street interviews, long interviews and podcasts, stand-up and cabaret, sketches and sitcoms, news
 and reportage, science, vlogs, travel and food, and regional speech from Silesia, Podhale and

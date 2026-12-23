@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/pt.json`, the Portuguese catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of Portuguese
 talk: video podcasts, street interviews, talk shows, stand-up and sketches, public broadcasting,
 journalism, science, cooking, travel and reality television. The aim is a corpus that returns real

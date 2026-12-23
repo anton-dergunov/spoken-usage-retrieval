@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "id",
-  "description": "Indonesian YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Indonesia throughout (Acervo's starter is id-ID), with Jakarta colloquial channels marked and a closing section of regional voices from Java, Sumatra and Papua; Malaysian Malay is left out. Indonesian speakers mix in English and regional languages; each description says how much. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "description": "Indonesian YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Indonesia throughout (Acervo's starter is id-ID), with Jakarta colloquial channels marked and a closing section of regional voices from Java, Sumatra and Papua; Malaysian Malay is left out. Indonesian speakers mix in English and regional languages; each description says how much. Generated and lightly checked in December 2026, then reviewed by the owner.",
   "sections": [
     {
       "id": "indonesia_podcasts_and_interviews",

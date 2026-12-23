@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/ko.json`, the Korean catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of Korean talk:
 web-variety talk shows, street conversation and interviews, a live talk podcast, vlogs and travel,
 sketch comedy and web drama, documentaries and news, science, regional broadcasters, and North

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "hi",
-  "description": "Hindi YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. India first, with regional channels for Uttar Pradesh, Bihar, Madhya Pradesh and Rajasthan, then one Pakistani Urdu podcast. Much Indian speech mixes in English; each description says how much. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "description": "Hindi YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. India first, with regional channels for Uttar Pradesh, Bihar, Madhya Pradesh and Rajasthan, then one Pakistani Urdu podcast. Much Indian speech mixes in English; each description says how much. Generated and lightly checked in December 2026, then reviewed by the owner.",
   "sections": [
     {
       "id": "india_podcasts_and_interviews",

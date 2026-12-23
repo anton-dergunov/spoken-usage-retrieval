@@ -2,7 +2,8 @@
 
 **Status:** Planned
 
-**Depends on:** Plan 20 for the variety labels of the new catalogues. It is independent of Plans 11
+**Depends on:** nothing open (the starter catalogues and their variety labels exist since December
+2026). It is independent of Plans 11
 and 12, but should be designed together with Plan 12's diversification (see Decisions).
 
 ## Outcome
@@ -24,8 +25,8 @@ that Acervo re-pins this repository to use it.
 ## Current state
 
 - Each catalogue channel has optional `varieties`: free-text labels such as `Mexico`, `Spain`,
-  `Rioplatense`, `Latin America` or `international`. Plan 20 fixes a convention for the new
-  catalogues: English country or region names, the starter's region first, and `international` for
+  `Rioplatense`, `Latin America` or `international`. The 17 starter catalogues generated in
+  December 2026 follow a convention: English country or region names, the starter's region first, and `international` for
   mixed channels. Each language's evidence README lists its label set.
 - Acquisition copies the channel's varieties into each video's cached metadata
   (`src/speech_retrieval/acquisition.py`, in `_download_one`). The index build stores them in

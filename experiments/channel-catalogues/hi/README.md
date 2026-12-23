@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/hi.json`, the Hindi catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of Hindi talk:
 podcasts and long interviews, street interviews and rural and regional voices, news and
 parliament, science and history explainers, vlogs, travel and cooking, and scripted comedy, web

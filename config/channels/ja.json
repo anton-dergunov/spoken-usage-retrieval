@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "ja",
-  "description": "Japanese YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Japan only, with Tokyo-based channels first and regional speech from Kansai, Aichi, Hokkaido and Okinawa. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "description": "Japanese YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Japan only, with Tokyo-based channels first and regional speech from Kansai, Aichi, Hokkaido and Okinawa. Generated and lightly checked in December 2026, then reviewed by the owner.",
   "sections": [
     {
       "id": "japan_interviews_and_podcasts",

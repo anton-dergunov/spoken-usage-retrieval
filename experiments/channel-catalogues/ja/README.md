@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/ja.json`, the Japanese catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of Japanese talk:
 street and long-form interviews, radio-network podcasts, comedians' variety and talk, manzai and
 conte, cooking and travel vlogs, science and history, news and press conferences, and regional

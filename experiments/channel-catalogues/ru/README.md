@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence behind `config/channels/ru.json`, the Russian catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by the method in [the brief](../BRIEF.md).
+[Plan 20](../README.md) by the method in [the brief](../BRIEF.md).
 The corpus is meant to find real examples of words and phrases spoken by native speakers, so the
 catalogue keeps channels where Russians talk (street interviews, long interviews and podcasts,
 comedy, travel, documentary, science) and leaves out lessons about the language. Acervo's starter

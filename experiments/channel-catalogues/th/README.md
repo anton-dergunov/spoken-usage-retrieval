@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/th.json`, the Thai catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of Thai talk:
 podcasts and long-form talk, television shows and drama, comedy and creator channels, vlogs, travel
 and food, news and documentary, science, history and storytelling, then regional channels from

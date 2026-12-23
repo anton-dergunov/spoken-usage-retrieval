@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/fr.json`, the French catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of French talk:
 long-form interviews and podcasts, talk shows, sketches, vlogs and travel, journalism and
 documentary, archives, science and comedy. The aim is a corpus that returns real examples of a word

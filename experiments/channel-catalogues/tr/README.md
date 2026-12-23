@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/tr.json`, the Turkish catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of Turkish talk:
 street interviews, open-microphone debates, long interviews and podcasts, talk shows and stand-up,
 series and sketches, regional sources, vlogs and travel, documentary and journalism, science, and

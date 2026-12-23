@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/de.json`, the German catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of German talk:
 street interviews, podcasts, talk and entertainment, vlogs, reportage, news, science and comedy.
 The aim is a corpus that returns real examples of a word or phrase in use, so channels about the

@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for the generated English catalogue, [`config/channels/en.json`](../../../config/channels/en.json),
-made for [Plan 20](../../../plans/20-starter-language-catalogues.md) by following
+made for [Plan 20](../README.md) by following
 [the brief](../BRIEF.md). The catalogue lists YouTube channels where native English speakers talk
 (street interviews, podcasts, talk shows, vlogs, documentary, public broadcasting, education about
 other subjects, scripted comedy), so that the corpus yields real examples of words and phrases in

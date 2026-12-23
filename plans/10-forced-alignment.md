@@ -116,9 +116,9 @@ language other than Spanish has been *measured* against audio.
 
 What is missing, in order:
 
-1. **Channel catalogues for `en` and `ru`** (`config/channels/en.json`, `config/channels/ru.json`).
-   This is the only hard blocker; everything downstream is already automated.
-   [Plan 20](20-starter-language-catalogues.md) produces both, with starter sets enabled.
+1. ~~Channel catalogues for `en` and `ru`~~: done in December 2026. `config/channels/en.json` and
+   `ru.json` each enable four starter channels, and a smoke run cached transcripts for all of them
+   ([evidence](../experiments/channel-catalogues/README.md)). Nothing else blocks the runs below.
 2. **A measured run per language.** `config-v1.json` takes a `languages` list and the experiment
    already produces one results table per language, so adding a language is a configuration change,
    not code. `report --markdown` writes the per-language tables ready to paste.

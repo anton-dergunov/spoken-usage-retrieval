@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "ar",
-  "description": "Arabic YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Modern Standard Arabic first (Acervo's starter is ar and teaches MSA vocabulary), then one section per dialect group (Egypt, Levant, Gulf, Iraq, Maghreb) so dialects can be included or left out as a block. Each description says whether the speech is MSA, dialect or mixed. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "description": "Arabic YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Modern Standard Arabic first (Acervo's starter is ar and teaches MSA vocabulary), then one section per dialect group (Egypt, Levant, Gulf, Iraq, Maghreb) so dialects can be included or left out as a block. Each description says whether the speech is MSA, dialect or mixed. Generated and lightly checked in December 2026, then reviewed by the owner.",
   "sections": [
     {
       "id": "msa_news_and_documentary",

@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/ar.json`, the Arabic catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of Arabic talk:
 news and documentary, long-form interviews and podcasts, satire and sketches, street interviews,
 vlogs and travel, and storytelling. The aim is a corpus that returns real examples of a word or

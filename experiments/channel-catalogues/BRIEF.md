@@ -1,7 +1,7 @@
 # Brief for generating one language's channel catalogue (Plan 20)
 
 This is the brief each per-language agent followed when it generated a catalogue for
-[Plan 20](../../plans/20-starter-language-catalogues.md). It is kept as the method record. The
+Plan 20 (completed; see [`README.md`](README.md)). It is kept as the method record. The
 agent got this file plus a short paragraph of language specifics: the language tag, the starter's
 region, the varieties to cover, and whether to enable channels.
 

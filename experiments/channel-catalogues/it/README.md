@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/it.json`, the Italian catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of Italian talk:
 street interviews, video podcasts and talk radio, vlogs and travel, journalism and public
 broadcasting, science, and scripted comedy. The aim is a corpus that returns real examples of a

@@ -4,8 +4,9 @@ The prompt below produced the first draft of [`config/channels/zh.json`](../conf
 in September 2026. It was pasted into a chat assistant with web search, with `es.json` attached, and
 the resulting file was then edited by hand. It is kept as a record and as a starting point for a
 language a coding session cannot cover well. The default route is now
-[Plan 20](../plans/20-starter-language-catalogues.md), where a coding session generates catalogues
-and checks each channel lightly; see [`channel-catalogues.md`](channel-catalogues.md).
+the one the starter catalogues used in December 2026: one coding agent per language, following
+[`experiments/channel-catalogues/BRIEF.md`](../experiments/channel-catalogues/BRIEF.md) and checking
+each channel with `scripts/check_channels.py`; see [`channel-catalogues.md`](channel-catalogues.md).
 
 To reuse it for another language, replace the Chinese-specific parts: the language name and code,
 the "Regional coverage" list and its `varieties` labels, and the list of platforms that host content

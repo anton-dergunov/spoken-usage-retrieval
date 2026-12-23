@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/el.json`, the Greek catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of Greek talk:
 a street-interview learner channel, podcasts and long interviews, TV satire and stand-up, vlogs,
 travel and cooking, Cretan and rural sources, broadcasters and journalism, science and history

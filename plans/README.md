@@ -21,7 +21,8 @@ hosting in [`docs/hosting.md`](../docs/hosting.md), catalogues in
 3. Keep optional heavyweight capabilities behind extras and preserve the no-model baseline.
 4. Implement the whole acceptance boundary; do not silently leave a partial public contract.
 5. Run the plan's verification and update its status and this index in the same change. When the
-   plan is complete, move what is lasting into `docs/` and delete it.
+   plan is complete, move what is lasting into `docs/` and delete it in that same change; a later
+   owner review or curation pass is not a reason to keep a finished plan open.
 
 Besides each plan's own checks, run the standard Python tests, the web tests and the production web
 build whenever a session touches those surfaces. Documentation-only and isolated experiment
@@ -50,7 +51,7 @@ documented negative result; they do not have to justify shipping a model.
 | Plan | Status | Depends on | Needs the owner | Outcome |
 | --- | --- | --- | --- | --- |
 | [09 · Audio and caption reliability](09-audio-and-caption-reliability.md) | In progress | — | Yes: authorization, ASR choice, review | A WER/CER study of caption trust per source class; the tooling is built, the run is pending. |
-| [10 · Forced alignment](10-forced-alignment.md) | In progress | 09, 20 (en, ru) | Yes: listening pass | Spanish is measured and recommends authored-only alignment; multilingual validation is not started. |
+| [10 · Forced alignment](10-forced-alignment.md) | In progress | 09 | Yes: listening pass | Spanish is measured and recommends authored-only alignment; multilingual validation is not started. |
 | [11 · Evaluation, labeling, and LLM judge](11-evaluation-labeling-and-llm-judge.md) | Planned | — | Yes: labels | Human gold judgments, a review tool, a calibrated offline judge. |
 | [12 · Ranking features and diversification](12-ranking-features-and-diversification.md) | Planned | 11 | After 11's labels | Reproducible features, logistic ranking, explanations, diversity metrics. |
 | [13 · Learned multilingual reranker](13-learned-multilingual-reranker.md) | Planned | 11, 12 | After 11's labels | A neural reranker comparison with a promotion gate and model card. |
@@ -59,8 +60,7 @@ documented negative result; they do not have to justify shipping a model.
 | [16 · Deployment portability](16-deployment-portability.md) | Planned | 10, 14 | For the NAS measurement | A container and a resource-capped derived-work worker, with an ONNX backend measured. |
 | [17 · Passage extraction comparison](17-passage-extraction-comparison.md) | Planned | — | Yes: blind judging | A pluggable segmentation strategy and a per-language promotion gate. |
 | [18 · Target-language speech spans](18-target-language-speech-spans.md) | In progress | 09 | Partly | Audio-only detection of target-language speech; the spike is concluded, promotion is blocked on open questions. |
-| [20 · Starter-language catalogues](20-starter-language-catalogues.md) | In progress | — | Yes: review | All 17 catalogues generated and checked; en and ru enable 4 channels each. Delete once the owner has reviewed them. |
-| [21 · Search that prefers a regional variety](21-variety-aware-search.md) | Planned | 20 | Decide the label mapping | A `variety` search parameter that ranks a region's own speakers first without hiding the rest, for Acervo's vocabulary regions. |
+| [21 · Search that prefers a regional variety](21-variety-aware-search.md) | Planned | — | Decide the label mapping | A `variety` search parameter that ranks a region's own speakers first without hiding the rest, for Acervo's vocabulary regions. |
 
 ## Sequencing
 
@@ -81,7 +81,8 @@ supplies an ASR unit source for videos without target-language captions.
 uses, keeps a small corpus fresh, so job scheduling is a scaling improvement rather than a
 prerequisite.
 
-**Plan 20 unblocks Plan 10's multilingual validation,** which needs English and Russian sources.
+**Plan 10's multilingual validation is unblocked:** English and Russian catalogues with starter sets
+exist since December 2026.
 
-**Plan 21 follows Plan 20's variety labels** and should land before Plan 12 builds its diversity
+**Plan 21 builds on the starter catalogues' variety labels** and should land before Plan 12 builds its diversity
 reranking, which must keep the preferred variety as a constraint.

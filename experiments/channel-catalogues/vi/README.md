@@ -3,7 +3,7 @@
 ## Purpose
 
 This is the evidence for `config/channels/vi.json`, the Vietnamese catalogue generated for
-[Plan 20](../../../plans/20-starter-language-catalogues.md) by following the
+[Plan 20](../README.md) by following the
 [brief](../BRIEF.md). The catalogue lists YouTube channels where native speakers of Vietnamese
 talk: podcasts and long-form talk, game, reality and dating shows, vlogs, travel and food, sketch
 comedy, web series and stand-up, news, science and technology, the regional broadcasters of Central

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "en",
-  "description": "English YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. United States speech first, then the United Kingdom, Canada, Australia, New Zealand and Ireland. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "description": "English YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. United States speech first, then the United Kingdom, Canada, Australia, New Zealand and Ireland. Generated and lightly checked in December 2026, then reviewed by the owner.",
   "sections": [
     {
       "id": "us_interviews_and_conversation",

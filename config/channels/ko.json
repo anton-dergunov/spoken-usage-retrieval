@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "ko",
-  "description": "Korean YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. South Korea first, with regional broadcasters for Gyeongsang, Jeolla and Jeju speech, then North Korean defectors. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "description": "Korean YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. South Korea first, with regional broadcasters for Gyeongsang, Jeolla and Jeju speech, then North Korean defectors. Generated and lightly checked in December 2026, then reviewed by the owner.",
   "sections": [
     {
       "id": "talk_and_web_variety",

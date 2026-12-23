@@ -2,15 +2,14 @@
 
 ## Purpose
 
-[Plan 20](../../plans/20-starter-language-catalogues.md) asked for a YouTube channel catalogue for
+Plan 20 (completed and deleted; its text is in git history) asked for a YouTube channel catalogue for
 each of the 17 languages of Acervo's starter vocabularies that had none. The corpus they feed exists
 to find **real examples of native speakers using a word or phrase**, so the catalogues keep channels
 where natives talk, and leave out channels about the language itself (grammar, vocabulary and
 pronunciation lessons, teacher monologues, linguistics outreach).
 
-The files are generated, lightly checked drafts. The owner curates them; until then their row in
-[`docs/channel-catalogues.md`](../../docs/channel-catalogues.md) reads "Generated (Plan 20), not
-reviewed".
+The files were generated and lightly checked, then reviewed and accepted by the owner on
+23 December 2026.
 
 ## Method
 

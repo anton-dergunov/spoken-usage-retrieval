@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "th",
-  "description": "Thai YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Central Thai from Bangkok podcasts, television shows, creators, travel, news and explainers, then Isan, Northern and Southern channels. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "description": "Thai YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Central Thai from Bangkok podcasts, television shows, creators, travel, news and explainers, then Isan, Northern and Southern channels. Generated and lightly checked in December 2026, then reviewed by the owner.",
   "sections": [
     {
       "id": "talk_and_podcasts",

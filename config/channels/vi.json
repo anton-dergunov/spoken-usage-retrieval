@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "vi",
-  "description": "Vietnamese YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Northern, Southern and Central speech across talk, shows, vlogs, comedy, news and science, then regional broadcasters of Central Vietnam and Vietnamese-American media. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "description": "Vietnamese YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Northern, Southern and Central speech across talk, shows, vlogs, comedy, news and science, then regional broadcasters of Central Vietnam and Vietnamese-American media. Generated and lightly checked in December 2026, then reviewed by the owner.",
   "sections": [
     {
       "id": "talk_and_podcasts",

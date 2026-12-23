@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language": "tr",
-  "description": "Turkish YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Turkey first, with regional sources from the Black Sea, Central Anatolia and the Southeast, then Northern Cyprus. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "description": "Turkish YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Turkey first, with regional sources from the Black Sea, Central Anatolia and the Southeast, then Northern Cyprus. Generated and lightly checked in December 2026, then reviewed by the owner.",
   "sections": [
     {
       "id": "turkey_street_interviews_and_conversation",
