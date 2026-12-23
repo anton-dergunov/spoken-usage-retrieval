@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "language": "th",
+  "description": "Thai YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Central Thai from Bangkok podcasts, television shows, creators, travel, news and explainers, then Isan, Northern and Southern channels. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "talk_and_podcasts",
+      "name": "Podcasts and long-form talk",
+      "description": "Hour-long conversations, interviews and talk-to-camera from Bangkok's podcast networks and digital media. The core source of colloquial Central Thai: particles, hedges, slang and natural turn-taking, recorded in clear studio audio.",
+      "channels": [
+        {
+          "id": "the-standard-podcast",
+          "name": "THE STANDARD PODCAST",
+          "url": "https://www.youtube.com/@TheStandardPodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "podcast",
+            "storytelling",
+            "interviews"
+          ],
+          "description": "THE STANDARD's podcast channel: history storytelling (8 Minute History), health and science shows and interview series, from half-hour episodes to multi-hour compilations. Articulate, lightly scripted Bangkok speech; hosts often read from notes, so it is more formal than the talk shows."
+        },
+        {
+          "id": "salmon-podcast",
+          "name": "Salmon Podcast",
+          "url": "https://www.youtube.com/@SalmonPodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "storytelling"
+          ],
+          "description": "Salmon Media's podcast network: true-crime and mystery storytelling (Untitled Case), mythology, money and pop-culture chat shows. Two or three hosts talking freely in young, casual Bangkok Thai with plenty of slang and laughter."
+        },
+        {
+          "id": "mission-to-the-moon",
+          "name": "Mission To The Moon",
+          "url": "https://www.youtube.com/@MissionToTheMoonMedia/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "podcast",
+            "interviews",
+            "monologue"
+          ],
+          "description": "Business and self-improvement podcast with over 2,800 episodes: host monologues on work and psychology, and interviews with founders, doctors and executives. Clear, educated Bangkok speech in a measured register."
+        },
+        {
+          "id": "woody",
+          "name": "WOODY",
+          "url": "https://www.youtube.com/@WoodyWorldChannel/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "interviews",
+            "talk show",
+            "health"
+          ],
+          "description": "Talk host Woody Milintachinda's channel: long interviews with celebrities and experts, health talk with doctors, and event panels. Fluent, conversational Central Thai between a host and one or two guests."
+        },
+        {
+          "id": "manoottangwai",
+          "name": "มนุษย์ต่างวัย (Manoottangwai)",
+          "url": "https://www.youtube.com/@Manoottangwai/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "interviews",
+            "conversation",
+            "personal stories"
+          ],
+          "description": "Media brand about ageing: long conversations with people over 40 and their families about life, work and health, plus short updates. Brings older speakers into the corpus, often in unhurried, reflective speech."
+        },
+        {
+          "id": "the-matter",
+          "name": "The MATTER",
+          "url": "https://www.youtube.com/@TheMATTERco/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "interviews",
+            "conversation",
+            "personal stories"
+          ],
+          "description": "Online magazine whose recent uploads are the hour-long interview series 30 ยังจ๋อย and 20 ยังจอย: actors, doctors and creators in their twenties and thirties talking about careers and self-doubt. Relaxed, candid speech from young Bangkok adults."
+        }
+      ]
+    },
+    {
+      "id": "television_shows_and_drama",
+      "name": "Television shows and drama",
+      "description": "Clips and full episodes from the big entertainment networks: variety, game and talk shows with celebrity banter, a street-question show, and drama series. Fast, overlapping speech and a wide range of registers, from comedy sketches to melodrama.",
+      "channels": [
+        {
+          "id": "workpoint",
+          "name": "Workpoint",
+          "url": "https://www.youtube.com/@WorkpointOfficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "variety show",
+            "game show",
+            "comedy"
+          ],
+          "description": "Workpoint Entertainment's channel: full episodes and parts of comedy and game shows (หกฉากครับจารย์, ทศกัณฐ์ รันวงการ) and a podcast. Lively, joking studio speech among comedians and celebrities; some music shows mixed in."
+        },
+        {
+          "id": "gmm25",
+          "name": "GMM25",
+          "url": "https://www.youtube.com/@GMM25Thailand/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "talk show",
+            "drama",
+            "news"
+          ],
+          "description": "GMM25's channel: highlights of the celebrity talk show แฉ, drama scenes and news-magazine segments, mostly around ten minutes. A fifth of the listed uploads are Shorts."
+        },
+        {
+          "id": "goodday-official",
+          "name": "GoodDay Official",
+          "url": "https://www.youtube.com/@GoodDayOfficialChannel/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "street interviews",
+            "variety",
+            "travel"
+          ],
+          "description": "GMM's digital variety channel: the ถ้าโลกนี้ไม่มี GPS travel challenge, price-check comparisons, a Himalaya trek and street-question videos asking Thais their views. Spontaneous speech from hosts and passers-by; about a fifth of the listing is Shorts."
+        },
+        {
+          "id": "one31",
+          "name": "ช่อง one31",
+          "url": "https://www.youtube.com/@one31official/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "drama",
+            "scripted dialogue"
+          ],
+          "description": "one31's channel: full episodes and scene highlights of current prime-time lakhon drama. Scripted, emotional Central Thai dialogue with royal-court and rural registers in period dramas; trailers and 13 % Shorts in the listing."
+        },
+        {
+          "id": "atime",
+          "name": "ATIME",
+          "url": "https://www.youtube.com/@atime/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "drama",
+            "radio talk",
+            "personal stories"
+          ],
+          "description": "GMM's radio and media arm: highlights of Club Friday, where listeners' relationship stories are dramatised and discussed, plus radio talk and morning-news clips. Mixes scripted drama with live radio-host chat."
+        }
+      ]
+    },
+    {
+      "id": "comedy_and_creators",
+      "name": "Comedy, sketch and creator channels",
+      "description": "YouTube creators whose videos are sketches, challenges and friends messing around. Young, slangy Bangkok speech with interruptions and laughter.",
+      "channels": [
+        {
+          "id": "bie-the-ska",
+          "name": "Bie The Ska",
+          "url": "https://www.youtube.com/@BieTheSka/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "vlog",
+            "travel"
+          ],
+          "description": "Comedian Bie's channel: the school-life sketch series เจอประจำ with behind-the-scenes cuts, and travel episodes. Captions were missing on one of the two probed videos (a short sketch) and present on the other."
+        },
+        {
+          "id": "kaykai-salaider",
+          "name": "Kaykai Salaider",
+          "url": "https://www.youtube.com/@KaykaiSalaiderChannel/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "challenges",
+            "vlog",
+            "comedy"
+          ],
+          "description": "One of Thailand's largest creator channels: challenges, pranks, games and vlogs with her friends, about half an hour each. Chaotic group talk among young speakers. One probed video was declared English with no captions; the other had Thai automatic captions."
+        }
+      ]
+    },
+    {
+      "id": "vlogs_travel_and_food",
+      "name": "Vlogs, travel and food",
+      "description": "Travel and food channels where Thai hosts talk to camera and to vendors, guides and villagers, in Thailand and abroad. Long videos with plenty of everyday transactional speech; background noise varies.",
+      "channels": [
+        {
+          "id": "go-went-go",
+          "name": "Go Went Go",
+          "url": "https://www.youtube.com/@GoWentGo/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "talk to camera"
+          ],
+          "description": "Two-host travel channel with hour-long episodes from Thai provinces, China, India and Europe. Chatty, humorous narration and banter between the two hosts; other languages appear when they talk to locals abroad."
+        },
+        {
+          "id": "pigkaploy",
+          "name": "Pigkaploy",
+          "url": "https://www.youtube.com/@pigkaploy/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "talk to camera"
+          ],
+          "description": "Solo female traveller's backpacking vlogs, from Mae Hong Son homestays to Cape Town street food, usually 45 minutes or more. Creator-authored Thai captions on both probed videos, the best caption source in the file."
+        },
+        {
+          "id": "peach-eat-laek",
+          "name": "PEACH EAT LAEK",
+          "url": "https://www.youtube.com/@PEACHEATLAEK/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "food",
+            "reviews",
+            "conversation"
+          ],
+          "description": "Food channel touring Bangkok restaurants and street stalls, sometimes with a guest, about ten minutes per video. Easy, colloquial talk about taste and prices, with vendors joining in."
+        },
+        {
+          "id": "pakmudd-channel",
+          "name": "ปักหมุดชาแนล (PakMudd Channel)",
+          "url": "https://www.youtube.com/@PakMuddchannel/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "travel",
+            "food",
+            "conversation"
+          ],
+          "description": "Variety travel channel: roadside food stalls run by elderly vendors, trips across Laos to Yunnan and visits to other creators. Long, jokey episodes with much talk with locals; creator-authored Thai captions on both probes. Caption word counts were Central Thai; Lao is heard on the Laos trips."
+        }
+      ]
+    },
+    {
+      "id": "news_and_documentary",
+      "name": "News, current affairs and documentary",
+      "description": "Public and commercial broadcasters and a newspaper channel: bulletins, field reports, documentaries and political talk. Standard broadcast Thai from presenters, alongside interviewees from all over the country.",
+      "channels": [
+        {
+          "id": "thai-pbs",
+          "name": "Thai PBS",
+          "url": "https://www.youtube.com/@ThaiPBS/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "news",
+            "documentary",
+            "field reports"
+          ],
+          "description": "Thailand's public broadcaster: morning-news segments, field reports and documentary series, from a few minutes to full programmes. Careful standard Thai from presenters and much spontaneous speech from villagers, farmers and officials in the reports."
+        },
+        {
+          "id": "thairath-news",
+          "name": "Thairath News",
+          "url": "https://www.youtube.com/@thairathnews/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "news",
+            "talk show",
+            "commentary"
+          ],
+          "description": "Thairath TV's news channel: the morning show ข่าวเช้าหัวเขียว and crime and society stories, around fifteen minutes each. Presenters comment on the news in an informal, opinionated register rather than reading a script."
+        },
+        {
+          "id": "matichon-tv",
+          "name": "Matichon TV",
+          "url": "https://www.youtube.com/@matichontv/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "political talk",
+            "interviews",
+            "news"
+          ],
+          "description": "Matichon newspaper's channel: long political talk shows and interviews (The Politics), often over an hour. Dense, argumentative discussion of current affairs among journalists, academics and politicians."
+        }
+      ]
+    },
+    {
+      "id": "science_and_education",
+      "name": "Science, history and storytelling",
+      "description": "Explainers and storytelling about subjects other than the language: history, technology, folk tales. Mostly one narrator in clear, well-paced speech.",
+      "channels": [
+        {
+          "id": "point-of-view",
+          "name": "Point of View",
+          "url": "https://www.youtube.com/@PointofView/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "history",
+            "explainer",
+            "monologue"
+          ],
+          "description": "History and culture explainers, from colonialism to the Buddha's appearance, around twenty to thirty minutes each, plus occasional field reports with guests. Lively, well-articulated narration by one host."
+        },
+        {
+          "id": "spin9",
+          "name": "spin9",
+          "url": "https://www.youtube.com/@spin9/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "technology",
+            "reviews",
+            "monologue"
+          ],
+          "description": "Technology and car reviews from a long-running Thai tech site, ten to forty minutes each. Clear, informal explanatory speech with English loanwords for product terms."
+        },
+        {
+          "id": "ajarn-yord",
+          "name": "อาจารย์ยอด (Ajarn Yord)",
+          "url": "https://www.youtube.com/@ajarnyord/videos",
+          "enabled": false,
+          "varieties": [
+            "Thailand"
+          ],
+          "speech_style": [
+            "storytelling",
+            "folk tales",
+            "monologue"
+          ],
+          "description": "Storyteller Ajarn Yord narrating folk tales, ghost stories, karma parables and historical anecdotes, twenty to forty minutes each. One distinctive voice with expressive, old-fashioned narrative Thai."
+        }
+      ]
+    },
+    {
+      "id": "isan",
+      "name": "Isan (Northeastern Thailand)",
+      "description": "Comedy and short films from the Northeast, where everyday speech is Isan, a variety very close to Lao, mixed with Central Thai. YouTube's Thai speech recognition writes Isan words in Thai script, so they are searchable, though less accurately.",
+      "channels": [
+        {
+          "id": "tai-band-short-films",
+          "name": "หนังสั้นไทแบนด์ (Tai Band short films)",
+          "url": "https://www.youtube.com/@TB_EN/videos",
+          "enabled": false,
+          "varieties": [
+            "Isan",
+            "Thailand"
+          ],
+          "speech_style": [
+            "short films",
+            "comedy",
+            "scripted dialogue"
+          ],
+          "description": "Isan short-film studio behind the กะเทยไทบ้าน comedy films: numbered episodes of village comedy and drama, around ten to twenty-five minutes. Caption word counts on the two probes ran from mostly Isan to a Thai-Isan mix, so Thai is often present. The listing also holds film songs and a quarter Shorts."
+        },
+        {
+          "id": "ruang-khong-ku",
+          "name": "เรื่องของกู Official",
+          "url": "https://www.youtube.com/@RuangKhongKu555/videos",
+          "enabled": false,
+          "varieties": [
+            "Isan"
+          ],
+          "speech_style": [
+            "short films",
+            "comedy",
+            "scripted dialogue"
+          ],
+          "description": "Isan comedy short-film series เรื่องของกู: husbands, wives and neighbours in village situations, ten to twenty-five minutes each, some built around a song. Speech is strongly Isan (Lao-like), with Central Thai only in places; use it for regional speech rather than standard Thai."
+        }
+      ]
+    },
+    {
+      "id": "northern_thailand",
+      "name": "Northern Thailand",
+      "description": "Channels from Chiang Mai and the North, where people speak Kham Mueang (Northern Thai) as well as Central Thai.",
+      "channels": [
+        {
+          "id": "inside-lanna",
+          "name": "อินไซด์ล้านนา (Inside Lanna)",
+          "url": "https://www.youtube.com/@insidelanna/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Thailand"
+          ],
+          "speech_style": [
+            "talk show",
+            "interviews",
+            "culture"
+          ],
+          "description": "Chiang Mai channel of Lanna culture talk shows (แต้อี้ แต้กะ, เล่าขวัญบ้านเก๊า): local musicians, craftspeople and historians interviewed for an hour or more. The probed captions are full of Kham Mueang words, so this is the file's main source of Northern Thai speech."
+        },
+        {
+          "id": "pakbung-films",
+          "name": "Pakbung Films",
+          "url": "https://www.youtube.com/@pakbungfilms/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Thailand",
+            "Thailand"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "short films",
+            "vlog"
+          ],
+          "description": "Chiang Mai comedy-drama sketches and the vlog of its character แม่หลวงนี, from a few minutes to a quarter of an hour. Mixes Kham Mueang and Central Thai; Northern markers dominated the caption counts of the longer probe. No upload since March 2026."
+        },
+        {
+          "id": "thai-pbs-north",
+          "name": "ThaiPBS North",
+          "url": "https://www.youtube.com/@ThaiPBSNorth/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Thailand",
+            "Thailand"
+          ],
+          "speech_style": [
+            "news",
+            "field reports"
+          ],
+          "description": "Thai PBS's Northern news centre: short regional reports on farming, mining protests, haze and the Myanmar border, mostly three to four minutes. Presenters use standard Thai; local interviewees bring Northern accents. A sixth of the listing is Shorts."
+        }
+      ]
+    },
+    {
+      "id": "southern_thailand",
+      "name": "Southern Thailand",
+      "description": "Regional broadcasters of the South. Presenters mostly use standard Thai, so Southern Thai (Pak Tai) is heard mainly from interviewees and in dialect segments; no Southern-dialect creator channel with captions was found.",
+      "channels": [
+        {
+          "id": "thai-pbs-south",
+          "name": "ThaiPBS South",
+          "url": "https://www.youtube.com/@ThaipbsSouth/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Thailand",
+            "Thailand"
+          ],
+          "speech_style": [
+            "news",
+            "field reports",
+            "current affairs"
+          ],
+          "description": "Thai PBS's Southern news centre: reports and discussions on the Deep South peace process, human trafficking and local issues, five to ten minutes each. Southern-accented Thai from residents and officials around standard-Thai narration."
+        },
+        {
+          "id": "nbt-south",
+          "name": "NBT South",
+          "url": "https://www.youtube.com/@NBTSouth11/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Thailand",
+            "Thailand"
+          ],
+          "speech_style": [
+            "news",
+            "magazine",
+            "talk"
+          ],
+          "description": "The state broadcaster's Southern channel: half-hour regional magazine programmes, Phuket news, and the Southern-dialect segment แหลงเทือนทุ่ง on local culture such as shadow puppetry. The two probed programmes were in standard Thai; a sixth of the listing is Shorts."
+        }
+      ]
+    }
+  ]
+}
