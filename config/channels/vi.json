@@ -1,0 +1,525 @@
+{
+  "schema_version": 1,
+  "language": "vi",
+  "description": "Vietnamese YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Northern, Southern and Central speech across talk, shows, vlogs, comedy, news and science, then regional broadcasters of Central Vietnam and Vietnamese-American media. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "talk_and_podcasts",
+      "name": "Podcasts and long-form talk",
+      "description": "Hour-long conversations, interviews and talk-to-camera from Vietnam's podcast and creator scene, in both Northern and Southern speech. The core source of colloquial phrasing, discourse particles and natural turn-taking.",
+      "channels": [
+        {
+          "id": "vietcetera",
+          "name": "Vietcetera",
+          "url": "https://www.youtube.com/@Vietcetera/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Vietnam",
+            "Northern Vietnam"
+          ],
+          "speech_style": [
+            "podcast",
+            "interviews",
+            "long-form conversation"
+          ],
+          "description": "Ho Chi Minh City media company behind the Have A Sip interview podcast and series such as 10.000 hours: long one-to-one conversations with artists, founders and experts. Hosts and guests come from both the North and the South, so the dialect varies by episode; clear studio audio."
+        },
+        {
+          "id": "giang-oi",
+          "name": "Giang Ơi",
+          "url": "https://www.youtube.com/@GiangƠi/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Vietnam"
+          ],
+          "speech_style": [
+            "vlog",
+            "talk to camera",
+            "conversation"
+          ],
+          "description": "Hanoi-born creator Giang talking about adult life, relationships and work, in monologues and conversations with guests, many over half an hour. Relaxed, articulate Northern speech."
+        },
+        {
+          "id": "dua-leo",
+          "name": "Dưa Leo",
+          "url": "https://www.youtube.com/@MrDualeone/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Vietnam"
+          ],
+          "speech_style": [
+            "commentary",
+            "humour",
+            "monologue"
+          ],
+          "description": "Saigon comedian Dưa Leo's film reviews and pop-culture commentary, around twenty minutes each. Fast, jokey Southern speech full of slang; mostly a single speaker."
+        },
+        {
+          "id": "vtv-talk",
+          "name": "VTV Talk",
+          "url": "https://www.youtube.com/@VTVTALK/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Vietnam"
+          ],
+          "speech_style": [
+            "talk show",
+            "interviews",
+            "personal stories"
+          ],
+          "description": "VTV's interview and talk-show clips: singers, actors and ordinary people telling personal stories to a host. Mostly Northern speech in a warm, conversational register."
+        }
+      ]
+    },
+    {
+      "id": "game_shows_and_reality",
+      "name": "Game shows, reality and dating shows",
+      "description": "Television formats where ordinary people talk on camera: quiz contestants chatting with the host, couples on a dating show, families reunited after decades. Speakers come from every region, which makes these the broadest mix of accents in the file.",
+      "channels": [
+        {
+          "id": "vtv3",
+          "name": "VTV3",
+          "url": "https://www.youtube.com/@VTV3GIAITRI/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Vietnam",
+            "Central Vietnam",
+            "Southern Vietnam"
+          ],
+          "speech_style": [
+            "game show",
+            "quiz",
+            "talk show"
+          ],
+          "description": "VTV3's entertainment channel, led by the student quiz Đường lên đỉnh Olympia and family talk shows. Northern hosts with contestants from provinces across the country (the probed videos feature students from Thái Nguyên and Đà Nẵng)."
+        },
+        {
+          "id": "nhu-chua-he-co-cuoc-chia-ly",
+          "name": "Như chưa hề có cuộc chia ly",
+          "url": "https://www.youtube.com/@nchcccl/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Vietnam",
+            "Southern Vietnam",
+            "Central Vietnam"
+          ],
+          "speech_style": [
+            "reality",
+            "personal stories",
+            "conversation"
+          ],
+          "description": "VTV's reunion programme: families from all over Vietnam tell how they lost and found relatives, in hour-long episodes. Emotional, unscripted speech from ordinary people of every region; the probed episode is largely Southern. Many listed videos are short episode previews."
+        },
+        {
+          "id": "ban-muon-hen-ho",
+          "name": "Bạn Muốn Hẹn Hò",
+          "url": "https://www.youtube.com/@banmuonhenhomcv/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Vietnam",
+            "Northern Vietnam",
+            "Central Vietnam"
+          ],
+          "speech_style": [
+            "dating show",
+            "conversation",
+            "humour"
+          ],
+          "description": "Long-running dating show hosted by Quyền Linh and Hồng Vân: ordinary singles introduce themselves and chat on a first date, in hour-long episodes. Southern hosts with participants from every region; lots of spontaneous, everyday speech."
+        }
+      ]
+    },
+    {
+      "id": "vlogs_travel_and_food",
+      "name": "Vlogs, travel and food",
+      "description": "First-person speech recorded on the move, mixing narration with real interaction: travel, rural life, challenges among friends and food tours.",
+      "channels": [
+        {
+          "id": "khoai-lang-thang",
+          "name": "Khoai Lang Thang",
+          "url": "https://www.youtube.com/@KhoaiLangThang/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Vietnam"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "narration",
+            "conversation"
+          ],
+          "description": "Travel vlogger from Bến Tre, based in Ho Chi Minh City, filming long trips in Vietnam and abroad, some videos over three hours. Southern narration plus conversations with locals and companions."
+        },
+        {
+          "id": "lam-vlog",
+          "name": "Lâm Vlog",
+          "url": "https://www.youtube.com/channel/UConnM5zwOP9vG_LPTYbRsAg/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Vietnam"
+          ],
+          "speech_style": [
+            "challenges",
+            "vlog",
+            "group conversation",
+            "humour"
+          ],
+          "description": "Bình Dương creator Lâm Vlog and his friends doing challenges, trips and cooking, in hour-long videos. Loud, spontaneous Southern group talk; the channel has no handle, so it is listed by channel ID."
+        },
+        {
+          "id": "sang-vlog",
+          "name": "Sang vlog",
+          "url": "https://www.youtube.com/@SangVlog9/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Vietnam"
+          ],
+          "speech_style": [
+            "vlog",
+            "rural life",
+            "outdoor",
+            "conversation"
+          ],
+          "description": "Đồng Nai creator Sang and his family and friends camping, fishing and foraging in the forest, in videos of one to two hours. Casual rural Southern speech with much talk among the group."
+        },
+        {
+          "id": "phong-bui",
+          "name": "Phong Bụi",
+          "url": "https://www.youtube.com/@phongbuiyoutube/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Vietnam"
+          ],
+          "speech_style": [
+            "human interest",
+            "interviews",
+            "vlog"
+          ],
+          "description": "Reporter Lê Phong visits people in hardship and at markets and lets them tell their stories. Interviewees from many provinces; the reporter's own speech and the probed interviews are Southern. Videos run ten to fifteen minutes."
+        },
+        {
+          "id": "ninh-tito",
+          "name": "Ninh Titô",
+          "url": "https://www.youtube.com/@NinhTitô/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Vietnam"
+          ],
+          "speech_style": [
+            "food",
+            "travel",
+            "vlog",
+            "conversation"
+          ],
+          "description": "Hanoi food vlogger touring markets and eateries around Vietnam and chatting with vendors, in half-hour to hour-long videos. Northern narration with plenty of interaction."
+        },
+        {
+          "id": "ba-tan-vlog",
+          "name": "Bà Tân Vlog",
+          "url": "https://www.youtube.com/@batanvlog1157/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Vietnam"
+          ],
+          "speech_style": [
+            "food",
+            "rural life",
+            "family conversation",
+            "humour"
+          ],
+          "description": "A grandmother in rural Hải Dương cooking oversized dishes with her grandson, who films and banters with her. Homely rural Northern speech; creator-authored Vietnamese captions on the probed videos."
+        },
+        {
+          "id": "schannel",
+          "name": "Schannel",
+          "url": "https://www.youtube.com/@schannelvn/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Vietnam"
+          ],
+          "speech_style": [
+            "game show",
+            "group conversation",
+            "humour"
+          ],
+          "description": "Hanoi youth-media channel: studio games, food reviews and quizzes among a regular cast of young presenters. Fast, playful Northern speech."
+        }
+      ]
+    },
+    {
+      "id": "comedy_and_web_series",
+      "name": "Comedy and web series",
+      "description": "Scripted sketches, web dramas and stand-up for everyday situational dialogue. Most Vietnamese web comedy is made in Ho Chi Minh City; Kem Xôi TV is the Northern counterweight.",
+      "channels": [
+        {
+          "id": "faptv",
+          "name": "FAPtv",
+          "url": "https://www.youtube.com/@FAPtv2014/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Vietnam"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "dialogue"
+          ],
+          "description": "Saigon sketch-comedy group, best known for the long-running Cơm Nguội series; episodes of forty minutes to an hour. Colloquial Southern dialogue between friends, family and coworkers."
+        },
+        {
+          "id": "ghien-mi-go",
+          "name": "Ghiền Mì Gõ",
+          "url": "https://www.youtube.com/@GhienMiGo/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Vietnam"
+          ],
+          "speech_style": [
+            "web series",
+            "scripted drama",
+            "dialogue"
+          ],
+          "description": "Short moral dramas about love, family and money, about eight minutes each. Everyday Southern dialogue, somewhat theatrical; the listing returned only 25 videos."
+        },
+        {
+          "id": "kem-xoi-tv",
+          "name": "Kem Xôi TV",
+          "url": "https://www.youtube.com/@KemXoiTVViettelMedia/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Vietnam"
+          ],
+          "speech_style": [
+            "web series",
+            "sitcom",
+            "dialogue"
+          ],
+          "description": "Viettel Media's comedy and drama studio in Hanoi: web series and serials with many episodes. Scripted everyday Northern dialogue."
+        },
+        {
+          "id": "saigon-teu",
+          "name": "Saigon Tếu",
+          "url": "https://www.youtube.com/@SaigonTếu/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Vietnam"
+          ],
+          "speech_style": [
+            "stand-up comedy",
+            "monologue",
+            "humour"
+          ],
+          "description": "Saigon stand-up comedy club: full sets by many comedians, plus the Tếu Từ Vựng word-play series (comedy, not lessons). Informal Southern speech with audience laughter."
+        }
+      ]
+    },
+    {
+      "id": "news_and_documentary",
+      "name": "News, reportage and documentary",
+      "description": "Broadcasters and newspapers with large archives: news, reportage with many interviewees and studio discussion. A clearer, more controlled complement to conversation.",
+      "channels": [
+        {
+          "id": "vtv24",
+          "name": "VTV24",
+          "url": "https://www.youtube.com/@vtv24/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Vietnam"
+          ],
+          "speech_style": [
+            "news",
+            "reportage",
+            "interviews"
+          ],
+          "description": "VTV's news channel: reports, explainers and longer features. Standard Northern broadcast speech from presenters, with interviewees from across the country."
+        },
+        {
+          "id": "vtc-news",
+          "name": "VTC News",
+          "url": "https://www.youtube.com/@VTCNewstintuc/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Vietnam"
+          ],
+          "speech_style": [
+            "news",
+            "reportage",
+            "studio discussion"
+          ],
+          "description": "VTC's news channel: reports, travel features and studio discussions with experts, some half an hour long. Mostly Northern speech; more discussion than VTV24."
+        },
+        {
+          "id": "thanh-nien",
+          "name": "Báo Thanh Niên",
+          "url": "https://www.youtube.com/@thanhnientvnews/videos",
+          "enabled": false,
+          "varieties": [
+            "Southern Vietnam"
+          ],
+          "speech_style": [
+            "news",
+            "reportage",
+            "interviews"
+          ],
+          "description": "The Ho Chi Minh City daily Thanh Niên's video channel: news bulletins and reportage series such as one on the city's second metro line. Southern reporters and interviewees."
+        }
+      ]
+    },
+    {
+      "id": "science_and_education",
+      "name": "Science, technology and education",
+      "description": "Structured native explanation about subjects other than the language, for precise educated vocabulary.",
+      "channels": [
+        {
+          "id": "thu-vien-thien-van",
+          "name": "Thư Viện Thiên Văn",
+          "url": "https://www.youtube.com/@ThuVienThienVan/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Vietnam"
+          ],
+          "speech_style": [
+            "science",
+            "astronomy",
+            "explanation",
+            "live stream"
+          ],
+          "description": "Astronomy and physics explainers and long live-stream replays answering viewers' questions. The presenter's speech has Northern markers in the captions, not confirmed by listening."
+        },
+        {
+          "id": "duong-de",
+          "name": "Dương Dê",
+          "url": "https://www.youtube.com/@duongde_official/videos",
+          "enabled": false,
+          "varieties": [
+            "Northern Vietnam"
+          ],
+          "speech_style": [
+            "technology",
+            "reviews",
+            "explanation"
+          ],
+          "description": "Phone and gadget reviews and buying advice, sometimes filmed in the street (one probe has him working as a ride-hailing driver). Clear Northern speech."
+        }
+      ]
+    },
+    {
+      "id": "central_vietnam",
+      "name": "Central Vietnam",
+      "description": "Speakers from the central provinces, whose dialects are the least represented on national media: a Nghệ An vlogger, a Quảng Nam food channel and the regional broadcasters of Huế, Đà Nẵng and Nghệ An. Regional presenters use a fairly standard register; the local speech comes mainly from interviewees.",
+      "channels": [
+        {
+          "id": "quang-linh-vlogs",
+          "name": "Quang Linh Vlogs",
+          "url": "https://www.youtube.com/@quanglinhvlogs97/videos",
+          "enabled": false,
+          "varieties": [
+            "Central Vietnam"
+          ],
+          "speech_style": [
+            "vlog",
+            "rural life",
+            "conversation"
+          ],
+          "description": "Quang Linh, from Nghệ An, farming and running community projects in Angola with a Vietnamese team, in twenty- to thirty-minute videos. Nghệ An speech among the Vietnamese; the Angolan helpers speak Portuguese, which the captions do not cover."
+        },
+        {
+          "id": "bep-ben-suon-doi",
+          "name": "Bếp bên sườn đồi",
+          "url": "https://www.youtube.com/@bepbensuondoi/videos",
+          "enabled": false,
+          "varieties": [
+            "Central Vietnam"
+          ],
+          "speech_style": [
+            "food",
+            "rural life",
+            "narration"
+          ],
+          "description": "Two young men in rural Quảng Nam reviving old local recipes, in eight-minute videos. Quảng Nam speech, but sparse narration rather than conversation; the newest probed upload is from February 2026."
+        },
+        {
+          "id": "hue-tv",
+          "name": "Truyền hình Huế",
+          "url": "https://www.youtube.com/@thanhphohuetv/videos",
+          "enabled": false,
+          "varieties": [
+            "Central Vietnam"
+          ],
+          "speech_style": [
+            "news",
+            "regional broadcasting",
+            "interviews"
+          ],
+          "description": "Huế's public broadcaster: the daily Huế ngày mới magazine, reports and local features. Huế speech from interviewees and some presenters. About a fifth of the listing is Shorts and weather bulletins."
+        },
+        {
+          "id": "da-nang-tv",
+          "name": "Truyền hình Đà Nẵng",
+          "url": "https://www.youtube.com/@baovaphatthanhtruyenhinhdanang/videos",
+          "enabled": false,
+          "varieties": [
+            "Central Vietnam"
+          ],
+          "speech_style": [
+            "news",
+            "regional broadcasting",
+            "documentary"
+          ],
+          "description": "Đà Nẵng's public broadcaster: the Bản tin miền Trung bulletin and short features on the city and nearby mountain districts. Central speech from interviewees. A third of the listing is Shorts and weather."
+        },
+        {
+          "id": "nghe-an-tv",
+          "name": "Nghệ An TV",
+          "url": "https://www.youtube.com/@truyenhinhnghean/videos",
+          "enabled": false,
+          "varieties": [
+            "Central Vietnam"
+          ],
+          "speech_style": [
+            "news",
+            "regional broadcasting",
+            "interviews"
+          ],
+          "description": "Nghệ An's public broadcaster: local news, world-news magazines and features. Nghệ An speech from local interviewees, among the most distinctive Central dialects. About a fifth of the listing is Shorts."
+        }
+      ]
+    },
+    {
+      "id": "overseas",
+      "name": "Overseas Vietnamese",
+      "description": "Vietnamese-American media from Orange County, California: diaspora speech, mostly of Southern origin, with the vocabulary of a community that left in 1975 and later.",
+      "channels": [
+        {
+          "id": "little-saigon-tv",
+          "name": "Little Saigon TV",
+          "url": "https://www.youtube.com/@LittleSaigonTVOfficial/videos",
+          "enabled": false,
+          "varieties": [
+            "overseas"
+          ],
+          "speech_style": [
+            "talk show",
+            "news",
+            "studio discussion"
+          ],
+          "description": "Diaspora TV station in Orange County: the morning Cà Phê Sáng talk show and world-news programmes with hosts discussing the day, often over two hours. Conversational diaspora speech, mostly Southern-accented."
+        },
+        {
+          "id": "nguoi-viet-daily-news",
+          "name": "Người Việt Daily News",
+          "url": "https://www.youtube.com/@nguoivietdailynews/videos",
+          "enabled": false,
+          "varieties": [
+            "overseas"
+          ],
+          "speech_style": [
+            "news",
+            "commentary",
+            "reportage"
+          ],
+          "description": "Video channel of Người Việt, the largest Vietnamese-language newspaper in the United States: news commentary on American and Vietnamese affairs, twenty to forty minutes each. Diaspora presenters."
+        }
+      ]
+    }
+  ]
+}
