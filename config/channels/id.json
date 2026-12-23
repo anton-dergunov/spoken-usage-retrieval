@@ -1,0 +1,520 @@
+{
+  "schema_version": 1,
+  "language": "id",
+  "description": "Indonesian YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Indonesia throughout (Acervo's starter is id-ID), with Jakarta colloquial channels marked and a closing section of regional voices from Java, Sumatra and Papua; Malaysian Malay is left out. Indonesian speakers mix in English and regional languages; each description says how much. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "indonesia_podcasts_and_interviews",
+      "name": "Indonesia: podcasts and long-form conversation",
+      "description": "Hours of unscripted conversation from Indonesia's video-podcast scene: hosts and guests from entertainment, politics, business and science. The richest source of everyday educated and colloquial Indonesian, with discourse particles (sih, dong, kok, deh), Jakarta slang and the English words urban speakers mix in. Each description says how much other language is mixed in.",
+      "channels": [
+        {
+          "id": "raditya-dika",
+          "name": "Raditya Dika",
+          "url": "https://www.youtube.com/@radityadika/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia",
+            "Jakarta"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "vlog",
+            "humour"
+          ],
+          "description": "The comedian and writer's podcast-style conversations and vlogs with celebrities, doctors, founders and friends, 40 to 60 minutes each. Relaxed Jakarta colloquial Indonesian (gue/lo, particles, slang) with a moderate amount of English; studio and home audio."
+        },
+        {
+          "id": "curhat-bang-denny-sumargo",
+          "name": "CURHAT BANG Denny Sumargo",
+          "url": "https://www.youtube.com/@curhatbang/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia",
+            "Jakarta"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interviews",
+            "conversation"
+          ],
+          "description": "Former basketball player Denny Sumargo's hour-long confessional interviews with celebrities, influencers and people in the news. Emotional, informal Jakarta Indonesian with frequent overlapping talk and light English; some guests speak with regional accents."
+        },
+        {
+          "id": "total-politik",
+          "name": "Total Politik",
+          "url": "https://www.youtube.com/@totalpolitik/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "podcast",
+            "political interviews",
+            "panel discussion"
+          ],
+          "description": "Political podcast: one- to two-hour interviews and panel discussions with politicians, party officials, pollsters and analysts. Semi-formal spoken Indonesian with political and legal vocabulary, little English; a good contrast to the entertainment podcasts."
+        },
+        {
+          "id": "gita-wirjawan",
+          "name": "Gita Wirjawan (Endgame)",
+          "url": "https://www.youtube.com/@gwirjawan/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "podcast",
+            "long-form interviews"
+          ],
+          "description": "The former trade minister's Endgame interviews with economists, scientists, educators and artists, often two hours long. Articulate, educated Indonesian with academic vocabulary. Some episodes and series are in English (one of the two probes was declared English, with a creator-authored Indonesian translation track), so only part of the archive is Indonesian speech."
+        },
+        {
+          "id": "podkesmas",
+          "name": "Podkesmas",
+          "url": "https://www.youtube.com/@podkesmasasia/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia",
+            "Jakarta"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "humour"
+          ],
+          "description": "Comedians including Ananda Omesh and Surya Insomnia in loose comedy-podcast episodes and spin-offs (football talk in Sidekicks, guest shows in Showkesmas). Fast, joking Jakarta colloquial Indonesian among friends, with football and pop-culture English loanwords."
+        },
+        {
+          "id": "podcast-kesel-aje",
+          "name": "Podcast Kesel Aje",
+          "url": "https://www.youtube.com/@PodcastKeselAje/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia",
+            "Jakarta"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "humour"
+          ],
+          "description": "Comedy podcast whose hosts chat about daily life, food and Jakarta's neighbourhoods, often with guests. Very informal Jakarta speech with Betawi-coloured words such as aje, and a little English. Short lowercase titles fall under the title heuristic's threshold (titles-other-language); the probed audio is Indonesian."
+        }
+      ]
+    },
+    {
+      "id": "indonesia_talk_shows_and_tv",
+      "name": "Indonesia: talk shows and television",
+      "description": "Studio interviews, debate programmes and TV entertainment where guests converse on camera: politicians, celebrities and ordinary people with a story. Clearer, more controlled speech than the podcasts, with studio audiences and presenters.",
+      "channels": [
+        {
+          "id": "najwa-shihab",
+          "name": "Najwa Shihab (Mata Najwa)",
+          "url": "https://www.youtube.com/@NajwaShihab/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "talk show",
+            "long-form interviews",
+            "journalism"
+          ],
+          "description": "Najwa Shihab's interview programme Mata Najwa and related formats: long interviews with the president, ministers and public figures, and panel discussions. Sharp, articulate interviewing in standard spoken Indonesian. The newest probed upload is from April 2026, so the channel is less active than the others, but its archive is large."
+        },
+        {
+          "id": "kick-andy-show",
+          "name": "Kick Andy Show",
+          "url": "https://www.youtube.com/@KickAndyShow/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "talk show",
+            "interviews",
+            "television"
+          ],
+          "description": "Metro TV's long-running human-interest talk show: Andy F. Noya interviews farmers, entrepreneurs, teachers and people with unusual lives in front of a studio audience. Warm, conversational standard Indonesian from guests from all over the country; uploads are mostly 10-minute segments."
+        },
+        {
+          "id": "indonesia-lawyers-club",
+          "name": "Indonesia Lawyers Club",
+          "url": "https://www.youtube.com/@IndonesiaLawyersClubReborn/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "debate",
+            "political commentary",
+            "interviews"
+          ],
+          "description": "Karni Ilyas's political debate programme, revived on YouTube: lawyers, politicians, retired officers and commentators argue current affairs, mostly in 10- to 15-minute speaker segments. Emphatic, rhetorical semi-formal Indonesian with legal and political vocabulary."
+        },
+        {
+          "id": "trans7",
+          "name": "TRANS7 OFFICIAL",
+          "url": "https://www.youtube.com/@TRANS7Official/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "television",
+            "variety show",
+            "reality",
+            "documentary"
+          ],
+          "description": "National TV network's channel: variety and reality segments such as Rejeki Keliling, the comedy show Lapor Pak!, travel and culinary shows, and the documentary series Indonesiaku. Presenters talking with market traders, families and villagers; light, conversational Indonesian, with music beds and audience noise."
+        }
+      ]
+    },
+    {
+      "id": "indonesia_comedy",
+      "name": "Indonesia: stand-up, sketches and web series",
+      "description": "Stand-up sets, roasts, comedy talk formats and scripted sketches, for jokes, situational dialogue and slang. Performed speech, but close to how people talk.",
+      "channels": [
+        {
+          "id": "stand-up-kompas-tv",
+          "name": "Stand Up Kompas TV",
+          "url": "https://www.youtube.com/@StandUpKompasTV/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "stand-up",
+            "live comedy",
+            "interviews"
+          ],
+          "description": "Kompas TV's comedy channel: Stand Up Comedy Indonesia (SUCI) sets, celebrity roasts and behind-the-scenes conversations with comics. Comics from many regions perform in Indonesian, often playing on their regional accents; audience laughter throughout."
+        },
+        {
+          "id": "majelis-lucu-indonesia",
+          "name": "MLI (Majelis Lucu Indonesia)",
+          "url": "https://www.youtube.com/@mli.creativemedia/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia",
+            "Jakarta"
+          ],
+          "speech_style": [
+            "comedy talk",
+            "conversation",
+            "panel discussion"
+          ],
+          "description": "The comedy collective's talk formats: dating and relationship panels (Single Check, #Katanya), comic conversations with guests and occasional music sessions. Playful, quick Jakarta colloquial Indonesian with several voices; 15- to 20-minute episodes."
+        },
+        {
+          "id": "pandji-pragiwaksono",
+          "name": "Pandji Pragiwaksono",
+          "url": "https://www.youtube.com/@pandji.pragiwaksono/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "stand-up",
+            "comedy talk",
+            "commentary",
+            "vlog"
+          ],
+          "description": "Comedian Pandji's channel: comedy competitions and conversations with other comics, live political commentary shows, weekly vlogs and stand-up material. Energetic informal Indonesian with moderate English; many guests are comics from eastern Indonesia and Sumatra. Many titles use English words or names, so the title heuristic flags titles-other-language; the probed audio is Indonesian."
+        },
+        {
+          "id": "cameo-project",
+          "name": "Cameo Project",
+          "url": "https://www.youtube.com/@CameoProject/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia",
+            "Jakarta"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches",
+            "web series"
+          ],
+          "description": "Long-running sketch-comedy studio: eight-minute melodramatic sketches about cheating partners, families and office life. Scripted but colloquial Jakarta dialogue with several characters, and some Javanese-accented roles."
+        },
+        {
+          "id": "gjls-entertainment",
+          "name": "GJLS Entertainment",
+          "url": "https://www.youtube.com/@gjlsentertainment6055/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "comedy talk",
+            "improvised comedy",
+            "sketches"
+          ],
+          "description": "The comedy group GJLS's improvised comedy shows and games with guests, often over an hour long. Fast, informal banter with frequent laughter; some segments are musical. One probe was members-only, so part of the listing cannot be downloaded."
+        }
+      ]
+    },
+    {
+      "id": "indonesia_news_and_documentary",
+      "name": "Indonesia: news, journalism and documentary",
+      "description": "News, investigative journalism, documentaries and digital newsrooms, for clearer and more formal speech: presenters, reporters, officials, experts and interviewed citizens from across the archipelago.",
+      "channels": [
+        {
+          "id": "narasi-newsroom",
+          "name": "Narasi Newsroom",
+          "url": "https://www.youtube.com/@NarasiNewsroom/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "journalism",
+            "documentary",
+            "interviews",
+            "talk show"
+          ],
+          "description": "Najwa Shihab's digital newsroom: explanatory reports, field reporting, investigations and full Mata Najwa episodes. Clear standard Indonesian from presenters and reporters, mixed with interviewed citizens and officials."
+        },
+        {
+          "id": "kompas-tv",
+          "name": "KOMPASTV",
+          "url": "https://www.youtube.com/@kompastv/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "news",
+            "television",
+            "debate",
+            "interviews"
+          ],
+          "description": "National news channel: full news programmes, studio debates, the interview show Rosi, press conferences and reports from the regions. Standard broadcast Indonesian with interviewees from all over Indonesia; about a fifth of the listing is Shorts and there are long live streams."
+        },
+        {
+          "id": "tempo",
+          "name": "Tempodotco",
+          "url": "https://www.youtube.com/@tempovideochannel/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "journalism",
+            "podcast",
+            "political commentary"
+          ],
+          "description": "The news magazine Tempo's video channel: the political podcast Bocor Alus Politik, in which Tempo journalists discuss their reporting, plus investigations and interviews. Conversational, well-informed journalists' Indonesian with political vocabulary."
+        },
+        {
+          "id": "watchdoc-documentary",
+          "name": "Watchdoc Documentary",
+          "url": "https://www.youtube.com/@WatchdocDocumentary/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "documentary",
+            "journalism",
+            "podcast"
+          ],
+          "description": "Independent documentary house: films about land conflicts, fishermen, indigenous communities, Papua and the environment, and a discussion podcast. Ordinary people speaking in their own words in many regions, some with regional accents and occasional regional-language passages. Mixed and English-word titles fall under the title heuristic (titles-other-language); the probed audio is Indonesian."
+        },
+        {
+          "id": "asumsi",
+          "name": "Asumsi",
+          "url": "https://www.youtube.com/@Asumsiasumsi/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "journalism",
+            "interviews",
+            "documentary"
+          ],
+          "description": "Digital media outlet: Kerah Biru portraits of blue-collar workers telling their stories, regional features, explainers and interviews about current affairs. Workers and activists talking in their own informal Indonesian alongside presenter narration; over a quarter of the listing is Shorts."
+        }
+      ]
+    },
+    {
+      "id": "indonesia_science_and_explainers",
+      "name": "Indonesia: science, history and explainers",
+      "description": "Explanation and commentary about subjects other than the language, for precise educated vocabulary on science, history, economics and society.",
+      "channels": [
+        {
+          "id": "kok-bisa",
+          "name": "Kok Bisa?",
+          "url": "https://www.youtube.com/@KokBisa/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "science",
+            "explainers",
+            "narration"
+          ],
+          "description": "Animated explainers on science, health, history and society for a young audience (\"Why does...?\"). Clear, scripted narration in friendly standard Indonesian, mostly one or two voices."
+        },
+        {
+          "id": "ferry-irwandi",
+          "name": "Ferry Irwandi",
+          "url": "https://www.youtube.com/@ferryirwandi/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "explainers",
+            "commentary",
+            "monologue"
+          ],
+          "description": "Long commentary and explainer monologues on economics, politics, technology and social issues, often 30 to 60 minutes. Fluent, argumentative educated Indonesian with some English terms; one main speaker."
+        },
+        {
+          "id": "guru-gembul",
+          "name": "guru gembul",
+          "url": "https://www.youtube.com/@gurugembul/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "history",
+            "commentary",
+            "monologue"
+          ],
+          "description": "A teacher's numbered episodes (over a thousand) on history, religion, philosophy and current politics, spoken to camera. Discursive, lively monologue in informal-to-standard Indonesian with many Islamic references; little English."
+        }
+      ]
+    },
+    {
+      "id": "indonesia_vlogs_travel_food",
+      "name": "Indonesia: vlogs, travel and food",
+      "description": "Food and travel vlogs with real interaction: hosts talking to stall owners, drivers and villagers, for everyday vocabulary about food, prices, places and directions.",
+      "channels": [
+        {
+          "id": "nex-carlos",
+          "name": "Nex Carlos",
+          "url": "https://www.youtube.com/@NexCarlos/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "vlog",
+            "food",
+            "street interaction"
+          ],
+          "description": "Culinary vlogger visiting warungs and street-food sellers across Indonesia and chatting with the owners about their food, history and prices. Casual Indonesian with sellers from many regions; background street and kitchen noise."
+        },
+        {
+          "id": "tanboy-kun",
+          "name": "tanboy kun",
+          "url": "https://www.youtube.com/@tanboykun/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "vlog",
+            "food",
+            "eating challenges"
+          ],
+          "description": "Eating-challenge and food-discovery vlogs, recently a series in Makassar. Mostly the host's own informal commentary, with occasional exchanges with sellers; a narrower vocabulary than Nex Carlos."
+        },
+        {
+          "id": "jajago-keliling-indonesia",
+          "name": "JAJAGO KELILING INDONESIA",
+          "url": "https://www.youtube.com/@JAJAGO.KELILING.INDONESIA/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia"
+          ],
+          "speech_style": [
+            "travel",
+            "vlog",
+            "road trip"
+          ],
+          "description": "Long road trips around Indonesia, currently by truck, in daily episodes from Java to Nusa Tenggara. Relaxed conversational Indonesian among the travellers and with locals met on the way. One probe was members-only, so part of the listing cannot be downloaded."
+        }
+      ]
+    },
+    {
+      "id": "indonesia_regional",
+      "name": "Indonesia: regional voices",
+      "description": "Channels with a clear regional identity, for the accents and regional vocabulary that Jakarta-based media under-represent: Yogyakarta and Central Java, Medan and the Batak community in North Sumatra, and Papua.",
+      "channels": [
+        {
+          "id": "mojok",
+          "name": "mojokdotco",
+          "url": "https://www.youtube.com/@mojokdotco/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia",
+            "Java"
+          ],
+          "speech_style": [
+            "podcast",
+            "documentary",
+            "interviews"
+          ],
+          "description": "The Yogyakarta media outlet's podcasts and short documentaries on farmers, small businesses, local history and culture. Indonesian with a Javanese accent and Javanese words and phrases; some speakers may switch to Javanese for whole passages. One of the two probes was members-only."
+        },
+        {
+          "id": "agak-laen",
+          "name": "Agak Laen Official",
+          "url": "https://www.youtube.com/@agaklaenofficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia",
+            "Sumatra"
+          ],
+          "speech_style": [
+            "podcast",
+            "comedy talk",
+            "conversation"
+          ],
+          "description": "Podcast of four Batak comedians from Medan (Bene Dion, Boris Bokir, Oki Rengga, Indra Jegel) with guests, plus behind-the-scenes vlogs of their films. Loud, joking Indonesian with a strong Medan accent and some Batak words. The checker flagged wrong-language only because both probed episodes were members-only; two public episodes probed by hand had Indonesian audio and Indonesian automatic captions. Newer full podcast episodes are often members-only."
+        },
+        {
+          "id": "mak-beti",
+          "name": "Arif muhammad (Mak Beti)",
+          "url": "https://www.youtube.com/@Arifmuhammadd/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia",
+            "Sumatra"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches",
+            "web series"
+          ],
+          "description": "Arif Muhammad's Mak Beti sketch series: a loud Medan mother, her family and neighbours in a village setting, 15- to 20-minute episodes. Scripted, colloquial Indonesian in an exaggerated Medan accent and vocabulary. Short all-caps titles fall under the title heuristic (titles-other-language); the probed audio is Indonesian."
+        },
+        {
+          "id": "epen-cupen",
+          "name": "Epenkah Cupentoh (Epen Cupen)",
+          "url": "https://www.youtube.com/@epencupenofficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Indonesia",
+            "Eastern Indonesia"
+          ],
+          "speech_style": [
+            "scripted comedy",
+            "sketches",
+            "film"
+          ],
+          "description": "Papuan comedy sketches (mop Papua) and full-length Papuan films. The dialogue is largely Papuan Malay, a distinct colloquial variety rather than standard Indonesian, so YouTube's Indonesian ASR will be less accurate here; it is the only Papuan voice in the file. The newest probed upload is from February 2026, and short all-caps titles fall under the title heuristic (titles-other-language)."
+        }
+      ]
+    }
+  ]
+}
