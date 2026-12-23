@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "language": "ja",
+  "description": "Japanese YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. Japan only, with Tokyo-based channels first and regional speech from Kansai, Aichi, Hokkaido and Okinawa. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "japan_interviews_and_podcasts",
+      "name": "Japan: street interviews, long-form interviews and podcasts",
+      "description": "Unscripted Japanese from Japan: people stopped on the street, ordinary and notorious people telling their life stories, long debates and business interviews, and radio-network podcasts. The core source of colloquial phrasing, fillers, sentence-final particles and natural turn-taking.",
+      "channels": [
+        {
+          "id": "gairoku-ch",
+          "name": "街録ch〜あなたの人生、教えて下さい〜",
+          "url": "https://www.youtube.com/@gairokuch/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "life stories",
+            "street interviews"
+          ],
+          "description": "Mitani Sanshirō's interviews of one to two hours in which one person, often met on the street, tells their life story: former gang members, sex workers, people with illnesses, celebrities. Spontaneous, frank and often slangy speech from a very wide social range."
+        },
+        {
+          "id": "machikado-kyuyo-meisai",
+          "name": "街角給与明細 お給料いくらですか?",
+          "url": "https://www.youtube.com/@fukuzawayukichi0110shorts/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan",
+            "Tokyo"
+          ],
+          "speech_style": [
+            "street interviews",
+            "vox pop"
+          ],
+          "description": "Street interviews in Tokyo neighbourhoods such as Omotesandō and Shibuya, asking passers-by about their job, salary and savings, edited into compilations of about 20 minutes. Short, casual exchanges outdoors with street noise. Despite the handle, the listing has no Shorts. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "rehacq",
+          "name": "ReHacQ−リハック−【公式】",
+          "url": "https://www.youtube.com/@rehacq/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "debate",
+            "politics"
+          ],
+          "description": "Former TV Tokyo producer Takahashi Hiroki's long interviews and debates of about an hour with politicians, business people, scholars and commentators. Fast, argumentative standard speech with interruptions. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "pivot",
+          "name": "PIVOT 公式チャンネル",
+          "url": "https://www.youtube.com/@pivot00/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "business",
+            "economics"
+          ],
+          "description": "Business and economics media: interviews and panel discussions of about 45 minutes with executives, investors and analysts on markets, technology and geopolitics. Clear, educated standard Japanese, dense with business vocabulary."
+        },
+        {
+          "id": "reiwa-no-tora",
+          "name": "令和の虎CHANNEL",
+          "url": "https://www.youtube.com/@reiwanotora/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "reality",
+            "business pitches",
+            "debate"
+          ],
+          "description": "A Dragons'-Den-style show in which entrepreneurs pitch to a panel of company presidents for funding, for about an hour per episode. Confrontational, emotional exchanges between speakers of many ages and regions; the listing includes episodes of a Kansai edition. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "tbs-podcast",
+          "name": "公式 TBS Podcast",
+          "url": "https://www.youtube.com/@TBS-Podcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "podcast",
+            "radio talk",
+            "conversation"
+          ],
+          "description": "TBS Radio's video podcasts: talk shows with comedians, idols, actors and journalists, their after-talks, and short daily news bulletins. Relaxed studio conversation; the short news items add a little announcer speech."
+        }
+      ]
+    },
+    {
+      "id": "japan_variety_and_comedians_talk",
+      "name": "Japan: variety, YouTuber groups and comedians' talk",
+      "description": "Group variety formats where people talk over each other: comedians' channels, games and challenges, and friends' road trips. Informal, fast, joking speech with tsukkomi retorts, laughter and overlap.",
+      "channels": [
+        {
+          "id": "nobrock-tv",
+          "name": "NOBROCKTV by Nobuyuki Sakuma",
+          "url": "https://www.youtube.com/@NOBROCKTV/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "variety",
+            "comedy",
+            "challenges"
+          ],
+          "description": "Producer Sakuma Nobuyuki's YouTube variety show: hidden-camera pranks, improvisation challenges and drinking-party auditions with comedians, gravure models and idols, about 25 minutes each. Fast comic banter and retorts."
+        },
+        {
+          "id": "omocoro-channel",
+          "name": "オモコロチャンネル",
+          "url": "https://www.youtube.com/@omocorochannel/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "variety",
+            "conversation",
+            "games"
+          ],
+          "description": "Writers of the humour site Omocoro play guessing games, compare childhood memories and go on outings, in episodes of about half an hour. Relaxed, witty talk between adult friends."
+        },
+        {
+          "id": "tokai-onair",
+          "name": "東海オンエア",
+          "url": "https://www.youtube.com/@TokaiOnAir/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan",
+            "Aichi"
+          ],
+          "speech_style": [
+            "variety",
+            "YouTuber group",
+            "challenges"
+          ],
+          "description": "A six-member YouTuber group from Okazaki, Aichi: challenges, quizzes and pranks among friends, often filmed around their home town. Loud, young male speech with occasional Mikawa (Aichi) dialect. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "heisei-flamingo",
+          "name": "平成フラミンゴ",
+          "url": "https://www.youtube.com/@HeiseiFlamingo/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "variety",
+            "vlog",
+            "conversation"
+          ],
+          "description": "A female duo's trips, sleepovers and challenges, in videos from ten minutes to an hour. Casual speech between two women in their early thirties. Some uploads are live music footage with little speech. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "kamaitachi-channel",
+          "name": "かまいたちチャンネル",
+          "url": "https://www.youtube.com/@kamaitachi.channel/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan",
+            "Kansai"
+          ],
+          "speech_style": [
+            "comedians' talk",
+            "conversation",
+            "comedy"
+          ],
+          "description": "The Osaka-based comedy duo Kamaitachi chat about their health checks, purchases, food and news, in episodes of 10 to 20 minutes. Natural Kansai-ben between two comedians, with staff joining in. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "kajisac",
+          "name": "Japanese Ninja Kajisac TV",
+          "url": "https://www.youtube.com/@kajisac/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan",
+            "Kansai"
+          ],
+          "speech_style": [
+            "family vlog",
+            "comedy",
+            "conversation"
+          ],
+          "description": "Comedian Kajiwara Yūta (King Kong) and his family: outings with his children, games with his wife and talk with fellow comedians, often over 40 minutes. Warm, joking Kansai-ben at home. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        }
+      ]
+    },
+    {
+      "id": "japan_manzai_and_sketch_comedy",
+      "name": "Japan: manzai and sketch comedy",
+      "description": "Scripted comic dialogue: manzai double acts and conte sketches. Situational, everyday exchanges acted out at speed, with a strong Kansai presence.",
+      "channels": [
+        {
+          "id": "jarujaru-tower",
+          "name": "ジャルジャルタワー JARUJARU TOWER",
+          "url": "https://www.youtube.com/@jarujarutower365/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan",
+            "Kansai"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "dialogue"
+          ],
+          "description": "The Osaka duo JaruJaru's daily conte sketches of a few minutes each, built on one social situation (a waiter after spilling coffee, a teacher giving dating advice). Rapid two-person dialogue in Kansai-ben, recorded in a quiet studio."
+        },
+        {
+          "id": "tokyo-03",
+          "name": "東京03 Official YouTube Channel",
+          "url": "https://www.youtube.com/channel/UConIcs8o0z5vYTamGtq-Lsw/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan",
+            "Tokyo"
+          ],
+          "speech_style": [
+            "sketch comedy",
+            "stage performance",
+            "dialogue"
+          ],
+          "description": "Sketches of five to ten minutes from the trio Tokyo 03's solo stage shows: office, family and everyday situations escalating into awkward arguments. Standard Tokyo speech, recorded live with audience laughter. The handle does not resolve as a URL, so the entry uses the channel ID."
+        },
+        {
+          "id": "yoshimoto-manzai-gekijo",
+          "name": "【公式】よしもと漫才劇場・森ノ宮よしもと漫才劇場YouTubeチャンネル",
+          "url": "https://www.youtube.com/@manzaigekijo/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan",
+            "Kansai"
+          ],
+          "speech_style": [
+            "manzai",
+            "stage performance",
+            "comedians' talk"
+          ],
+          "description": "Yoshimoto's Osaka manzai theatres (Namba and Morinomiya): manzai by young and established double acts, including M-1 finalists, plus backstage talk. Mostly Kansai-ben, recorded live with audience laughter; many routines last only three to five minutes."
+        }
+      ]
+    },
+    {
+      "id": "japan_vlogs_cooking_and_travel",
+      "name": "Japan: vlogs, cooking and travel",
+      "description": "First-person speech while cooking or travelling, mixing narration to camera with real interaction with shop staff and passers-by.",
+      "channels": [
+        {
+          "id": "ryuji-buzz-recipe",
+          "name": "料理研究家リュウジのバズレシピ",
+          "url": "https://www.youtube.com/@ryuji825/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "cooking",
+            "monologue",
+            "vlog"
+          ],
+          "description": "Cookery writer Ryūji cooks and tastes simple dishes while talking non-stop to the camera, in videos of about 20 minutes. Very casual, rough male speech with everyday food vocabulary. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "koh-kentetsu-kitchen",
+          "name": "Koh Kentetsu Kitchen【料理研究家コウケンテツ公式チャンネル】",
+          "url": "https://www.youtube.com/@kohkentetsukitchen/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "cooking",
+            "monologue"
+          ],
+          "description": "Cookery expert Koh Kentetsu explains home recipes as he cooks, in videos of about 12 minutes. Gentle, clear speech with precise cooking verbs and onomatopoeia. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "suit-travel",
+          "name": "Suit Travel",
+          "url": "https://www.youtube.com/@SuitTravel/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "travel",
+            "trains",
+            "narration"
+          ],
+          "description": "Day trips and long rail journeys around Japan by train enthusiast Suit, narrated to camera for 40 minutes to an hour. Fast, articulate standard speech about stations, fares, food and scenery, with some exchanges with staff. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "hiroki-journey",
+          "name": "ひろき / 世界旅行",
+          "url": "https://www.youtube.com/@hiroki_journey/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "travel",
+            "narration",
+            "vlog"
+          ],
+          "description": "Hiroki's long travel videos, often over an hour: budget trips, remote areas of Japan and abroad, and endurance challenges. Calm male narration with occasional conversations with locals. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        }
+      ]
+    },
+    {
+      "id": "japan_science_and_education",
+      "name": "Japan: science, history and education",
+      "description": "Native explanation and discussion of subjects other than the language: science, computing, history, current affairs and quizzes. More precise, educated vocabulary than the conversation channels.",
+      "channels": [
+        {
+          "id": "quizknock",
+          "name": "QuizKnock",
+          "url": "https://www.youtube.com/@QuizKnock/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "quiz",
+            "education",
+            "conversation"
+          ],
+          "description": "University-educated quiz players compete in trivia and puzzle formats and discuss the answers, in videos of 15 to 25 minutes. Quick, playful speech dense with general-knowledge vocabulary."
+        },
+        {
+          "id": "nakata-university",
+          "name": "中田敦彦のYouTube大学 - NAKATA UNIVERSITY",
+          "url": "https://www.youtube.com/@NKTofficial/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "lecture",
+            "current affairs",
+            "history"
+          ],
+          "description": "Comedian Nakata Atsuhiko's energetic lectures of 30 to 45 minutes on history, business, politics and technology. A performed monologue, but with creator-authored Japanese captions on both probed videos. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "yuru-computer-science-radio",
+          "name": "ゆるコンピュータ科学ラジオ",
+          "url": "https://www.youtube.com/@yurucom/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "podcast",
+            "science",
+            "conversation"
+          ],
+          "description": "Two hosts discuss computer science for about 40 minutes per episode: random numbers, AI, bank systems, urban legends of computing. Informal conversational explanation with technical vocabulary. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "coten-radio",
+          "name": "歴史を面白く学ぶコテンラジオ_COTEN RADIO",
+          "url": "https://www.youtube.com/@cotenradio/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "podcast",
+            "history",
+            "conversation"
+          ],
+          "description": "Three hosts tell historical biographies and periods in multi-part series of 20 to 60 minutes. Relaxed narrative conversation with frequent reactions and questions. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "jst-science-channel",
+          "name": "SCIENCE CHANNEL（JST）",
+          "url": "https://www.youtube.com/@jstsciencechannel/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "documentary",
+            "science",
+            "narration"
+          ],
+          "description": "The Japan Science and Technology Agency's science documentaries and researcher portraits, including the long-running \"The Making\" series on how things are manufactured. Controlled narration and interviews with scientists. One of the two probed videos had creator-authored Japanese captions; the other had no captions. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        }
+      ]
+    },
+    {
+      "id": "japan_news_and_journalism",
+      "name": "Japan: news and press conferences",
+      "description": "Broadcast news and unedited press conferences: clearer, more controlled speech than conversation, from announcers, politicians, officials and interviewees.",
+      "channels": [
+        {
+          "id": "ann-news",
+          "name": "ANNnewsCH",
+          "url": "https://www.youtube.com/@ANNnewsCH/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "news",
+            "reportage",
+            "interviews"
+          ],
+          "description": "TV Asahi's ANN network news: reports, longer features and Diet exchanges. Announcer speech with interviewees and politicians. About a third of the listing is Shorts. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "the-page",
+          "name": "THE PAGE",
+          "url": "https://www.youtube.com/@ThepageJp/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan"
+          ],
+          "speech_style": [
+            "press conferences",
+            "politics",
+            "news"
+          ],
+          "description": "Full-length press conferences and announcements of 15 minutes or more: ministers, party leaders, athletes and companies, with reporters' questions. Formal and keigo-heavy speech, unedited. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        }
+      ]
+    },
+    {
+      "id": "japan_regional",
+      "name": "Japan: regional broadcasters and voices",
+      "description": "Regional news and entertainment for Kansai, Hokkaido and Okinawa, chosen for local interviewees, regional accents and Okinawan Japanese that the Tokyo-produced channels lack. Most regional broadcasters failed the check on Shorts (see the README).",
+      "channels": [
+        {
+          "id": "kantele-news",
+          "name": "KTV NEWS",
+          "url": "https://www.youtube.com/@ktvnews8/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan",
+            "Kansai"
+          ],
+          "speech_style": [
+            "news",
+            "live reports",
+            "interviews"
+          ],
+          "description": "Kansai TV (Osaka) news and its afternoon information shows: live reports from shops and streets, interviews with local people and studio discussion. Kansai-accented interviewees and presenters. Nearly half the listing is Shorts."
+        },
+        {
+          "id": "uhb-hokkaido-news",
+          "name": "北海道ニュースUHB",
+          "url": "https://www.youtube.com/@uhb1980/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan",
+            "Hokkaido"
+          ],
+          "speech_style": [
+            "news",
+            "reportage",
+            "interviews"
+          ],
+          "description": "Hokkaido Cultural Broadcasting's full evening news editions and features on Hokkaido life, fishing and weather. Announcer speech with local interviewees. About half the listing is Shorts. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        },
+        {
+          "id": "qab-ryukyu-asahi",
+          "name": "QAB琉球朝日放送",
+          "url": "https://www.youtube.com/@qab4524/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan",
+            "Okinawa"
+          ],
+          "speech_style": [
+            "regional TV",
+            "interviews",
+            "reportage"
+          ],
+          "description": "Ryukyu Asahi Broadcasting's local programmes: interviews with Okinawan people about their work and culture, children's and community segments, and documentaries such as the Shuri Castle rebuilding. Okinawan-accented Japanese in short to medium-length videos."
+        },
+        {
+          "id": "haisai-tanteidan",
+          "name": "ハイサイ探偵団",
+          "url": "https://www.youtube.com/@hittyaso/videos",
+          "enabled": false,
+          "varieties": [
+            "Japan",
+            "Okinawa"
+          ],
+          "speech_style": [
+            "variety",
+            "outdoor",
+            "comedy"
+          ],
+          "description": "An Okinawan comedy group's outdoor projects, such as fishing, river expeditions and challenges, in videos of about half an hour. Casual Okinawan Japanese with local expressions; ASR may handle the strongest Uchinaaguchi poorly. Titles are often machine-translated into English (titles-other-language), but the audio is Japanese."
+        }
+      ]
+    }
+  ]
+}
