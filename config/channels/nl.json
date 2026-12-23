@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "language": "nl",
+  "description": "Dutch YouTube corpus for native-speech retrieval: channels where native speakers talk, not lessons about the language. The Netherlands first, including regional broadcasters from Brabant, Limburg and Groningen, then Flanders and Surinamese Dutch. Generated and lightly checked for Plan 20 (December 2026), not yet reviewed.",
+  "sections": [
+    {
+      "id": "netherlands_conversation_and_podcasts",
+      "name": "Netherlands: podcasts, interviews and radio talk",
+      "description": "Unscripted Dutch from the Netherlands: long podcast conversations between friends, long interviews with public figures, and talk radio with many guests. The core source of colloquial phrasing, discourse particles such as nou, hè and toch, and natural turn-taking.",
+      "channels": [
+        {
+          "id": "zelfspodcast",
+          "name": "De Zelfspodcast",
+          "url": "https://www.youtube.com/@zelfspodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "humour"
+          ],
+          "description": "Weekly hour-long conversations between Sander Schimmelpenninck and Jaap Reesema about news, culture and daily life. Fast, ironic, very informal Randstad Dutch between two friends, sometimes with a guest."
+        },
+        {
+          "id": "marc-marie-isa-vinden-iets",
+          "name": "Marc-Marie & Isa Vinden Iets",
+          "url": "https://www.youtube.com/@MarcMarieIsaVindenIets/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "humour"
+          ],
+          "description": "Comedian Marc-Marie Huijbregts and actress Isa Hoes riff for an hour on whatever annoys or amuses them. Relaxed, opinionated, colloquial speech from two people of an older generation than the Zelfspodcast hosts."
+        },
+        {
+          "id": "college-tour-de-podcast",
+          "name": "College Tour de podcast!",
+          "url": "https://www.youtube.com/@CollegeTourdepodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "long-form interview",
+            "podcast"
+          ],
+          "description": "Hour-long interviews from the College Tour team with journalists, scientists, comedians and politicians. Articulate but spontaneous standard Dutch from a wide range of public speakers."
+        },
+        {
+          "id": "npo-radio-1",
+          "name": "NPO Radio 1",
+          "url": "https://www.youtube.com/@nporadio1/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "radio talk",
+            "interviews",
+            "discussion"
+          ],
+          "description": "Video of the public news and talk station's programmes, such as Mediaforum, Bureau Buitenland, De Jortcast and De Publieke Tribune. Many guests and callers per day, discussing current affairs in fluent, semi-formal Dutch."
+        }
+      ]
+    },
+    {
+      "id": "netherlands_talk_satire_and_comedy",
+      "name": "Netherlands: talk shows, satire, cabaret and sketches",
+      "description": "Professionally produced talk and entertainment: a nightly talk show with guests from all walks of life, televised satire, cabaret shows recorded on stage, and a scripted web series. Useful for wordplay, jokes, situational dialogue and contemporary references.",
+      "channels": [
+        {
+          "id": "pauw-en-de-wit",
+          "name": "Pauw & De Wit",
+          "url": "https://www.youtube.com/@pauwendewit/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "talk show",
+            "interviews",
+            "discussion"
+          ],
+          "description": "Clips and segments from the nightly talk show, with politicians, experts and ordinary people caught up in the news. Lively studio conversation with frequent interruptions."
+        },
+        {
+          "id": "de-avondshow-met-arjen-lubach",
+          "name": "De Avondshow met Arjen Lubach",
+          "url": "https://www.youtube.com/@deavondshowmetArjenLubach/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "satire",
+            "monologue",
+            "comedy"
+          ],
+          "description": "Arjen Lubach's satirical late-night show (VPRO), successor to Zondag met Lubach: scripted monologues, sketches and studio banter. Creator-authored captions. The show has ended (newest upload October 2024), but the archive of six seasons stays online."
+        },
+        {
+          "id": "herman-finkers",
+          "name": "Herman Finkers",
+          "url": "https://www.youtube.com/@HermanFinkers/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "cabaret",
+            "stand-up",
+            "wordplay"
+          ],
+          "description": "Remastered full cabaret shows and excerpts by one of the best-known Dutch cabaret artists, famous for absurd wordplay and dry timing. Single-speaker stage Dutch with a light Twente colouring, recorded in theatres with audience laughter."
+        },
+        {
+          "id": "dylan-haegens",
+          "name": "Dylan Haegens",
+          "url": "https://www.youtube.com/@Dylanhaegens/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "web series",
+            "sketch comedy",
+            "scripted"
+          ],
+          "description": "Scripted comedy web series and sketches by Dylan Haegens and his cast, such as De Tosti Tent. Everyday situational dialogue among young adults, with creator-authored captions; newest probed upload May 2026."
+        }
+      ]
+    },
+    {
+      "id": "netherlands_vlogs_and_travel",
+      "name": "Netherlands: vlogs and travel",
+      "description": "First-person speech recorded on the move by Dutch YouTubers, mixing narration with real interaction with family, friends and strangers.",
+      "channels": [
+        {
+          "id": "enzo-knol",
+          "name": "Enzo Knol",
+          "url": "https://www.youtube.com/@EnzoKnol/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "vlog",
+            "everyday life"
+          ],
+          "description": "Daily family vlogs from the most-watched Dutch vlogger, with thousands of episodes. Spontaneous everyday speech at home, in shops and on trips, often loud and informal."
+        },
+        {
+          "id": "stuktv",
+          "name": "StukTV",
+          "url": "https://www.youtube.com/@StukTV/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "challenges",
+            "travel",
+            "conversation"
+          ],
+          "description": "Three friends' challenge and travel formats, such as the Jachtseizoen manhunt and road trips with strangers. Excited, slangy young-adult speech and interaction with the public."
+        }
+      ]
+    },
+    {
+      "id": "netherlands_journalism_and_documentary",
+      "name": "Netherlands: journalism and documentary",
+      "description": "Public-broadcaster journalism and documentary with many interviewees: consumer and investigative reporting, news analysis, youth explainers and archive history. A clearer, more controlled counterpart to the conversational sections, with plenty of ordinary people in interviews.",
+      "channels": [
+        {
+          "id": "boos",
+          "name": "BOOS",
+          "url": "https://www.youtube.com/@BOOS/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "investigative",
+            "interviews",
+            "phone calls"
+          ],
+          "description": "Tim Hofman's BNNVARA programme on people wronged by companies and institutions, plus the Radio BOOS episodes of long phone calls with public figures. Confrontational, emotional, unscripted exchanges."
+        },
+        {
+          "id": "nos-stories",
+          "name": "NOS Stories",
+          "url": "https://www.youtube.com/@NOSStories/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "explainer",
+            "youth news",
+            "interviews"
+          ],
+          "description": "The public news service's youth format: explainers and personal stories told by young people, plus exam-preparation livestreams on school subjects. Clear, informal standard Dutch; newest probed upload September 2026."
+        },
+        {
+          "id": "nieuwsuur",
+          "name": "Nieuwsuur",
+          "url": "https://www.youtube.com/@nieuwsuur/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "news",
+            "interviews",
+            "reportage"
+          ],
+          "description": "The NOS/NTR evening news-analysis programme: reports and studio interviews with politicians, experts and witnesses. Formal broadcast Dutch alongside spontaneous answers."
+        },
+        {
+          "id": "zembla",
+          "name": "Zembla",
+          "url": "https://www.youtube.com/@ZEMBLA_BNNVARA/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "investigative documentary",
+            "interviews"
+          ],
+          "description": "BNNVARA's investigative documentary series: long-form reporting with whistle-blowers, victims and officials. Creator-authored Dutch captions."
+        },
+        {
+          "id": "andere-tijden",
+          "name": "Andere Tijden",
+          "url": "https://www.youtube.com/@AndereTijdenNTR/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "history documentary",
+            "archive footage",
+            "interviews"
+          ],
+          "description": "NTR's history programme: archive footage of the Netherlands from past decades and present-day interviews with witnesses. Creator-authored captions; good for older speech and regional voices."
+        }
+      ]
+    },
+    {
+      "id": "netherlands_science_and_education",
+      "name": "Netherlands: science and education",
+      "description": "Structured native explanation about subjects other than the language, for precise educated vocabulary.",
+      "channels": [
+        {
+          "id": "universiteit-van-nederland",
+          "name": "Universiteit van Nederland",
+          "url": "https://www.youtube.com/@UniversiteitvanNL/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "lecture",
+            "science",
+            "podcast"
+          ],
+          "description": "Short lectures by Dutch academics on questions from medicine to history, plus podcast episodes. Clear, well-structured explanation by experts who are not professional presenters."
+        },
+        {
+          "id": "het-klokhuis",
+          "name": "Het Klokhuis",
+          "url": "https://www.youtube.com/@hetklokhuis/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "educational",
+            "reportage",
+            "sketch comedy"
+          ],
+          "description": "NTR's long-running educational programme for older children: reports on how things work, interviews with workers and experts, and short sketches. Clear, lively Dutch; aimed at children but not a cartoon or a language lesson."
+        }
+      ]
+    },
+    {
+      "id": "netherlands_regional",
+      "name": "Netherlands: regional broadcasters",
+      "description": "Regional public broadcasters whose reporting puts local people on camera. Expect regional accents and some dialect, which the ASR captions handle less well than standard Dutch.",
+      "channels": [
+        {
+          "id": "omroep-brabant",
+          "name": "Omroep Brabant",
+          "url": "https://www.youtube.com/@omroepbrabant/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands",
+            "Brabant"
+          ],
+          "speech_style": [
+            "regional news",
+            "reportage",
+            "interviews"
+          ],
+          "description": "Regional news and reportage from North Brabant, with many interviews with local residents. Brabant accents, soft g and local expressions throughout."
+        },
+        {
+          "id": "l1-limburg",
+          "name": "L1",
+          "url": "https://www.youtube.com/@l1.limburg/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands",
+            "Limburg"
+          ],
+          "speech_style": [
+            "regional news",
+            "documentary",
+            "reportage"
+          ],
+          "description": "Limburg's regional broadcaster: documentaries, local reportage and entertainment formats. Strong Limburg accents, and some programmes partly in Limburgish dialect."
+        },
+        {
+          "id": "rtv-noord",
+          "name": "RTV Noord",
+          "url": "https://www.youtube.com/@rtvnoord/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands",
+            "Groningen"
+          ],
+          "speech_style": [
+            "regional news",
+            "reportage",
+            "interviews"
+          ],
+          "description": "Regional news and short reports from Groningen, with local people interviewed about their work and lives. Northern accents and occasional Gronings."
+        }
+      ]
+    },
+    {
+      "id": "flanders",
+      "name": "Flanders",
+      "description": "Belgian Dutch from Flanders and Brussels: public-broadcaster news and satire, a science podcast, academic talks, a reality vlogger, stand-up comedy and podcasts. Flemish vocabulary, the ge/gij forms and tussentaal appear naturally, especially in the informal channels.",
+      "channels": [
+        {
+          "id": "vrt-nws",
+          "name": "VRT NWS",
+          "url": "https://www.youtube.com/@vrtnws/videos",
+          "enabled": false,
+          "varieties": [
+            "Flanders"
+          ],
+          "speech_style": [
+            "news",
+            "interviews",
+            "reportage"
+          ],
+          "description": "The Flemish public broadcaster's news service, including reports, interviews and segments from current-affairs programmes such as Pano. Standard Belgian Dutch from journalists, plus spontaneous speech from interviewees."
+        },
+        {
+          "id": "de-ideale-wereld",
+          "name": "De Ideale Wereld",
+          "url": "https://www.youtube.com/@deidealewereld_vrt/videos",
+          "enabled": false,
+          "varieties": [
+            "Flanders"
+          ],
+          "speech_style": [
+            "satire",
+            "talk show",
+            "sketch comedy"
+          ],
+          "description": "VRT's satirical late-night show: news parody, sketches and studio interviews. Quick Flemish banter; newest probed upload November 2026."
+        },
+        {
+          "id": "nerdland",
+          "name": "Nerdland",
+          "url": "https://www.youtube.com/@NerdlandBe/videos",
+          "enabled": false,
+          "varieties": [
+            "Flanders"
+          ],
+          "speech_style": [
+            "podcast",
+            "science",
+            "conversation"
+          ],
+          "description": "Lieven Scheire and fellow science communicators discuss a month of science news in two- to three-hour episodes. Relaxed, humorous Flemish conversation with precise vocabulary. Flagged titles-other-language because the title heuristic misses titles such as \"Nerdland Maandoverzicht\"; the audio and ASR are Dutch."
+        },
+        {
+          "id": "universiteit-van-vlaanderen",
+          "name": "Universiteit van Vlaanderen",
+          "url": "https://www.youtube.com/@UniversiteitvanVlaanderen/videos",
+          "enabled": false,
+          "varieties": [
+            "Flanders"
+          ],
+          "speech_style": [
+            "lecture",
+            "science"
+          ],
+          "description": "Short lectures by Flemish academics answering everyday questions on health, society and science. Clear Belgian standard Dutch from experts."
+        },
+        {
+          "id": "average-rob",
+          "name": "Average Rob",
+          "url": "https://www.youtube.com/@AverageRob/videos",
+          "enabled": false,
+          "varieties": [
+            "Flanders"
+          ],
+          "speech_style": [
+            "vlog",
+            "challenges",
+            "everyday life"
+          ],
+          "description": "Rob Vanoudenhoven tries sports and life experiences he knows nothing about, talking with coaches, athletes and the public. Informal Flemish with lots of interaction. Flagged wrong-language and no-source-captions because the creator declares videos as English: both probes carry Dutch original-language ASR (nl-orig), which the pipeline selects. A few titles are in English, so some videos may be."
+        },
+        {
+          "id": "xander-de-rycke",
+          "name": "Xander De Rycke",
+          "url": "https://www.youtube.com/@xanderycke/videos",
+          "enabled": false,
+          "varieties": [
+            "Flanders"
+          ],
+          "speech_style": [
+            "stand-up",
+            "podcast",
+            "conversation"
+          ],
+          "description": "Full stand-up shows by the Flemish comedian and his long-running podcast Mosselen om Half Twee. Colloquial Flemish tussentaal, both on stage and in relaxed conversation."
+        },
+        {
+          "id": "achter-de-schermen",
+          "name": "Achter de Schermen",
+          "url": "https://www.youtube.com/@achterdeschermen.podcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Flanders"
+          ],
+          "speech_style": [
+            "podcast",
+            "interviews",
+            "conversation"
+          ],
+          "description": "A Flemish media podcast in which television makers, presenters and actors talk about their work and private lives. Long, chatty interviews in informal Flemish."
+        },
+        {
+          "id": "bruzz",
+          "name": "BRUZZ",
+          "url": "https://www.youtube.com/@BRUZZ/videos",
+          "enabled": false,
+          "varieties": [
+            "Flanders"
+          ],
+          "speech_style": [
+            "interviews",
+            "regional news",
+            "culture"
+          ],
+          "description": "The Dutch-language Brussels media outlet: interviews with architects, artists, officials and residents about city life. Belgian Dutch as spoken in bilingual Brussels; creator-authored captions."
+        }
+      ]
+    },
+    {
+      "id": "suriname",
+      "name": "Suriname",
+      "description": "Surinamese Dutch, with its own vocabulary, intonation and code-switching with Sranantongo.",
+      "channels": [
+        {
+          "id": "culturu-tv",
+          "name": "Culturu TV",
+          "url": "https://www.youtube.com/@culturutv6686/videos",
+          "enabled": false,
+          "varieties": [
+            "Suriname"
+          ],
+          "speech_style": [
+            "community TV",
+            "street interviews",
+            "interviews"
+          ],
+          "description": "A Surinamese community channel covering the diaspora in the Netherlands and Suriname itself: interviews with entrepreneurs, elders and people at markets about news and culture. Surinamese Dutch with some videos partly or wholly in Sranantongo, which the Dutch ASR will transcribe badly. Home-made production with variable sound."
+        }
+      ]
+    },
+    {
+      "id": "learner_street_interviews",
+      "name": "Learner-oriented street interviews",
+      "description": "Native speakers recorded for learners; kept for clear everyday conversation, not as a primary source.",
+      "channels": [
+        {
+          "id": "easy-dutch",
+          "name": "Easy Dutch",
+          "url": "https://www.youtube.com/@EasyDutch/videos",
+          "enabled": false,
+          "varieties": [
+            "Netherlands"
+          ],
+          "speech_style": [
+            "street interviews",
+            "conversation",
+            "language learning"
+          ],
+          "description": "Street interviews with passers-by in Dutch cities and hosts' conversations on everyday topics. The interviews are ordinary natives talking freely, but the channel also posts vocabulary and grammar explanations, which should be filtered out; the only learner channel kept."
+        }
+      ]
+    }
+  ]
+}
