@@ -2,7 +2,8 @@
 
 **Status:** Planned
 
-**Depends on:** Plan 10, and Plan 14 for the worker loop it should eventually run under
+**Depends on:** nothing that is missing: the aligner from Plan 10 exists. Goes together with the rest of
+Plan 10, and later runs under the worker loop of Plan 14, part B.
 
 ## Outcome
 

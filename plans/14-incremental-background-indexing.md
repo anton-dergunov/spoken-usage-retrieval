@@ -1,30 +1,51 @@
-# Plan 14: Incremental background indexing
+# Plan 14: Growing the corpus and incremental indexing
 
-**Status:** Planned
+**Status:** Planned, in two parts. Part A is useful now. Part B waits until rebuilding is slow.
 
-**Depends on:** Plans 09–10 for the derived stages they add (Plans 05 and 08 are complete)
+**Depends on:** nothing. Part B also takes over the alignment and feature jobs of Plans 09, 10 and 12 when
+they exist.
 
 ## Outcome
 
-Replace whole-corpus rebuilds with resumable, idempotent discovery, acquisition, segmentation,
-analysis, indexing, alignment, and feature work. A simple foreground worker can update the corpus
-periodically and report useful progress without becoming a distributed job platform.
-
-This lands late deliberately. Plan 05's `update --once` plus a scheduled invocation is enough to keep
-a small corpus fresh, so the job table, retry state machine and priority queue are a scaling
-improvement rather than a prerequisite for using the system. Start this plan when full rebuilds
-become slow enough to hurt, or when alignment and feature work create enough derived jobs to need
-prioritizing.
+- **Part A · Grow the corpus.** Each update adds new videos, older ones included, and videos that have
+  disappeared from YouTube leave search.
+- **Part B · Index only what changed.** Today every update rebuilds the whole index from all cached
+  captions, even when one video is new. "Incremental" means adding that one video and leaving the rest
+  alone. A small job list then makes the work resumable and orders it by priority.
 
 ## Current state
 
-- `update --once` performs discovery, acquisition and a full index rebuild over enabled channels.
-- Repeated acquisition reuses cached transcripts, but derived work is not tracked as explicit jobs
-  and the SQLite index is rebuilt in full. The seed run produced about 30 MB for ten videos, so full
-  rebuilds stop being reasonable within a few hundred videos.
-- There is no cooperative pause/shutdown, retry history, work priority, or per-stage progress model.
-- Plans 08–10 add derived stages (secondary tracks, audio, alignment, features) whose cost makes
-  prioritization matter.
+- `update --once`, or Acervo's nightly update, finds videos, downloads missing captions, and rebuilds the
+  full index. Search keeps working meanwhile, because the new index replaces the old one at the end.
+- **An update hardly grows the corpus.** It looks at the newest 25 videos of each channel and stops at 10
+  videos per language, and videos already cached count towards those 10. Once the newest 10 are cached,
+  it adds only what the channels publish next. The large Spanish set came from runs with a higher limit.
+- **Nothing notices a deleted or private video.** Its clips stay in search and fail when played.
+- **A full rebuild is still cheap.** Measured on 2026-12-24 on the development laptop: 261 videos and 61,645
+  segments in 67 s, about 500 MB of memory, a 395 MB index. If this grows in proportion, 19 languages
+  with 250 videos each would take about 20 minutes and 7 GB. The server's own time is not known.
+- There is no pause, retry history, priority, or progress per stage.
+
+## Part A: grow the corpus
+
+1. Count only **new** videos towards the limit, and go further back in a channel when its newest videos
+   are cached. Keep a limit per run, spread it over channels, and stop politely when YouTube refuses
+   requests. The reports' `complete` field changes meaning, so check what Acervo reads from it.
+2. Add an optional target per language, so that a language stops growing when it has enough. **The owner
+   chooses** the target and the number of new videos per night.
+3. Recheck a few of the oldest-checked videos in each update. Leave out of the index those that are gone or
+   can no longer be embedded, and keep their cached captions. A failed request is not proof of deletion.
+4. Report videos per language and channel, so that a thin or one-sided corpus is visible.
+
+**Done when** two updates in a row with nothing new published both add videos, a target stops the growth,
+and a video that has disappeared leaves search at the next build.
+
+## Part B: when to start
+
+Read how long recent updates took on the server from `GET /api/v1/corpus/operations`. Start when a rebuild
+takes more than about 30 minutes there, when the disk cannot hold two copies of the index, or when
+alignment jobs (Plan 10) need a queue. The 30 minutes are a proposal, not a measured limit. Everything
+below is Part B.
 
 ## Decisions
 
@@ -32,7 +53,7 @@ prioritizing.
   not introduce Redis, a broker, distributed locks, or a workflow framework.
 - Keep `Indexer.update_once()` as the primary unit and preserve its existing signature: discover a
   bounded batch, enqueue missing/stale stages, perform available work, commit atomically, and return
-  a structured summary. Callers written against Plan 05 keep working.
+  a structured summary. Existing callers keep working.
 - Identify work by operation, stable object ID, and pipeline version so repeated discovery is safe.
   Store `pending`, `running`, `succeeded`, `retryable`, `failed`, and `cancelled` states.
 - Use bounded attempts with exponential backoff and jitter for temporary external failures. Manual
@@ -86,6 +107,7 @@ summary = indexer.update_once()
 - Tests cover temporary failure/backoff, permanent failure isolation, crash recovery, priority,
   pause/resume, clean signal shutdown, channel disable/re-enable, and explicit purge scope.
 - Status remains responsive while work runs and gives enough information to diagnose stalled input.
+- An incremental update gives the same search results as a full rebuild of the same captions.
 - A measured local loop discovers and indexes a new test video without rebuilding unrelated rows, and
   the measurement is compared against the full-rebuild time it replaces.
 - Existing Plan 05 CLI and HTTP contract tests continue to pass unchanged.

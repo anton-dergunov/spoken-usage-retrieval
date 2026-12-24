@@ -1,12 +1,10 @@
 # Plan 09: Audio cache and caption-reliability benchmark
 
-**Status:** In progress — everything that needs no operator is built and verified: the audio cache,
-opt-in wiring, clip preparation, storage reporting and pruning, disagreement scoring, the four
-acoustic feature helpers, and the experiment harness in
-[`experiments/audio-caption-reliability/`](../experiments/audio-caption-reliability/README.md). Its
-`preflight` against the local cache found 3,758 eligible segments and both 24-segment strata
-satisfiable. What remains is the empirical run, which waits on three operator decisions: the
-authorization basis for downloading audio, the ASR backend and device, and the manual review.
+**Status:** In progress. Audio download, clip preparation, scoring and the review page are built. A
+pilot of 48 Spanish segments ran on 2026-09-07 and is **invalid as a measurement**: for some videos
+the downloader had picked a dubbed audio track, so Spanish captions were compared with Japanese or
+English speech. The downloader is fixed. What is left is the real run, on correct audio and a wider
+sample. Evidence: [`experiments/audio-caption-reliability/`](../experiments/audio-caption-reliability/README.md).
 The design of the cache is in [`docs/design.md`](../docs/design.md) ("Optional audio").
 
 **Depends on:** Plan 07 (complete)
@@ -24,12 +22,16 @@ attached would be infrastructure for its own sake.
 
 ## Current state
 
-- The repository intentionally downloads no audio and derives timing only from captions.
-- Both authored and automatic captions feed the same index without a measured reliability estimate.
-- Cue boundaries and transcript errors can each harm retrieval, but the current corpus does not
-  distinguish or quantify those failure modes.
-- Alignment, ASR comparison, voice activity, speaking-rate, and clarity work all need local audio.
-- Existing cache/report conventions already separate acquired inputs from rebuildable outputs.
+- Audio is off by default and downloaded only with `--with-audio`. Production has no audio.
+- Authored and automatic captions feed the same index. `quality_score` gives authored ones a bonus
+  that no measurement supports yet.
+- 203 of the 251 Spanish videos in the local index have automatic captions, so this study decides how
+  far most of the corpus can be trusted.
+- All 48 authored Spanish videos come from one channel (`spanish-after-hours`). A result for "authored
+  captions" from them would describe that channel only.
+- 32 of the 203 automatic videos, all from `easy-spanish`, have almost no punctuation. They may come
+  from an older YouTube recognizer, so they are a class of their own.
+- Every acoustic feature is still `insufficient_evidence` after the pilot.
 
 ## Decisions
 
@@ -75,22 +77,24 @@ attached would be infrastructure for its own sake.
 
 ## Remaining work
 
-Steps 1–3 and 8 of the original list (settings and CLI, audio acquisition, clip preparation with
-storage reporting and pruning, the versioned experiment configuration, and the feature helpers) are
-done. What is left:
+The audio cache, clip preparation, storage reporting, experiment harness and feature helpers are done.
+What is left:
 
-1. **Operator decisions:** confirm the authorization basis in the experiment configuration (the
-   harness refuses `prepare`/`transcribe` until it is set), install the ASR extra, and choose its
-   device and compute type.
-2. Acquire audio for the frozen sample, run ASR over the fixed clips, and save hypotheses, timings,
+1. **Prepare the run.** The owner has permanently authorized downloading and keeping audio locally for
+   this project; record that as the `basis` in the experiment configuration, which still says
+   `confirmed: false`. Choose the ASR device and compute type. Then widen the sample before freezing it:
+   authored captions from at least three channels, `automatic, unpunctuated` as a third class, and
+   either English or Russian, since the policy will be applied to languages other than Spanish.
+2. Re-acquire audio for the frozen sample and check the recorded track language, run ASR over the fixed clips, and save hypotheses, timings,
    model provenance, runtime, and failures as replaceable experiment outputs.
 3. Score caption against ASR text with the versioned normalizers (WER, or CER for CJK).
-4. Label semantic and boundary discrepancies for representative cases, reusing Plan 11's review
-   format if it exists by then.
+4. **Owner:** listen to the review subset and label meaning-changing errors and boundary problems. The
+   pilot needed 21 judgments; expect 50 or more for three classes.
 5. Report distributions and examples by language, channel, caption provenance, and speech/acoustic
    category, keeping per-item results so aggregates can be audited, and end with an explicit
    recommendation for each source class: use directly, attach a score, verify selectively, replace
-   with ASR, or collect more evidence.
+   with ASR, or collect more evidence. Say where the policy takes effect: the caption-kind term in
+   `quality_score`, a filter at index time, or a feature for Plan 12.
 6. Record the sample review that decides whether each acoustic feature is trustworthy enough for
    Plan 12.
 7. Document expected disk use from a measured sample and the legal and provider considerations a

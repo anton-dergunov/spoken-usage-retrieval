@@ -1,8 +1,11 @@
 # Plan 10: Forced alignment
 
-**Status:** In progress
+**Status:** In progress. The aligner, its cache and the Spanish measurement are done, but **no user sees
+the result yet**: nothing outside the experiment creates alignments, and the player does not draw them.
 
-**Depends on:** Plan 09
+**Depends on:** the audio cache (built in Plan 09), not Plan 09's study. Running it on the server also
+needs [Plan 16](16-deployment-portability.md): audio, ffmpeg and the alignment packages are not in the
+production image.
 
 ## Outcome
 
@@ -12,12 +15,16 @@ manual-caption material instead of requiring full-corpus alignment.
 
 ## Current state
 
-- Search segments retain caption cue times but do not map individual source words or character
-  groups to audio.
-- Automatic captions carry finer timing than authored captions, but their text can be less reliable;
-  Plan 09 records the relevant trade-off. Authored tracks currently have no sub-sentence timing at
-  all, which is the visible gap in the player.
-- Plan 09 supplies prepared 16 kHz mono clips and their provenance.
+- "Alignment" here means **when** each word is spoken, so the player can highlight words as they are
+  heard. The text is already known. It does not judge or score pronunciation.
+- Automatic captions already carry a start time per word. Authored captions have only the time of the
+  whole cue, which is the visible gap in the player.
+- Built: `Aligner` with two model profiles, the alignment cache, and `GET /clips/{segment_id}`, which
+  returns a cached alignment when there is one.
+- Missing: any command, job or route that produces an alignment, and any use of `alignment_groups` in
+  the React player or the web demo.
+- The gain covers authored captions only: 48 of the 251 Spanish videos in the local index and about 7% of
+  their segments, but all 10 Chinese videos.
 
 ## Decisions
 
@@ -57,6 +64,9 @@ manual-caption material instead of requiring full-corpus alignment.
 
 ## Implementation work
 
+Steps 1–4 and 7 are done, step 7 for Spanish only. Steps 5 and 6 are half done: reading and serving a
+cached alignment works, producing and drawing one does not.
+
 1. Specify alignment input/output types and a dependency-free unavailable/fallback result.
 2. Add the aligner behind an `alignment` optional dependency with explicitly installed models,
    recording package/model/device/settings/license versions without embedding the library throughout
@@ -66,9 +76,10 @@ manual-caption material instead of requiring full-corpus alignment.
 4. Cache results by source-text hash, source language, audio checksum/range, aligner identity, model,
    and relevant settings. A failed result may be retried after its inputs or implementation change.
 5. Expose alignment availability and progressive timing through clip lookup, with cue-level timing in
-   the same response as fallback, and render it through the props Plan 06 reserved.
+   the same response as fallback, and pass it to the player's `sourceTiming` prop. **Left:** the player side.
 6. Allow a synchronous bounded request during development and connect the work to Plan 14's priority
-   queue when that exists, without inventing a separate alignment service.
+   queue when that exists, without inventing a separate alignment service. **Left:** all of it. Start with
+   a command that aligns given segment IDs, and align only authored tracks.
 7. Record a benchmark comparing the permissive path against MMS and against reviewed timing on a
    small difficult sample. Document coverage, boundary error, runtime, memory, supported languages,
    licenses, and the promotion decision. Skip the comparison if the initial spike clearly fails the
@@ -99,10 +110,10 @@ manual-caption material instead of requiring full-corpus alignment.
   200 ms); the Apache-2.0 model matches MMS to 4 ms; automatic captions already agree within the
   models' own inter-model noise. The recommendation is therefore **align authored tracks, skip
   automatic ones**, and the rule is the source class rather than a confidence threshold — mean CTC
-  confidence was measured and does *not* predict timing error. The listening review and the
-  English/Russian cells are outstanding.
-- Configuration tests prove the default model selection is the permissively licensed one and that
-  selecting a non-commercial model is a deliberate, recorded choice.
+  confidence was measured and does *not* predict timing error. The owner's listening pass over 23 clips
+  is done and accepted. Other languages are outstanding.
+- Configuration tests prove that the default profile is `mms`, that its non-commercial license is
+  recorded, and that switching to `permissive` is one setting.
 - The ordinary test suite and the exact subtitle-only player continue to work without alignment
   extras installed.
 
@@ -127,7 +138,9 @@ What is missing, in order:
    pass extends to unfamiliar languages, and it is the only way to separate "this timing is good"
    from "I know what was said and filled in the gaps." What it cannot check in an unknown language
    is whether the caption text itself is right, so those runs judge sync only.
-4. **Russian specifically, because it is the case Spanish cannot test.** MMS aligns through a
+4. **Chinese or Japanese**, where a "word" to highlight is not separated by spaces. All 10 indexed
+   Chinese videos have authored captions, so this is where alignment would help most.
+5. **Russian specifically, because it is the case Spanish cannot test.** MMS aligns through a
    romanized vocabulary. In Spanish that is near-identity accent folding; in Cyrillic it is a real
    transliteration where one source character can become several romanized ones. The character-range
    mapping that keeps offsets pointing into the original text is exercised properly only there.

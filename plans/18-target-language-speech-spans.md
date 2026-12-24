@@ -1,9 +1,11 @@
 # Plan 18: Target-language speech spans from audio
 
-**Status:** In progress — the spike is concluded on labelled real audio; promotion is still blocked
-on impostor, CTC and DS923+ evidence
+**Status:** Paused. The spike is concluded and its method works on labelled real audio, but the product
+does not need it now: the corpus takes only videos with captions in the target language, and the owner
+would leave out lesson channels that mix two languages, which this plan is for. **Resume when** a
+language cannot get enough captioned videos. The open questions below still block using it.
 
-**Depends on:** Plan 09 (audio cache). Blocks passage extraction (Plan 17) for videos without
+**Depends on:** the audio cache (built in Plan 09). Blocks Plan 17 only for videos without
 target-language captions or with interleaved lesson-language speech. Its costs feed Plan 16.
 
 ## Outcome

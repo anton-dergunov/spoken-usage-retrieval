@@ -2,18 +2,25 @@
 
 **Status:** Planned
 
-**Depends on:** Plans 06 and 07 (both complete)
+**Depends on:** [Plan 17](17-passage-extraction-comparison.md), at least its stage 1. A label belongs to
+one passage, and changing where passages start and end gives every changed passage a new ID. Labels
+collected before that would be lost. The rubric and the pilot can be prepared earlier.
 
 ## Outcome
 
-Create a compact human-gold benchmark for spoken examples and a local review workflow. Calibrate an
-optional structured LLM judge against those labels for faster experiments, while keeping human-only
-held-out results as the headline evidence.
+Build the measuring stick for search results: a set of clips that a person has judged, so that a change
+to ranking can be shown to help or hurt. Then check whether an LLM judge agrees with the person well
+enough to speed up later experiments. Human judgments on held-out queries stay the headline evidence.
 
-**Start this early.** It depends only on the packaged player and a running service, not on audio,
-alignment or translation, because a human judges a clip by watching it. Collecting a few hundred
-judgments is limited by the owner's calendar, not by code, so labeling should proceed in parallel
-with the Stage 3 viewer work.
+## How the results are used
+
+Acervo sends a word, takes the **top 20** clips, and a language model picks at most one per meaning. So
+the first question is whether a good clip for each meaning is **among those 20**, not which clip is
+first. The order matters more where a person searches by hand.
+
+Acervo has its own planned session on its half, the query and the choosing prompt (`5-clip-prompt.md` in
+its `docs/plans/quality/`). It also needs judged clips for about 40 Spanish words. Use one word list, one
+rubric and one label set for both.
 
 ## Current state
 
@@ -26,12 +33,17 @@ with the Stage 3 viewer work.
 
 ## Decisions
 
+- Record **which meaning** of the word the clip shows, from the meanings in Acervo's article, or "none of
+  these". Without it a clip can be excellent and still be useless for the meaning asked.
 - Label each query–clip pair `bad`, `usable`, or `excellent`. Add multi-select flags for boundary
   error, transcript mismatch, unclear/fast/overlapping speech, noise, context dependence, difficulty,
   named entities, and near duplication, plus an optional note.
 - Target 30–50 Spanish queries and 15–20 candidates per query after a smaller pilot establishes that
   the rubric works. Include words and phrases across frequencies, forms, registers, and failure
-  modes; do not inflate the dataset before reviewing label consistency.
+  modes; do not inflate the dataset before reviewing label consistency. Take candidates from beyond the
+  first 20 results as well, or the set cannot show what ranking misses.
+- Spanish first. Add a small set in one more language the owner reads before claiming that a ranking
+  change helps the other 18.
 - Split by query and video so near-identical occurrences cannot leak across train/development/test.
   Freeze a human-only test set before using judge labels.
 - Judge the clip as played, not the transcript as written. Speech clarity flags are set from
@@ -70,8 +82,9 @@ defines a cheap, larger, clearly-marked silver source for Plans 12 and 13:
    cases. Pilot it on a small shared set and revise once before freezing version 1.
 2. Define a versioned judgment record with query, stable segment ID, shown text/timing/provenance,
    label, flags, reviewer pseudonym/ID, timestamp, rubric version, and optional note.
-3. Build a local review page using the packaged player: blind ranking scores by default, keyboard
-   labeling, replay and context, progress, skip, and export/resume.
+3. Make a labelling task in Goldset, the owner's labelling server, instead of building another review
+   page: it already has progress, saved labels and resume. The task page plays the clip in the packaged
+   player's blind mode.
 4. Generate a reproducible candidate pool containing deterministic, random, and later ranker output
    without silently replacing candidates after labeling begins.
 5. Collect the target Spanish benchmark, duplicate a useful subset across reviewers where possible,
@@ -91,8 +104,7 @@ defines a cheap, larger, clearly-marked silver source for Plans 12 and 13:
 
 - Human, judge, and distant-supervision records share identifiers and label vocabularies but require
   `label_source: human|llm|distant` with source-specific provenance.
-- The review UI is local research tooling; it may write JSONL or SQLite through a small append-safe
-  endpoint and can export a stable dataset snapshot.
+- Labels are pulled from Goldset into this repository as a stable, versioned snapshot.
 - Published benchmark material includes only source content and identifiers that can legally be
   redistributed; a reproducible local build may fill licensed or local-only inputs.
 
@@ -100,8 +112,8 @@ defines a cheap, larger, clearly-marked silver source for Plans 12 and 13:
 
 - Schema/rubric tests reject unknown labels, invalid flags, missing provenance, and records whose
   candidate snapshot no longer matches.
-- Review UI tests cover play/replay, context, shortcuts, save/resume, skip, progress, blind mode, and
-  accidental overwrite prevention.
+- The task page is checked for play and replay, context, and blind mode.
+- The report gives the share of word meanings with at least one usable clip in the top 20.
 - The dataset report describes query/candidate selection, label distribution, agreement,
   adjudication, splits, missing data, and known biases.
 - Judge evaluation reports agreement and confusion against human labels and never mixes judge rows

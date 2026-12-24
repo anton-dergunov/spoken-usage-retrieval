@@ -6,8 +6,9 @@
 
 ## Outcome
 
-Replace the opaque hand score with a reproducible feature table and an interpretable logistic
-baseline for `usable-or-better`, then add a simple diversity pass when it improves the result set.
+Put better clips in the top 20, which is all that Acervo's model ever sees (see
+[Plan 11](11-evaluation-labeling-and-llm-judge.md)). Replace the opaque hand score with a reproducible feature table and an interpretable logistic
+baseline for `usable-or-better`, then improve the existing diversity pass if that helps.
 Every ranking experiment remains comparable with deterministic and random baselines.
 
 The first version needs no audio and no models: text, metadata and match features are enough for a
@@ -18,6 +19,10 @@ useful ranker, and the acoustic signals from Plan 09 join later as optional inpu
 - Ranking combines a few deterministic signals directly in search code: the `quality_score`
   computed in `captions.py` from boundary reason, duration, token count and caption kind, and the
   accent-exactness and centrality adjustments applied in `search.py`.
+- Results are also ordered by fixed tiers that no score can cross: exact matches, then other forms of the
+  word, then matches that cut through a word.
+- Diversity already exists per video: one clip from each video before a second from any. Nothing limits a
+  channel, and 248 of the 251 indexed Spanish videos come from three channels.
 - Those signals are not stored or versioned, so an experiment cannot reproduce a score or separate
   general segment quality from query-specific match quality.
 - Plan 11 supplies human labels, leakage-safe splits, and an optional distant-supervision set.
@@ -29,7 +34,7 @@ useful ranker, and the acoustic signals from Plan 09 join later as optional inpu
     example at all — length, self-containment, context sufficiency, commonness of its vocabulary,
     boundary reason and confidence, caption provenance, repetition;
   - **query-dependent match features**, computed per request: match type (exact or lemma), matched
-    surface and lemma, position of the target within the sentence, number of occurrences, accent
+    surface and lemma, whether the match cuts through a word, position of the target within the sentence, number of occurrences, accent
     exactness.
   This split is also what makes precomputation possible and what lets distant supervision from
   written dictionary examples inform the first group without contaminating the second.
@@ -48,13 +53,16 @@ useful ranker, and the acoustic signals from Plan 09 join later as optional inpu
   makes the next plan's comparison meaningful.
 - Optionally pretrain or initialize feature weights from the distant-supervision set, then fit on
   human labels, and report whether it helped.
-- Start diversification with a transparent per-video and per-channel cap or penalty. Consider MMR or
+- Test whether "exact before other forms" should stay a fixed tier or become a feature. For a verb looked
+  up by its infinitive, it fills the first places with infinitives.
+- Start diversification from the existing per-video rule and add a channel limit. Consider MMR or
   another method only if the simple rule leaves a measured problem.
 - Treat a requested regional variety as a constraint, never as a feature or a penalty to trade away.
   Search already puts every clip of the preferred variety before the others and diversifies inside each
   part; the ranker and the diversity pass replace the ordering inside the parts and keep the split.
-- Compare at least deterministic, reproducible random, logistic, and diversity-aware variants using
-  Precision@K, NDCG@K, bad-at-K, and source diversity.
+- Compare at least deterministic, reproducible random, logistic, and diversity-aware variants. The main
+  number is the share of word meanings with a usable clip in the top 20; also report Precision@K, NDCG@K,
+  bad-at-K, and source diversity.
 
 ## Implementation work
 

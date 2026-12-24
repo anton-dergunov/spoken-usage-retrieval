@@ -48,37 +48,38 @@ documented negative result; they do not have to justify shipping a model.
 
 ## Open plans
 
-| Plan | Status | Depends on | Needs the owner | Outcome |
-| --- | --- | --- | --- | --- |
-| [09 · Audio and caption reliability](09-audio-and-caption-reliability.md) | In progress | — | Yes: authorization, ASR choice, review | A WER/CER study of caption trust per source class; the tooling is built, the run is pending. |
-| [10 · Forced alignment](10-forced-alignment.md) | In progress | 09 | Yes: listening pass | Spanish is measured and recommends authored-only alignment; multilingual validation is not started. |
-| [11 · Evaluation, labeling, and LLM judge](11-evaluation-labeling-and-llm-judge.md) | Planned | — | Yes: labels | Human gold judgments, a review tool, a calibrated offline judge. |
-| [12 · Ranking features and diversification](12-ranking-features-and-diversification.md) | Planned | 11 | After 11's labels | Reproducible features, logistic ranking, explanations, diversity metrics. |
-| [13 · Learned multilingual reranker](13-learned-multilingual-reranker.md) | Planned | 11, 12 | After 11's labels | A neural reranker comparison with a promotion gate and model card. |
-| [14 · Incremental background indexing](14-incremental-background-indexing.md) | Planned | — | No | Idempotent scheduled ingestion. Start only when full rebuilds become slow enough to hurt. |
-| [15 · Release and public evidence](15-release-and-public-evidence.md) | Planned | 14 | Little | Package smoke tests, reconciled documentation, public release evidence. |
-| [16 · Deployment portability](16-deployment-portability.md) | Planned | 10, 14 | For the NAS measurement | A container and a resource-capped derived-work worker, with an ONNX backend measured. |
-| [17 · Passage extraction comparison](17-passage-extraction-comparison.md) | Planned | — | Yes: blind judging | A pluggable segmentation strategy and a per-language promotion gate. |
-| [18 · Target-language speech spans](18-target-language-speech-spans.md) | In progress | 09 | Partly | Audio-only detection of target-language speech; the spike is concluded, promotion is blocked on open questions. |
+In the recommended order. The numbers are only names. Everything serves one path: a video's captions are
+cut into **passages** (17), more videos give more to choose from (14), search **ranks** them (12, 13,
+measured by 11), and the player shows the chosen one **in time with the voice** (10). Plan 09 says how far
+the captions can be trusted.
+
+| Order | Plan | Status | Depends on | Needs the owner | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [17 · Passage extraction](17-passage-extraction-comparison.md), stage 1 | Planned | — | No | Known defects in where passages start and end are fixed. |
+| 2 | [14 · Growing the corpus](14-incremental-background-indexing.md), part A | Planned | — | How much to download | Updates add older videos too, and deleted videos leave search. |
+| 3 | [17 · Passage extraction](17-passage-extraction-comparison.md), stages 2–3 | Planned | Stage 1 | Yes: blind judging | Whether a model cuts passages better than the rules. |
+| 4 | [11 · Evaluation and labels](11-evaluation-labeling-and-llm-judge.md) | Planned | 17 | Yes: labels | Judged clips to measure search with, shared with Acervo. |
+| 5 | [12 · Ranking and diversity](12-ranking-features-and-diversification.md) | Planned | 11 | No | Better clips in the top 20, with an explainable score. |
+| Any time | [09 · Caption reliability](09-audio-and-caption-reliability.md) | In progress | — | Yes: listening | How often captions are wrong, for each kind of caption. The pilot must be repeated. |
+| 6 | [10 · Forced alignment](10-forced-alignment.md) | In progress | 16 on the server | Yes: listening | Words highlighted as they are spoken, for authored captions. Not connected to the product yet. |
+| 7 | [16 · Deployment portability](16-deployment-portability.md) | Planned | — | For the NAS measurement | Audio and alignment work on the server within fixed limits. |
+| 8 | [15 · Release and public evidence](15-release-and-public-evidence.md) | Planned | — | Little | Documentation, licenses and reports ready for the public. |
+| On a trigger | [14 · Incremental indexing](14-incremental-background-indexing.md), part B | Planned | — | No | Only changed videos are indexed. Start when a rebuild takes about 30 minutes on the server. |
+| On a trigger | [13 · Learned reranker](13-learned-multilingual-reranker.md) | Planned, optional | 12 | No | A neural ranker, only if Plan 12 leaves good clips outside the top 20. |
+| Paused | [18 · Target-language speech spans](18-target-language-speech-spans.md) | Paused | — | Partly | Finding the target language by ear in videos without usable captions. |
 
 ## Sequencing
 
-**Start human labeling as early as possible.** Plan 11 needs only the packaged player and a running
-service, because a person judges a clip by watching it. Collecting a few hundred judgments is
-bounded by calendar time rather than code, so it should run in parallel with everything else. Plans
-12 and 13 consume its labels. Plan 12 ships with text and metadata features alone; Plan 09's
-acoustic features and Plan 10's alignment coverage are optional later inputs, used only where Plan
-09's review found them trustworthy. The human-only held-out set remains the headline evaluation even
-when judge or distant labels are used for training.
+**Passages before labels.** A passage's ID is made from its times and text, so changing where passages are
+cut discards the labels, features and alignments attached to the old ones. Plan 17's stage 1 therefore comes
+before Plan 11, and it is best to finish stage 2 as well before collecting several hundred labels.
 
-**Plan 17 is orthogonal to 11 and 12.** Those decide *which* occurrence to show; Plan 17 decides
-*where the shown passage starts and ends*, holding the occurrence fixed. It depends only on cached
-captions and the analyzers. Its per-arm cost measurements feed Plan 16's resource caps. Plan 18
-supplies an ASR unit source for videos without target-language captions.
+**Labels before ranking.** Plans 12 and 13 cannot show that they help without Plan 11. Plan 12 ships with
+text and metadata features alone; Plan 09's acoustic features and Plan 10's coverage are optional later
+inputs. The human-only held-out set remains the headline evaluation.
 
-**Plan 14 is late on purpose.** A scheduled `update --once`, or the HTTP corpus operation Acervo
-uses, keeps a small corpus fresh, so job scheduling is a scaling improvement rather than a
-prerequisite.
+**Growth before infrastructure.** More videos can give clips to words that have none, while incremental
+indexing gives the user nothing until rebuilding is slow. That is why Plan 14 is split.
 
-**Plan 10's multilingual validation is unblocked:** English and Russian catalogues with starter sets
-exist since December 2026.
+**Plans 10 and 16 go together.** Plan 10 can be finished locally, but production has no audio, ffmpeg or
+alignment packages. The container part of Plan 16 that Plan 10 needs comes with it; the rest can wait.

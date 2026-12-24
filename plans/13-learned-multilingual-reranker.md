@@ -1,6 +1,7 @@
 # Plan 13: Learned multilingual reranker
 
-**Status:** Planned
+**Status:** Planned, optional. **Start only if** Plan 12's report shows good clips left outside the top 20
+that its simple model cannot bring in.
 
 **Depends on:** Plans 11 and 12
 
@@ -10,6 +11,14 @@ Establish whether a neural reranker beats the interpretable baseline on this tas
 plus lower-weight provenance-marked silver labels. Promote it only when it improves held-out ranking
 without placing more bad examples near the top; otherwise publish the negative result and keep the
 logistic ranker.
+
+## Why it may not be needed
+
+- Acervo already has a language model read the top 20 and choose. A second model here only helps by
+  changing *which* 20 it sees.
+- Ready-made rerankers score "does this text answer this query". Here every candidate already contains
+  the word, so that score may say little about whether the clip is a good example. Step 2 tests this
+  cheaply, before any training.
 
 ## Current state
 

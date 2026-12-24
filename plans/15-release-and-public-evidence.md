@@ -2,7 +2,8 @@
 
 **Status:** Planned
 
-**Depends on:** Plan 14 (Plan 07 is complete), plus whichever of 09–13 have completed
+**Depends on:** nothing. It comes last because it describes results, so it follows the experiments worth
+publishing. It does not wait for Plan 14.
 
 ## Outcome
 
@@ -11,6 +12,11 @@ matches implemented behavior, and research reports that state what was measured 
 rejected. A clean clone can reproduce the verification without private files or model downloads.
 
 ## Current state
+
+- **Much of the mechanics already runs in CI.** Every push builds the wheel, checks the npm package and
+  tests the HTTP contract, and every `v*` tag publishes both packages with checksums (0.6.0 is the
+  latest). What is left is mainly the clean-clone check, the documentation pass, and the license review
+  of published data and reports.
 
 - Plan 07 already proved the package boundary against a real consumer, so this plan is the
   public-facing pass rather than the first packaging attempt.

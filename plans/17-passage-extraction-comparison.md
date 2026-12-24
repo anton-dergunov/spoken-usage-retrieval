@@ -1,12 +1,24 @@
 # Plan 17: Passage extraction methods and side-by-side evaluation
 
-**Status:** Planned
+**Status:** Planned, in three stages. **Stage 1 comes first in the whole roadmap.** It changes passages, and
+so their IDs, which Plan 11's labels, Plan 12's features and Plan 10's cached alignments refer to.
 
-**Depends on:** Plans 02 and 03 (both complete). Uses Plan 09's audio cache, which is authorized below. Independent
-of Plans 10, 11 and 16; its measured per-arm costs are an input to Plan 16's resource caps. For
-videos with no target-language captions, or whose speech interleaves the target language with a
-lesson language, passages can only be cut after [Plan 18](18-target-language-speech-spans.md) has
-found the target-language speech.
+**Depends on:** nothing. Uses the audio cache built in Plan 09. Its measured costs are an input to Plan
+16's resource caps. Videos with no target-language captions, or that mix two languages, are out of scope
+until [Plan 18](18-target-language-speech-spans.md) resumes.
+
+## Stages
+
+1. **Fix the known defects** (arm A1 below). They need no model and no blind study: compare passages before
+   and after on real captions in several languages, read the changed ones, and ship them in one release.
+2. **Pilot.** Compare the old rules (A0), the fixed rules (A1), and the strongest model candidates (A3, A4),
+   with the Gemini ceiling (A7) to show how much room is left. About 40 Spanish passages, a good part
+   of them from the automatic tracks without punctuation, where the methods should differ most.
+3. **Full comparison**, with the remaining arms and languages, **only if the pilot shows a gap** between the
+   fixed rules and the ceiling. Otherwise record that and stop.
+
+Acervo's readings support this order: badly cut passages were the one failure that made it change its
+clip-choosing prompt.
 
 ## Outcome
 
@@ -20,42 +32,34 @@ margin" — is a valid and useful outcome.
 
 ## Current state
 
-The passage a learner reads is produced by exactly one un-tuned heuristic, written early and never
-compared against an alternative. `segment_payload` (`captions.py:203-259`) accumulates caption units
-and closes a group at the first of: terminal punctuation, end of track, an inter-unit gap of
-`0.9 s` or more, or `>= 15 s` / `>= 32` tokens. `_merge_short_segments` (`captions.py:163-200`)
-then merges groups under four tokens forward, then backward.
+The passage a learner reads is produced by exactly one un-tuned heuristic, never compared against an
+alternative. `segment_payload` in `captions.py` accumulates caption units and closes a group at the first
+of: terminal punctuation, end of track, a gap of `0.9 s` or more, or `>= 15 s` / `>= 32` words.
+`_merge_short_segments` then merges groups under four words forward, then backward.
 
-The passages are usually good, but "usually" is an anecdote and the failure modes are invisible
-without a comparison. Reading the code surfaces concrete defects, several of them outright bugs:
+**Fixed in 0.6.0** (December 2026): sentence endings for Chinese, Japanese, Hindi, Arabic and Greek; word
+counts and joins without spaces for Chinese, Japanese and Thai; sound labels such as `[music]` in seven
+more languages. Passages ending at punctuation went from 19% to 77% in Japanese and 72% to 98% in Hindi.
+Chinese stayed poor (70% cut by the length limit), because its captions have almost no punctuation.
 
-- **`TERMINAL_RE` is Latin-only** (`text.py:8`): `[.!?…]` never matches `。！？`, the danda `।`, `؟`,
-  or the Greek `;`. **No Japanese or Chinese segment can ever have
-  `boundary_reason == "punctuation"`.**
-- **A trailing `…` is treated as the strongest possible boundary when it usually means the
-  opposite.** In authored subtitles a line-final ellipsis is a *continuation* marker. It fires
-  `reason="punctuation"` with `confidence=1.0`, and the `reason != "punctuation"` guards at
-  `captions.py:176` and `:187` then make that split unmergeable.
-- **`TOKEN_RE` silently breaks three other rules for scriptio continua.** `[^\W_]+` (`text.py:7`)
-  matches an entire run of Han characters as one token, so `hard_tokens = 32` is unreachable, the
-  `count < 4` merge test almost always fires, `length_score` (`captions.py:118`) never reaches 1.0,
-  and `Segment.token_count` — used elsewhere as an eligibility filter — is meaningless.
-- **`join_text` corrupts CJK text** (`text.py:57-66`) by inserting ASCII spaces between word-level
-  units. That corrupted text is what gets stored, displayed **and analyzed**.
-- **`join_text` also glues across speaker turns**: its `left[-1] in "¿¡[({—-/"` branch joins a
-  trailing `—`/`-` — a speaker-turn marker in authored captions — to the next speaker's line with no
-  space at all.
-- **One pause constant spans two incompatible timing sources.** `pause_seconds = 0.9` applies
-  identically to authored cue gaps (inflated by display timing, not speech) and to automatic word
-  gaps, where `end` is itself synthesised as `min(unit.end, start + 0.4)` (`captions.py:63`) —
-  making the "gap" a function of speech rate. `pause_seconds`, `hard_seconds` and `hard_tokens` are
-  function defaults with no `Settings` field and no caller that overrides them.
-- **YouTube automatic captions carry no punctuation at all**, so on automatic tracks the punctuation
-  rule is dead and every boundary comes from a pause, a hard cap, or end-of-track.
-- **Stanza already computes sentence boundaries and they are discarded**: `analysis.py:243-282`
-  iterates `document.sentences` purely to reach tokens.
-- **There is no notion of neighbouring context**: no `prev_segment_id`, no context query, no API
-  field. `_merge_short_segments` also accepts `video_id` and `video_duration` and uses neither.
+**Still wrong**, each checked against the code on 2026-12-24:
+
+- **Sound labels stay in the text for English, Russian, French and German**: `[music]`, `[laughter]`,
+  `[музыка]`, `[смех]`. English and Russian have enabled channels. Eight cached Russian videos contain
+  `[музыка]` 300 times.
+- **Abbreviations end a sentence**: `El Sr. García` becomes two passages.
+- **A trailing `…` ends a sentence with full confidence**, though in authored subtitles it often means that
+  the sentence continues, and such a split can never be merged back.
+- **Speaker changes are ignored**: `- ¿Vienes mañana conmigo` / `- No puedo` become one passage. `join_text`
+  also joins text after a trailing dash without a space.
+- **One pause length for two kinds of timing.** 0.9 s applies both to gaps between authored cues, which
+  reflect display time, and to gaps between automatic words, whose end is itself an estimate. None of
+  the limits can be set from outside.
+- **Some automatic tracks have no punctuation.** In the local Spanish index 171 of 203 automatic videos do
+  have it; the other 32, all from `easy-spanish`, do not, and 59% of their passages are cut by the length
+  limit. These and Chinese are where a model could help most.
+- **Sentence boundaries that Stanza computes are discarded**, though production does not install Stanza.
+- **There is no notion of neighbouring context**: no previous or next passage, no API field.
 
 `docs/design.md` already states the intent — *"Better boundaries are a progression … The baseline
 deliberately stops at the first two."* This plan takes the next steps and measures them.
@@ -74,19 +78,14 @@ to ranking and runs before Plan 11 exists.
 
 ### Standing authorization for local audio
 
-Audio acquisition and local retention are permanently authorized for this project. Plan 09's framing
-— *"pending an operator authorization decision"* — is more restrictive than the owner's actual
-position and blocks useful work. Part of this plan is to reword those terms in
-[`09-audio-and-caption-reliability.md`](09-audio-and-caption-reliability.md), its implementation
-notes, and any README or `.env.example` text presenting audio as awaiting permission. Audio stays
+The owner has permanently authorized downloading audio and keeping it locally for this project. Audio stays
 off by default in the published quick start; that is a distribution default, not a permission gate.
 
-### Assumption on catalogues
+### Catalogues
 
-Only `config/channels/es.json` exists today. Catalogues for the remaining ten target languages will
-be added before implementation begins, with similar volume and structure to the Spanish one. No
-eval-only throwaway catalogues are created. Every round names the catalogues it needs, so a missing
-one fails loudly at `prepare` rather than silently shrinking a stratum.
+All 19 starter languages have a catalogue, but only Spanish, English, Russian and Chinese have enabled
+channels. A round needs captions for its languages, so take them from the production server's cache where
+it has them. A missing language fails loudly at `prepare`.
 
 ## Decisions
 
@@ -125,8 +124,9 @@ mediocre".
 
 ### Target languages, and per-language winners are allowed
 
-The target set is **English, Spanish, French, German, Japanese, Korean, Italian, Hindi, Chinese,
-Portuguese, and Russian**.
+For stages 2 and 3, the target set is **English, Spanish, French, German, Japanese, Korean, Italian, Hindi, Chinese,
+Portuguese, and Russian**. Stage 1 must not make any of the 19 starter languages worse, so its
+before-and-after check also covers Arabic, Thai, Vietnamese and the rest.
 
 **A single global winner is not required.** Where a method wins distinctively for one language, that
 language uses it. This is a design requirement: the strategy configuration is a **per-language map
@@ -152,8 +152,8 @@ for the cost table and the Pi target instead of consuming a card.
 | # | Arm | Model | Cost on DS923+ | Why it is not redundant |
 | --- | --- | --- | --- | --- |
 | A0 | `heuristic-v1` — current production, unchanged | none | 0 | **The control.** Without it no improvement is attributable. |
-| A1 | `heuristic-v2` — the heuristic work below | none | 0 | The only arm that fixes CJK *text correctness*, not just boundaries. Likely the largest win at zero deployment cost. |
-| A2 | `stanza-ssplit` — Stanza's own sentence boundaries | ~0.7 MB/lang, already a dep | negligible | Represents the whole punctuation-driven family. Its predicted degeneracy on unpunctuated tracks is a result worth recording. |
+| A1 | `heuristic-v2` — the heuristic work below | none | 0 | Fixes known defects at no deployment cost. Shipped in stage 1. |
+| A2 | `stanza-ssplit` — Stanza's own sentence boundaries | ~0.7 MB/lang plus torch; optional, not in production | negligible | Represents the whole punctuation-driven family. Its predicted degeneracy on unpunctuated tracks is a result worth recording. |
 | A3 | `sat-text` — SaT `sat-12l-sm`, text only, timing ignored | 559 MB ONNX | ~2–4 min/hour | Pure-text state of the art. `sat-3l-sm` (428 MB, ~30 s/hour) is measured as the Pi-viable fallback, not carded. |
 | A4 | `sat-fused` — SaT `predict_proba` per-character boundary probability fused with the pause signal and A1's caps | same | same | The only arm using both signals jointly, and the most likely winner. Genuinely different output from A3. |
 | A5 | `punct-restore` — `xlm-roberta_punctuation_fullstop_truecase`, boundaries mapped back to word indices, original text displayed | 1.11 GB ONNX | minutes/hour | Punctuation, truecasing and sentence boundaries in one pass over lowercase unpunctuated input; 47 languages, Apache-2.0. `punct_cap_seg_47_language` (233 MB) is the measured Pi fallback. |
@@ -204,20 +204,23 @@ alignment is the main cost of A5 and is not optional. A6 produces its own timeli
 
 Each item is separately testable and needs no model:
 
-1. **Terminators.** Hardcode the terminal class — CJK `。！？．‼⁇⁈⁉`, danda `।॥`, Arabic `؟۔`, Greek
+Items 1, 3 and 4 shipped in 0.6.0, apart from rarer scripts that no catalogue uses. They stay listed as
+the record of what A1 is.
+
+1. **Terminators (done).** Hardcode the terminal class — CJK `。！？．‼⁇⁈⁉`, danda `।॥`, Arabic `؟۔`, Greek
    `;` (U+037E and ASCII), Armenian `։`, Ethiopic `።`, Tibetan `།` — plus CJK closing marks
    `」』）】》〉〕`. Hardcode rather than adding a `regex` dependency for `\p{Sentence_Terminal}`:
    deterministic, dependency-free, and pinned for reproducibility.
 2. **Demote `…`** to its own low-confidence reason, or drop it from the terminal class. Test both.
    Guard against abbreviation and decimal false positives (`Sr.`, `p. ej.`, `e.g.`, a lone initial,
    digits either side of a period).
-3. **Script-aware token counting**: each Han/kana/Thai/Lao/Khmer codepoint counts about one (Han
+3. **Script-aware token counting (done, with other weights)**: each Han/kana/Thai/Lao/Khmer codepoint counts about one (Han
    1.0, kana ~0.5); spaced scripts unchanged; Hangul stays on the word rule, since Korean uses
    spaces.
-4. **No-space join** when both sides are in a no-space script, plus full-width punctuation in
+4. **No-space join (done)** when both sides are in a no-space script, plus full-width punctuation in
    `SPACE_BEFORE_PUNCTUATION_RE` and `SPACE_AFTER_OPEN_RE`.
 5. **Speaker turns**: leading `-`/`—`, `>>`, and `NAME:` become hard boundaries, and stop gluing
-   across them. Generalize `ANNOTATION_RE` from its hardcoded Spanish word list to bracketed spans
+   across them. Generalize `ANNOTATION_RE` from its hardcoded word lists to bracketed spans
    plus `♪`/`♫` — lyrics are arguably an exclusion, not merely a boundary, for a learning corpus.
 6. **Pause threshold**: separate values for manual and automatic tracks, and prefer a **per-video
    percentile of inter-onset gaps (p90–p95) over an absolute constant** — self-calibrating, with no
@@ -361,6 +364,9 @@ be promoted independently**, since it needs no model and fixes outright bugs.
 
 ## Implementation work
 
+Stage 1 is steps 1 and 2. Stage 2 needs steps 3 and 5–7, with only A3, A4 and A7 from step 4. The rest is
+stage 3.
+
 1. **Extract a two-pass `PassageStrategy` protocol** into a new `src/speech_retrieval/passages.py`,
    mirroring the `TextAnalyzer` protocol at `analysis.py:92-97`: take the **whole**
    `list[TimedUnit]` and return split indices plus reasons, keeping `_merge_short_segments` and
@@ -368,8 +374,9 @@ be promoted independently**, since it needs no model and fixes outright bugs.
    unit at a time, which no model arm can use — SaT alone wants blocks of at least 256 subtokens.
    Register the existing algorithm as `heuristic-v1`; default behaviour is unchanged and
    `tests/test_captions.py` must pass byte-for-byte.
-2. **Ship A1 next.** It fixes correctness bugs that would otherwise contaminate every other arm's
-   `token_count` and `char_start`/`char_end` on CJK.
+2. **Ship A1 next**, all boundary changes in **one** release. Every changed passage gets a new ID, so the
+   index needs a `reindex`, and Acervo falls back to the video and time it stored for clips whose passage
+   changed. Report how many of its stored clips are affected.
 3. **Add an anchor extraction helper** producing method-independent occurrence anchors over the
    concatenated unit stream, reusing `text.tokens_with_spans` and the query normalization in
    `search.py`, plus a `passage_for_anchor` accessor per strategy.
@@ -405,9 +412,7 @@ be promoted independently**, since it needs no model and fixes outright bugs.
    content-hash cache.
 9. **Add the judge stage**, emitting the same worksheet schema with `label_source: "llm"`, plus the
    calibration report.
-10. **Record the standing audio authorization** by rewording Plan 09 and the related README and
-    `.env.example` text as described above.
-11. **Publish the report and update the roadmap**: `experiments/passage-extraction/README.md` with
+10. **Publish the report and update the roadmap**: `experiments/passage-extraction/README.md` with
     the canonical headings (Coverage, Quality, Cost, Reproduction, Verification, Decision,
     Limitations) and an Artifacts table with a `Committed?` column; the `experiments/index.md` row
     added **only once evidence exists**; `docs/design.md`'s Segmentation section and this
