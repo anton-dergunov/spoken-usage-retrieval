@@ -22,6 +22,16 @@ describe("createSpeechRetrievalClient", () => {
     expect(new Headers(init.headers).has("Authorization")).toBe(false);
   });
 
+  it("sends a preferred variety only when one is given", async () => {
+    const fetchImplementation = vi.fn((_url: string) => Promise.resolve(json({ results: [] })));
+    const client = createSpeechRetrievalClient({ baseUrl: "https://speech.test/api/v1", fetch: fetchImplementation as typeof fetch });
+    await client.search({ query: "coche", language: "es" });
+    await client.search({ query: "coche", language: "es", variety: "es-MX", varietyMode: "only" });
+    const urls = fetchImplementation.mock.calls.map(([url]) => String(url));
+    expect(urls[0]).not.toContain("variety");
+    expect(urls[1]).toContain("variety=es-MX&variety_mode=only");
+  });
+
   it("sends the operator token only on management mutations", async () => {
     const fetchImplementation = vi.fn(() => Promise.resolve(json({ id: "channel" })));
     const client = createSpeechRetrievalClient({ baseUrl: "/api/v1", fetch: fetchImplementation, operatorToken: "secret" });

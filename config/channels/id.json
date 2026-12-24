@@ -17,6 +17,9 @@
             "Indonesia",
             "Jakarta"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "podcast",
             "conversation",
@@ -34,6 +37,9 @@
             "Indonesia",
             "Jakarta"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "podcast",
             "long-form interviews",
@@ -48,6 +54,9 @@
           "enabled": false,
           "varieties": [
             "Indonesia"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "podcast",
@@ -64,6 +73,9 @@
           "varieties": [
             "Indonesia"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "podcast",
             "long-form interviews"
@@ -78,6 +90,9 @@
           "varieties": [
             "Indonesia",
             "Jakarta"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "podcast",
@@ -94,6 +109,9 @@
           "varieties": [
             "Indonesia",
             "Jakarta"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "podcast",
@@ -117,6 +135,9 @@
           "varieties": [
             "Indonesia"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "talk show",
             "long-form interviews",
@@ -131,6 +152,9 @@
           "enabled": false,
           "varieties": [
             "Indonesia"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "talk show",
@@ -147,6 +171,9 @@
           "varieties": [
             "Indonesia"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "debate",
             "political commentary",
@@ -161,6 +188,9 @@
           "enabled": false,
           "varieties": [
             "Indonesia"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "television",
@@ -185,6 +215,9 @@
           "varieties": [
             "Indonesia"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "stand-up",
             "live comedy",
@@ -201,6 +234,9 @@
             "Indonesia",
             "Jakarta"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "comedy talk",
             "conversation",
@@ -215,6 +251,9 @@
           "enabled": false,
           "varieties": [
             "Indonesia"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "stand-up",
@@ -233,6 +272,9 @@
             "Indonesia",
             "Jakarta"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "scripted comedy",
             "sketches",
@@ -247,6 +289,9 @@
           "enabled": false,
           "varieties": [
             "Indonesia"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "comedy talk",
@@ -270,6 +315,9 @@
           "varieties": [
             "Indonesia"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "journalism",
             "documentary",
@@ -285,6 +333,9 @@
           "enabled": false,
           "varieties": [
             "Indonesia"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "news",
@@ -302,6 +353,9 @@
           "varieties": [
             "Indonesia"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "journalism",
             "podcast",
@@ -317,6 +371,9 @@
           "varieties": [
             "Indonesia"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "documentary",
             "journalism",
@@ -331,6 +388,9 @@
           "enabled": false,
           "varieties": [
             "Indonesia"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "journalism",
@@ -354,6 +414,9 @@
           "varieties": [
             "Indonesia"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "science",
             "explainers",
@@ -369,6 +432,9 @@
           "varieties": [
             "Indonesia"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "explainers",
             "commentary",
@@ -383,6 +449,9 @@
           "enabled": false,
           "varieties": [
             "Indonesia"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "history",
@@ -406,6 +475,9 @@
           "varieties": [
             "Indonesia"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "vlog",
             "food",
@@ -421,6 +493,9 @@
           "varieties": [
             "Indonesia"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "vlog",
             "food",
@@ -435,6 +510,9 @@
           "enabled": false,
           "varieties": [
             "Indonesia"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "travel",
@@ -459,6 +537,9 @@
             "Indonesia",
             "Java"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "podcast",
             "documentary",
@@ -474,6 +555,9 @@
           "varieties": [
             "Indonesia",
             "Sumatra"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "podcast",
@@ -491,6 +575,9 @@
             "Indonesia",
             "Sumatra"
           ],
+          "regions": [
+            "ID"
+          ],
           "speech_style": [
             "scripted comedy",
             "sketches",
@@ -506,6 +593,9 @@
           "varieties": [
             "Indonesia",
             "Eastern Indonesia"
+          ],
+          "regions": [
+            "ID"
           ],
           "speech_style": [
             "scripted comedy",

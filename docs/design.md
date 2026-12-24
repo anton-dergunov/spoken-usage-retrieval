@@ -353,9 +353,12 @@ not a side effect of a feature.
   (`es`, `pt-BR`, `zh-Hans`), caption provenance, analyzer or model version, and stable
   segment/object identity. A segment ID derives from provider video ID, source language, track
   identity, timing and source-text hash. A target language exists only on derived translation
-  requests. A channel's `varieties` are descriptive curator labels, never language identity.
+  requests. A channel's `varieties` are descriptive curator labels, never language identity; its
+  `regions` are the ISO countries of its main speakers, which regional search matches on.
 - **Search.** `Corpus.search` accepts `source_language`, `match_mode`, `order` (`ranked` or a
-  reproducible seeded `random`), and `limit`; a limit always bounds materialized results. Exact
+  reproducible seeded `random`), `limit`, and an optional `variety` with `variety_mode` (`prefer` or
+  `only`); a limit always bounds materialized results. A preferred variety is a constraint on the
+  order, not a score: all its clips come first, and each part is ranked and diversified as usual. Exact
   search works without external models; `auto` adds morphology when it is available. Results expose
   the stable segment ID, matched surface and offsets, match type, source provenance, video/channel
   metadata, timing, and ranking details.
@@ -373,7 +376,8 @@ not a side effect of a feature.
   host.
 - **Catalogue activation.** `enabled` controls future discovery, and a disabled channel's cached
   videos leave search at the next index build. A channel a catalogue no longer lists keeps its
-  clips. Channel mutations never purge acquired data.
+  clips. `varieties` and `regions` are likewise read from the catalogue at each build. Channel
+  mutations never purge acquired data.
 - **Translation** is an asynchronous per-clip enrichment in a caller-chosen target language. It never
   blocks source playback or indexing. Sentence translation and fixed-token alignment are separately
   cached stages, so alignment can fail or retry without discarding the text.

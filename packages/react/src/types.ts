@@ -1,5 +1,6 @@
 export type MatchMode = "auto" | "exact" | "lemma";
 export type SearchOrder = "ranked" | "random";
+export type VarietyMode = "prefer" | "only";
 
 export interface AnalyzerProvenance {
   name: string;
@@ -47,6 +48,8 @@ export interface VideoSource {
   channel: string;
   source_language: string;
   varieties: string[];
+  /** ISO 3166 codes of the countries the channel's speakers mainly come from. */
+  regions?: string[];
   speech_style: string[];
   duration: number | null;
   thumbnail: string | null;
@@ -308,7 +311,12 @@ export interface SearchResponse {
     }>;
   }>;
   source_language: string;
+  /** The requested variety, or null; the counts below it cover every variety. */
+  variety?: string | null;
+  variety_mode?: VarietyMode | null;
   total_occurrences: number;
+  /** How many of `total_occurrences` are in the requested variety. */
+  variety_occurrences?: number | null;
   returned: number;
   results: SearchResult[];
 }
@@ -375,6 +383,7 @@ export interface ChannelRecord {
   url: string;
   enabled: boolean;
   varieties: string[] | null;
+  regions?: string[] | null;
   speech_style: string[] | null;
   description: string | null;
 }
@@ -387,6 +396,7 @@ export interface ChannelCreate {
   url: string;
   enabled?: boolean;
   varieties?: string[] | null;
+  regions?: string[] | null;
   speech_style?: string[] | null;
   description?: string | null;
 }
@@ -395,6 +405,7 @@ export interface ChannelUpdate {
   name?: string | null;
   url?: string | null;
   varieties?: string[] | null;
+  regions?: string[] | null;
   speech_style?: string[] | null;
   description?: string | null;
 }

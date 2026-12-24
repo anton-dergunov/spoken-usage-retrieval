@@ -260,6 +260,15 @@ def create_app(
         order: str = "ranked",
         limit: int = Query(20, ge=1, le=settings.max_search_limit),
         seed: int | None = None,
+        variety: str | None = Query(
+            None,
+            description="Regional variety whose speakers rank first, naming a country.",
+            examples=["es-MX"],
+        ),
+        variety_mode: str = Query(
+            "prefer",
+            description="`prefer` ranks the variety first; `only` leaves other varieties out.",
+        ),
         value: Corpus = Depends(corpus),
     ) -> SearchResponse:
         try:
@@ -270,6 +279,8 @@ def create_app(
                 order=order,
                 limit=limit,
                 seed=seed,
+                variety=variety,
+                variety_mode=variety_mode,
             )
         except Exception as error:
             raise translate_domain_error(error) from error

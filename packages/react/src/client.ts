@@ -15,6 +15,7 @@ import type {
   TranslationBatch,
   TranslationJob,
   ReadyHealth,
+  VarietyMode,
 } from "./types.js";
 
 export interface SpeechRetrievalClientOptions {
@@ -32,6 +33,10 @@ export interface SearchOptions extends RequestOptions {
   order?: SearchOrder;
   limit?: number;
   seed?: number;
+  /** Regional variety whose speakers rank first, naming a country, such as `es-MX`. */
+  variety?: string;
+  /** `prefer` (the default) keeps other varieties after it; `only` leaves them out. */
+  varietyMode?: VarietyMode;
 }
 
 export interface SuggestionOptions extends RequestOptions {
@@ -133,8 +138,10 @@ export function createSpeechRetrievalClient(options: SpeechRetrievalClientOption
   const part = (value: string) => encodeURIComponent(value);
 
   return {
-    search({ query: searchQuery, language, matchMode = "auto", order = "ranked", limit = 20, seed, signal }) {
-      const params = query({ q: searchQuery, language, match_mode: matchMode, order, limit, seed });
+    search({ query: searchQuery, language, matchMode = "auto", order = "ranked", limit = 20, seed, variety, varietyMode, signal }) {
+      const params = query({
+        q: searchQuery, language, match_mode: matchMode, order, limit, seed, variety, variety_mode: varietyMode,
+      });
       return request<SearchResponse>(`/search?${params}`, { signal });
     },
     async suggestions({ language, limit = 12, signal }) {

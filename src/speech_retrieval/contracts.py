@@ -83,6 +83,10 @@ class VideoInfo(ContractModel):
     channel: str
     source_language: str
     varieties: list[str]
+    regions: list[str] = Field(
+        default_factory=list,
+        description="ISO 3166 codes of the countries the channel's speakers mainly come from.",
+    )
     speech_style: list[str]
     duration: float | None
     thumbnail: str | None
@@ -128,8 +132,20 @@ class SearchResponse(ContractModel):
     morphology_unavailable_reason: str | None
     query_analyses: list[QueryAnalysis]
     query_analyzer: AnalyzerInfo
+    variety: str | None = Field(
+        default=None, description="Preferred regional variety, or null when none was requested."
+    )
+    variety_mode: Literal["prefer", "only"] | None = Field(
+        default=None, description="How the variety was applied, or null when none was requested."
+    )
     totals_by_mode: dict[str, int]
-    total_occurrences: int
+    total_occurrences: int = Field(
+        description="Occurrences for the match mode, counted across every variety."
+    )
+    variety_occurrences: int | None = Field(
+        default=None,
+        description="How many of total_occurrences are in the requested variety, or null.",
+    )
     returned: int
     results: list[SearchResult]
 
@@ -469,6 +485,7 @@ class ChannelRecord(ContractModel):
     url: str
     enabled: bool
     varieties: list[str] | None = None
+    regions: list[str] | None = None
     speech_style: list[str] | None = None
     description: str | None = None
 
@@ -496,6 +513,7 @@ class ChannelCreate(ContractModel):
     url: str
     enabled: bool = False
     varieties: list[str] | None = None
+    regions: list[str] | None = None
     speech_style: list[str] | None = None
     description: str | None = None
 
@@ -504,6 +522,7 @@ class ChannelUpdate(ContractModel):
     name: str | None = None
     url: str | None = None
     varieties: list[str] | None = None
+    regions: list[str] | None = None
     speech_style: list[str] | None = None
     description: str | None = None
 

@@ -322,6 +322,7 @@ def _download_track(
             "upload_date": info.get("upload_date"),
             "thumbnail": info.get("thumbnail"),
             "varieties": list(channel.varieties or ()),
+            "regions": list(channel.regions or ()),
             "speech_style": list(channel.speech_style or ()),
             "caption_kind": track.kind,
             "caption_language": track.language,

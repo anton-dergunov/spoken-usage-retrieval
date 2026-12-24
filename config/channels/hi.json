@@ -16,6 +16,9 @@
           "varieties": [
             "India"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "podcast",
             "long-form interview"
@@ -29,6 +32,9 @@
           "enabled": false,
           "varieties": [
             "India"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "podcast",
@@ -44,6 +50,9 @@
           "varieties": [
             "India"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "podcast",
             "long-form interview"
@@ -58,6 +67,9 @@
           "varieties": [
             "India"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "podcast",
             "panel discussion"
@@ -71,6 +83,9 @@
           "enabled": false,
           "varieties": [
             "India"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "storytelling",
@@ -95,6 +110,9 @@
             "India",
             "Delhi"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "street interviews",
             "panel discussion"
@@ -108,6 +126,9 @@
           "enabled": false,
           "varieties": [
             "India"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "documentary",
@@ -125,6 +146,9 @@
             "India",
             "Uttar Pradesh"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "news",
             "vox pops",
@@ -140,6 +164,9 @@
           "varieties": [
             "India",
             "Bihar"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "news",
@@ -157,6 +184,9 @@
             "India",
             "Madhya Pradesh"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "news",
             "interviews",
@@ -172,6 +202,9 @@
           "varieties": [
             "India",
             "Rajasthan"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "news",
@@ -195,6 +228,9 @@
           "varieties": [
             "India"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "news",
             "interviews",
@@ -211,6 +247,9 @@
           "varieties": [
             "India"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "news",
             "documentary",
@@ -225,6 +264,9 @@
           "enabled": false,
           "varieties": [
             "India"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "news",
@@ -241,6 +283,9 @@
           "varieties": [
             "India"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "parliamentary debate",
             "documentary",
@@ -255,6 +300,9 @@
           "enabled": false,
           "varieties": [
             "India"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "news explainers",
@@ -277,6 +325,9 @@
           "varieties": [
             "India"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "explainer",
             "science",
@@ -291,6 +342,9 @@
           "enabled": false,
           "varieties": [
             "India"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "explainer",
@@ -307,6 +361,9 @@
           "varieties": [
             "India",
             "Bihar"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "classroom lecture",
@@ -331,6 +388,9 @@
             "India",
             "Delhi"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "vlog",
             "family",
@@ -347,6 +407,9 @@
             "India",
             "Uttarakhand"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "vlog",
             "family"
@@ -360,6 +423,9 @@
           "enabled": false,
           "varieties": [
             "India"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "travel",
@@ -376,6 +442,9 @@
             "India",
             "Delhi"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "food",
             "travel",
@@ -390,6 +459,9 @@
           "enabled": false,
           "varieties": [
             "India"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "cooking",
@@ -412,6 +484,9 @@
           "varieties": [
             "India"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "web series",
             "scripted drama",
@@ -428,6 +503,9 @@
             "India",
             "Delhi"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "sketch comedy",
             "web series"
@@ -442,6 +520,9 @@
           "varieties": [
             "India",
             "Madhya Pradesh"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "stand-up comedy",
@@ -458,6 +539,9 @@
           "varieties": [
             "India"
           ],
+          "regions": [
+            "IN"
+          ],
           "speech_style": [
             "web series",
             "scripted drama"
@@ -472,6 +556,9 @@
           "varieties": [
             "India",
             "Mumbai"
+          ],
+          "regions": [
+            "IN"
           ],
           "speech_style": [
             "sitcom",
@@ -493,6 +580,9 @@
           "enabled": false,
           "varieties": [
             "Pakistan"
+          ],
+          "regions": [
+            "PK"
           ],
           "speech_style": [
             "podcast",

@@ -60,7 +60,6 @@ documented negative result; they do not have to justify shipping a model.
 | [16 · Deployment portability](16-deployment-portability.md) | Planned | 10, 14 | For the NAS measurement | A container and a resource-capped derived-work worker, with an ONNX backend measured. |
 | [17 · Passage extraction comparison](17-passage-extraction-comparison.md) | Planned | — | Yes: blind judging | A pluggable segmentation strategy and a per-language promotion gate. |
 | [18 · Target-language speech spans](18-target-language-speech-spans.md) | In progress | 09 | Partly | Audio-only detection of target-language speech; the spike is concluded, promotion is blocked on open questions. |
-| [21 · Search that prefers a regional variety](21-variety-aware-search.md) | Planned | — | Decide the label mapping | A `variety` search parameter that ranks a region's own speakers first without hiding the rest, for Acervo's vocabulary regions. |
 
 ## Sequencing
 
@@ -83,6 +82,3 @@ prerequisite.
 
 **Plan 10's multilingual validation is unblocked:** English and Russian catalogues with starter sets
 exist since December 2026.
-
-**Plan 21 builds on the starter catalogues' variety labels** and should land before Plan 12 builds its diversity
-reranking, which must keep the preferred variety as a constraint.

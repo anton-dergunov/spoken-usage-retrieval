@@ -181,6 +181,7 @@ Preserve:
 - channel `url`
 - channel `enabled`
 - channel `varieties`
+- channel `regions` (ISO 3166 country codes of the main speakers, such as `["CN"]`; `[]` when mixed)
 - channel `speech_style`
 - channel `description`
 

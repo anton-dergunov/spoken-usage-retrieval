@@ -18,6 +18,10 @@
             "Mexico",
             "Latin America"
           ],
+          "regions": [
+            "ES",
+            "MX"
+          ],
           "speech_style": [
             "street interviews",
             "conversation",
@@ -34,6 +38,7 @@
             "Spain",
             "Latin America"
           ],
+          "regions": [],
           "speech_style": [
             "comprehensible input",
             "monologue",
@@ -48,6 +53,9 @@
           "enabled": true,
           "varieties": [
             "Spain"
+          ],
+          "regions": [
+            "ES"
           ],
           "speech_style": [
             "stories",
@@ -64,6 +72,9 @@
           "enabled": false,
           "varieties": [
             "Spain"
+          ],
+          "regions": [
+            "ES"
           ],
           "speech_style": [
             "linguistics",
@@ -88,6 +99,9 @@
             "Mexico",
             "Latin America"
           ],
+          "regions": [
+            "MX"
+          ],
           "speech_style": [
             "travel",
             "street interaction",
@@ -104,6 +118,9 @@
           "varieties": [
             "Mexico",
             "Latin America"
+          ],
+          "regions": [
+            "MX"
           ],
           "speech_style": [
             "travel",
@@ -127,6 +144,9 @@
           "varieties": [
             "Spain"
           ],
+          "regions": [
+            "ES"
+          ],
           "speech_style": [
             "podcast",
             "interview",
@@ -142,6 +162,9 @@
           "varieties": [
             "Spain"
           ],
+          "regions": [
+            "ES"
+          ],
           "speech_style": [
             "culture",
             "humour",
@@ -156,6 +179,9 @@
           "enabled": false,
           "varieties": [
             "Spain"
+          ],
+          "regions": [
+            "ES"
           ],
           "speech_style": [
             "live comedy",
@@ -180,6 +206,9 @@
             "Argentina",
             "Rioplatense"
           ],
+          "regions": [
+            "AR"
+          ],
           "speech_style": [
             "streaming",
             "conversation",
@@ -196,6 +225,9 @@
           "varieties": [
             "Argentina",
             "Rioplatense"
+          ],
+          "regions": [
+            "AR"
           ],
           "speech_style": [
             "streaming",
@@ -214,6 +246,9 @@
             "Argentina",
             "Rioplatense"
           ],
+          "regions": [
+            "AR"
+          ],
           "speech_style": [
             "streaming",
             "conversation",
@@ -229,6 +264,9 @@
           "varieties": [
             "Argentina",
             "Rioplatense"
+          ],
+          "regions": [
+            "AR"
           ],
           "speech_style": [
             "streaming",
@@ -246,6 +284,9 @@
             "Argentina",
             "Rioplatense"
           ],
+          "regions": [
+            "AR"
+          ],
           "speech_style": [
             "journalism",
             "interviews",
@@ -261,6 +302,9 @@
           "varieties": [
             "Argentina",
             "Rioplatense"
+          ],
+          "regions": [
+            "AR"
           ],
           "speech_style": [
             "television",
@@ -279,6 +323,9 @@
             "Argentina",
             "Rioplatense"
           ],
+          "regions": [
+            "AR"
+          ],
           "speech_style": [
             "documentary",
             "education",
@@ -295,6 +342,9 @@
           "varieties": [
             "Argentina",
             "Rioplatense"
+          ],
+          "regions": [
+            "AR"
           ],
           "speech_style": [
             "long-form conversation",
@@ -321,6 +371,7 @@
             "Spain",
             "Latin America"
           ],
+          "regions": [],
           "speech_style": [
             "documentary",
             "street interviews",
@@ -339,6 +390,7 @@
             "Spain",
             "international"
           ],
+          "regions": [],
           "speech_style": [
             "documentary",
             "news",
@@ -356,6 +408,7 @@
             "Spain",
             "international"
           ],
+          "regions": [],
           "speech_style": [
             "journalism",
             "interviews",
@@ -370,6 +423,9 @@
           "enabled": false,
           "varieties": [
             "Spain"
+          ],
+          "regions": [
+            "ES"
           ],
           "speech_style": [
             "television",
@@ -395,6 +451,9 @@
           "varieties": [
             "Spain"
           ],
+          "regions": [
+            "ES"
+          ],
           "speech_style": [
             "science",
             "educational",
@@ -418,6 +477,9 @@
             "Ecuador",
             "Latin America"
           ],
+          "regions": [
+            "EC"
+          ],
           "speech_style": [
             "scripted comedy",
             "dialogue"
@@ -431,6 +493,9 @@
           "enabled": false,
           "varieties": [
             "Mexico"
+          ],
+          "regions": [
+            "MX"
           ],
           "speech_style": [
             "long-form interviews",

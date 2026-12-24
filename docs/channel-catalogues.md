@@ -11,6 +11,10 @@ channel is worth indexing, so the corpus can be audited by reading the file.
 - **Index builds** leave out cached videos of a channel marked `enabled: false`, so disabling a
   channel takes its clips out of search at the next build, and enabling it again brings them back
   without a download. A channel removed from the file altogether keeps its clips.
+- **Regional search.** A search that asks for a variety, such as `es-MX`, ranks the clips of channels
+  whose `regions` include that country before all others. Index builds read `varieties` and `regions`
+  from this file, so a correction takes effect at the next `reindex`, without a download. Only a
+  channel that no catalogue lists any more keeps the labels cached with its videos.
 - **Packaging.** Every file in `config/channels/` travels inside the wheel (the `force-include` in
   `pyproject.toml`). `speech-retrieval channels seed` copies them into a host's catalogue directory,
   one file at a time, never overwriting a file the host already has. A language file that is new in
@@ -46,6 +50,7 @@ and a file that does not validate breaks loading.
           "url": "https://www.youtube.com/@EasySpanish/videos",
           "enabled": true,
           "varieties": ["Spain", "Mexico", "Latin America"],
+          "regions": ["ES", "MX"],
           "speech_style": ["street interviews", "conversation", "language learning"],
           "description": "…"
         }
@@ -64,6 +69,25 @@ What `load_catalogue` (`src/speech_retrieval/catalogue.py`) enforces:
   and stable: they key a channel's videos in the cache and index, so never rename one.
 - No keys beyond those shown. `varieties` and `speech_style` are optional arrays of free-text
   labels. Varieties are descriptive (“Rioplatense”, “Latin America”), not language identity.
+- `regions` is an optional array of two-letter ISO 3166 country codes in capitals, without
+  duplicates (`GB`, not `UK`).
+
+### Choosing `regions`
+
+List the countries the channel's **main speakers** come from. This is what regional search matches
+on; `varieties` is only shown.
+
+- A channel with a clear home gets that country even when its guests come from everywhere.
+- A channel that regularly records speakers in several countries lists each of them, and matches a
+  search for any of them (Easy Spanish: `ES`, `MX`).
+- A pan-regional outlet, or one whose speakers' origin is unknown, gets an empty list. It never
+  matches, and still appears after the preferred clips.
+- A region inside a country uses the country's code (`Kansai` → `JP`, `Flanders` → `BE`).
+
+A missing field behaves like an empty list in search, but says that nobody has decided yet. Every
+catalogue in this repository must have the field on every channel, and a test checks it. How the
+December 2026 values were derived is in
+[`experiments/channel-catalogues/`](../experiments/channel-catalogues/README.md#regions).
 
 Check a file with:
 

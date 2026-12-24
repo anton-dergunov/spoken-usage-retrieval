@@ -14,7 +14,7 @@ from typing import Any, TextIO
 from ._version import __version__
 from .analysis import Analysis, AnalyzedToken, get_analyzer
 from .captions import segments_from_files
-from .catalogue import load_catalogue_directory
+from .catalogue import Channel, load_catalogue_directory
 from .identity import (
     CACHE_SCHEMA_VERSION,
     DATABASE_SCHEMA_VERSION,
@@ -46,6 +46,7 @@ CREATE TABLE videos (
     upload_date TEXT,
     thumbnail TEXT,
     varieties_json TEXT NOT NULL,
+    regions_json TEXT NOT NULL,
     speech_style_json TEXT NOT NULL,
     UNIQUE(source_language, provider, video_id)
 );
@@ -184,14 +185,24 @@ def _embeddable(reported: Any) -> int | None:
     return None if reported is None else int(bool(reported))
 
 
-def _insert_video(connection: sqlite3.Connection, metadata: dict[str, Any]) -> None:
+def _insert_video(
+    connection: sqlite3.Connection, metadata: dict[str, Any], channel: Channel | None
+) -> None:
+    # The catalogue wins over what was cached at download, so correcting a label takes effect at
+    # the next build. A channel no catalogue lists any more keeps its cached labels.
+    if channel is None:
+        varieties = metadata.get("varieties", [])
+        regions = metadata.get("regions", [])
+    else:
+        varieties = list(channel.varieties or ())
+        regions = list(channel.regions or ())
     connection.execute(
         """
         INSERT OR IGNORE INTO videos(
             video_key, source_language, provider, video_id, url, title, channel_id, channel,
             channel_config_id, duration, playable_in_embed, upload_date, thumbnail,
-            varieties_json, speech_style_json
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            varieties_json, regions_json, speech_style_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             metadata["video_key"],
@@ -207,7 +218,8 @@ def _insert_video(connection: sqlite3.Connection, metadata: dict[str, Any]) -> N
             _embeddable(metadata.get("playable_in_embed")),
             metadata.get("upload_date"),
             metadata.get("thumbnail"),
-            json.dumps(metadata.get("varieties", []), ensure_ascii=False),
+            json.dumps(varieties, ensure_ascii=False),
+            json.dumps(regions, ensure_ascii=False),
             json.dumps(metadata.get("speech_style", []), ensure_ascii=False),
         ),
     )
@@ -324,20 +336,14 @@ def _insert_token_streams(
     return len(spans)
 
 
-def _disabled_channels(catalogue_dir: Path | None) -> set[tuple[str, str]]:
-    """(language, channel id) for every channel a catalogue lists and has switched off.
-
-    Only an explicit `enabled: false` excludes: a channel a catalogue no longer lists at all keeps
-    its cached videos, because removing a line from a file is not a decision about what was already
-    fetched.
-    """
+def _catalogue_channels(catalogue_dir: Path | None) -> dict[tuple[str, str], Channel]:
+    """Every channel the catalogues list, by (language, channel id)."""
     if catalogue_dir is None or not catalogue_dir.exists():
-        return set()
+        return {}
     return {
-        (catalogue.language, channel.id)
+        (catalogue.language, channel.id): channel
         for catalogue in load_catalogue_directory(catalogue_dir)
         for channel in catalogue.channels
-        if not channel.enabled
     }
 
 
@@ -353,7 +359,10 @@ def build_index(
 
     With `catalogue_dir`, a video from a channel its catalogue has disabled is left out: disabling a
     channel stops new downloads *and* takes its clips out of search at the next build. The cached
-    captions stay on disk, so enabling it again brings them back without a download.
+    captions stay on disk, so enabling it again brings them back without a download. Only an
+    explicit `enabled: false` excludes: a channel a catalogue no longer lists at all keeps its
+    cached videos, because removing a line from a file is not a decision about what was already
+    fetched. A listed channel's varieties and regions are also read from its catalogue.
     """
     if not 1 <= max_ngram <= 8:
         raise ValueError("max_ngram must be between 1 and 8")
@@ -361,7 +370,8 @@ def build_index(
     if not cached_rows:
         location = data_dir / "raw" / "corpora"
         raise ValueError(f"no versioned cached transcripts found under {location}")
-    disabled = _disabled_channels(catalogue_dir)
+    channels = _catalogue_channels(catalogue_dir)
+    disabled = {key for key, channel in channels.items() if not channel.enabled}
     raw_rows = [
         row
         for row in cached_rows
@@ -451,7 +461,9 @@ def build_index(
                 )
                 segment_outputs[language] = os.fdopen(descriptor, "w", encoding="utf-8")
                 temporary_segments[language] = Path(name)
-            _insert_video(connection, metadata)
+            _insert_video(
+                connection, metadata, channels.get((language, metadata["channel_config_id"]))
+            )
             caption_counts[metadata["caption_kind"]] += 1
             language_counts[language]["videos"] += 1
             language_counts[language][f"caption:{metadata['caption_kind']}"] += 1

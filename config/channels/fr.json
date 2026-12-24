@@ -16,6 +16,9 @@
           "varieties": [
             "France"
           ],
+          "regions": [
+            "FR"
+          ],
           "speech_style": [
             "long-form interview",
             "life stories",
@@ -30,6 +33,9 @@
           "enabled": false,
           "varieties": [
             "France"
+          ],
+          "regions": [
+            "FR"
           ],
           "speech_style": [
             "celebrity interviews",
@@ -46,6 +52,9 @@
           "varieties": [
             "France"
           ],
+          "regions": [
+            "FR"
+          ],
           "speech_style": [
             "podcast",
             "conversation",
@@ -61,6 +70,9 @@
           "enabled": false,
           "varieties": [
             "France"
+          ],
+          "regions": [
+            "FR"
           ],
           "speech_style": [
             "podcast",
@@ -84,6 +96,9 @@
           "varieties": [
             "France"
           ],
+          "regions": [
+            "FR"
+          ],
           "speech_style": [
             "talk show",
             "interviews",
@@ -99,6 +114,9 @@
           "varieties": [
             "France"
           ],
+          "regions": [
+            "FR"
+          ],
           "speech_style": [
             "talk show",
             "interviews",
@@ -113,6 +131,9 @@
           "enabled": false,
           "varieties": [
             "France"
+          ],
+          "regions": [
+            "FR"
           ],
           "speech_style": [
             "scripted comedy",
@@ -136,6 +157,9 @@
           "varieties": [
             "France"
           ],
+          "regions": [
+            "FR"
+          ],
           "speech_style": [
             "adventure",
             "vlog",
@@ -150,6 +174,9 @@
           "enabled": false,
           "varieties": [
             "France"
+          ],
+          "regions": [
+            "FR"
           ],
           "speech_style": [
             "travel",
@@ -173,6 +200,9 @@
           "varieties": [
             "France"
           ],
+          "regions": [
+            "FR"
+          ],
           "speech_style": [
             "journalism",
             "portraits",
@@ -187,6 +217,9 @@
           "enabled": false,
           "varieties": [
             "France"
+          ],
+          "regions": [
+            "FR"
           ],
           "speech_style": [
             "documentary",
@@ -203,6 +236,9 @@
           "varieties": [
             "France"
           ],
+          "regions": [
+            "FR"
+          ],
           "speech_style": [
             "archive",
             "documentary",
@@ -217,6 +253,9 @@
           "enabled": false,
           "varieties": [
             "France"
+          ],
+          "regions": [
+            "FR"
           ],
           "speech_style": [
             "radio",
@@ -240,6 +279,9 @@
           "varieties": [
             "France"
           ],
+          "regions": [
+            "FR"
+          ],
           "speech_style": [
             "science",
             "education",
@@ -254,6 +296,9 @@
           "enabled": false,
           "varieties": [
             "France"
+          ],
+          "regions": [
+            "FR"
           ],
           "speech_style": [
             "history",
@@ -277,6 +322,9 @@
           "varieties": [
             "Québec"
           ],
+          "regions": [
+            "CA"
+          ],
           "speech_style": [
             "news",
             "documentary",
@@ -291,6 +339,9 @@
           "enabled": false,
           "varieties": [
             "Québec"
+          ],
+          "regions": [
+            "CA"
           ],
           "speech_style": [
             "documentary",
@@ -307,6 +358,9 @@
           "varieties": [
             "Québec"
           ],
+          "regions": [
+            "CA"
+          ],
           "speech_style": [
             "journalism",
             "podcast",
@@ -321,6 +375,9 @@
           "enabled": false,
           "varieties": [
             "Québec"
+          ],
+          "regions": [
+            "CA"
           ],
           "speech_style": [
             "podcast",
@@ -337,6 +394,9 @@
           "varieties": [
             "Québec"
           ],
+          "regions": [
+            "CA"
+          ],
           "speech_style": [
             "podcast",
             "conversation",
@@ -351,6 +411,9 @@
           "enabled": false,
           "varieties": [
             "Québec"
+          ],
+          "regions": [
+            "CA"
           ],
           "speech_style": [
             "scripted comedy",
@@ -374,6 +437,9 @@
           "varieties": [
             "Belgium"
           ],
+          "regions": [
+            "BE"
+          ],
           "speech_style": [
             "talk",
             "magazines",
@@ -388,6 +454,9 @@
           "enabled": false,
           "varieties": [
             "Belgium"
+          ],
+          "regions": [
+            "BE"
           ],
           "speech_style": [
             "satire",
@@ -411,6 +480,9 @@
           "varieties": [
             "Switzerland"
           ],
+          "regions": [
+            "CH"
+          ],
           "speech_style": [
             "documentary",
             "reportage",
@@ -425,6 +497,9 @@
           "enabled": false,
           "varieties": [
             "Switzerland"
+          ],
+          "regions": [
+            "CH"
           ],
           "speech_style": [
             "youth",
@@ -441,6 +516,9 @@
           "enabled": false,
           "varieties": [
             "Switzerland"
+          ],
+          "regions": [
+            "CH"
           ],
           "speech_style": [
             "radio",
@@ -464,6 +542,9 @@
           "varieties": [
             "Côte d'Ivoire"
           ],
+          "regions": [
+            "CI"
+          ],
           "speech_style": [
             "talk show",
             "news",
@@ -481,6 +562,11 @@
             "Burkina Faso",
             "Cameroon"
           ],
+          "regions": [
+            "CI",
+            "BF",
+            "CM"
+          ],
           "speech_style": [
             "stand-up",
             "comedy"
@@ -494,6 +580,9 @@
           "enabled": false,
           "varieties": [
             "Cameroon"
+          ],
+          "regions": [
+            "CM"
           ],
           "speech_style": [
             "news",
@@ -516,6 +605,9 @@
           "enabled": false,
           "varieties": [
             "France"
+          ],
+          "regions": [
+            "FR"
           ],
           "speech_style": [
             "street interviews",

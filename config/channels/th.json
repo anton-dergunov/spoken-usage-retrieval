@@ -16,6 +16,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "podcast",
             "storytelling",
@@ -30,6 +33,9 @@
           "enabled": false,
           "varieties": [
             "Thailand"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "podcast",
@@ -46,6 +52,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "podcast",
             "interviews",
@@ -60,6 +69,9 @@
           "enabled": false,
           "varieties": [
             "Thailand"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "interviews",
@@ -76,6 +88,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "interviews",
             "conversation",
@@ -90,6 +105,9 @@
           "enabled": false,
           "varieties": [
             "Thailand"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "interviews",
@@ -113,6 +131,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "variety show",
             "game show",
@@ -127,6 +148,9 @@
           "enabled": false,
           "varieties": [
             "Thailand"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "talk show",
@@ -143,6 +167,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "street interviews",
             "variety",
@@ -158,6 +185,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "drama",
             "scripted dialogue"
@@ -171,6 +201,9 @@
           "enabled": false,
           "varieties": [
             "Thailand"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "drama",
@@ -194,6 +227,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "sketch comedy",
             "vlog",
@@ -208,6 +244,9 @@
           "enabled": false,
           "varieties": [
             "Thailand"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "challenges",
@@ -231,6 +270,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "travel",
             "vlog",
@@ -245,6 +287,9 @@
           "enabled": false,
           "varieties": [
             "Thailand"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "travel",
@@ -261,6 +306,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "food",
             "reviews",
@@ -275,6 +323,9 @@
           "enabled": false,
           "varieties": [
             "Thailand"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "travel",
@@ -298,6 +349,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "news",
             "documentary",
@@ -313,6 +367,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "news",
             "talk show",
@@ -327,6 +384,9 @@
           "enabled": false,
           "varieties": [
             "Thailand"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "political talk",
@@ -350,6 +410,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "history",
             "explainer",
@@ -365,6 +428,9 @@
           "varieties": [
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "technology",
             "reviews",
@@ -379,6 +445,9 @@
           "enabled": false,
           "varieties": [
             "Thailand"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "storytelling",
@@ -403,6 +472,9 @@
             "Isan",
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "short films",
             "comedy",
@@ -417,6 +489,9 @@
           "enabled": false,
           "varieties": [
             "Isan"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "short films",
@@ -440,6 +515,9 @@
           "varieties": [
             "Northern Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "talk show",
             "interviews",
@@ -456,6 +534,9 @@
             "Northern Thailand",
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "sketch comedy",
             "short films",
@@ -471,6 +552,9 @@
           "varieties": [
             "Northern Thailand",
             "Thailand"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "news",
@@ -494,6 +578,9 @@
             "Southern Thailand",
             "Thailand"
           ],
+          "regions": [
+            "TH"
+          ],
           "speech_style": [
             "news",
             "field reports",
@@ -509,6 +596,9 @@
           "varieties": [
             "Southern Thailand",
             "Thailand"
+          ],
+          "regions": [
+            "TH"
           ],
           "speech_style": [
             "news",

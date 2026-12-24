@@ -361,6 +361,20 @@
             "title": "Name",
             "type": "string"
           },
+          "regions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regions"
+          },
           "section_id": {
             "title": "Section Id",
             "type": "string"
@@ -437,6 +451,20 @@
           "name": {
             "title": "Name",
             "type": "string"
+          },
+          "regions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regions"
           },
           "section_id": {
             "title": "Section Id",
@@ -571,6 +599,20 @@
               }
             ],
             "title": "Name"
+          },
+          "regions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regions"
           },
           "speech_style": {
             "anyOf": [
@@ -1637,6 +1679,7 @@
             "type": "string"
           },
           "total_occurrences": {
+            "description": "Occurrences for the match mode, counted across every variety.",
             "title": "Total Occurrences",
             "type": "integer"
           },
@@ -1646,6 +1689,46 @@
             },
             "title": "Totals By Mode",
             "type": "object"
+          },
+          "variety": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Preferred regional variety, or null when none was requested.",
+            "title": "Variety"
+          },
+          "variety_mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "prefer",
+                  "only"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the variety was applied, or null when none was requested.",
+            "title": "Variety Mode"
+          },
+          "variety_occurrences": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How many of total_occurrences are in the requested variety, or null.",
+            "title": "Variety Occurrences"
           }
         },
         "required": [
@@ -2853,6 +2936,14 @@
           "provider": {
             "title": "Provider",
             "type": "string"
+          },
+          "regions": {
+            "description": "ISO 3166 codes of the countries the channel's speakers mainly come from.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Regions",
+            "type": "array"
           },
           "source_language": {
             "title": "Source Language",
@@ -4352,6 +4443,39 @@
                 }
               ],
               "title": "Seed"
+            }
+          },
+          {
+            "description": "Regional variety whose speakers rank first, naming a country.",
+            "in": "query",
+            "name": "variety",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Regional variety whose speakers rank first, naming a country.",
+              "examples": [
+                "es-MX"
+              ],
+              "title": "Variety"
+            }
+          },
+          {
+            "description": "`prefer` ranks the variety first; `only` leaves other varieties out.",
+            "in": "query",
+            "name": "variety_mode",
+            "required": false,
+            "schema": {
+              "default": "prefer",
+              "description": "`prefer` ranks the variety first; `only` leaves other varieties out.",
+              "title": "Variety Mode",
+              "type": "string"
             }
           }
         ],

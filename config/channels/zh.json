@@ -17,6 +17,9 @@
             "Mainland China",
             "Mandarin"
           ],
+          "regions": [
+            "CN"
+          ],
           "speech_style": [
             "street interviews",
             "conversation",
@@ -35,6 +38,10 @@
             "Taiwan",
             "Mandarin"
           ],
+          "regions": [
+            "CN",
+            "TW"
+          ],
           "speech_style": [
             "podcast",
             "interview",
@@ -52,6 +59,9 @@
             "Taiwan",
             "Taiwanese Mandarin"
           ],
+          "regions": [
+            "TW"
+          ],
           "speech_style": [
             "street interviews",
             "travel",
@@ -68,6 +78,7 @@
           "varieties": [
             "Mandarin"
           ],
+          "regions": [],
           "speech_style": [
             "explanation",
             "conversation",
@@ -84,6 +95,10 @@
             "Taiwan",
             "Mainland China",
             "Mandarin"
+          ],
+          "regions": [
+            "TW",
+            "CN"
           ],
           "speech_style": [
             "comprehensible input",
@@ -110,6 +125,9 @@
             "Mainland China",
             "Mandarin"
           ],
+          "regions": [
+            "CN"
+          ],
           "speech_style": [
             "documentary",
             "interview",
@@ -127,6 +145,10 @@
             "Mainland China",
             "Singapore",
             "Mandarin"
+          ],
+          "regions": [
+            "CN",
+            "SG"
           ],
           "speech_style": [
             "storytelling",
@@ -152,6 +174,9 @@
             "Taiwan",
             "Taiwanese Mandarin"
           ],
+          "regions": [
+            "TW"
+          ],
           "speech_style": [
             "entertainment",
             "conversation",
@@ -168,6 +193,9 @@
           "varieties": [
             "Taiwan",
             "Taiwanese Mandarin"
+          ],
+          "regions": [
+            "TW"
           ],
           "speech_style": [
             "social commentary",
@@ -186,6 +214,9 @@
             "Taiwan",
             "Taiwanese Mandarin"
           ],
+          "regions": [
+            "TW"
+          ],
           "speech_style": [
             "vlog",
             "reviews",
@@ -202,6 +233,9 @@
           "varieties": [
             "Taiwan",
             "Taiwanese Mandarin"
+          ],
+          "regions": [
+            "TW"
           ],
           "speech_style": [
             "history",
@@ -227,6 +261,7 @@
             "Mandarin",
             "Greater China"
           ],
+          "regions": [],
           "speech_style": [
             "news",
             "interviews",
@@ -244,6 +279,9 @@
             "Singapore",
             "Mandarin"
           ],
+          "regions": [
+            "SG"
+          ],
           "speech_style": [
             "journalism",
             "interviews",
@@ -260,6 +298,9 @@
           "varieties": [
             "Taiwan",
             "Taiwanese Mandarin"
+          ],
+          "regions": [
+            "TW"
           ],
           "speech_style": [
             "journalism",
@@ -285,6 +326,9 @@
             "Mainland China",
             "Mandarin"
           ],
+          "regions": [
+            "CN"
+          ],
           "speech_style": [
             "science",
             "technology",
@@ -301,6 +345,9 @@
           "varieties": [
             "Mainland China",
             "Mandarin"
+          ],
+          "regions": [
+            "CN"
           ],
           "speech_style": [
             "finance",
@@ -325,6 +372,9 @@
           "varieties": [
             "Singapore",
             "Mandarin"
+          ],
+          "regions": [
+            "SG"
           ],
           "speech_style": [
             "vlog",

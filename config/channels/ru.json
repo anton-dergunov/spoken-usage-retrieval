@@ -16,6 +16,9 @@
           "varieties": [
             "Russia"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "street interviews",
             "conversation",
@@ -31,6 +34,9 @@
           "varieties": [
             "Russia"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "street interviews",
             "vox pop"
@@ -44,6 +50,9 @@
           "enabled": false,
           "varieties": [
             "Russia"
+          ],
+          "regions": [
+            "RU"
           ],
           "speech_style": [
             "street interviews",
@@ -67,6 +76,9 @@
           "varieties": [
             "Russia"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "long-form interviews",
             "conversation"
@@ -82,6 +94,9 @@
             "Russia",
             "international"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "long-form interviews",
             "conversation"
@@ -96,6 +111,9 @@
           "varieties": [
             "Russia",
             "international"
+          ],
+          "regions": [
+            "RU"
           ],
           "speech_style": [
             "long-form interviews",
@@ -113,6 +131,9 @@
             "Russia",
             "international"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "long-form interviews",
             "conversation"
@@ -126,6 +147,9 @@
           "enabled": false,
           "varieties": [
             "Russia"
+          ],
+          "regions": [
+            "RU"
           ],
           "speech_style": [
             "podcast",
@@ -149,6 +173,9 @@
           "varieties": [
             "Russia"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "talk show",
             "comedy",
@@ -165,6 +192,9 @@
           "varieties": [
             "Russia"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "stand-up comedy",
             "crowd work",
@@ -179,6 +209,9 @@
           "enabled": false,
           "varieties": [
             "Russia"
+          ],
+          "regions": [
+            "RU"
           ],
           "speech_style": [
             "scripted comedy",
@@ -195,6 +228,9 @@
           "varieties": [
             "Russia"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "improvisation",
             "comedy",
@@ -209,6 +245,9 @@
           "enabled": false,
           "varieties": [
             "Russia"
+          ],
+          "regions": [
+            "RU"
           ],
           "speech_style": [
             "comedy",
@@ -232,6 +271,9 @@
           "varieties": [
             "Russia"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "scripted comedy",
             "web series",
@@ -247,6 +289,9 @@
           "varieties": [
             "Russia"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "feature films",
             "drama",
@@ -261,6 +306,9 @@
           "enabled": false,
           "varieties": [
             "Russia"
+          ],
+          "regions": [
+            "RU"
           ],
           "speech_style": [
             "scripted series",
@@ -285,6 +333,9 @@
           "varieties": [
             "Russia"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "travel",
             "vlog",
@@ -301,6 +352,9 @@
             "Russia",
             "international"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "travel",
             "interviews",
@@ -316,6 +370,9 @@
           "varieties": [
             "Russia",
             "international"
+          ],
+          "regions": [
+            "RU"
           ],
           "speech_style": [
             "urbanism",
@@ -341,6 +398,9 @@
             "Russia",
             "international"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "documentary",
             "interviews",
@@ -357,6 +417,9 @@
             "Russia",
             "international"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "journalism",
             "documentary",
@@ -372,6 +435,9 @@
           "varieties": [
             "Russia"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "journalism",
             "documentary",
@@ -386,6 +452,9 @@
           "enabled": false,
           "varieties": [
             "Russia"
+          ],
+          "regions": [
+            "RU"
           ],
           "speech_style": [
             "television",
@@ -409,6 +478,9 @@
           "varieties": [
             "Russia"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "popular science",
             "lectures",
@@ -424,6 +496,9 @@
           "varieties": [
             "Russia"
           ],
+          "regions": [
+            "RU"
+          ],
           "speech_style": [
             "popular science",
             "interviews",
@@ -438,6 +513,9 @@
           "enabled": false,
           "varieties": [
             "Russia"
+          ],
+          "regions": [
+            "RU"
           ],
           "speech_style": [
             "lectures",
@@ -461,6 +539,9 @@
           "varieties": [
             "Kazakhstan"
           ],
+          "regions": [
+            "KZ"
+          ],
           "speech_style": [
             "long-form interviews",
             "podcast",
@@ -476,6 +557,9 @@
           "varieties": [
             "Belarus"
           ],
+          "regions": [
+            "BY"
+          ],
           "speech_style": [
             "interviews",
             "reportage",
@@ -490,6 +574,9 @@
           "enabled": false,
           "varieties": [
             "Estonia"
+          ],
+          "regions": [
+            "EE"
           ],
           "speech_style": [
             "television",

@@ -18,7 +18,7 @@ from .analysis import (
     recorded_analyzer,
 )
 from .audio import audio_cache_status
-from .catalogue import canonical_language, load_catalogue_directory
+from .catalogue import canonical_language, load_catalogue_directory, variety_region
 from .contracts import (
     Clip,
     CorpusStatistics,
@@ -196,7 +196,14 @@ class Corpus:
         order: str = "ranked",
         limit: int = 20,
         seed: int | None = None,
+        variety: str | None = None,
+        variety_mode: str = "prefer",
     ) -> SearchResponse:
+        """Search the corpus, optionally putting one regional variety's speakers first.
+
+        `variety` is a tag naming a country, such as `es-MX`. Clips from channels whose regions
+        include it rank before all others; `variety_mode="only"` leaves the others out.
+        """
         source_language = self._source_language(source_language)
         if match_mode not in ("exact", "lemma", "auto"):
             raise SearchError("match_mode must be exact, lemma, or auto")
@@ -206,6 +213,16 @@ class Corpus:
             raise SearchError("seed is only valid with random order")
         if seed is not None and not -(2**63) <= seed < 2**63:
             raise SearchError("seed must be a signed 64-bit integer")
+        if variety_mode not in ("prefer", "only"):
+            raise SearchError("variety_mode must be prefer or only")
+        region: str | None = None
+        if variety is not None:
+            try:
+                variety, region = variety_region(variety, source_language)
+            except ValueError as error:
+                raise SearchError(str(error)) from error
+        elif variety_mode == "only":
+            raise SearchError("variety_mode only requires a variety")
         if len(query) > self.settings.max_query_length:
             raise SearchError(f"query must be at most {self.settings.max_query_length} characters")
         normalized, query_tokens = normalized_query(query)
@@ -367,18 +384,11 @@ class Corpus:
                     connection, source_language, "lemma", candidate_sets, max_ngram
                 )
                 add_matches(lemma_rows, "lemma", len(candidate_sets))
-            totals = {
-                "exact": sum(m["exact"] for m in matches.values()),
-                "lemma": sum(m["lemma"] for m in matches.values()),
-                "auto": len(matches),
-            }
-            selected_ids = [
-                key for key, value in matches.items() if match_mode == "auto" or value[match_mode]
-            ]
-            segment_ids = sorted({matches[item]["segment_id"] for item in selected_ids})
+            segment_ids = sorted({match["segment_id"] for match in matches.values()})
             rows = connection.execute(
                 """
-                SELECT s.segment_id, s.text, s.clip_start, s.quality_score, v.video_key
+                SELECT s.segment_id, s.text, s.clip_start, s.quality_score, v.video_key,
+                       v.regions_json
                 FROM segments s
                 JOIN videos v ON v.video_key = s.video_key
                 WHERE s.segment_id IN (SELECT value FROM json_each(?))
@@ -393,6 +403,18 @@ class Corpus:
             ).fetchall()
 
         segment_rows = {row["segment_id"]: row for row in rows}
+        # Totals count only the clips that can be watched, like the results they describe.
+        matches = {
+            key: match for key, match in matches.items() if match["segment_id"] in segment_rows
+        }
+        totals = {
+            "exact": sum(m["exact"] for m in matches.values()),
+            "lemma": sum(m["lemma"] for m in matches.values()),
+            "auto": len(matches),
+        }
+        selected_ids = [
+            key for key, value in matches.items() if match_mode == "auto" or value[match_mode]
+        ]
         candidates: list[dict[str, Any]] = []
         for occurrence_id in selected_ids:
             match = matches[occurrence_id]
@@ -416,8 +438,12 @@ class Corpus:
                     "clip_start": row["clip_start"],
                     "quality_score": round(score, 4),
                     "video_key": row["video_key"],
+                    "in_variety": region is not None and region in json.loads(row["regions_json"]),
                 }
             )
+        variety_occurrences = (
+            None if region is None else sum(item["in_variety"] for item in candidates)
+        )
         candidates.sort(
             key=lambda item: (
                 item["match_type"] != "exact",
@@ -444,13 +470,20 @@ class Corpus:
                     f"{effective_seed}:{item['occurrence_id']}".encode()
                 ).digest()
             )
-            selected = unique[:limit]
-        else:
-            selected = self._diversify([c for c in unique if c["match_type"] == "exact"], limit)
-            if len(selected) < limit:
+        # The variety is a constraint on the order, not a term in the score: every clip of the
+        # requested variety comes before any other. Without one, all clips form a single group.
+        groups = [[c for c in unique if not c["in_variety"]]]
+        if region is not None:
+            preferred = [c for c in unique if c["in_variety"]]
+            groups = [preferred] if variety_mode == "only" else [preferred, *groups]
+        selected: list[dict[str, Any]] = []
+        for group in groups:
+            if order == "random":
+                selected += group[: limit - len(selected)]
+                continue
+            for match_type in ("exact", "lemma"):
                 selected += self._diversify(
-                    [c for c in unique if c["match_type"] == "lemma"],
-                    limit - len(selected),
+                    [c for c in group if c["match_type"] == match_type], limit - len(selected)
                 )
         selected_segment_ids = [item["segment_id"] for item in selected]
         with closing(self._connect()) as connection:
@@ -461,7 +494,7 @@ class Corpus:
                     s.segments_json, s.analysis_json, s.boundary_reason,
                     s.boundary_confidence, s.track_id, v.video_key, v.provider, v.video_id,
                     v.url, v.title, v.channel_id, v.channel, v.varieties_json,
-                    v.speech_style_json, v.duration, v.thumbnail,
+                    v.regions_json, v.speech_style_json, v.duration, v.thumbnail,
                     t.caption_kind, t.caption_language
                 FROM segments s
                 JOIN transcripts t ON t.track_id = s.track_id
@@ -522,6 +555,7 @@ class Corpus:
                         "channel": row["channel"],
                         "source_language": source_language,
                         "varieties": json.loads(row["varieties_json"]),
+                        "regions": json.loads(row["regions_json"]),
                         "speech_style": json.loads(row["speech_style_json"]),
                         "duration": row["duration"],
                         "thumbnail": row["thumbnail"],
@@ -551,8 +585,11 @@ class Corpus:
                 "morphology_unavailable_reason": reason or analyzer.unavailable_reason,
                 "query_analyses": query_analyses,
                 "query_analyzer": analysis.provenance.as_dict(),
+                "variety": variety,
+                "variety_mode": None if variety is None else variety_mode,
                 "totals_by_mode": totals,
                 "total_occurrences": totals[match_mode],
+                "variety_occurrences": variety_occurrences,
                 "returned": len(results),
                 "results": results,
             }
@@ -736,7 +773,7 @@ class Corpus:
                     s.clip_start, s.clip_end, s.segments_json, s.analysis_json,
                     s.boundary_reason, s.boundary_confidence, s.quality_score, s.track_id,
                     v.video_key, v.provider, v.video_id, v.url, v.title, v.channel_id,
-                    v.channel, v.varieties_json, v.speech_style_json, v.duration, v.thumbnail,
+                    v.channel, v.varieties_json, v.regions_json, v.speech_style_json, v.duration, v.thumbnail,
                     t.caption_kind, t.caption_language
                 FROM segments s
                 JOIN transcripts t ON t.track_id = s.track_id
@@ -775,6 +812,7 @@ class Corpus:
                     "channel": row["channel"],
                     "source_language": row["source_language"],
                     "varieties": json.loads(row["varieties_json"]),
+                    "regions": json.loads(row["regions_json"]),
                     "speech_style": json.loads(row["speech_style_json"]),
                     "duration": row["duration"],
                     "thumbnail": row["thumbnail"],

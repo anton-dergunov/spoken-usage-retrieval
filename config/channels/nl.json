@@ -16,6 +16,9 @@
           "varieties": [
             "Netherlands"
           ],
+          "regions": [
+            "NL"
+          ],
           "speech_style": [
             "podcast",
             "conversation",
@@ -30,6 +33,9 @@
           "enabled": false,
           "varieties": [
             "Netherlands"
+          ],
+          "regions": [
+            "NL"
           ],
           "speech_style": [
             "podcast",
@@ -46,6 +52,9 @@
           "varieties": [
             "Netherlands"
           ],
+          "regions": [
+            "NL"
+          ],
           "speech_style": [
             "long-form interview",
             "podcast"
@@ -59,6 +68,9 @@
           "enabled": false,
           "varieties": [
             "Netherlands"
+          ],
+          "regions": [
+            "NL"
           ],
           "speech_style": [
             "radio talk",
@@ -82,6 +94,9 @@
           "varieties": [
             "Netherlands"
           ],
+          "regions": [
+            "NL"
+          ],
           "speech_style": [
             "talk show",
             "interviews",
@@ -96,6 +111,9 @@
           "enabled": false,
           "varieties": [
             "Netherlands"
+          ],
+          "regions": [
+            "NL"
           ],
           "speech_style": [
             "satire",
@@ -112,6 +130,9 @@
           "varieties": [
             "Netherlands"
           ],
+          "regions": [
+            "NL"
+          ],
           "speech_style": [
             "cabaret",
             "stand-up",
@@ -126,6 +147,9 @@
           "enabled": false,
           "varieties": [
             "Netherlands"
+          ],
+          "regions": [
+            "NL"
           ],
           "speech_style": [
             "web series",
@@ -149,6 +173,9 @@
           "varieties": [
             "Netherlands"
           ],
+          "regions": [
+            "NL"
+          ],
           "speech_style": [
             "vlog",
             "everyday life"
@@ -162,6 +189,9 @@
           "enabled": false,
           "varieties": [
             "Netherlands"
+          ],
+          "regions": [
+            "NL"
           ],
           "speech_style": [
             "challenges",
@@ -185,6 +215,9 @@
           "varieties": [
             "Netherlands"
           ],
+          "regions": [
+            "NL"
+          ],
           "speech_style": [
             "investigative",
             "interviews",
@@ -199,6 +232,9 @@
           "enabled": false,
           "varieties": [
             "Netherlands"
+          ],
+          "regions": [
+            "NL"
           ],
           "speech_style": [
             "explainer",
@@ -215,6 +251,9 @@
           "varieties": [
             "Netherlands"
           ],
+          "regions": [
+            "NL"
+          ],
           "speech_style": [
             "news",
             "interviews",
@@ -230,6 +269,9 @@
           "varieties": [
             "Netherlands"
           ],
+          "regions": [
+            "NL"
+          ],
           "speech_style": [
             "investigative documentary",
             "interviews"
@@ -243,6 +285,9 @@
           "enabled": false,
           "varieties": [
             "Netherlands"
+          ],
+          "regions": [
+            "NL"
           ],
           "speech_style": [
             "history documentary",
@@ -266,6 +311,9 @@
           "varieties": [
             "Netherlands"
           ],
+          "regions": [
+            "NL"
+          ],
           "speech_style": [
             "lecture",
             "science",
@@ -280,6 +328,9 @@
           "enabled": false,
           "varieties": [
             "Netherlands"
+          ],
+          "regions": [
+            "NL"
           ],
           "speech_style": [
             "educational",
@@ -304,6 +355,9 @@
             "Netherlands",
             "Brabant"
           ],
+          "regions": [
+            "NL"
+          ],
           "speech_style": [
             "regional news",
             "reportage",
@@ -320,6 +374,9 @@
             "Netherlands",
             "Limburg"
           ],
+          "regions": [
+            "NL"
+          ],
           "speech_style": [
             "regional news",
             "documentary",
@@ -335,6 +392,9 @@
           "varieties": [
             "Netherlands",
             "Groningen"
+          ],
+          "regions": [
+            "NL"
           ],
           "speech_style": [
             "regional news",
@@ -358,6 +418,9 @@
           "varieties": [
             "Flanders"
           ],
+          "regions": [
+            "BE"
+          ],
           "speech_style": [
             "news",
             "interviews",
@@ -372,6 +435,9 @@
           "enabled": false,
           "varieties": [
             "Flanders"
+          ],
+          "regions": [
+            "BE"
           ],
           "speech_style": [
             "satire",
@@ -388,6 +454,9 @@
           "varieties": [
             "Flanders"
           ],
+          "regions": [
+            "BE"
+          ],
           "speech_style": [
             "podcast",
             "science",
@@ -403,6 +472,9 @@
           "varieties": [
             "Flanders"
           ],
+          "regions": [
+            "BE"
+          ],
           "speech_style": [
             "lecture",
             "science"
@@ -416,6 +488,9 @@
           "enabled": false,
           "varieties": [
             "Flanders"
+          ],
+          "regions": [
+            "BE"
           ],
           "speech_style": [
             "vlog",
@@ -432,6 +507,9 @@
           "varieties": [
             "Flanders"
           ],
+          "regions": [
+            "BE"
+          ],
           "speech_style": [
             "stand-up",
             "podcast",
@@ -447,6 +525,9 @@
           "varieties": [
             "Flanders"
           ],
+          "regions": [
+            "BE"
+          ],
           "speech_style": [
             "podcast",
             "interviews",
@@ -461,6 +542,9 @@
           "enabled": false,
           "varieties": [
             "Flanders"
+          ],
+          "regions": [
+            "BE"
           ],
           "speech_style": [
             "interviews",
@@ -484,6 +568,9 @@
           "varieties": [
             "Suriname"
           ],
+          "regions": [
+            "SR"
+          ],
           "speech_style": [
             "community TV",
             "street interviews",
@@ -505,6 +592,9 @@
           "enabled": false,
           "varieties": [
             "Netherlands"
+          ],
+          "regions": [
+            "NL"
           ],
           "speech_style": [
             "street interviews",

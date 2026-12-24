@@ -16,6 +16,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "street interviews",
             "work",
@@ -31,6 +34,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "street interviews",
             "quiz",
@@ -45,6 +51,9 @@
           "enabled": false,
           "varieties": [
             "Poland"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "street interviews",
@@ -68,6 +77,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "long-form interview",
             "podcast",
@@ -82,6 +94,9 @@
           "enabled": false,
           "varieties": [
             "Poland"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "long-form interview",
@@ -98,6 +113,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "long-form interview",
             "podcast",
@@ -112,6 +130,9 @@
           "enabled": false,
           "varieties": [
             "Poland"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "long-form interview",
@@ -128,6 +149,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "long-form interview",
             "podcast",
@@ -142,6 +166,9 @@
           "enabled": false,
           "varieties": [
             "Poland"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "radio",
@@ -165,6 +192,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "stand-up",
             "comedy",
@@ -179,6 +209,9 @@
           "enabled": false,
           "varieties": [
             "Poland"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "stand-up",
@@ -195,6 +228,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "cabaret",
             "sketch comedy",
@@ -209,6 +245,9 @@
           "enabled": false,
           "varieties": [
             "Poland"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "cabaret",
@@ -232,6 +271,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "sketch comedy",
             "web series",
@@ -247,6 +289,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "sitcom",
             "cabaret",
@@ -261,6 +306,9 @@
           "enabled": false,
           "varieties": [
             "Poland"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "web series",
@@ -284,6 +332,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "news",
             "interviews",
@@ -298,6 +349,9 @@
           "enabled": false,
           "varieties": [
             "Poland"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "news",
@@ -314,6 +368,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "interviews",
             "morning show",
@@ -328,6 +385,9 @@
           "enabled": false,
           "varieties": [
             "Poland"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "reportage",
@@ -351,6 +411,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "science",
             "explainers",
@@ -366,6 +429,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "science",
             "explainers",
@@ -380,6 +446,9 @@
           "enabled": false,
           "varieties": [
             "Poland"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "science",
@@ -403,6 +472,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "food reviews",
             "vlog",
@@ -418,6 +490,9 @@
           "varieties": [
             "Poland"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "cooking",
             "recipes",
@@ -432,6 +507,9 @@
           "enabled": false,
           "varieties": [
             "Poland"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "travel",
@@ -456,6 +534,9 @@
             "Poland",
             "Silesia"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "regional news",
             "street interviews",
@@ -471,6 +552,9 @@
           "varieties": [
             "Poland",
             "Silesia"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "cooking",
@@ -488,6 +572,9 @@
             "Poland",
             "Podhale"
           ],
+          "regions": [
+            "PL"
+          ],
           "speech_style": [
             "regional news",
             "interviews",
@@ -503,6 +590,9 @@
           "varieties": [
             "Poland",
             "Podlasie"
+          ],
+          "regions": [
+            "PL"
           ],
           "speech_style": [
             "farm vlog",

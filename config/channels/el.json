@@ -17,6 +17,9 @@
             "Greece",
             "Athens"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "street interviews",
             "conversation",
@@ -31,6 +34,9 @@
           "enabled": false,
           "varieties": [
             "Greece"
+          ],
+          "regions": [
+            "GR"
           ],
           "speech_style": [
             "podcast",
@@ -47,6 +53,9 @@
           "varieties": [
             "Greece"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "podcast",
             "long-form interview",
@@ -61,6 +70,9 @@
           "enabled": false,
           "varieties": [
             "Greece"
+          ],
+          "regions": [
+            "GR"
           ],
           "speech_style": [
             "podcast",
@@ -77,6 +89,9 @@
           "varieties": [
             "Greece"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "podcast",
             "interviews",
@@ -92,6 +107,9 @@
           "varieties": [
             "Greece"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "podcast",
             "long-form interview",
@@ -106,6 +124,9 @@
           "enabled": false,
           "varieties": [
             "Greece"
+          ],
+          "regions": [
+            "GR"
           ],
           "speech_style": [
             "podcast",
@@ -129,6 +150,9 @@
           "varieties": [
             "Greece"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "satire",
             "talk show",
@@ -144,6 +168,9 @@
           "varieties": [
             "Greece"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "satire",
             "commentary",
@@ -158,6 +185,9 @@
           "enabled": false,
           "varieties": [
             "Greece"
+          ],
+          "regions": [
+            "GR"
           ],
           "speech_style": [
             "stand-up",
@@ -181,6 +211,9 @@
           "varieties": [
             "Greece"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "travel",
             "vlog",
@@ -195,6 +228,9 @@
           "enabled": false,
           "varieties": [
             "Greece"
+          ],
+          "regions": [
+            "GR"
           ],
           "speech_style": [
             "travel",
@@ -211,6 +247,9 @@
           "varieties": [
             "Greece"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "cooking",
             "monologue",
@@ -225,6 +264,9 @@
           "enabled": false,
           "varieties": [
             "Greece"
+          ],
+          "regions": [
+            "GR"
           ],
           "speech_style": [
             "vlog",
@@ -249,6 +291,9 @@
             "Greece",
             "Crete"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "regional news",
             "interviews",
@@ -263,6 +308,9 @@
           "enabled": false,
           "varieties": [
             "Greece"
+          ],
+          "regions": [
+            "GR"
           ],
           "speech_style": [
             "documentary",
@@ -286,6 +334,9 @@
           "varieties": [
             "Greece"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "news",
             "documentary",
@@ -300,6 +351,9 @@
           "enabled": false,
           "varieties": [
             "Greece"
+          ],
+          "regions": [
+            "GR"
           ],
           "speech_style": [
             "news",
@@ -316,6 +370,9 @@
           "varieties": [
             "Greece"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "drama series",
             "sitcom",
@@ -330,6 +387,9 @@
           "enabled": false,
           "varieties": [
             "Greece"
+          ],
+          "regions": [
+            "GR"
           ],
           "speech_style": [
             "documentary",
@@ -346,6 +406,9 @@
           "varieties": [
             "Greece"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "journalism",
             "interviews",
@@ -360,6 +423,9 @@
           "enabled": false,
           "varieties": [
             "Greece"
+          ],
+          "regions": [
+            "GR"
           ],
           "speech_style": [
             "journalism",
@@ -383,6 +449,9 @@
           "varieties": [
             "Greece"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "science",
             "astronomy",
@@ -398,6 +467,9 @@
           "varieties": [
             "Greece"
           ],
+          "regions": [
+            "GR"
+          ],
           "speech_style": [
             "history",
             "geopolitics",
@@ -412,6 +484,9 @@
           "enabled": false,
           "varieties": [
             "Greece"
+          ],
+          "regions": [
+            "GR"
           ],
           "speech_style": [
             "business",
@@ -435,6 +510,9 @@
           "varieties": [
             "Cyprus"
           ],
+          "regions": [
+            "CY"
+          ],
           "speech_style": [
             "sitcom",
             "dialogue",
@@ -449,6 +527,9 @@
           "enabled": false,
           "varieties": [
             "Cyprus"
+          ],
+          "regions": [
+            "CY"
           ],
           "speech_style": [
             "talk show",
@@ -465,6 +546,9 @@
           "varieties": [
             "Cyprus"
           ],
+          "regions": [
+            "CY"
+          ],
           "speech_style": [
             "podcast",
             "long-form interview",
@@ -479,6 +563,9 @@
           "enabled": false,
           "varieties": [
             "Cyprus"
+          ],
+          "regions": [
+            "CY"
           ],
           "speech_style": [
             "vlog",

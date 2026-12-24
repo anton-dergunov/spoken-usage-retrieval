@@ -125,6 +125,7 @@ class ChannelRepository:
                 url=request.url,
                 enabled=request.enabled,
                 varieties=tuple(request.varieties) if request.varieties is not None else None,
+                regions=tuple(request.regions) if request.regions is not None else None,
                 speech_style=tuple(request.speech_style)
                 if request.speech_style is not None
                 else None,
@@ -168,6 +169,11 @@ class ChannelRepository:
                         if "varieties" in supplied
                         else channel.varieties
                     )
+                    regions = (
+                        (tuple(request.regions) if request.regions is not None else None)
+                        if "regions" in supplied
+                        else channel.regions
+                    )
                     speech_style = (
                         (tuple(request.speech_style) if request.speech_style is not None else None)
                         if "speech_style" in supplied
@@ -181,6 +187,7 @@ class ChannelRepository:
                         name=name,
                         url=url,
                         varieties=varieties,
+                        regions=regions,
                         speech_style=speech_style,
                         description=description,
                     )

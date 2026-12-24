@@ -38,6 +38,7 @@ def test_catalogue_round_trip_preserves_optional_editorial_content(tmp_path):
                         "url": "https://example.test/channel",
                         "enabled": True,
                         "varieties": ["São Paulo"],
+                        "regions": ["BR"],
                         "speech_style": ["conversation"],
                         "description": "Channel notes",
                     },
@@ -113,3 +114,30 @@ def test_every_repository_catalogue_loads_and_is_named_by_its_language(path):
     catalogue = load_catalogue(path)
     assert path.stem == catalogue.language
     assert catalogue.channels
+    # An empty list says "no single region"; a missing field only says nobody decided.
+    assert [channel.id for channel in catalogue.channels if channel.regions is None] == []
+
+
+@pytest.mark.parametrize(
+    "regions", [["Mexico"], ["mx"], ["MEX"], ["419"], ["MX", "MX"], [""], "MX"]
+)
+def test_channel_regions_must_be_unique_country_codes(tmp_path, regions):
+    channel = {
+        "id": "one",
+        "name": "One",
+        "url": "https://example.test/one",
+        "enabled": True,
+        "regions": regions,
+    }
+    path = tmp_path / "es.json"
+    path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "language": "es",
+                "sections": [{"id": "one", "name": "One", "channels": [channel]}],
+            }
+        )
+    )
+    with pytest.raises(CatalogueError, match=r"channels\[0\]\.regions"):
+        load_catalogue(path)

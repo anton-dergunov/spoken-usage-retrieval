@@ -17,6 +17,7 @@
             "Modern Standard Arabic",
             "international"
           ],
+          "regions": [],
           "speech_style": [
             "documentary",
             "narration",
@@ -32,6 +33,7 @@
           "varieties": [
             "Modern Standard Arabic"
           ],
+          "regions": [],
           "speech_style": [
             "news",
             "analysis",
@@ -48,6 +50,7 @@
             "Modern Standard Arabic",
             "international"
           ],
+          "regions": [],
           "speech_style": [
             "explainers",
             "short documentary",
@@ -63,6 +66,7 @@
           "varieties": [
             "Modern Standard Arabic"
           ],
+          "regions": [],
           "speech_style": [
             "news",
             "talk show",
@@ -87,6 +91,7 @@
             "Modern Standard Arabic",
             "international"
           ],
+          "regions": [],
           "speech_style": [
             "podcast",
             "long-form interview",
@@ -103,6 +108,7 @@
             "Modern Standard Arabic",
             "international"
           ],
+          "regions": [],
           "speech_style": [
             "podcast",
             "long-form interview",
@@ -118,6 +124,7 @@
           "varieties": [
             "Modern Standard Arabic"
           ],
+          "regions": [],
           "speech_style": [
             "economics",
             "explainers",
@@ -141,6 +148,9 @@
             "Egypt",
             "Modern Standard Arabic"
           ],
+          "regions": [
+            "EG"
+          ],
           "speech_style": [
             "science",
             "explainers",
@@ -157,6 +167,9 @@
           "varieties": [
             "Egypt"
           ],
+          "regions": [
+            "EG"
+          ],
           "speech_style": [
             "podcast",
             "conversation",
@@ -171,6 +184,9 @@
           "enabled": false,
           "varieties": [
             "Egypt"
+          ],
+          "regions": [
+            "EG"
           ],
           "speech_style": [
             "satire",
@@ -187,6 +203,9 @@
           "varieties": [
             "Egypt"
           ],
+          "regions": [
+            "EG"
+          ],
           "speech_style": [
             "street interviews",
             "conversation"
@@ -200,6 +219,9 @@
           "enabled": false,
           "varieties": [
             "Egypt"
+          ],
+          "regions": [
+            "EG"
           ],
           "speech_style": [
             "talk show",
@@ -215,6 +237,9 @@
           "enabled": false,
           "varieties": [
             "Egypt"
+          ],
+          "regions": [
+            "EG"
           ],
           "speech_style": [
             "vlog",
@@ -239,6 +264,9 @@
             "Levant",
             "Lebanon"
           ],
+          "regions": [
+            "LB"
+          ],
           "speech_style": [
             "talk show",
             "interviews",
@@ -254,6 +282,9 @@
           "varieties": [
             "Levant",
             "Syria"
+          ],
+          "regions": [
+            "SY"
           ],
           "speech_style": [
             "long-form interview",
@@ -271,6 +302,9 @@
             "Levant",
             "Jordan"
           ],
+          "regions": [
+            "JO"
+          ],
           "speech_style": [
             "travel",
             "vlog",
@@ -287,6 +321,9 @@
             "Levant",
             "Jordan"
           ],
+          "regions": [
+            "JO"
+          ],
           "speech_style": [
             "sketch comedy",
             "scripted comedy",
@@ -302,6 +339,9 @@
           "varieties": [
             "Levant",
             "Palestine"
+          ],
+          "regions": [
+            "PS"
           ],
           "speech_style": [
             "podcast",
@@ -328,6 +368,9 @@
             "Saudi Arabia",
             "international"
           ],
+          "regions": [
+            "SA"
+          ],
           "speech_style": [
             "podcast",
             "long-form interview",
@@ -343,6 +386,9 @@
           "varieties": [
             "Gulf",
             "Saudi Arabia"
+          ],
+          "regions": [
+            "SA"
           ],
           "speech_style": [
             "comedy",
@@ -360,6 +406,9 @@
             "Gulf",
             "Saudi Arabia"
           ],
+          "regions": [
+            "SA"
+          ],
           "speech_style": [
             "storytelling",
             "monologue"
@@ -374,6 +423,9 @@
           "varieties": [
             "Gulf",
             "Kuwait"
+          ],
+          "regions": [
+            "KW"
           ],
           "speech_style": [
             "podcast",
@@ -391,6 +443,9 @@
             "Gulf",
             "UAE",
             "Modern Standard Arabic"
+          ],
+          "regions": [
+            "AE"
           ],
           "speech_style": [
             "public broadcasting",
@@ -416,6 +471,9 @@
             "Iraq",
             "Modern Standard Arabic"
           ],
+          "regions": [
+            "IQ"
+          ],
           "speech_style": [
             "satire",
             "monologue",
@@ -430,6 +488,9 @@
           "enabled": false,
           "varieties": [
             "Iraq"
+          ],
+          "regions": [
+            "IQ"
           ],
           "speech_style": [
             "podcast",
@@ -455,6 +516,9 @@
             "Morocco",
             "Modern Standard Arabic"
           ],
+          "regions": [
+            "MA"
+          ],
           "speech_style": [
             "news",
             "street interviews",
@@ -470,6 +534,9 @@
           "varieties": [
             "Maghreb",
             "Morocco"
+          ],
+          "regions": [
+            "MA"
           ],
           "speech_style": [
             "sketch comedy",
@@ -488,6 +555,9 @@
             "Algeria",
             "Modern Standard Arabic"
           ],
+          "regions": [
+            "DZ"
+          ],
           "speech_style": [
             "television",
             "interviews",
@@ -504,6 +574,9 @@
           "varieties": [
             "Maghreb",
             "Tunisia"
+          ],
+          "regions": [
+            "TN"
           ],
           "speech_style": [
             "radio",
@@ -530,6 +603,11 @@
             "Palestine",
             "Maghreb",
             "Tunisia"
+          ],
+          "regions": [
+            "EG",
+            "PS",
+            "TN"
           ],
           "speech_style": [
             "street interviews",

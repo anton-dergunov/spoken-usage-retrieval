@@ -121,12 +121,16 @@ const video = (prefix: string): Array<[string, Expectation]> => [
   [`${prefix}.url`, { type: "string" }],
   [`${prefix}.title`, { type: "string" }],
   [`${prefix}.channel`, { type: "string" }],
+  [`${prefix}.regions`, { type: "array", optional: true }],
 ];
 
 const searchFields: Array<[string, Expectation]> = [
   ["query", { type: "string" }],
   ["source_language", { type: "string" }],
   ["total_occurrences", { type: "integer" }],
+  ["variety", { type: "string", nullable: true, optional: true }],
+  ["variety_mode", { type: "string", nullable: true, optional: true, values: ["prefer", "only"] }],
+  ["variety_occurrences", { type: "integer", nullable: true, optional: true }],
   ["returned", { type: "integer" }],
   ["results", { type: "array" }],
   ["results[].occurrence_id", { type: "string" }],

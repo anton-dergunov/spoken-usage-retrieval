@@ -50,6 +50,9 @@ useful ranker, and the acoustic signals from Plan 09 join later as optional inpu
   human labels, and report whether it helped.
 - Start diversification with a transparent per-video and per-channel cap or penalty. Consider MMR or
   another method only if the simple rule leaves a measured problem.
+- Treat a requested regional variety as a constraint, never as a feature or a penalty to trade away.
+  Search already puts every clip of the preferred variety before the others and diversifies inside each
+  part; the ranker and the diversity pass replace the ordering inside the parts and keep the split.
 - Compare at least deterministic, reproducible random, logistic, and diversity-aware variants using
   Precision@K, NDCG@K, bad-at-K, and source diversity.
 

@@ -17,6 +17,9 @@
             "Southern Vietnam",
             "Northern Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "podcast",
             "interviews",
@@ -31,6 +34,9 @@
           "enabled": false,
           "varieties": [
             "Northern Vietnam"
+          ],
+          "regions": [
+            "VN"
           ],
           "speech_style": [
             "vlog",
@@ -47,6 +53,9 @@
           "varieties": [
             "Southern Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "commentary",
             "humour",
@@ -61,6 +70,9 @@
           "enabled": false,
           "varieties": [
             "Northern Vietnam"
+          ],
+          "regions": [
+            "VN"
           ],
           "speech_style": [
             "talk show",
@@ -86,6 +98,9 @@
             "Central Vietnam",
             "Southern Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "game show",
             "quiz",
@@ -103,6 +118,9 @@
             "Southern Vietnam",
             "Central Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "reality",
             "personal stories",
@@ -119,6 +137,9 @@
             "Southern Vietnam",
             "Northern Vietnam",
             "Central Vietnam"
+          ],
+          "regions": [
+            "VN"
           ],
           "speech_style": [
             "dating show",
@@ -142,6 +163,9 @@
           "varieties": [
             "Southern Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "travel",
             "vlog",
@@ -157,6 +181,9 @@
           "enabled": false,
           "varieties": [
             "Southern Vietnam"
+          ],
+          "regions": [
+            "VN"
           ],
           "speech_style": [
             "challenges",
@@ -174,6 +201,9 @@
           "varieties": [
             "Southern Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "vlog",
             "rural life",
@@ -190,6 +220,9 @@
           "varieties": [
             "Southern Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "human interest",
             "interviews",
@@ -204,6 +237,9 @@
           "enabled": false,
           "varieties": [
             "Northern Vietnam"
+          ],
+          "regions": [
+            "VN"
           ],
           "speech_style": [
             "food",
@@ -221,6 +257,9 @@
           "varieties": [
             "Northern Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "food",
             "rural life",
@@ -236,6 +275,9 @@
           "enabled": false,
           "varieties": [
             "Northern Vietnam"
+          ],
+          "regions": [
+            "VN"
           ],
           "speech_style": [
             "game show",
@@ -259,6 +301,9 @@
           "varieties": [
             "Southern Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "scripted comedy",
             "dialogue"
@@ -272,6 +317,9 @@
           "enabled": false,
           "varieties": [
             "Southern Vietnam"
+          ],
+          "regions": [
+            "VN"
           ],
           "speech_style": [
             "web series",
@@ -288,6 +336,9 @@
           "varieties": [
             "Northern Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "web series",
             "sitcom",
@@ -302,6 +353,9 @@
           "enabled": false,
           "varieties": [
             "Southern Vietnam"
+          ],
+          "regions": [
+            "VN"
           ],
           "speech_style": [
             "stand-up comedy",
@@ -325,6 +379,9 @@
           "varieties": [
             "Northern Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "news",
             "reportage",
@@ -340,6 +397,9 @@
           "varieties": [
             "Northern Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "news",
             "reportage",
@@ -354,6 +414,9 @@
           "enabled": false,
           "varieties": [
             "Southern Vietnam"
+          ],
+          "regions": [
+            "VN"
           ],
           "speech_style": [
             "news",
@@ -377,6 +440,9 @@
           "varieties": [
             "Northern Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "science",
             "astronomy",
@@ -392,6 +458,9 @@
           "enabled": false,
           "varieties": [
             "Northern Vietnam"
+          ],
+          "regions": [
+            "VN"
           ],
           "speech_style": [
             "technology",
@@ -415,6 +484,9 @@
           "varieties": [
             "Central Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "vlog",
             "rural life",
@@ -429,6 +501,9 @@
           "enabled": false,
           "varieties": [
             "Central Vietnam"
+          ],
+          "regions": [
+            "VN"
           ],
           "speech_style": [
             "food",
@@ -445,6 +520,9 @@
           "varieties": [
             "Central Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "news",
             "regional broadcasting",
@@ -460,6 +538,9 @@
           "varieties": [
             "Central Vietnam"
           ],
+          "regions": [
+            "VN"
+          ],
           "speech_style": [
             "news",
             "regional broadcasting",
@@ -474,6 +555,9 @@
           "enabled": false,
           "varieties": [
             "Central Vietnam"
+          ],
+          "regions": [
+            "VN"
           ],
           "speech_style": [
             "news",
@@ -497,6 +581,7 @@
           "varieties": [
             "overseas"
           ],
+          "regions": [],
           "speech_style": [
             "talk show",
             "news",
@@ -512,6 +597,7 @@
           "varieties": [
             "overseas"
           ],
+          "regions": [],
           "speech_style": [
             "news",
             "commentary",

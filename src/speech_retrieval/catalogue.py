@@ -9,6 +9,7 @@ from urllib.parse import urlparse
 
 CATALOGUE_SCHEMA_VERSION = 1
 CHANNEL_ID_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+REGION_RE = re.compile(r"[A-Z]{2}\Z")
 
 
 class CatalogueError(ValueError):
@@ -76,6 +77,20 @@ def canonical_language(value: str) -> str:
     return "-".join(result)
 
 
+def variety_region(value: str, source_language: str) -> tuple[str, str]:
+    """Return the canonical tag of a regional variety and its country, `es-mx` -> (`es-MX`, `MX`)."""
+    variety = canonical_language(value)
+    language, *subtags = variety.split("-")
+    if language != source_language.split("-")[0]:
+        raise ValueError(f"variety {variety!r} is not a variety of {source_language!r}")
+    # Only a script may stand between the language and the region.
+    if subtags and len(subtags[0]) == 4 and subtags[0].isalpha():
+        subtags = subtags[1:]
+    if not subtags or not REGION_RE.fullmatch(subtags[0]):
+        raise ValueError(f"variety must name a country, such as 'es-MX': {value!r}")
+    return variety, subtags[0]
+
+
 def _error(path: str, message: str) -> CatalogueError:
     return CatalogueError(f"{path}: {message}")
 
@@ -106,6 +121,14 @@ def _optional_strings(value: Any, path: str) -> tuple[str, ...] | None:
     return result
 
 
+def _optional_regions(value: Any, path: str) -> tuple[str, ...] | None:
+    regions = _optional_strings(value, path)
+    for index, region in enumerate(regions or ()):
+        if not REGION_RE.fullmatch(region):
+            raise _error(f"{path}[{index}]", "expected an ISO 3166 country code such as 'MX'")
+    return regions
+
+
 @dataclass(frozen=True)
 class Channel:
     id: str
@@ -113,6 +136,7 @@ class Channel:
     url: str
     enabled: bool
     varieties: tuple[str, ...] | None = None
+    regions: tuple[str, ...] | None = None
     speech_style: tuple[str, ...] | None = None
     description: str | None = None
 
@@ -125,6 +149,8 @@ class Channel:
         }
         if self.varieties is not None:
             result["varieties"] = list(self.varieties)
+        if self.regions is not None:
+            result["regions"] = list(self.regions)
         if self.speech_style is not None:
             result["speech_style"] = list(self.speech_style)
         if self.description is not None:
@@ -224,7 +250,16 @@ def load_catalogue(path: Path) -> Catalogue:
             item = _object(
                 raw_channel,
                 channel_path,
-                {"id", "name", "url", "enabled", "varieties", "speech_style", "description"},
+                {
+                    "id",
+                    "name",
+                    "url",
+                    "enabled",
+                    "varieties",
+                    "regions",
+                    "speech_style",
+                    "description",
+                },
             )
             channel_id = _string(item.get("id"), f"{channel_path}.id")
             if not CHANNEL_ID_RE.fullmatch(channel_id):
@@ -253,6 +288,7 @@ def load_catalogue(path: Path) -> Catalogue:
                     url=url,
                     enabled=enabled,
                     varieties=_optional_strings(item.get("varieties"), f"{channel_path}.varieties"),
+                    regions=_optional_regions(item.get("regions"), f"{channel_path}.regions"),
                     speech_style=_optional_strings(
                         item.get("speech_style"), f"{channel_path}.speech_style"
                     ),

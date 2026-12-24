@@ -71,6 +71,9 @@ def _emit(value: Any, json_output: bool = False) -> None:
         )
 
 
+REGION_HELP = "ISO country code of the main speakers, for example MX. Repeat for several."
+
+
 def _common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--catalogue-dir", type=Path)
@@ -147,11 +150,15 @@ def _search(args: argparse.Namespace) -> int:
             order=args.order,
             limit=args.limit,
             seed=args.seed,
+            variety=args.variety,
+            variety_mode=args.variety_mode,
         )
     if args.json:
         _emit(result, True)
     else:
         print(f"{result.total_occurrences} occurrences; showing {result.returned}")
+        if result.variety is not None:
+            print(f"{result.variety_occurrences} of them are {result.variety}")
         for item in result.results:
             print(f"{item.rank}. [{item.video.channel}] {item.sentence}")
     return 0
@@ -184,6 +191,7 @@ def _channels_add(args: argparse.Namespace) -> int:
         url=args.url,
         enabled=args.enabled,
         varieties=args.variety,
+        regions=args.region,
         speech_style=args.speech_style,
         description=args.description,
     )
@@ -195,7 +203,7 @@ def _channels_add(args: argparse.Namespace) -> int:
 def _channels_update(args: argparse.Namespace) -> int:
     values = {
         name: getattr(args, name)
-        for name in ("name", "url", "description", "varieties", "speech_style")
+        for name in ("name", "url", "description", "varieties", "regions", "speech_style")
         if getattr(args, name) is not None
     }
     result = ChannelRepository(_settings(args).catalogue_dir).update(
@@ -515,6 +523,8 @@ def _parser() -> argparse.ArgumentParser:
     search.add_argument("--order", choices=("ranked", "random"), default="ranked")
     search.add_argument("--limit", type=int, default=20)
     search.add_argument("--seed", type=int)
+    search.add_argument("--variety", help="Rank this country's speakers first, for example es-MX.")
+    search.add_argument("--variety-mode", choices=("prefer", "only"), default="prefer")
     search.add_argument("--json", action="store_true")
     search.set_defaults(handler=_search)
 
@@ -542,6 +552,7 @@ def _parser() -> argparse.ArgumentParser:
     channel_add.add_argument("--url", required=True)
     channel_add.add_argument("--enabled", action="store_true")
     channel_add.add_argument("--variety", action="append")
+    channel_add.add_argument("--region", action="append", help=REGION_HELP)
     channel_add.add_argument("--speech-style", action="append")
     channel_add.add_argument("--description")
     channel_add.add_argument("--json", action="store_true")
@@ -554,6 +565,7 @@ def _parser() -> argparse.ArgumentParser:
     channel_update.add_argument("--name")
     channel_update.add_argument("--url")
     channel_update.add_argument("--variety", dest="varieties", action="append")
+    channel_update.add_argument("--region", dest="regions", action="append", help=REGION_HELP)
     channel_update.add_argument("--speech-style", action="append")
     channel_update.add_argument("--description")
     channel_update.add_argument("--json", action="store_true")

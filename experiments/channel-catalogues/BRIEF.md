@@ -97,6 +97,8 @@ low-speech gaming streams.
      `Germany`, `Austria`, `Switzerland`, `France`, `Québec`, `Belgium`, `Egypt`, `Levant`, `Gulf`,
      `Maghreb`, `Modern Standard Arabic`, `Netherlands`, `Flanders`). Use `international` for
      channels whose speakers come from many regions.
+   - `regions`: ISO 3166 codes of the main speakers' countries (`["MX"]`), or `[]` for a pan-regional
+     channel; the rules are in `docs/channel-catalogues.md`, "Choosing `regions`".
    - `speech_style`: short labels as in `es.json`.
    - `description`: one to three concrete sentences: what the channel contributes (speakers, region,
      register, spontaneity, acoustic conditions), its limits, and any kept flag.

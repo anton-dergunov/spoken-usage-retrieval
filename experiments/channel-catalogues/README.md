@@ -92,6 +92,33 @@ outside en and ru. No machine paths or credentials appear; the only "cookies" in
 are yt-dlp's standard age-restriction error text. The full test suite passes with all 19 catalogues
 present.
 
+## Regions
+
+On 24 December 2026 every channel in all 19 catalogues (these 17 plus the earlier `es` and `zh`; 549
+channels) got a `regions` list: the ISO 3166 codes of the countries its main speakers come from, which
+regional search matches on. The values are **derived from the `varieties` labels above by a lookup
+table, without a model and without a new check of the channels**, so a wrong label gives a wrong region.
+
+- **Table:** all 124 (language, label) pairs were mapped by hand. A country label gives its code; a
+  place inside a country gives that country (Kansai → `JP`, Québec → `CA`, Flanders → `BE`, Rioplatense →
+  `AR`, Isan → `TH`, Northern Cyprus → `CY`). Labels that name no single country give nothing: Latin
+  America, Levant, Gulf, Maghreb, Modern Standard Arabic, Mandarin, Greater China, international,
+  overseas.
+- **Channel value:** the union over its labels, in label order.
+- **Decided per channel:** 37 channels where the labels alone do not settle it (several countries,
+  `international`, or no country) were read one by one, by description, and the owner approved the list:
+
+| Regions | Channels |
+| --- | --- |
+| None (17) | ar: al-jazeera-documentary, al-jazeera-arabic, aj-plus-arabi, dw-arabic, asharq-podcasts, atheer, al-mokhbir-al-eqtisadi · en: lex-fridman, veritasium · es: dreaming-spanish, vice-en-espanol, dw-espanol, bbc-news-mundo · vi: little-saigon-tv, nguoi-viet-daily-news · zh: shuoshuochinese, phoenix-tv |
+| One home country (14) | ar: thmanyah-podcasts `SA` · de: servustv `AT` · en: the-diary-of-a-ceo `GB` · es: luisito-comunica `MX`, alan-por-el-mundo `MX`, enchufetv `EC` · ko: story-from-north-korea `KP` · ru: the seven channels also labelled `international`, `RU` |
+| Several (6) | ar: easy-arabic `EG` `PS` `TN` · es: easy-spanish `ES` `MX` · ko: now-on-my-way `KR` `KP` · zh: dashu-mandarin `CN` `TW`, lazy-chinese `TW` `CN`, laogao `CN` `SG` |
+
+**Effect on the local Spanish corpus** (251 videos from four enabled channels): a search for `es-MX`
+matches 103 videos, but 100 of them are Easy Spanish, which counts as both Spain and Mexico. A clip that
+ranks first for `es-MX` may therefore still have a speaker from Spain. Enabling more single-country
+Mexican channels is what would sharpen this.
+
 ## Patterns worth knowing for review
 
 - **Learner channels drift towards lessons.** Easy English, Easy Italian, Easy Portuguese, Easy Dutch,

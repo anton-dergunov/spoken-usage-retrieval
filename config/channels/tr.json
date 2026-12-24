@@ -17,6 +17,9 @@
             "Turkey",
             "Istanbul"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "street interviews",
             "conversation",
@@ -33,6 +36,9 @@
             "Turkey",
             "Istanbul"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "street interviews",
             "everyday life",
@@ -48,6 +54,9 @@
           "varieties": [
             "Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "street interviews",
             "opinion",
@@ -62,6 +71,9 @@
           "enabled": false,
           "varieties": [
             "Turkey"
+          ],
+          "regions": [
+            "TR"
           ],
           "speech_style": [
             "debate",
@@ -85,6 +97,9 @@
           "varieties": [
             "Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "long-form interview",
             "talk show",
@@ -99,6 +114,9 @@
           "enabled": false,
           "varieties": [
             "Turkey"
+          ],
+          "regions": [
+            "TR"
           ],
           "speech_style": [
             "long-form interview",
@@ -115,6 +133,9 @@
           "varieties": [
             "Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "podcast",
             "conversation",
@@ -129,6 +150,9 @@
           "enabled": false,
           "varieties": [
             "Turkey"
+          ],
+          "regions": [
+            "TR"
           ],
           "speech_style": [
             "podcast",
@@ -152,6 +176,9 @@
           "varieties": [
             "Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "talk show",
             "comedy",
@@ -167,6 +194,9 @@
           "varieties": [
             "Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "talk show",
             "late-night",
@@ -181,6 +211,9 @@
           "enabled": false,
           "varieties": [
             "Turkey"
+          ],
+          "regions": [
+            "TR"
           ],
           "speech_style": [
             "stand-up",
@@ -204,6 +237,9 @@
           "varieties": [
             "Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "sketch comedy",
             "stage",
@@ -219,6 +255,9 @@
           "varieties": [
             "Turkey",
             "Istanbul"
+          ],
+          "regions": [
+            "TR"
           ],
           "speech_style": [
             "sitcom",
@@ -243,6 +282,9 @@
             "Turkey",
             "Black Sea"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "drama series",
             "dialogue",
@@ -258,6 +300,9 @@
           "varieties": [
             "Turkey",
             "Central Anatolia"
+          ],
+          "regions": [
+            "TR"
           ],
           "speech_style": [
             "drama series",
@@ -275,6 +320,9 @@
             "Turkey",
             "Southeast Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "drama series",
             "dialogue",
@@ -289,6 +337,9 @@
           "enabled": false,
           "varieties": [
             "Turkey"
+          ],
+          "regions": [
+            "TR"
           ],
           "speech_style": [
             "documentary",
@@ -312,6 +363,9 @@
           "varieties": [
             "Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "vlog",
             "travel",
@@ -326,6 +380,9 @@
           "enabled": false,
           "varieties": [
             "Turkey"
+          ],
+          "regions": [
+            "TR"
           ],
           "speech_style": [
             "travel",
@@ -342,6 +399,9 @@
           "varieties": [
             "Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "travel",
             "narration",
@@ -357,6 +417,9 @@
           "varieties": [
             "Turkey",
             "Istanbul"
+          ],
+          "regions": [
+            "TR"
           ],
           "speech_style": [
             "cooking",
@@ -380,6 +443,9 @@
           "varieties": [
             "Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "documentary",
             "narration",
@@ -394,6 +460,9 @@
           "enabled": false,
           "varieties": [
             "Turkey"
+          ],
+          "regions": [
+            "TR"
           ],
           "speech_style": [
             "news",
@@ -410,6 +479,9 @@
           "varieties": [
             "Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "news",
             "reportage",
@@ -424,6 +496,9 @@
           "enabled": false,
           "varieties": [
             "Turkey"
+          ],
+          "regions": [
+            "TR"
           ],
           "speech_style": [
             "journalism",
@@ -448,6 +523,9 @@
           "varieties": [
             "Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "science",
             "technology",
@@ -463,6 +541,9 @@
           "varieties": [
             "Turkey"
           ],
+          "regions": [
+            "TR"
+          ],
           "speech_style": [
             "science",
             "explainers",
@@ -477,6 +558,9 @@
           "enabled": false,
           "varieties": [
             "Turkey"
+          ],
+          "regions": [
+            "TR"
           ],
           "speech_style": [
             "science",
@@ -500,6 +584,9 @@
           "varieties": [
             "Northern Cyprus"
           ],
+          "regions": [
+            "CY"
+          ],
           "speech_style": [
             "talk show",
             "interviews",
@@ -514,6 +601,9 @@
           "enabled": false,
           "varieties": [
             "Northern Cyprus"
+          ],
+          "regions": [
+            "CY"
           ],
           "speech_style": [
             "news",

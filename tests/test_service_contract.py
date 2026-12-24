@@ -98,6 +98,11 @@ def test_channel_repository_add_update_activation_conflicts_and_no_purge(tmp_pat
         "es", "second-channel", ChannelUpdate(name="Renamed", description="Notes")
     )
     assert updated.name == "Renamed"
+    assert updated.regions is None
+    assert repository.update("es", "second-channel", ChannelUpdate(regions=["MX"])).regions == [
+        "MX"
+    ]
+    assert repository.enable("es", "second-channel").regions == ["MX"]
     assert repository.enable("es", "second-channel").enabled is True
     assert repository.enable("es", "second-channel").enabled is True
     assert repository.disable("es", "second-channel").enabled is False

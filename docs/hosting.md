@@ -135,10 +135,49 @@ stay cached, so enabling it again brings them back without a download. A channel
 catalogue altogether keeps its clips. The build report lists what it left out under
 `excluded_disabled_channels`.
 
+### Upgrading a host from 0.4.0 or earlier
+
+- **Rebuild the index at once.** The index has a new column, so search answers 503 until
+  `speech-retrieval reindex` finishes. It reads the caption cache and downloads nothing.
+- **Give the existing catalogue its regions.** `channels seed` never overwrites a file, so a host's
+  `es.json` stays without `regions` and a preferred variety matches nothing. Only Spanish needs this:
+  the other catalogues arrive with the upgrade and already have them. After the new version is
+  running, with your container's name:
+
+```bash
+docker exec -i acervo-speech-retrieval-1 sh <<'EOF'
+set_regions() {
+  id=$1; shift
+  for r in "$@"; do set -- "$@" --region "$r"; shift; done
+  speech-retrieval channels update --language es --id "$id" "$@" || echo "skipped: $id"
+}
+set_regions easy-spanish ES MX
+for id in luisito-comunica alan-por-el-mundo yordi-rosado; do set_regions "$id" MX; done
+for id in spanish-after-hours linguriosa the-wild-project ter la-ruina rtve quantumfracture; do
+  set_regions "$id" ES
+done
+for id in gelatina olga luzu-tv blender filo-news television-publica canal-encuentro \
+          trasnoche-paranormal; do set_regions "$id" AR; done
+set_regions enchufetv EC
+speech-retrieval reindex
+EOF
+```
+
+  A channel you added yourself needs its own `channels update --region`. A channel you removed is
+  reported as skipped.
+- **Rolling back.** Version 0.4.0 rejects a catalogue with `regions`, so remove the field from the
+  host's files before going back, and `reindex` again.
+
 ## Querying it
 
 `GET /api/v1/search?language=<bcp47>&q=<query>` with optional `match_mode` (`auto`, `exact`,
-`lemma`), `order` (`ranked`, `random`), `limit` (1–50) and `seed`.
+`lemma`), `order` (`ranked`, `random`), `limit` (1–50), `seed`, `variety` and `variety_mode`.
+
+`variety` is a tag that names a country, such as `es-MX`. Clips from that country's speakers rank
+first and the rest follow; `variety_mode=only` leaves the rest out, and answers an empty result, not
+an error, when nothing matches. `variety_occurrences` says how many of `total_occurrences` match, so
+a host can say “3 clips from Mexico, 12 from elsewhere”. A tag without a country (`es`, `es-419`) or
+of another language is a 400. Without `variety`, nothing changes and `variety_occurrences` is null.
 
 `auto` unions surface and contiguous lemma matches, so a dictionary form retrieves inflections —
 which means the right thing to send is the **lemma**, not a surface form.

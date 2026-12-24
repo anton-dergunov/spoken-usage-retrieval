@@ -16,6 +16,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "talk show",
             "long-form conversation",
@@ -30,6 +33,9 @@
           "enabled": false,
           "varieties": [
             "South Korea"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "celebrity interviews",
@@ -46,6 +52,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "talk show",
             "conversation",
@@ -60,6 +69,9 @@
           "enabled": false,
           "varieties": [
             "South Korea"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "variety",
@@ -77,6 +89,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "work",
             "street interaction",
@@ -91,6 +106,9 @@
           "enabled": false,
           "varieties": [
             "South Korea"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "streaming",
@@ -114,6 +132,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "street interaction",
             "vox pop",
@@ -128,6 +149,9 @@
           "enabled": false,
           "varieties": [
             "South Korea"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "interviews",
@@ -144,6 +168,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "interviews",
             "business",
@@ -158,6 +185,9 @@
           "enabled": false,
           "varieties": [
             "South Korea"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "podcast",
@@ -182,6 +212,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "travel",
             "vlog",
@@ -197,6 +230,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "travel",
             "vlog",
@@ -211,6 +247,9 @@
           "enabled": false,
           "varieties": [
             "South Korea"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "vlog",
@@ -235,6 +274,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "sketch comedy",
             "mockumentary",
@@ -250,6 +292,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "sketch comedy",
             "scripted dialogue"
@@ -263,6 +308,9 @@
           "enabled": false,
           "varieties": [
             "South Korea"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "stand-up",
@@ -278,6 +326,9 @@
           "enabled": false,
           "varieties": [
             "South Korea"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "web drama",
@@ -300,6 +351,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "documentary",
             "everyday life",
@@ -314,6 +368,9 @@
           "enabled": false,
           "varieties": [
             "South Korea"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "documentary",
@@ -330,6 +387,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "documentary",
             "work",
@@ -345,6 +405,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "investigative journalism",
             "documentary",
@@ -359,6 +422,9 @@
           "enabled": false,
           "varieties": [
             "South Korea"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "news",
@@ -382,6 +448,9 @@
           "varieties": [
             "South Korea"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "science",
             "explainers",
@@ -396,6 +465,9 @@
           "enabled": false,
           "varieties": [
             "South Korea"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "science",
@@ -420,6 +492,9 @@
             "South Korea",
             "Gyeongsang"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "documentary",
             "travel",
@@ -435,6 +510,9 @@
           "varieties": [
             "South Korea",
             "Gyeongsang"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "travel",
@@ -452,6 +530,9 @@
             "South Korea",
             "Jeolla"
           ],
+          "regions": [
+            "KR"
+          ],
           "speech_style": [
             "documentary",
             "interviews",
@@ -467,6 +548,9 @@
           "varieties": [
             "South Korea",
             "Jeju"
+          ],
+          "regions": [
+            "KR"
           ],
           "speech_style": [
             "documentary",
@@ -491,6 +575,10 @@
             "South Korea",
             "North Korea"
           ],
+          "regions": [
+            "KR",
+            "KP"
+          ],
           "speech_style": [
             "talk show",
             "personal testimony",
@@ -505,6 +593,9 @@
           "enabled": false,
           "varieties": [
             "North Korea"
+          ],
+          "regions": [
+            "KP"
           ],
           "speech_style": [
             "long-form interview",

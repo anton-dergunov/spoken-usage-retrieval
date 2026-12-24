@@ -17,6 +17,9 @@
             "Brazil",
             "São Paulo"
           ],
+          "regions": [
+            "BR"
+          ],
           "speech_style": [
             "podcast",
             "conversation",
@@ -34,6 +37,9 @@
             "Brazil",
             "São Paulo"
           ],
+          "regions": [
+            "BR"
+          ],
           "speech_style": [
             "podcast",
             "long-form interviews",
@@ -49,6 +55,9 @@
           "varieties": [
             "Brazil",
             "São Paulo"
+          ],
+          "regions": [
+            "BR"
           ],
           "speech_style": [
             "podcast",
@@ -66,6 +75,9 @@
             "Brazil",
             "Rio de Janeiro"
           ],
+          "regions": [
+            "BR"
+          ],
           "speech_style": [
             "podcast",
             "sports talk",
@@ -81,6 +93,9 @@
           "varieties": [
             "Brazil"
           ],
+          "regions": [
+            "BR"
+          ],
           "speech_style": [
             "street interviews",
             "vox pop",
@@ -95,6 +110,9 @@
           "enabled": false,
           "varieties": [
             "Brazil"
+          ],
+          "regions": [
+            "BR"
           ],
           "speech_style": [
             "street interviews",
@@ -118,6 +136,9 @@
           "varieties": [
             "Brazil"
           ],
+          "regions": [
+            "BR"
+          ],
           "speech_style": [
             "television",
             "long-form interviews",
@@ -132,6 +153,9 @@
           "enabled": false,
           "varieties": [
             "Brazil"
+          ],
+          "regions": [
+            "BR"
           ],
           "speech_style": [
             "talk show",
@@ -148,6 +172,9 @@
           "varieties": [
             "Brazil"
           ],
+          "regions": [
+            "BR"
+          ],
           "speech_style": [
             "stand-up",
             "sitcom",
@@ -163,6 +190,9 @@
           "varieties": [
             "Brazil",
             "Rio de Janeiro"
+          ],
+          "regions": [
+            "BR"
           ],
           "speech_style": [
             "scripted comedy",
@@ -186,6 +216,9 @@
           "varieties": [
             "Brazil"
           ],
+          "regions": [
+            "BR"
+          ],
           "speech_style": [
             "public broadcasting",
             "talk show",
@@ -201,6 +234,9 @@
           "enabled": false,
           "varieties": [
             "Brazil"
+          ],
+          "regions": [
+            "BR"
           ],
           "speech_style": [
             "news",
@@ -224,6 +260,9 @@
           "varieties": [
             "Brazil"
           ],
+          "regions": [
+            "BR"
+          ],
           "speech_style": [
             "science",
             "experiments",
@@ -238,6 +277,9 @@
           "enabled": false,
           "varieties": [
             "Brazil"
+          ],
+          "regions": [
+            "BR"
           ],
           "speech_style": [
             "science",
@@ -254,6 +296,9 @@
           "varieties": [
             "Brazil"
           ],
+          "regions": [
+            "BR"
+          ],
           "speech_style": [
             "cooking",
             "instruction",
@@ -268,6 +313,9 @@
           "enabled": false,
           "varieties": [
             "Brazil"
+          ],
+          "regions": [
+            "BR"
           ],
           "speech_style": [
             "travel",
@@ -292,6 +340,9 @@
             "Brazil",
             "Northeast Brazil"
           ],
+          "regions": [
+            "BR"
+          ],
           "speech_style": [
             "podcast",
             "conversation",
@@ -307,6 +358,9 @@
           "varieties": [
             "Brazil",
             "Northeast Brazil"
+          ],
+          "regions": [
+            "BR"
           ],
           "speech_style": [
             "stand-up",
@@ -324,6 +378,9 @@
             "Brazil",
             "Minas Gerais"
           ],
+          "regions": [
+            "BR"
+          ],
           "speech_style": [
             "public broadcasting",
             "interviews",
@@ -339,6 +396,9 @@
           "varieties": [
             "Brazil",
             "Southern Brazil"
+          ],
+          "regions": [
+            "BR"
           ],
           "speech_style": [
             "podcast",
@@ -362,6 +422,9 @@
           "varieties": [
             "Portugal"
           ],
+          "regions": [
+            "PT"
+          ],
           "speech_style": [
             "public broadcasting",
             "news",
@@ -378,6 +441,9 @@
           "varieties": [
             "Portugal"
           ],
+          "regions": [
+            "PT"
+          ],
           "speech_style": [
             "television",
             "long-form interviews",
@@ -393,6 +459,9 @@
           "varieties": [
             "Portugal"
           ],
+          "regions": [
+            "PT"
+          ],
           "speech_style": [
             "reality television",
             "conversation",
@@ -407,6 +476,9 @@
           "enabled": false,
           "varieties": [
             "Portugal"
+          ],
+          "regions": [
+            "PT"
           ],
           "speech_style": [
             "radio",
@@ -424,6 +496,9 @@
           "varieties": [
             "Portugal"
           ],
+          "regions": [
+            "PT"
+          ],
           "speech_style": [
             "journalism",
             "podcast",
@@ -439,6 +514,9 @@
           "varieties": [
             "Portugal"
           ],
+          "regions": [
+            "PT"
+          ],
           "speech_style": [
             "podcast",
             "long-form interviews",
@@ -453,6 +531,9 @@
           "enabled": false,
           "varieties": [
             "Portugal"
+          ],
+          "regions": [
+            "PT"
           ],
           "speech_style": [
             "comedy",
@@ -476,6 +557,9 @@
           "varieties": [
             "Angola"
           ],
+          "regions": [
+            "AO"
+          ],
           "speech_style": [
             "public broadcasting",
             "news",
@@ -491,6 +575,9 @@
           "enabled": false,
           "varieties": [
             "Mozambique"
+          ],
+          "regions": [
+            "MZ"
           ],
           "speech_style": [
             "news",

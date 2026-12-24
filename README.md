@@ -188,6 +188,19 @@ and observed frequencies; it does not claim to enumerate every possible meaning.
 `totals_by_mode` reports exact, lemma, and deduplicated auto occurrence counts before sentence
 selection and the result limit. Exact and lemma totals can overlap.
 
+To hear one country's speakers first, name the variety. Other varieties fill what is left of the limit:
+
+```python
+corpus.search("coche", source_language="es", variety="es-MX")  # Mexican speakers first
+corpus.search("coche", source_language="es", variety="es-MX", variety_mode="only")
+```
+
+The same parameters work over HTTP (`&variety=es-MX`) and in the CLI (`--variety es-MX`). The
+preference comes before match quality: a word form said by a Mexican speaker ranks above an exact
+match from Spain. `variety_occurrences` reports how many of `total_occurrences` are in the variety.
+The variety is an editorial label on the channel, not something detected in the audio, and a channel
+with speakers from several countries matches each of them.
+
 Japanese, Korean, and Chinese need the optional Stanza analyzer and explicitly installed models:
 
 ```bash

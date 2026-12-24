@@ -16,6 +16,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "street interviews",
             "conversation",
@@ -32,6 +35,9 @@
             "Italy",
             "Milan"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "street interviews",
             "vox pop",
@@ -46,6 +52,9 @@
           "enabled": false,
           "varieties": [
             "Italy"
+          ],
+          "regions": [
+            "IT"
           ],
           "speech_style": [
             "podcast",
@@ -62,6 +71,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "podcast",
             "long-form interview",
@@ -76,6 +88,9 @@
           "enabled": false,
           "varieties": [
             "Italy"
+          ],
+          "regions": [
+            "IT"
           ],
           "speech_style": [
             "podcast",
@@ -92,6 +107,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "podcast",
             "long-form interview",
@@ -107,6 +125,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "talk show",
             "celebrity interviews",
@@ -121,6 +142,9 @@
           "enabled": false,
           "varieties": [
             "Italy"
+          ],
+          "regions": [
+            "IT"
           ],
           "speech_style": [
             "podcast",
@@ -138,6 +162,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "interviews",
             "music culture",
@@ -152,6 +179,9 @@
           "enabled": false,
           "varieties": [
             "Italy"
+          ],
+          "regions": [
+            "IT"
           ],
           "speech_style": [
             "talk radio",
@@ -175,6 +205,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "travel",
             "documentary",
@@ -189,6 +222,9 @@
           "enabled": false,
           "varieties": [
             "Italy"
+          ],
+          "regions": [
+            "IT"
           ],
           "speech_style": [
             "travel",
@@ -205,6 +241,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "vlog",
             "interviews",
@@ -220,6 +259,9 @@
           "varieties": [
             "Italy",
             "Rome"
+          ],
+          "regions": [
+            "IT"
           ],
           "speech_style": [
             "cooking",
@@ -243,6 +285,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "television",
             "talk show",
@@ -259,6 +304,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "journalism",
             "interviews",
@@ -274,6 +322,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "journalism",
             "explainers",
@@ -288,6 +339,9 @@
           "enabled": false,
           "varieties": [
             "Italy"
+          ],
+          "regions": [
+            "IT"
           ],
           "speech_style": [
             "journalism",
@@ -311,6 +365,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "science",
             "explainers",
@@ -325,6 +382,9 @@
           "enabled": false,
           "varieties": [
             "Italy"
+          ],
+          "regions": [
+            "IT"
           ],
           "speech_style": [
             "science",
@@ -341,6 +401,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "science",
             "food",
@@ -355,6 +418,9 @@
           "enabled": false,
           "varieties": [
             "Italy"
+          ],
+          "regions": [
+            "IT"
           ],
           "speech_style": [
             "geopolitics",
@@ -378,6 +444,9 @@
           "varieties": [
             "Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "scripted comedy",
             "sketches",
@@ -394,6 +463,9 @@
             "Italy",
             "Rome"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "scripted comedy",
             "sketches"
@@ -408,6 +480,9 @@
           "varieties": [
             "Italy",
             "Naples"
+          ],
+          "regions": [
+            "IT"
           ],
           "speech_style": [
             "scripted comedy",
@@ -425,6 +500,9 @@
             "Italy",
             "Southern Italy"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "scripted comedy",
             "sketches",
@@ -441,6 +519,9 @@
             "Italy",
             "Apulia"
           ],
+          "regions": [
+            "IT"
+          ],
           "speech_style": [
             "scripted comedy",
             "sketches"
@@ -455,6 +536,9 @@
           "varieties": [
             "Italy",
             "Sicily"
+          ],
+          "regions": [
+            "IT"
           ],
           "speech_style": [
             "scripted comedy",
@@ -478,6 +562,9 @@
           "varieties": [
             "Switzerland"
           ],
+          "regions": [
+            "CH"
+          ],
           "speech_style": [
             "documentary",
             "archive",
@@ -492,6 +579,9 @@
           "enabled": false,
           "varieties": [
             "Switzerland"
+          ],
+          "regions": [
+            "CH"
           ],
           "speech_style": [
             "investigative journalism",

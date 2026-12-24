@@ -16,6 +16,9 @@
           "varieties": [
             "Japan"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "long-form interview",
             "life stories",
@@ -32,6 +35,9 @@
             "Japan",
             "Tokyo"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "street interviews",
             "vox pop"
@@ -45,6 +51,9 @@
           "enabled": false,
           "varieties": [
             "Japan"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "long-form interview",
@@ -61,6 +70,9 @@
           "varieties": [
             "Japan"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "long-form interview",
             "business",
@@ -76,6 +88,9 @@
           "varieties": [
             "Japan"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "reality",
             "business pitches",
@@ -90,6 +105,9 @@
           "enabled": false,
           "varieties": [
             "Japan"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "podcast",
@@ -113,6 +131,9 @@
           "varieties": [
             "Japan"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "variety",
             "comedy",
@@ -127,6 +148,9 @@
           "enabled": false,
           "varieties": [
             "Japan"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "variety",
@@ -144,6 +168,9 @@
             "Japan",
             "Aichi"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "variety",
             "YouTuber group",
@@ -158,6 +185,9 @@
           "enabled": false,
           "varieties": [
             "Japan"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "variety",
@@ -175,6 +205,9 @@
             "Japan",
             "Kansai"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "comedians' talk",
             "conversation",
@@ -190,6 +223,9 @@
           "varieties": [
             "Japan",
             "Kansai"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "family vlog",
@@ -214,6 +250,9 @@
             "Japan",
             "Kansai"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "sketch comedy",
             "dialogue"
@@ -228,6 +267,9 @@
           "varieties": [
             "Japan",
             "Tokyo"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "sketch comedy",
@@ -244,6 +286,9 @@
           "varieties": [
             "Japan",
             "Kansai"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "manzai",
@@ -267,6 +312,9 @@
           "varieties": [
             "Japan"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "cooking",
             "monologue",
@@ -282,6 +330,9 @@
           "varieties": [
             "Japan"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "cooking",
             "monologue"
@@ -295,6 +346,9 @@
           "enabled": false,
           "varieties": [
             "Japan"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "travel",
@@ -310,6 +364,9 @@
           "enabled": false,
           "varieties": [
             "Japan"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "travel",
@@ -333,6 +390,9 @@
           "varieties": [
             "Japan"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "quiz",
             "education",
@@ -347,6 +407,9 @@
           "enabled": false,
           "varieties": [
             "Japan"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "lecture",
@@ -363,6 +426,9 @@
           "varieties": [
             "Japan"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "podcast",
             "science",
@@ -378,6 +444,9 @@
           "varieties": [
             "Japan"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "podcast",
             "history",
@@ -392,6 +461,9 @@
           "enabled": false,
           "varieties": [
             "Japan"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "documentary",
@@ -415,6 +487,9 @@
           "varieties": [
             "Japan"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "news",
             "reportage",
@@ -429,6 +504,9 @@
           "enabled": false,
           "varieties": [
             "Japan"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "press conferences",
@@ -453,6 +531,9 @@
             "Japan",
             "Kansai"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "news",
             "live reports",
@@ -468,6 +549,9 @@
           "varieties": [
             "Japan",
             "Hokkaido"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "news",
@@ -485,6 +569,9 @@
             "Japan",
             "Okinawa"
           ],
+          "regions": [
+            "JP"
+          ],
           "speech_style": [
             "regional TV",
             "interviews",
@@ -500,6 +587,9 @@
           "varieties": [
             "Japan",
             "Okinawa"
+          ],
+          "regions": [
+            "JP"
           ],
           "speech_style": [
             "variety",
