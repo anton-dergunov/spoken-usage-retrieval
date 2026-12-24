@@ -55,9 +55,16 @@ sure) and will change. It is not changed yet: this experiment confirms it and sh
   had none. Spanish and Chinese were not part of that check.
 - **Easy Spanish is safe.** All 100 of its videos in the local index use automatic captions. So did both videos checked on
   each of the 13 other Easy channels (German, French, Italian and so on).
-- **Chinese is different.** Four videos from two channels were checked by hand. All four **have creator captions**. None
-  has automatic captions made from the Chinese speech: two have none, and for two YouTube took the speech for
-  English. The "Chinese" automatic tracks in their lists are machine translations.
+- **Chinese is different.** On 24 December 2026 the newest available video of 11 Chinese catalogue channels was checked. One was in
+  German and one in English. Of the other nine, two had creator captions, one had automatic captions of the Chinese speech, and **six
+  had no Chinese captions at all** except machine translations. This is one video per channel, so step 1 must confirm it. Four videos
+  checked earlier, from two of these channels, all had creator captions.
+- **A caption track's language label can mislead in two ways.** Both were seen in Chinese videos:
+  - *A dub.* The video has a second, English audio track, and YouTube's only "original" automatic captions (`en-orig`) belong to
+    that dub. They are a fluent English translation. The "Chinese" automatic tracks next to them are machine translations too.
+    Seen on `O6HbQiMC0To`, `raivKbhnCzk` and `HtIQ_V1dMqU`.
+  - *A wrong label.* `QA6-Zq5TqxI` is declared English and its track is called `en-orig`, but the text is good Chinese with punctuation.
+    So YouTube can recognize Mandarin, though it rarely offers it.
 - **Automatic captions carry a time for every word** in nearly all cases, in all nine languages that were looked at.
 - **Their punctuation varies.** It is good in English, Russian, Hindi, Japanese, Korean and Vietnamese, almost absent in
   Thai, and mixed in Arabic. 32 of the 203 Spanish videos have almost none, and all 32 are from 2024 or 2025.
@@ -87,10 +94,17 @@ Put each video in one group:
 - only automatic;
 - only creator;
 - neither, with the language YouTube reports for the audio and the captions that do exist;
-- unclear, for example when YouTube took the speech for another language.
+- unclear, for example when the label, the audio tracks and the text disagree.
 
 An automatic track counts only if it was made from the original audio. A machine translation or the captions of a dubbed
-track does not count.
+track does not count. Decide this with three checks, in this order:
+
+1. **Origin:** take only a track that YouTube made by recognition (`-orig`, or the equivalent when there is no suffix), never a translated one.
+2. **Audio:** if the video has several audio tracks, the captions must be in the language of the original one. The channel checker
+   trusts a single `-orig` track more than the declared language. That is wrong for a dubbed video and must be fixed first. In the 2,135 saved
+   checks the two disagree in only 11, so the table above hardly changes.
+3. **Text:** detect the language from the caption text itself. This drops tracks in another language and rescues tracks with a wrong
+   label. It cannot replace the first check, because a machine translation into Chinese is perfectly good Chinese.
 
 Report per language and per channel:
 
@@ -167,7 +181,7 @@ These limits are set before any result is seen.
 
 - Stop preferring creator captions, and remove their bonus from `quality_score`.
 - **Close a hole:** when a video has no other captions in the language, the code accepts any automatic track with that
-  language's name, even a machine translation of another language. Require captions of the original audio.
+  language's name, even a machine translation of another language. Require captions of the original audio, using the three checks of step 1.
 - Store with each passage which kind of captions it came from, and say so in the API as today.
 - Release this together with [Plan 23](23-passage-fixes.md) if possible. Both change passages and their IDs, and stored clips and labels depend on
   those IDs.
@@ -227,7 +241,7 @@ languages that need it.
 
 ## Verification
 
-- Tests for sorting videos into groups, including machine translations, dubbed tracks and speech taken for English, as in the Chinese examples.
+- Tests for sorting videos into groups, including machine translations, captions of a dub, and Chinese text labelled as English, as in the Chinese examples.
 - Tests that tell "said at another time" from "not said" on small made-up examples.
 - Every number in the report states its denominator in clips, videos and channels. Missing audio and failed runs are counted, not hidden.
 - Counts, labels and scores are committed. Audio and whole transcripts are not, and the audio can be deleted once the report is accepted.
