@@ -72,6 +72,10 @@ What `load_catalogue` (`src/speech_retrieval/catalogue.py`) enforces:
 - `regions` is an optional array of two-letter ISO 3166 country codes in capitals, without
   duplicates (`GB`, not `UK`).
 
+A YouTube channel's `url` must end in `/videos`. A bare channel page (`https://www.youtube.com/@handle`)
+lists the channel's tabs instead of its videos, so nothing is ever downloaded from it. The loader does
+not reject such an address, but a test checks every catalogue in this repository.
+
 ### Choosing `regions`
 
 List the countries the channel's **main speakers** come from. This is what regional search matches

@@ -39,8 +39,10 @@ C only if both fail.
 
 ## Work
 
-1. **Test data.** No Chinese captions are cached locally. Run a small `update` for the five enabled
-   channels in `config/channels/zh.json`. A first run on a host, on 2026-12-24, got 10 videos, all from
+1. **Test data.** No Chinese captions are cached locally. Copy the ones the Acervo server already has,
+   from `data/speech-cache/corpora/zh` in its folder to `data/raw/corpora/zh` here, instead of
+   downloading them from YouTube again. Download here only what the measurement still lacks. The
+   server's first run for the five enabled channels, on 2026-12-24, got 10 videos, all from
    `yit` and `dashu-mandarin`: the videos it tried on `mandarin-corner` and `peggy-teaches-chinese` had
    no Chinese captions, and one on `muyao-4` was for members only.
 2. **Splitting** by language, used for both captions and queries. It must keep character offsets,

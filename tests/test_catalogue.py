@@ -116,6 +116,12 @@ def test_every_repository_catalogue_loads_and_is_named_by_its_language(path):
     assert catalogue.channels
     # An empty list says "no single region"; a missing field only says nobody decided.
     assert [channel.id for channel in catalogue.channels if channel.regions is None] == []
+    # A bare channel page lists its tabs, not its videos, so nothing would ever be downloaded.
+    assert [
+        channel.id
+        for channel in catalogue.channels
+        if "youtube.com/" in channel.url and not channel.url.endswith("/videos")
+    ] == []
 
 
 @pytest.mark.parametrize(

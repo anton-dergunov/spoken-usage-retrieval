@@ -32,7 +32,7 @@
         {
           "id": "dreaming-spanish",
           "name": "Dreaming Spanish",
-          "url": "https://www.youtube.com/@DreamingSpanish",
+          "url": "https://www.youtube.com/@DreamingSpanish/videos",
           "enabled": false,
           "varieties": [
             "Spain",
@@ -68,7 +68,7 @@
         {
           "id": "linguriosa",
           "name": "Linguriosa",
-          "url": "https://www.youtube.com/@Linguriosa",
+          "url": "https://www.youtube.com/@Linguriosa/videos",
           "enabled": false,
           "varieties": [
             "Spain"
@@ -113,7 +113,7 @@
         {
           "id": "alan-por-el-mundo",
           "name": "Alan por el mundo",
-          "url": "https://www.youtube.com/@alanxelmundo",
+          "url": "https://www.youtube.com/@alanxelmundo/videos",
           "enabled": false,
           "varieties": [
             "Mexico",
@@ -139,7 +139,7 @@
         {
           "id": "the-wild-project",
           "name": "The Wild Project",
-          "url": "https://www.youtube.com/@TheWildProject",
+          "url": "https://www.youtube.com/@TheWildProject/videos",
           "enabled": false,
           "varieties": [
             "Spain"
@@ -157,7 +157,7 @@
         {
           "id": "ter",
           "name": "Ter",
-          "url": "https://www.youtube.com/@Ter",
+          "url": "https://www.youtube.com/@Ter/videos",
           "enabled": false,
           "varieties": [
             "Spain"
@@ -175,7 +175,7 @@
         {
           "id": "la-ruina",
           "name": "La Ruina",
-          "url": "https://www.youtube.com/@laruinashow",
+          "url": "https://www.youtube.com/@laruinashow/videos",
           "enabled": false,
           "varieties": [
             "Spain"
@@ -200,7 +200,7 @@
         {
           "id": "gelatina",
           "name": "Gelatina",
-          "url": "https://www.youtube.com/@somosgelatina",
+          "url": "https://www.youtube.com/@somosgelatina/videos",
           "enabled": false,
           "varieties": [
             "Argentina",
@@ -220,7 +220,7 @@
         {
           "id": "olga",
           "name": "OLGA",
-          "url": "https://www.youtube.com/@olgaenvivo",
+          "url": "https://www.youtube.com/@olgaenvivo_/videos",
           "enabled": false,
           "varieties": [
             "Argentina",
@@ -259,7 +259,7 @@
         {
           "id": "blender",
           "name": "BLENDER",
-          "url": "https://www.youtube.com/@estoesblender",
+          "url": "https://www.youtube.com/@estoesblender/videos",
           "enabled": false,
           "varieties": [
             "Argentina",
@@ -278,7 +278,7 @@
         {
           "id": "filo-news",
           "name": "Filo News",
-          "url": "https://www.youtube.com/@filonews",
+          "url": "https://www.youtube.com/@filonews/videos",
           "enabled": false,
           "varieties": [
             "Argentina",
@@ -297,7 +297,7 @@
         {
           "id": "television-publica",
           "name": "Televisión Pública",
-          "url": "https://www.youtube.com/@TVPublicaArgentina",
+          "url": "https://www.youtube.com/@CanalSieteOk/videos",
           "enabled": false,
           "varieties": [
             "Argentina",
@@ -317,7 +317,7 @@
         {
           "id": "canal-encuentro",
           "name": "Canal Encuentro",
-          "url": "https://www.youtube.com/@canalencuentro",
+          "url": "https://www.youtube.com/@encuentro/videos",
           "enabled": false,
           "varieties": [
             "Argentina",
@@ -337,7 +337,7 @@
         {
           "id": "trasnoche-paranormal",
           "name": "Trasnoche Paranormal",
-          "url": "https://www.youtube.com/@trasnocheparanormal",
+          "url": "https://www.youtube.com/@trasnocheparanormal/videos",
           "enabled": false,
           "varieties": [
             "Argentina",
@@ -363,7 +363,7 @@
         {
           "id": "vice-en-espanol",
           "name": "VICE en Español",
-          "url": "https://www.youtube.com/@VICEEnEspanol",
+          "url": "https://www.youtube.com/@VICEEnEspanol/videos",
           "enabled": false,
           "varieties": [
             "Mexico",
@@ -383,7 +383,7 @@
         {
           "id": "dw-espanol",
           "name": "DW Español",
-          "url": "https://www.youtube.com/@dwespanol",
+          "url": "https://www.youtube.com/@dwespanol/videos",
           "enabled": false,
           "varieties": [
             "Latin America",
@@ -401,7 +401,7 @@
         {
           "id": "bbc-news-mundo",
           "name": "BBC News Mundo",
-          "url": "https://www.youtube.com/@BBCMundo",
+          "url": "https://www.youtube.com/@BBCMundo/videos",
           "enabled": false,
           "varieties": [
             "Latin America",
@@ -419,7 +419,7 @@
         {
           "id": "rtve",
           "name": "RTVE",
-          "url": "https://www.youtube.com/@rtve",
+          "url": "https://www.youtube.com/@rtveplay/videos",
           "enabled": false,
           "varieties": [
             "Spain"
@@ -446,7 +446,7 @@
         {
           "id": "quantumfracture",
           "name": "QuantumFracture",
-          "url": "https://www.youtube.com/QuantumFracture",
+          "url": "https://www.youtube.com/@QuantumFracture/videos",
           "enabled": false,
           "varieties": [
             "Spain"
@@ -471,7 +471,7 @@
         {
           "id": "enchufetv",
           "name": "EnchufeTV",
-          "url": "https://www.youtube.com/@enchufetv",
+          "url": "https://www.youtube.com/@enchufetv/videos",
           "enabled": false,
           "varieties": [
             "Ecuador",
@@ -489,7 +489,7 @@
         {
           "id": "yordi-rosado",
           "name": "Yordi Rosado",
-          "url": "https://www.youtube.com/@YordiRosado",
+          "url": "https://www.youtube.com/@YordiRosado/videos",
           "enabled": false,
           "varieties": [
             "Mexico"
