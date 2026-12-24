@@ -1,0 +1,49 @@
+{
+  "config_version": 1,
+  "experiment_id": "caption-sources",
+  "decision": "For each language, use YouTube's automatic captions (path 1) or recognize the speech ourselves (path 2).",
+  "hypothesis": "Automatic captions agree with the speech more than creator captions do.",
+  "seed": 20261224,
+  "reference_date": "2026-12-24",
+  "authorization": {
+    "confirmed": true,
+    "basis": "The owner authorized downloading and keeping audio for this project (Plan 28, December 2026)."
+  },
+  "step1": {
+    "videos_per_channel": 5,
+    "listing_limit": 500,
+    "minimum_video_seconds": 180,
+    "recent_days": 365,
+    "request_interval_seconds": 1.5,
+    "workers": 2,
+    "text_tracks_per_language": 8,
+    "minimum_terminals_per_100_words": 1.0,
+    "target_videos": 250,
+    "target_channels": 5
+  },
+  "step2": {
+    "videos_with_both": 40,
+    "videos_per_channel": 3,
+    "stretches_per_other_language": 10,
+    "video_seconds": [180, 3600],
+    "recognized_seconds": 60,
+    "scored_seconds": 40,
+    "on_time_tolerance_seconds": 0.5,
+    "nearby_seconds": 10.0,
+    "asr_model": "large-v3",
+    "asr_compute_type": "int8"
+  },
+  "step3": {
+    "automatic_clips": {"es": 40, "en": 40, "ru": 40},
+    "creator_clips": 30,
+    "clips_per_video": 2,
+    "minimum_channels_per_language": 5,
+    "repeated_clips": 10
+  },
+  "limits": {
+    "path_1_minimum": 0.95,
+    "path_2_below": 0.90,
+    "clearly_better_points": 10,
+    "ranking_signal_ratio": 2.0
+  }
+}

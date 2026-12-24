@@ -17,7 +17,9 @@ from check_channels import (  # noqa: E402
     PacedRunner,
     check_channel,
     normalize_channel_url,
+    original_audio_language,
     read_candidates,
+    recognized_tracks,
     run,
     title_matches,
 )
@@ -301,6 +303,40 @@ def test_dubbed_videos_take_the_declared_language_among_many_orig_tracks():
     german = check_channel("https://www.youtube.com/@dubbed/videos", "de", runner, today=TODAY)
     assert "wrong-language" in german["flags"]
     assert "no-source-captions" in german["flags"]
+
+
+def dubbed_chinese_video() -> dict[str, Any]:
+    """A Chinese video with an English dub: YouTube recognized the dub and translated it."""
+    asr = "https://www.youtube.com/api/timedtext?kind=asr&lang=en"
+    return {
+        "upload_date": "20261224",
+        "language": "zh-Hant",
+        "subtitles": {},
+        "automatic_captions": {
+            "zh-Hant": [{"url": f"{asr}&tlang=zh-Hant"}],
+            "en-orig": [{"url": asr}],
+            "en": [{"url": asr}],
+        },
+        "formats": [
+            {"acodec": "opus", "language": "en-US", "language_preference": -1},
+            {"acodec": "opus", "language": "zh-Hant", "language_preference": 10},
+        ],
+    }
+
+
+def test_captions_of_a_dub_and_their_translations_are_not_source_captions():
+    info = dubbed_chinese_video()
+    assert original_audio_language(info) == "zh-Hant"
+    assert recognized_tracks(info) == ["en-orig", "en"]
+    entries = [entry("v0", "一条视频的标题", 900)]
+    runner = FakeRunner(
+        {"https://www.youtube.com/@yit/videos": listing("yit", entries), watch("v0"): info}
+    )
+    record = check_channel("https://www.youtube.com/@yit", "zh", runner, today=TODAY)
+    assert record["audio_languages"] == ["zh-Hant"]
+    assert record["probes"][0]["automatic"] == ["zh-Hant"]
+    assert record["probes"][0]["automatic_is_source"] is False
+    assert record["flags"] == ["no-source-captions"]
 
 
 def test_titles_come_from_the_target_locale_and_durations_from_the_default_one():

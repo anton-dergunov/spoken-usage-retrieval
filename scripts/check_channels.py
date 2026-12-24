@@ -27,6 +27,7 @@ from collections.abc import Callable, Sequence
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, urlparse
 
 from speech_retrieval.acquisition import (
     AcquisitionError,
@@ -255,13 +256,48 @@ def _parse_date(value: Any) -> date | None:
         return None
 
 
-def _audio_language(info: dict[str, Any]) -> str | None:
-    """The spoken language of a video, from its `-orig` ASR tracks and its declared language.
+def recognized_tracks(info: dict[str, Any]) -> list[str]:
+    """Keys of the automatic captions that YouTube made by speech recognition.
 
-    A single `-orig` track is the ASR of the only audio track, so it wins. A video with YouTube's
-    AI-dubbed audio lists one `-orig` track per dub (in no useful order), so there the declared
-    language picks the original, and the `-orig` keys alone cannot.
+    The other automatic tracks are machine translations of one of these; their URL carries `tlang`.
+    yt-dlp marks a recognized track with `-orig` and usually repeats it under the plain key.
     """
+    keys: list[str] = []
+    for key, entries in (info.get("automatic_captions") or {}).items():
+        urls = [item["url"] for item in entries or [] if isinstance(item, dict) and item.get("url")]
+        query = parse_qs(urlparse(urls[0]).query) if urls else {}
+        if "tlang" in query:
+            continue
+        if key.endswith("-orig") or query.get("kind") == ["asr"]:
+            keys.append(key)
+    return keys
+
+
+def original_audio_language(info: dict[str, Any]) -> str | None:
+    """The language of the audio track marked as the original; None when nothing is marked.
+
+    Only videos with several audio tracks carry the mark (a positive `language_preference`).
+    """
+    for item in info.get("formats") or []:
+        preference = item.get("language_preference")
+        if (
+            isinstance(preference, int)
+            and preference > 0
+            and item.get("acodec") != "none"
+            and isinstance(item.get("language"), str)
+        ):
+            return _provider_language(item["language"])
+    return None
+
+
+def _audio_language(info: dict[str, Any]) -> str | None:
+    """The spoken language of a video: the marked original audio, else the declared language.
+
+    A single `-orig` caption track is only the last resort. On a video with an AI dub it can belong
+    to the dub: a Chinese video dubbed into English lists `en-orig` and nothing else.
+    """
+    if marked := original_audio_language(info):
+        return marked
     origs = [
         language
         for key in info.get("automatic_captions") or {}
@@ -269,12 +305,10 @@ def _audio_language(info: dict[str, Any]) -> str | None:
     ]
     raw = info.get("language")
     declared = _provider_language(raw) if isinstance(raw, str) else None
-    if len(origs) == 1:
-        return origs[0]
     if declared:
         primary = declared.split("-", 1)[0]
         return next((value for value in origs if value.split("-", 1)[0] == primary), declared)
-    return None
+    return origs[0] if len(origs) == 1 else None
 
 
 def probe_video(entry: dict[str, Any], language: str, runner: Runner) -> dict[str, Any]:
@@ -301,9 +335,10 @@ def probe_video(entry: dict[str, Any], language: str, runner: Runner) -> dict[st
             "audio_language": audio,
             "manual": manual,
             "automatic": automatic,
-            # Automatic captions in the target are the source ASR only when the audio is in the
-            # target; otherwise YouTube is offering a machine translation, which does not count.
-            "automatic_is_source": bool(automatic) and audio_matches,
+            # Automatic captions in the target are the source ASR only when YouTube recognized them
+            # and the audio is in the target. A machine translation or a dub's captions do not count.
+            "automatic_is_source": bool(set(automatic) & set(recognized_tracks(info)))
+            and audio_matches,
         }
     )
     return record

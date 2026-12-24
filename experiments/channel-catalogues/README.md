@@ -58,6 +58,15 @@ version it used.
    listing and only titles from the locale one. hi, tr, vi, ko, pl and nl, checked with the earlier
    version, show no sign of the problem (no channel flagged Shorts-only without probes).
 
+A fourth was fixed after the run, on 24 December 2026, for [Plan 28](../../plans/28-which-captions-to-trust.md).
+The saved records were not re-made. The declared and the recognized language disagree in only 11 of the 2,135
+saved probes, so few flags could change.
+
+4. **Captions of a dub.** A Chinese video with one English dub lists a single `en-orig` track, and the checker took
+   it as the spoken language. The audio track that YouTube marks as original now decides, then the declared
+   language, and a single `-orig` track only when neither is known. An automatic track also counts as source
+   captions only if YouTube recognized it: machine translations carry `tlang` in their URL.
+
 ## Results
 
 | Language | Tag | Records | Distinct reachable | Usable in check¹ | Kept | Sections | Enabled | Variety labels |

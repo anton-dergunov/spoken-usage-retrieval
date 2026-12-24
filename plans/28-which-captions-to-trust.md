@@ -1,6 +1,7 @@
 # Plan 28: Which captions can we trust?
 
-**Status:** Planned. **This is the next task.** It decides how the rest of the indexing work is done.
+**Status:** In progress. **This is the next task.** It decides how the rest of the indexing work is done.
+Step 1 is complete; steps 2 and 3 are next. See "Hand-off" at the end.
 
 **Depends on:** nothing. Audio is downloaded only for this experiment's own sample, with the tools that already
 exist. No separate audio task comes first.
@@ -64,7 +65,7 @@ sure) and will change. It is not changed yet: this experiment confirms it and sh
     that dub. They are a fluent English translation. The "Chinese" automatic tracks next to them are machine translations too.
     Seen on `O6HbQiMC0To`, `raivKbhnCzk` and `HtIQ_V1dMqU`.
   - *A wrong label.* `QA6-Zq5TqxI` is declared English and its track is called `en-orig`, but the text is good Chinese with punctuation.
-    So YouTube can recognize Mandarin, though it rarely offers it.
+    So YouTube can recognize Mandarin, though it does not offer it: Mandarin is not on its list of supported languages.
 - **Automatic captions carry a time for every word** in nearly all cases, in all nine languages that were looked at.
 - **Their punctuation varies.** It is good in English, Russian, Hindi, Japanese, Korean and Vietnamese, almost absent in
   Thai, and mixed in Arabic. 32 of the 203 Spanish videos have almost none, and all 32 are from 2024 or 2025.
@@ -81,6 +82,9 @@ It agrees with what the owner has seen, but it is far too small to decide on, an
 [`experiments/audio-caption-reliability/`](../experiments/audio-caption-reliability/README.md).
 
 ## Step 1: count what exists
+
+**Complete.** [Report](../experiments/caption-sources/README.md): 18 languages have automatic captions on 83–99% of their videos, enough
+for path 1. Chinese has almost none and needs path 2, or creator captions. The text below is the plan it followed.
 
 No audio, and nothing for the owner to do. This comes first because it can already show that some languages need path 2.
 
@@ -252,3 +256,29 @@ languages that need it.
 - Building path 2, or testing many recognition models.
 - Judging which captions look better. Only what matches the speech counts.
 - Acoustic quality scores and speaking rate, which the earlier version of this plan included. Their code stays, unused, until ranking needs it.
+
+## Hand-off: what the next session needs
+
+Read this plan and the [step 1 report](../experiments/caption-sources/README.md). Do steps 2 and 3 up to pushing the Goldset task, then stop for the
+owner's labels. A third session scores and decides.
+
+**Already there:** `experiments/caption-sources/` with the frozen `config-v1.json` (also for steps 2 and 3), `caption_sources.py`, `run_step1.py`
+(its `Journal` and `Paced` can be reused) and `results-step1.json`, whose `both` group is the pool for step 2. Videos of 3–60 minutes with both kinds:
+German 40 on 14 channels, English 29 on 9, Dutch 20 on 11, Polish 15 on 5, Spanish 13 on 6, French 13 on 5, Russian 5 on 5.
+
+**Decisions made while planning:**
+
+- Whisper must run on the listening clips *before* the task is pushed, because question 4 shows its text. Put that text in one data file per clip,
+  loaded only after questions 1–3 are saved. Do not show the owner any result of step 2 before the labels are in.
+- The product highlights automatic captions word by word, but a creator passage as one block. Keep that on the page. The owner may therefore guess the
+  kind; the path limits use automatic clips only, so this affects just the creator comparison. Say so in the report.
+- Recognize about 60 s and score only the middle 40 s. A matching word can also be badly timed: *on time* is within 0.5 s of its word (automatic) or
+  line (creator), *another time* is up to 10 s away, otherwise *not said*.
+- Choose clips as the product would: one small index per caption kind with `build_index`, content words drawn with the seed, the top passage from
+  `Corpus.search`. `_download_track` in `acquisition.py` accepts an explicitly chosen track.
+- Take captions from the Acervo server first where it has them.
+- `large-v3` must be downloaded again (about 3 GB). Use `int8`, `nice -n 15`, one model at a time, and time ten stretches first. The pilot's
+  speed suggests about four hours in total.
+
+**For the plans that follow:** automatic captions from before 2026 usually have no punctuation (48 of 61 tracks, against 2 of 94 from 2026), which matters
+for Plans 24 and 25. Three Chinese catalogue channels (`lazy-chinese`, `xiaolin-shuo-finance`, `zaobao`) answer 404, and `radio-canada-info` does not resolve.

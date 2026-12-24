@@ -64,7 +64,7 @@ can be done before or beside it. Plans 24, 25, 29, 32 and 34 wait for the result
 | [25 · Passage comparison](25-passage-extraction-comparison.md) | Planned | 23, 28 | Yes: blind judging | Whether a model cuts passages better than the rules. |
 | [26 · Evaluation and labels](26-evaluation-labeling-and-llm-judge.md) | Planned | 23, best after 25's pilot | Yes: labels | Judged clips to measure search with, shared with Acervo. |
 | [27 · Ranking and diversity](27-ranking-features-and-diversification.md) | Planned | 26 | No | Better clips in the top 20, with an explainable score. |
-| [28 · Which captions to trust](28-which-captions-to-trust.md) | **Next** | — | Yes: about 150 clips | A choice per language: YouTube's automatic captions, or our own speech recognition. |
+| [28 · Which captions to trust](28-which-captions-to-trust.md) | **In progress**, step 1 of 3 done | — | Yes: about 150 clips | A choice per language: YouTube's automatic captions, or our own speech recognition. |
 | [29 · Forced alignment](29-forced-alignment.md) | Waiting | 28 | Yes: listening | Words highlighted as they are spoken. Not needed if automatic captions are used. |
 | [30 · Deployment portability](30-deployment-portability.md) | Planned | — | For the NAS measurement | Audio and alignment work on the server within fixed limits. |
 | [31 · Release and public evidence](31-release-and-public-evidence.md) | Planned | — | Little | Documentation, licenses and reports ready for the public. |
