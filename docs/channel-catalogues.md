@@ -184,4 +184,5 @@ manual chat-assistant prompt used for the Chinese draft is kept in
 | Thai | th-TH | `th.json` | Reviewed (generated December 2026), 30 channels | none |
 
 A language is searchable by exact match as soon as it has a corpus. Lemma search needs an analyzer
-for it; see the README's “Word forms and optional language models”.
+for it, and Chinese, Japanese, Thai and Korean are searched best with the `languages` extra; see the
+README's “Word forms and optional language models”.

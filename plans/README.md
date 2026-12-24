@@ -60,7 +60,6 @@ documented negative result; they do not have to justify shipping a model.
 | [16 · Deployment portability](16-deployment-portability.md) | Planned | 10, 14 | For the NAS measurement | A container and a resource-capped derived-work worker, with an ONNX backend measured. |
 | [17 · Passage extraction comparison](17-passage-extraction-comparison.md) | Planned | — | Yes: blind judging | A pluggable segmentation strategy and a per-language promotion gate. |
 | [18 · Target-language speech spans](18-target-language-speech-spans.md) | In progress | 09 | Partly | Audio-only detection of target-language speech; the spike is concluded, promotion is blocked on open questions. |
-| [22 · Search Chinese speech by word](22-chinese-search.md) | Planned | — | Only to deploy | Chinese words are found inside unspaced captions, here and in Acervo. |
 
 ## Sequencing
 

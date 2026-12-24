@@ -151,13 +151,24 @@ The baseline deliberately stops at the first two.
 
 ### Retrieval
 
-Surface retrieval retains the Unicode-regex token inventory, case and diacritic folding, an
+Surface retrieval retains the script-aware token inventory (below), case and diacritic folding, an
 accent-exactness ranking bonus, and offsets into the original text. Analyzer word segmentation adds
 a surface stream only where it supplies different boundaries. Schema 3 stores tokens once and finds
 phrases by seeding on their first token and verifying adjacent positions in the same stream; it does
 not materialize every one-to-five-token key. Suggestions use analyzed word boundaries, compact
 aggregate statistics, and small language-specific stopword resources; search never filters
 stopwords.
+
+**How text is split depends on its script, not on a language setting**, so a query and a caption cannot
+be split differently (`text.py`). With spaces, a word is a run of letters with its marks. Without them
+(Han, kana, Thai) every character is a token and a word is found as consecutive ones. A mark is dropped
+only where it is an accent: in Hindi, Thai and Japanese it is a vowel, a tone or another consonant.
+
+A word splitter alone would miss words, because it joins what a learner looks up apart; characters alone
+cannot tell a word from part of a longer one. So the index keeps both streams: characters find, and the
+splitter's boundaries rank. A match that begins or ends inside a word comes after all others. The
+five-word query limit counts words. The evidence is in the
+[19-language measurement](../experiments/word-search-by-language/README.md).
 
 `auto` is the default: union surface and contiguous lemma matches, deduplicate physical source
 spans, select the strongest occurrence in each sentence, and diversify exact examples before
@@ -166,7 +177,9 @@ reported for each route and their union before sentence selection and limits.
 
 A small `TextAnalyzer` protocol isolates the toolkit. Automatic selection prefers an optional,
 locally provisioned Stanza CPU pipeline with tokenization, applicable multi-word expansion, POS,
-and lemmatization. It falls back to simplemma and then exact-only Unicode analysis. Each segment is
+and lemmatization. It falls back to simplemma, to a light splitter for Chinese, Japanese,
+Thai and Korean (the `languages` extra) or to affix rules for Arabic, and then to exact-only Unicode
+analysis. Each segment is
 analyzed once. Provenance records the package/model version
 and settings in the index and derived cache. Query analysis uses the recorded analyzer, not whatever
 new toolkit happens to have been installed since indexing. The index-build selection and resolved

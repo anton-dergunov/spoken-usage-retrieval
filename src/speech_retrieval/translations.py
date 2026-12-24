@@ -37,7 +37,7 @@ from .prompt_registry import (
 )
 from .search import Corpus
 from .settings import Settings
-from .text import join_text, tokens_with_spans
+from .text import has_unspaced_script, join_text, tokens_with_spans
 from .translation_store import TranslationStore
 
 PROMPT_VERSION = TRANSLATION_PROMPT.version
@@ -613,16 +613,13 @@ class TranslationService:
         if not source_tokens or not target_tokens:
             raise UnsupportedAnalysisError("No lexical tokens are available for semantic alignment")
 
-        def unreliable_cjk(text: str, provenance: dict[str, Any], count: int) -> bool:
-            contains_cjk = any(
-                "\u3400" <= char <= "\u9fff" or "\u3040" <= char <= "\u30ff" for char in text
-            )
-            return contains_cjk and provenance["name"] == "unicode" and count <= 1
-
-        if unreliable_cjk(
-            clip.source_text, source_provenance, len(source_tokens)
-        ) or unreliable_cjk(target_text, target_provenance, len(target_tokens)):
-            raise UnsupportedAnalysisError("Reliable CJK tokenization is unavailable")
+        for text, provenance in (
+            (clip.source_text, source_provenance),
+            (target_text, target_provenance),
+        ):
+            # Without an analyzer, the tokens of such a text are characters, not words.
+            if provenance["name"] == "unicode" and has_unspaced_script(text):
+                raise UnsupportedAnalysisError("Reliable word boundaries are unavailable")
         return source_tokens, target_tokens, source_provenance, target_provenance
 
     def alignment_key(

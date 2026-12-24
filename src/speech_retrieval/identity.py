@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import hashlib
 
+from .text import TOKENIZER_ID
+
 CACHE_SCHEMA_VERSION = 1
-DATABASE_SCHEMA_VERSION = 5  # videos.regions_json
+DATABASE_SCHEMA_VERSION = 6  # tokens split and normalized by script
 REPORT_SCHEMA_VERSION = 1
-ANALYZER_ID = "unicode-regex-v1"
+ANALYZER_ID = TOKENIZER_ID
 
 
 def _stable_id(prefix: str, *parts: str) -> str:

@@ -115,7 +115,7 @@ def test_acquisition_is_round_robin_limited_resumable_and_enabled_only(tmp_path)
     assert report["complete"] is True
     assert report["source_language"] == "es"
     assert report["catalogue_schema_version"] == 1
-    assert report["analyzer_id"] == "unicode-regex-v1"
+    assert report["analyzer_id"] == "unicode-script-v2"
     assert [item["channel"] for item in report["videos"]] == ["one", "two"]
     assert all(item["status"] == "downloaded" for item in report["videos"])
     assert all(item["source_language"] == "es" for item in report["videos"])

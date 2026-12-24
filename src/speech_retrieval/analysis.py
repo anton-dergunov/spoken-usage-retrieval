@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import threading
+import warnings
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 from importlib.metadata import PackageNotFoundError, version
@@ -12,7 +15,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from .catalogue import canonical_language
-from .text import normalize_token, tokens_with_spans
+from .text import TOKENIZER_ID, normalize_token, to_simplified, tokens_with_spans
 
 
 class UnsupportedAnalysisError(ValueError):
@@ -68,7 +71,7 @@ class Analysis:
         for token in self.tokens:
             if not (0 <= token.start < token.end <= len(text)):
                 raise InvalidAnalysisError(f"Invalid token span {token.start}:{token.end}")
-            if token.normalized != normalize_token(token.surface):
+            if token.normalized != normalize_token(token.surface, self.provenance.language):
                 raise InvalidAnalysisError(f"Invalid normalized surface at {token.start}")
             if text[token.start : token.end] != token.surface:
                 raise InvalidAnalysisError(f"Token surface differs from source at {token.start}")
@@ -97,10 +100,10 @@ class TextAnalyzer(Protocol):
     def analyze(self, text: str) -> Analysis: ...
 
 
-def usable_lemma(value: str | None) -> str | None:
+def usable_lemma(value: str | None, language: str = "") -> str | None:
     if not value or value == "_" or not value.strip():
         return None
-    return normalize_token(value)
+    return normalize_token(value, language)
 
 
 class UnicodeAnalyzer:
@@ -108,7 +111,7 @@ class UnicodeAnalyzer:
 
     def __init__(self, language: str, reason: str | None = None):
         self.provenance = AnalyzerProvenance(
-            "unicode", language, "1", None, {"tokenizer": "unicode-regex-v1"}
+            "unicode", language, "1", None, {"tokenizer": TOKENIZER_ID}
         )
         self.unavailable_reason: str | None = (
             reason or "This index uses surface-only Unicode analysis."
@@ -118,7 +121,7 @@ class UnicodeAnalyzer:
         return Analysis(
             tuple(
                 AnalyzedToken(token.text, token.normalized, token.start, token.end)
-                for token in tokens_with_spans(text)
+                for token in tokens_with_spans(text, self.provenance.language)
             ),
             self.provenance,
         ).validate(text)
@@ -138,8 +141,13 @@ class SimplemmaAnalyzer:
             language,
             version("simplemma"),
             None,
-            {"tokenizer": "unicode-regex-v1", "greedy": False, "adapter_version": 1},
+            {"tokenizer": TOKENIZER_ID, "greedy": False, "adapter_version": 1},
         )
+
+    def _lower(self, word: str) -> str:
+        if self.language == "tr":
+            word = word.replace("I", "ı").replace("İ", "i")
+        return word.casefold()
 
     def analyze(self, text: str) -> Analysis:
         return Analysis(
@@ -150,7 +158,7 @@ class SimplemmaAnalyzer:
                     token.start,
                     token.end,
                     usable_lemma(
-                        self._lemmatize(token.text.casefold(), lang=self.language, greedy=False)
+                        self._lemmatize(self._lower(token.text), lang=self.language, greedy=False)
                     ),
                 )
                 for token in tokens_with_spans(text)
@@ -269,10 +277,10 @@ class StanzaAnalyzer:
                     tokens.append(
                         AnalyzedToken(
                             text[start:end],
-                            normalize_token(text[start:end]),
+                            normalize_token(text[start:end], self.provenance.language),
                             start,
                             end,
-                            usable_lemma(word.lemma),
+                            usable_lemma(word.lemma, self.provenance.language),
                             word.upos,
                             features,
                             word.text,
@@ -280,6 +288,216 @@ class StanzaAnalyzer:
                         )
                     )
         return Analysis(tuple(tokens), self.provenance).validate(text)
+
+
+class WordAnalyzer:
+    """An analyzer over a library that splits one language into words.
+
+    `package` is the distribution whose version decides whether an index can still be searched.
+    """
+
+    package: str
+    data_package: str | None = None
+    morphology_available = False
+    unavailable_reason: str | None = None
+
+    def __init__(self, language: str):
+        self.language = language
+        self._lock = threading.Lock()
+        try:
+            self._load()
+            package_version = version(self.package)
+            data_version = version(self.data_package) if self.data_package else None
+        except (ImportError, PackageNotFoundError) as error:
+            raise UnsupportedAnalysisError(
+                f"Install the languages extra to split {language} into words: "
+                "pip install 'spoken-usage-retrieval[languages]'"
+            ) from error
+        self.provenance = AnalyzerProvenance(
+            self.package,
+            language,
+            package_version,
+            data_version,
+            {"tokenizer": TOKENIZER_ID, "adapter_version": 1},
+        )
+
+    def _load(self) -> None:
+        raise NotImplementedError
+
+    def _words(self, text: str) -> Iterable[tuple[int, int, str | None, str | None]]:
+        """Each word's start, end, dictionary form and part of speech."""
+        raise NotImplementedError
+
+    def analyze(self, text: str) -> Analysis:
+        # The libraries do not promise that one instance may be used from several threads.
+        with self._lock:
+            words = list(self._words(text))
+        return Analysis(
+            tuple(
+                AnalyzedToken(
+                    text[start:end],
+                    normalize_token(text[start:end], self.language),
+                    start,
+                    end,
+                    usable_lemma(lemma, self.language),
+                    upos,
+                )
+                for start, end, lemma, upos in words
+                if any(char.isalnum() for char in text[start:end])
+            ),
+            self.provenance,
+        ).validate(text)
+
+
+class JiebaAnalyzer(WordAnalyzer):
+    package = "jieba"
+    unavailable_reason = "Chinese words do not change form, so there are no lemmas to match."
+
+    def _load(self) -> None:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")  # Its regular expressions predate raw strings.
+            import jieba
+
+        jieba.setLogLevel("ERROR")
+        self._tokenizer = jieba.Tokenizer()
+        self._tokenizer.initialize()
+
+    def _words(self, text: str) -> Iterable[tuple[int, int, None, None]]:
+        # Its dictionary is mostly Simplified.
+        for _, start, end in self._tokenizer.tokenize(to_simplified(text)):
+            yield start, end, None, None
+
+
+class ThaiAnalyzer(WordAnalyzer):
+    package = "pythainlp"
+    unavailable_reason = "Thai words do not change form, so there are no lemmas to match."
+
+    def _load(self) -> None:
+        from pythainlp.tokenize import word_tokenize
+
+        self._tokenize = word_tokenize
+
+    def _words(self, text: str) -> Iterable[tuple[int, int, None, None]]:
+        end = 0
+        for word in self._tokenize(
+            text, engine="newmm", keep_whitespace=True, join_broken_num=False
+        ):
+            start = text.find(word, end)
+            if start < 0:
+                raise InvalidAnalysisError("A Thai word differs from its source text")
+            end = start + len(word)
+            yield start, end, None, None
+
+
+class SudachiAnalyzer(WordAnalyzer):
+    """Japanese words, a verb or adjective together with its endings: 食べました is one, 食べる."""
+
+    package = "SudachiPy"
+    data_package = "SudachiDict-core"
+    morphology_available = True
+
+    _INFLECTED = {"動詞", "形容詞", "助動詞"}
+    _ENDINGS = {"て", "で", "ば", "ちゃ", "じゃ", "たり", "だり", "ながら"}
+
+    def _load(self) -> None:
+        from sudachipy import Dictionary, SplitMode
+
+        self._tokenizer = Dictionary(dict="core").tokenizer(mode=SplitMode.C)
+
+    def _words(self, text: str) -> Iterable[tuple[int, int, str | None, str | None]]:
+        words: list[tuple[int, int, str | None, str | None]] = []
+        for item in self._tokenizer.tokenize(text):
+            start, end = item.begin(), item.end()
+            pos = item.part_of_speech()
+            ending = pos[0] == "助動詞" or (
+                pos[1] == "接続助詞" and item.surface() in self._ENDINGS
+            )
+            if words and ending and words[-1][1] == start and words[-1][3] in self._INFLECTED:
+                words[-1] = (words[-1][0], end, *words[-1][2:])
+            elif end > start:
+                words.append((start, end, item.dictionary_form(), pos[0]))
+        return words
+
+
+class KiwiAnalyzer(WordAnalyzer):
+    """Korean words without their particles, a verb together with its endings: 걸었어요 is 걷다."""
+
+    package = "kiwipiepy"
+    data_package = "kiwipiepy-model"
+    morphology_available = True
+
+    def _load(self) -> None:
+        from kiwipiepy import Kiwi
+
+        self._tokenizer = Kiwi(num_workers=1)
+
+    def _words(self, text: str) -> Iterable[tuple[int, int, str | None, str | None]]:
+        words: list[tuple[int, int, str | None, str | None]] = []
+        for item in self._tokenizer.tokenize(text):
+            tag, start, end = str(item.tag), item.start, item.start + item.len
+            if tag.startswith("E"):
+                # An ending can share its syllable with the stem: 깼 is 깨 and 었.
+                if words and words[-1][1] >= start and (words[-1][3] or "").startswith(("V", "XS")):
+                    words[-1] = (words[-1][0], max(end, words[-1][1]), *words[-1][2:])
+                continue
+            if tag.startswith("J"):
+                continue
+            start = max(start, words[-1][1] if words else 0)
+            if end > start:
+                words.append((start, end, item.lemma, tag))
+        return words
+
+
+class ArabicAnalyzer:
+    """Arabic words reduced to a base by removing attached words and endings.
+
+    Written Arabic joins "and", "in", "the" and "my" to the word they belong to. Rules undo that for
+    most nouns. Irregular plurals and most verb forms need a dictionary, which this does not have.
+    """
+
+    name = "arabic-affixes"
+    morphology_available = True
+    unavailable_reason: str | None = None
+
+    # An ending goes only when three letters remain, which most roots have: with two, مع (with) and
+    # معين (specific) came out the same.
+    _PREFIX_RE = re.compile("^(?:[وف]?(?:[بك]?ال|لل)(?=.{2})|و(?=.{3})|ف(?=.{4}))")
+    _SUFFIX_RE = re.compile(
+        "(?<=.{3})(?:هما|كما|تها|تهم|ها|هم|هن|كم|نا|ات|ون|ين|ان|تي|تك|ته|ه|ي|ا)$"
+    )
+
+    def __init__(self, language: str):
+        self.provenance = AnalyzerProvenance(
+            self.name, language, "1", None, {"tokenizer": TOKENIZER_ID}
+        )
+
+    def _base(self, normalized: str) -> str:
+        return self._SUFFIX_RE.sub("", self._PREFIX_RE.sub("", normalized))
+
+    def analyze(self, text: str) -> Analysis:
+        return Analysis(
+            tuple(
+                AnalyzedToken(
+                    token.text,
+                    token.normalized,
+                    token.start,
+                    token.end,
+                    self._base(token.normalized),
+                )
+                for token in tokens_with_spans(text)
+            ),
+            self.provenance,
+        ).validate(text)
+
+
+# What `auto` uses for a language when no Stanza model is installed, by the name an index records.
+_LANGUAGE_ANALYZERS: dict[str, tuple[str, type[WordAnalyzer] | type[ArabicAnalyzer]]] = {
+    "zh": ("jieba", JiebaAnalyzer),
+    "ja": ("SudachiPy", SudachiAnalyzer),
+    "th": ("pythainlp", ThaiAnalyzer),
+    "ko": ("kiwipiepy", KiwiAnalyzer),
+    "ar": (ArabicAnalyzer.name, ArabicAnalyzer),
+}
 
 
 _initialization_lock = threading.RLock()
@@ -306,6 +524,12 @@ def clear_analyzer_cache() -> None:
 def _cached_analyzer(
     language: str, selection: str = "auto", models_dir: str = "data/models/stanza"
 ) -> TextAnalyzer | UnsupportedAnalysisError:
+    language_name, language_analyzer = _LANGUAGE_ANALYZERS.get(language.split("-")[0], ("", None))
+    if language_analyzer is not None and selection == language_name:
+        try:
+            return language_analyzer(language)
+        except UnsupportedAnalysisError as error:
+            return error
     if selection not in ("auto", "unicode", "simplemma", "stanza"):
         raise ValueError(f"Unknown analyzer: {selection}")
     if selection == "unicode":
@@ -318,7 +542,12 @@ def _cached_analyzer(
 
             if language.split("-")[0] in SUPPORTED_LANGUAGES:
                 return get_analyzer(language, "simplemma", models_dir)
-            return UnicodeAnalyzer(language, str(stanza_error))
+            if language_analyzer is None:
+                return UnicodeAnalyzer(language, str(stanza_error))
+            try:
+                return get_analyzer(language, language_name, models_dir)
+            except UnsupportedAnalysisError as language_error:
+                return UnicodeAnalyzer(language, str(language_error))
     if selection == "simplemma":
         from simplemma.strategies.dictionaries.dictionary_factory import SUPPORTED_LANGUAGES
 
@@ -332,7 +561,7 @@ def _cached_analyzer(
 
 
 def recorded_analyzer(record: dict[str, Any], models_dir: Path) -> TextAnalyzer:
-    if record["name"] in ("simplemma", "stanza"):
+    if record["name"] not in ("unicode", ArabicAnalyzer.name):
         try:
             installed_version = version(record["name"])
         except PackageNotFoundError as error:

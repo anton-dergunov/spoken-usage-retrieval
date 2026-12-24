@@ -29,6 +29,7 @@ classifiers = [
   "Topic :: Text Processing :: Indexing",
 ]
 dependencies = [
+  "opencc>=1.1.9,<2",
   "simplemma>=1.2,<2",
   "fastapi>=0.116,<1",
   "httpx>=0.28,<1",
@@ -48,6 +49,14 @@ Roadmap = "https://github.com/anton-dergunov/spoken-usage-retrieval/blob/main/do
 speech-retrieval = "speech_retrieval.cli:main"
 
 [project.optional-dependencies]
+# Splits Chinese, Japanese, Thai and Korean into words. Without it their characters are searched.
+languages = [
+  "jieba>=0.42,<1",
+  "kiwipiepy>=0.21,<1",
+  "pythainlp>=5.1,<6",
+  "sudachidict-core>=20250129",
+  "sudachipy>=0.6.10,<1",
+]
 nlp = [
   "stanza>=1.11,<2",
 ]
@@ -86,6 +95,7 @@ alignment = [
   "uroman>=1.3,<2",
 ]
 dev = [
+  "spoken-usage-retrieval[languages]",
   "httpx>=0.28,<1",
   "mypy>=1.20,<2",
   "pytest>=8.4,<10",

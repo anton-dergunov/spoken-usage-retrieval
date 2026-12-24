@@ -30,7 +30,14 @@ from .identity import DATABASE_SCHEMA_VERSION
 from .service import activity_is_alive, read_update_state
 from .settings import Settings
 from .stopwords import stopwords
-from .text import accent_key, normalized_query
+from .text import (
+    accent_key,
+    has_accents,
+    has_unspaced_script,
+    normalize_token,
+    normalized_query,
+    word_count,
+)
 
 
 class SearchError(ValueError):
@@ -187,6 +194,32 @@ class Corpus:
             ),
         ).fetchall()
 
+    @staticmethod
+    def _mark_split_words(
+        connection: sqlite3.Connection, matches: dict[str, dict[str, Any]]
+    ) -> None:
+        """Mark matches that begin or end inside a word, as the analyzer divided the passage.
+
+        Consecutive characters can belong to two words, or to a longer one. Such a match may still
+        be the word, since analyzers join what a learner looks up apart (墙上, "on the wall"), so it
+        is ranked after the others and not left out.
+        """
+        starts: dict[str, set[int]] = {}
+        ends: dict[str, set[int]] = {}
+        streams = sorted({f"{match['segment_id']}:analyzed-surface" for match in matches.values()})
+        for row in connection.execute(
+            """SELECT stream_id, char_start, char_end FROM stream_tokens
+            WHERE stream_id IN (SELECT value FROM json_each(?))""",
+            (json.dumps(streams),),
+        ):
+            starts.setdefault(row["stream_id"], set()).add(row["char_start"])
+            ends.setdefault(row["stream_id"], set()).add(row["char_end"])
+        for match in matches.values():
+            stream = f"{match['segment_id']}:analyzed-surface"
+            match["splits_words"] = stream in starts and not (
+                match["char_start"] in starts[stream] and match["char_end"] in ends[stream]
+            )
+
     def search(
         self,
         query: str,
@@ -225,10 +258,11 @@ class Corpus:
             raise SearchError("variety_mode only requires a variety")
         if len(query) > self.settings.max_query_length:
             raise SearchError(f"query must be at most {self.settings.max_query_length} characters")
-        normalized, query_tokens = normalized_query(query)
+        normalized, query_tokens = normalized_query(query, source_language)
         if not query_tokens:
             raise SearchError("Enter a word or phrase to search for.")
-        if len(query_tokens) > 5:
+        unspaced = has_unspaced_script(query)
+        if not unspaced and len(query_tokens) > 5:
             raise SearchError("This prototype searches phrases of up to five words.")
         if not 1 <= int(limit) <= self.settings.max_search_limit:
             raise SearchError(f"limit must be between 1 and {self.settings.max_search_limit}")
@@ -259,7 +293,10 @@ class Corpus:
             if match_mode == "lemma" and not morphology_available:
                 raise UnsupportedAnalysisError(reason or analyzer.unavailable_reason)
             analysis = analyzer.analyze(query).validate(query)
-            if len(analysis.tokens) > 5 and match_mode != "exact":
+            # Without spaces the tokens are characters, so the analyzer says how many words there are.
+            if unspaced and min(len(analysis.tokens), word_count(query)) > 5:
+                raise SearchError("This prototype searches phrases of up to five words.")
+            if not unspaced and len(analysis.tokens) > 5 and match_mode != "exact":
                 raise SearchError("This prototype searches phrases of up to five analyzed words.")
             query_analyses = []
             candidate_sets = []
@@ -324,6 +361,22 @@ class Corpus:
                 )
                 candidate_sets.append(sorted({c["lemma"] for c in candidates_for_token}))
 
+            lemma_sequences = [candidate_sets]
+            chunks = [normalize_token(chunk, source_language) for chunk in query.split()]
+            if morphology_available and chunks != [token.normalized for token in analysis.tokens]:
+                # An analyzer that divides words can misread a dictionary form standing alone:
+                # Korean 배우다 (to learn) as 배우 (actor) and 이다. Take it as written too.
+                attested = {
+                    row["lemma"]
+                    for row in connection.execute(
+                        """SELECT DISTINCT lemma FROM form_lexicon
+                        WHERE source_language = ? AND lemma IN (SELECT value FROM json_each(?))""",
+                        (source_language, json.dumps(chunks)),
+                    )
+                }
+                if attested.issuperset(chunks):
+                    lemma_sequences.append([[chunk] for chunk in chunks])
+
             surface_keys = {(normalized, len(query_tokens))}
             surfaces: list[AnalyzedToken] = []
             for token in analysis.tokens:
@@ -374,16 +427,18 @@ class Corpus:
                     source_language,
                     "exact",
                     [[part] for part in key.split(" ")],
-                    max_ngram,
+                    size if unspaced else max_ngram,
                 )
                 add_matches(rows, "exact", size)
-            if morphology_available and candidate_sets and all(candidate_sets):
+            for sequence in lemma_sequences:
+                if not morphology_available or not sequence or not all(sequence):
+                    continue
                 # Index the first position, then check remaining candidate sets in SQL.
                 # JSON arrays avoid SQLite's variable limit and Cartesian expansion.
                 lemma_rows = self._sequence_matches(
-                    connection, source_language, "lemma", candidate_sets, max_ngram
+                    connection, source_language, "lemma", sequence, max_ngram
                 )
-                add_matches(lemma_rows, "lemma", len(candidate_sets))
+                add_matches(lemma_rows, "lemma", len(sequence))
             segment_ids = sorted({match["segment_id"] for match in matches.values()})
             rows = connection.execute(
                 """
@@ -401,12 +456,27 @@ class Corpus:
                 """,
                 (json.dumps(segment_ids),),
             ).fetchall()
+            if unspaced:
+                self._mark_split_words(connection, matches)
 
         segment_rows = {row["segment_id"]: row for row in rows}
         # Totals count only the clips that can be watched, like the results they describe.
         matches = {
             key: match for key, match in matches.items() if match["segment_id"] in segment_rows
         }
+        if source_language.split("-")[0] == "vi" and has_accents(query):
+            # Tones tell words apart: "tối" is evening, "tôi" is I. A query typed without them
+            # still finds both.
+            matches = {
+                key: match
+                for key, match in matches.items()
+                if accent_key(
+                    segment_rows[match["segment_id"]]["text"][
+                        match["char_start"] : match["char_end"]
+                    ]
+                )
+                == query_accent_key
+            }
         totals = {
             "exact": sum(m["exact"] for m in matches.values()),
             "lemma": sum(m["lemma"] for m in matches.values()),
@@ -431,6 +501,7 @@ class Corpus:
                     "occurrence_id": occurrence_id,
                     "segment_id": row["segment_id"],
                     "match_type": "exact" if match["exact"] else "lemma",
+                    "splits_words": match.get("splits_words", False),
                     "matched_lemma": match["matched_lemma"],
                     "char_start": match["char_start"],
                     "char_end": match["char_end"],
@@ -446,6 +517,7 @@ class Corpus:
         )
         candidates.sort(
             key=lambda item: (
+                item["splits_words"],
                 item["match_type"] != "exact",
                 -item["quality_score"],
                 item["video_key"],
@@ -481,10 +553,17 @@ class Corpus:
             if order == "random":
                 selected += group[: limit - len(selected)]
                 continue
-            for match_type in ("exact", "lemma"):
-                selected += self._diversify(
-                    [c for c in group if c["match_type"] == match_type], limit - len(selected)
-                )
+            for splits_words, match_type in (
+                (False, "exact"),
+                (False, "lemma"),
+                (True, "exact"),
+            ):
+                tier = [
+                    c
+                    for c in group
+                    if c["match_type"] == match_type and c["splits_words"] == splits_words
+                ]
+                selected += self._diversify(tier, limit - len(selected))
         selected_segment_ids = [item["segment_id"] for item in selected]
         with closing(self._connect()) as connection:
             full_rows = connection.execute(

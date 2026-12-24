@@ -20,7 +20,7 @@ from .identity import (
     DATABASE_SCHEMA_VERSION,
     REPORT_SCHEMA_VERSION,
 )
-from .text import tokens_with_spans
+from .text import has_unspaced_script, tokens_with_spans, without_gaps
 
 SCHEMA = """
 PRAGMA foreign_keys = ON;
@@ -259,6 +259,8 @@ def _insert_token_streams(
         kind: str,
         rows: list[tuple[int, str, int, int]],
         token_count: int,
+        *,
+        counted: bool = True,
     ) -> None:
         if not rows:
             return
@@ -274,6 +276,8 @@ def _insert_token_streams(
                 for position, normalized, start, end in rows
             ],
         )
+        if not counted:
+            return
         for first_index, first in enumerate(rows):
             for last_index in range(first_index, min(len(rows), first_index + max_ngram)):
                 last = rows[last_index]
@@ -281,13 +285,17 @@ def _insert_token_streams(
                     break
                 spans.add((first[2], last[3]))
 
-    # Retain the entire original regex inventory, independently of toolkit tokenization.
-    legacy = tokens_with_spans(text)
+    # Retain the entire original regex inventory, independently of toolkit tokenization. For a
+    # script without spaces it is the characters, which find a word wherever an analyzer put its
+    # boundaries; phrases are still counted in words.
+    legacy = tokens_with_spans(text, language)
     unicode_rows = [
         (position, token.normalized, token.start, token.end)
         for position, token in enumerate(legacy)
     ]
-    insert_stream("unicode", "exact", unicode_rows, len(legacy))
+    insert_stream(
+        "unicode", "exact", unicode_rows, len(legacy), counted=not has_unspaced_script(text)
+    )
 
     # Surface words use source-token boundaries, not synthetic MWT word strings.
     surfaces: list[AnalyzedToken] = []
@@ -322,7 +330,7 @@ def _insert_token_streams(
                     language,
                     " ".join(token.normalized for token in selected),
                     size,
-                    text[bounds[0] : bounds[1]],
+                    without_gaps(text[bounds[0] : bounds[1]]),
                     video_key,
                 ),
             )

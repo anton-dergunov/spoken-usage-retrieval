@@ -25,5 +25,5 @@ _WORDS = {
 @lru_cache(maxsize=64)
 def stopwords(language: str) -> frozenset[str]:
     return frozenset(
-        normalize_token(word) for word in _WORDS.get(language.split("-")[0], "").split()
+        normalize_token(word, language) for word in _WORDS.get(language.split("-")[0], "").split()
     )

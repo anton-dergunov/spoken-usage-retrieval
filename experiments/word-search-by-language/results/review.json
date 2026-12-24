@@ -1,0 +1,829 @@
+{
+ "zh": [
+  {
+   "word": "接",
+   "match": "都要瘋了 “你最開始[接]觸白鯨的時候” “你",
+   "verdict": "right"
+  },
+  {
+   "word": "错",
+   "match": "就是因为保镳说谢谢说[错]了 然后甲亢哥给他纠",
+   "verdict": "right"
+  },
+  {
+   "word": "画",
+   "match": "就跟您说的 从《外滩[画]报》 变成“一条”的",
+   "verdict": "right"
+  },
+  {
+   "word": "说",
+   "match": " 我我觉得巴西对我来[说]就是一个 当然巴西人",
+   "verdict": "right"
+  },
+  {
+   "word": "头",
+   "match": "个这个雨伞 还带个兽[头] 胆敢这样出门？",
+   "verdict": "right"
+  },
+  {
+   "word": "葡萄",
+   "match": "虽然就是大家看这个 [葡萄]牙语的这个电影 那个",
+   "verdict": "wrong"
+  },
+  {
+   "word": "对",
+   "match": "得 就是在你们大家面[对]这些对立的 这些冲突",
+   "verdict": "wrong"
+  },
+  {
+   "word": "输",
+   "match": "己学语言也是一样 就[输]入过多 输出过少 我",
+   "verdict": "right"
+  },
+  {
+   "word": "小时",
+   "match": "不同了 以前我觉得 [小时]候还得拿词典 你要背",
+   "verdict": "wrong"
+  },
+  {
+   "word": "是",
+   "match": "就[是]可能美国没有给我 那",
+   "verdict": "right"
+  },
+  {
+   "word": "新",
+   "match": "办了一个中国签证 从[新]疆过了天山 最后到敦",
+   "verdict": "wrong"
+  },
+  {
+   "word": "信",
+   "match": "是说你能看到他也很自[信] 对吧 在说这个时候",
+   "verdict": "right"
+  },
+  {
+   "word": "红",
+   "match": "他们就去宜家买了一只[红]毛猩猩的娃娃 没想到",
+   "verdict": "right"
+  },
+  {
+   "word": "切",
+   "match": "他就是一个[切]片 后来很多人把原来",
+   "verdict": "right"
+  },
+  {
+   "word": "血",
+   "match": "是都给人踢 当场踢出[血] 是 然后小时候就是",
+   "verdict": "right"
+  },
+  {
+   "word": "住",
+   "match": "忍不[住]啊 老师职业病 职业",
+   "verdict": "right"
+  },
+  {
+   "word": "累",
+   "match": " 然后有一个不断地积[累]和反馈 这个过程不断",
+   "verdict": "wrong"
+  },
+  {
+   "word": "树",
+   "match": "上）院子前面挖的一个[树]根 做了三个桌 钩织",
+   "verdict": "right"
+  },
+  {
+   "word": "带",
+   "match": "的人是自己摸索 传帮[带]东西没有跟上 那时代",
+   "verdict": "right"
+  },
+  {
+   "word": "有时",
+   "match": "互相理解 但是为什么[有时]候很多",
+   "verdict": "right"
+  },
+  {
+   "word": "长",
+   "match": "拍的那些戏都很[长]时间 7个月的戏，1",
+   "verdict": "right"
+  },
+  {
+   "word": "忘",
+   "match": "事件 迟早会被大家淡[忘] 会的 但是这个事件",
+   "verdict": "right"
+  },
+  {
+   "word": "没有",
+   "match": "目的 不管这个目的有[没有]达到 这个事情其实说",
+   "verdict": "right"
+  },
+  {
+   "word": "脚",
+   "match": "嗯拳脚相向了对 对拳[脚]相向 把他打得不省人",
+   "verdict": "right"
+  },
+  {
+   "word": "海",
+   "match": "一下” “剛才表演的[海]象牠是從哪裡來的呀”",
+   "verdict": "right"
+  },
+  {
+   "word": "课",
+   "match": "时间线啊 我是有做功[课]的啊 嗯 哦太好了 ",
+   "verdict": "right"
+  },
+  {
+   "word": "醒",
+   "match": "女儿是人家已经昏迷不[醒]了 你还用力跳起来去",
+   "verdict": "right"
+  },
+  {
+   "word": "高",
+   "match": "不管水平从初级中级到[高]级",
+   "verdict": "right"
+  },
+  {
+   "word": "吵",
+   "match": "大家一看评论区都是在[吵]架 就没有人去 去表",
+   "verdict": "right"
+  },
+  {
+   "word": "学生",
+   "match": "是的 对 我觉得很多[学生]会把自己的中文学习的",
+   "verdict": "right"
+  }
+ ],
+ "ja": [
+  {
+   "word": "本",
+   "match": "が多いですよね。 日[本]もそうですよね。日本",
+   "verdict": "wrong"
+  },
+  {
+   "word": "と",
+   "match": "わけですよ。 少なく[と]も商品だけじゃなくて",
+   "verdict": "wrong"
+  },
+  {
+   "word": "です",
+   "match": "子供の時は嬉しかった[です]けどね。",
+   "verdict": "right"
+  },
+  {
+   "word": "車",
+   "match": "京急の[車]両。",
+   "verdict": "right"
+  },
+  {
+   "word": "目",
+   "match": "ライアントさんと同じ[目]線になれたのかなって",
+   "verdict": "right"
+  },
+  {
+   "word": "分",
+   "match": "そういうのってまだ[分]からない状態なので、",
+   "verdict": "wrong"
+  },
+  {
+   "word": "今",
+   "match": "日のたった11日間で[今]度 は復帰ということ",
+   "verdict": "right"
+  },
+  {
+   "word": "年",
+   "match": "え、岡金一の肉の塊、[年]越し特馬のため",
+   "verdict": "right"
+  },
+  {
+   "word": "お金",
+   "match": "[お金]持ちの人。",
+   "verdict": "right"
+  },
+  {
+   "word": "家",
+   "match": "19 歳で格闘[家]やってます。",
+   "verdict": "wrong"
+  },
+  {
+   "word": "客",
+   "match": "自分のそのお[客]様が宣伝とかもしなか",
+   "verdict": "right"
+  },
+  {
+   "word": "歯",
+   "match": "んうのも全部なくして[歯]茎きだけになって",
+   "verdict": "right"
+  },
+  {
+   "word": "国",
+   "match": "あの[国]境を跨ぐゲノム解析っ",
+   "verdict": "right"
+  },
+  {
+   "word": "薬",
+   "match": "えば、研究室で色々試[薬]をそのフラスコを振っ",
+   "verdict": "right"
+  },
+  {
+   "word": "いとこ",
+   "match": "とってその非常に難し[い とこ]ろがありますからね。",
+   "verdict": "wrong"
+  },
+  {
+   "word": "ランプ",
+   "match": "見る からですね、ト[ランプ]わけ分かってなかっ",
+   "verdict": "wrong"
+  },
+  {
+   "word": "水",
+   "match": " 年 1 月 6 日[水]曜日の 21 時 3",
+   "verdict": "wrong"
+  },
+  {
+   "word": "月",
+   "match": "平均[月]収でいうとまあ 10",
+   "verdict": "right"
+  },
+  {
+   "word": "でも",
+   "match": "[で、も]っと痩せたい、もっと",
+   "verdict": "wrong"
+  },
+  {
+   "word": "村",
+   "match": "天[村]さんとかとましたよ。",
+   "verdict": "wrong"
+  },
+  {
+   "word": "そこ",
+   "match": "こ[そこ]っちの方がね、いいっ",
+   "verdict": "wrong"
+  },
+  {
+   "word": "違う",
+   "match": "すれ[違う]人とかもこの人ここ顎",
+   "verdict": "right"
+  },
+  {
+   "word": "塩",
+   "match": "ないから、とりあえず[塩]基配列を見てみようっ",
+   "verdict": "wrong"
+  },
+  {
+   "word": "顔",
+   "match": "っと怖いっすよね、笑[顔]じゃなかったら。",
+   "verdict": "right"
+  },
+  {
+   "word": "咳",
+   "match": "そうで自分迎歴 [[咳]払い] 20 まも ",
+   "verdict": "right"
+  },
+  {
+   "word": "大学",
+   "match": "信州[大学]の手嶋勝弥さんたちは",
+   "verdict": "right"
+  },
+  {
+   "word": "世界",
+   "match": "それででも[世界]初の発見。",
+   "verdict": "right"
+  },
+  {
+   "word": "足",
+   "match": "発[足]は1993年はい。1",
+   "verdict": "wrong"
+  },
+  {
+   "word": "医者",
+   "match": "ってきてそれでその歯[医者]行ったらもうあの銀馬",
+   "verdict": "right"
+  },
+  {
+   "word": "空",
+   "match": "うなんかちょっとその[空]間が彩るようなあのラ",
+   "verdict": "wrong"
+  }
+ ],
+ "th": [
+  {
+   "word": "ไป",
+   "match": "> ซึ่งเป็น[ไป]ไม่ได้แน่น",
+   "verdict": "right"
+  },
+  {
+   "word": "ดู",
+   "match": "้ >> ได้ก็[ดู]ตัวเธอสิตั",
+   "verdict": "right"
+  },
+  {
+   "word": "ไม่",
+   "match": "พรุ่งนี้[ไม่]ต้องไประบา",
+   "verdict": "right"
+  },
+  {
+   "word": "เจ็บ",
+   "match": "เขาเกิดบาด[เจ็บ]",
+   "verdict": "right"
+  },
+  {
+   "word": "เที่ยว",
+   "match": "จากการท่อง[เที่ยว] ในช่วงสิ้",
+   "verdict": "right"
+  },
+  {
+   "word": "เพราะ",
+   "match": "้องจองก่อน[เพราะ]ว่าเวลาเรา",
+   "verdict": "right"
+  },
+  {
+   "word": "วัน",
+   "match": "ม่ได้ อ๋อ [วัน]นี้อะ รู้ไ",
+   "verdict": "right"
+  },
+  {
+   "word": "ถึง",
+   "match": "แล้วเธอคิด[ถึง]พวกเขา >> ",
+   "verdict": "right"
+  },
+  {
+   "word": "เรือ",
+   "match": "ยตัวนี้มัน[เรือ]งแสงได้ยัง",
+   "verdict": "wrong"
+  },
+  {
+   "word": "ชา",
+   "match": "ี่ยทำไมพวก[ชา]ยแท้ชอบกิน",
+   "verdict": "wrong"
+  },
+  {
+   "word": "ป้า",
+   "match": "ี่ยมีอาหาร[ป้า]ยเหลืองที่",
+   "verdict": "wrong"
+  },
+  {
+   "word": "มี",
+   "match": "ฮ้ย มันยัง[มี]ความอบอุ่น",
+   "verdict": "right"
+  },
+  {
+   "word": "ถูก",
+   "match": "ม่รู้อนาคต[ถูก]ต้องมั้ย >",
+   "verdict": "right"
+  },
+  {
+   "word": "พื้น",
+   "match": "ถือว่าเป็น[พื้น]ที่ที่ >> ",
+   "verdict": "right"
+  },
+  {
+   "word": "ปีน",
+   "match": "เศษ 10 12 [ปีน]ะอยู่กับกิ",
+   "verdict": "wrong"
+  },
+  {
+   "word": "จน",
+   "match": "ตำรว[จน]ะฮะ เห็น..",
+   "verdict": "wrong"
+  },
+  {
+   "word": "สวย",
+   "match": "ชื่นชมความ[สวย]งามจากด้าน",
+   "verdict": "right"
+  },
+  {
+   "word": "ไม่มี",
+   "match": " >> เค้าก็[ไม่มี]เงินจะรักษ",
+   "verdict": "right"
+  },
+  {
+   "word": "ช่วย",
+   "match": "นี่ยเข้ามา[ช่วย]ดูแลเอกสาร",
+   "verdict": "right"
+  },
+  {
+   "word": "เมือง",
+   "match": "ห่างจากตัว[เมือง]เชียงใหม่ป",
+   "verdict": "right"
+  },
+  {
+   "word": "กิน",
+   "match": "วอันนี้น่า[กิน]นะเนี่ย >>",
+   "verdict": "right"
+  },
+  {
+   "word": "ไข่",
+   "match": "ผัดหมูกรอบ[ไข่]ดาวซุปนี่ ",
+   "verdict": "right"
+  },
+  {
+   "word": "ว่าง",
+   "match": "ระห[ว่าง]ทางครับก็จ",
+   "verdict": "wrong"
+  },
+  {
+   "word": "ขาย",
+   "match": "สมมุติจะมา[ขาย]ของเราอย่า",
+   "verdict": "right"
+  },
+  {
+   "word": "ยาว",
+   "match": "ดได้ในระยะ[ยาว]โดยคนจนและ",
+   "verdict": "right"
+  },
+  {
+   "word": "เงียบ",
+   "match": "ค่ะตอนนี้ [เงียบ] ๆ หมดเลยก",
+   "verdict": "right"
+  },
+  {
+   "word": "ตก",
+   "match": "ล่นฮอแต๋วแ[ตก]ล่ะ >> โอ้",
+   "verdict": "wrong"
+  },
+  {
+   "word": "บ่อย",
+   "match": "ช่แข็งอะไร[บ่อย] ๆ ก็ไม่ดี",
+   "verdict": "right"
+  },
+  {
+   "word": "เบา",
+   "match": "> ครับ >> [เบา]หวาน >> อื",
+   "verdict": "wrong"
+  },
+  {
+   "word": "เห็น",
+   "match": "แก้หรอกไม่[เห็น]ด้วยที่จะใ",
+   "verdict": "right"
+  }
+ ],
+ "ko": [
+  {
+   "word": "들다",
+   "match": "[블: 블어서[드세요]] [ㅋㅋㅋㅋㅋㅋㅋ",
+   "verdict": "right"
+  },
+  {
+   "word": "주",
+   "match": "씨가 이걸 얘기해 [주셔]가지고 근데 많은 ",
+   "verdict": "wrong"
+  },
+  {
+   "word": "이",
+   "match": " 남는 순간은 언제[입니까]?",
+   "verdict": "wrong"
+  },
+  {
+   "word": "맞다",
+   "match": "다가도 떨려요 - [맞아요] 시상식이 꼭 그래",
+   "verdict": "right"
+  },
+  {
+   "word": "걷다",
+   "match": "는데 비둘기가 막 [걸어] 다니고 그러더라,",
+   "verdict": "right"
+  },
+  {
+   "word": "사다",
+   "match": "오프닝 [사고] 있었습니다 반세기",
+   "verdict": "wrong"
+  },
+  {
+   "word": "웃기다",
+   "match": "웃어 주잖아요 안 [웃겨]ㅠ - 광수야 이겨",
+   "verdict": "right"
+  },
+  {
+   "word": "맛있다",
+   "match": ">> [맛있네].",
+   "verdict": "right"
+  },
+  {
+   "word": "달다",
+   "match": "코 타코는 이렇게 [달지]가 않아.",
+   "verdict": "right"
+  },
+  {
+   "word": "이기다",
+   "match": " 압도적이야 저길 [이길] 수가 없어 아니야",
+   "verdict": "right"
+  },
+  {
+   "word": "작다",
+   "match": "[일상의 [작은] 틈을 큰 웃음으로",
+   "verdict": "right"
+  },
+  {
+   "word": "바쁘다",
+   "match": "있어서 [여러모로 [바빨] 예정] 그것도 기",
+   "verdict": "right"
+  },
+  {
+   "word": "자다",
+   "match": "후배로서] '내가 [자고] 있어도 괜찮으니 ",
+   "verdict": "right"
+  }
+ ],
+ "hi": [
+  {
+   "word": "लेना",
+   "match": "ेकिन इसके [लिए] काफी समय ",
+   "verdict": "wrong"
+  },
+  {
+   "word": "चलना",
+   "match": "ूरी फिल्म [चलने] लगी।",
+   "verdict": "right"
+  },
+  {
+   "word": "जाना",
+   "match": "रात छत पर [गया] तो श्रुति",
+   "verdict": "right"
+  },
+  {
+   "word": "छोटा",
+   "match": " बेकरी के [छोटे]-मोटे ऑर्ड",
+   "verdict": "right"
+  },
+  {
+   "word": "रखना",
+   "match": "फ्रिज में [रख] दीजिए।",
+   "verdict": "right"
+  },
+  {
+   "word": "देखना",
+   "match": "क यही खेल [देखते] हुए रुचि ",
+   "verdict": "right"
+  },
+  {
+   "word": "आना",
+   "match": " फटाफट ले [आ]।",
+   "verdict": "right"
+  },
+  {
+   "word": "देना",
+   "match": "में सिर्फ [दो] घंटे की ध",
+   "verdict": "wrong"
+  },
+  {
+   "word": "पाना",
+   "match": " मुंह में [पानी] आ गया।",
+   "verdict": "wrong"
+  },
+  {
+   "word": "परिवार",
+   "match": "और कुछ [परिवारों] के लिए दा",
+   "verdict": "right"
+  },
+  {
+   "word": "खाना",
+   "match": " की कसमें [खाती] थी।",
+   "verdict": "right"
+  },
+  {
+   "word": "ठंडा",
+   "match": "अब ये [ठंडे] हो गए, इन",
+   "verdict": "right"
+  },
+  {
+   "word": "पैसा",
+   "match": "के भी चार [पैसे] बन जाएंगे",
+   "verdict": "right"
+  },
+  {
+   "word": "बताना",
+   "match": " बारे में [बताया]।",
+   "verdict": "right"
+  },
+  {
+   "word": "सीखना",
+   "match": "तरीके, जो [सीखने] के इस दौर",
+   "verdict": "right"
+  },
+  {
+   "word": "पकड़ना",
+   "match": "हाथ कस के [पकड़े] बाजार में",
+   "verdict": "right"
+  },
+  {
+   "word": "मिलने जाना",
+   "match": "हले मुझसे [मिलकर जाना]।",
+   "verdict": "right"
+  },
+  {
+   "word": "गलती",
+   "match": "ये कहानी [[गला] साफ़ करने",
+   "verdict": "wrong"
+  },
+  {
+   "word": "किताब",
+   "match": "लेकिन उसे [किताबें] रास ही नह",
+   "verdict": "right"
+  },
+  {
+   "word": "काला",
+   "match": "ीली जींस, [काले] रंग की जै",
+   "verdict": "right"
+  },
+  {
+   "word": "दोस्त",
+   "match": "[दोस्तों] मेरा नाम ",
+   "verdict": "right"
+  },
+  {
+   "word": "बाल",
+   "match": "चड़ी जैसे [बालों] वाला आदमी",
+   "verdict": "right"
+  },
+  {
+   "word": "डर",
+   "match": "से देख के [डरा] मत यार।",
+   "verdict": "right"
+  },
+  {
+   "word": "कंपनी",
+   "match": " यूरोप की [कंपनियों], विश्वविद",
+   "verdict": "right"
+  },
+  {
+   "word": "दर्द होना",
+   "match": " हुए मुझे [दर्द होता].",
+   "verdict": "right"
+  },
+  {
+   "word": "चीज़",
+   "match": " बुनियादी [चीजें] सीख चुका ",
+   "verdict": "right"
+  },
+  {
+   "word": "पैर",
+   "match": "या मैम के [पैरों] में गिर ज",
+   "verdict": "right"
+  },
+  {
+   "word": "जोड़ा",
+   "match": "बू, ये आठ [जोड़े] डाल नीली ",
+   "verdict": "right"
+  },
+  {
+   "word": "लड़की",
+   "match": " डर दोनों [लड़कियों] के चेहरे ",
+   "verdict": "right"
+  },
+  {
+   "word": "कोना",
+   "match": "ना उसे एक [कोने] में खींच ",
+   "verdict": "right"
+  }
+ ],
+ "ar": [
+  {
+   "word": "سَاقَ",
+   "match": "عه عن بتر [ساقه]،",
+   "verdict": "right"
+  },
+  {
+   "word": "اجْتِمَاع",
+   "match": "ل التواصل [الاجتماعي]، يقولون: ",
+   "verdict": "wrong"
+  },
+  {
+   "word": "كَبِير",
+   "match": "والتفاصيل [الكبيرة] نكون مع ا",
+   "verdict": "right"
+  },
+  {
+   "word": "طَوِيل",
+   "match": " لم أتوقف [طويلًا] عند هذه ا",
+   "verdict": "right"
+  },
+  {
+   "word": "عَلَّمَ",
+   "match": "أحدهم لأن [العلم] الخاص به ",
+   "verdict": "wrong"
+  },
+  {
+   "word": "لَكِنْ",
+   "match": "عمهم كفى، [ولكن] أيضًا هنا",
+   "verdict": "right"
+  },
+  {
+   "word": "اليَوْمَ",
+   "match": "يعيشون كل [يوم] ظلمًا ربم",
+   "verdict": "right"
+  },
+  {
+   "word": "قَفَزَ",
+   "match": "طة للوراء [قفزة]",
+   "verdict": "wrong"
+  },
+  {
+   "word": "عَمِلَ",
+   "match": "لمسؤول في [عمله]، ولك مطلق",
+   "verdict": "wrong"
+  },
+  {
+   "word": "سَهْل",
+   "match": "ناك شيئًا [سهلًا] في العصر ",
+   "verdict": "right"
+  },
+  {
+   "word": "رَأَى",
+   "match": "سعًا لقول [الرأي] الذي أؤمن",
+   "verdict": "wrong"
+  },
+  {
+   "word": "أُمّ",
+   "match": "قة لا ترى [الأم] أو العائل",
+   "verdict": "right"
+  },
+  {
+   "word": "مُقَابَلَة",
+   "match": "ق على هذه [المقابلة]؟",
+   "verdict": "right"
+  },
+  {
+   "word": "لَيْل",
+   "match": "ضًا، سيدة [ليلى]، على مستو",
+   "verdict": "wrong"
+  },
+  {
+   "word": "قَوِيّ",
+   "match": " مستوى كل [القوى] الوطنية و",
+   "verdict": "wrong"
+  },
+  {
+   "word": "أَحْيَانًا",
+   "match": "إسرائيلية [وأحيانًا] داخلية،",
+   "verdict": "right"
+  },
+  {
+   "word": "بَيْت",
+   "match": "أعادك إلى [البيت]، لأنه ليس",
+   "verdict": "right"
+  },
+  {
+   "word": "أَحَبَّ",
+   "match": "[وأحب] أن أكون ق",
+   "verdict": "right"
+  },
+  {
+   "word": "كَتَبَ",
+   "match": "ينا مجلات [وكتبًا]، ونقرأ، و",
+   "verdict": "wrong"
+  },
+  {
+   "word": "أراد",
+   "match": "رّة، ولكن [الإرادة] كبيرة بال",
+   "verdict": "wrong"
+  },
+  {
+   "word": "ذَهَبَ",
+   "match": "خرجنا منه [وذهبنا] إلى سوريا",
+   "verdict": "right"
+  },
+  {
+   "word": "عَاصِفَة",
+   "match": "إذاعة صوت [العاصفة]، وهذه نقط",
+   "verdict": "right"
+  },
+  {
+   "word": "صَغِير",
+   "match": " الطلابية [الصغيرة] 11 سنة؟",
+   "verdict": "right"
+  },
+  {
+   "word": "دفع",
+   "match": "هذا العلم [دفعنا] دمًا حتى ",
+   "verdict": "right"
+  },
+  {
+   "word": "عَائِلَة",
+   "match": "دعمك فيها [عائلتك] أو تحدّ م",
+   "verdict": "right"
+  },
+  {
+   "word": "ابنة",
+   "match": "ا تقول يا [ابني] يعطونها إ",
+   "verdict": "wrong"
+  },
+  {
+   "word": "وَالِد",
+   "match": "عوض فقدان [الوالدة].",
+   "verdict": "wrong"
+  },
+  {
+   "word": "رِجْل",
+   "match": "له على أن [الرجل]",
+   "verdict": "wrong"
+  },
+  {
+   "word": "مُسْتَشْفَى",
+   "match": "ض الدم من [المستشفى] في رام",
+   "verdict": "right"
+  },
+  {
+   "word": "مَشْغُول",
+   "match": "فتصبح أنت [مشغولًا] به يعني ا",
+   "verdict": "right"
+  }
+ ]
+}

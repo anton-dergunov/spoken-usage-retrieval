@@ -34,8 +34,12 @@ Nothing else is required at build time. In particular:
 - **No ffmpeg.** It is needed only by the optional audio path, which is off by default
   (`SPEECH_RETRIEVAL_WITH_AUDIO=false`). The subtitle-only path fetches captions through `yt-dlp`,
   which is an ordinary Python dependency and needs no system binary.
+- **`[languages]` for Chinese, Japanese, Thai and Korean.** Install the wheel as
+  `<wheel>[languages]` to split them into words and to find other forms of Japanese and Korean words.
+  It adds about 520 MB of packages, and Korean needs about 870 MB of memory while it loads. Without it
+  these languages are still searched, less well. An index built with it cannot be searched without it.
 - **No model download.** `analyzer=auto` prefers a locally provisioned Stanza pipeline, falls back
-  to `simplemma`, and then to Unicode analysis. It never fetches a model implicitly; only
+  to `simplemma` or the `languages` extra, and then to Unicode analysis. It never fetches a model implicitly; only
   `speech-retrieval models download` does that.
 
 ### Configuration

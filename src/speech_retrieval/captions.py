@@ -9,10 +9,15 @@ from typing import Any
 
 from .identity import segment_id
 from .models import Segment, TimedTextSegment, TimedUnit
-from .text import TERMINAL_RE, clean_spacing, join_text, normalize_token, tokens_with_spans
+from .text import clean_spacing, ends_sentence, join_text, normalize_token, word_count
 
 ANNOTATION_RE = re.compile(
-    r"\[(?:m[uú]sica|aplausos?|risas?|silencio|inaudible)[^]]*\]", re.IGNORECASE
+    r"\[(?:m[uú]sica|aplausos?|risas?|silencio|inaudible"
+    # What automatic captions write for music, applause and laughter in the languages below.
+    r"|음악|박수|웃음|音乐|音樂|掌声|掌聲|笑声|笑聲|音楽|拍手|笑い"
+    r"|เพลง|ดนตรี|เสียงปรบมือ|เสียงหัวเราะ|संगीत|तालियाँ|तालियां|प्रशंसा|हँसी|हंसी"
+    r"|موسيقى|تصفيق|ضحك|âm nhạc|vỗ tay|tiếng cười)[^]]*\]",
+    re.IGNORECASE,
 )
 TAG_RE = re.compile(r"<[^>]+>")
 
@@ -92,7 +97,7 @@ def _segment_from_units(
     text = ""
     timed_segments: list[TimedTextSegment] = []
     for unit in units:
-        next_text = join_text(text, unit.text)
+        next_text = join_text(text, unit.text, pieces=caption_kind != "manual")
         unit_start = len(text)
         while unit_start < len(next_text) and next_text[unit_start].isspace():
             unit_start += 1
@@ -109,7 +114,7 @@ def _segment_from_units(
     text = clean_spacing(text)
     start = units[0].start
     end = max(units[-1].end, start + 0.08)
-    token_count = len(tokens_with_spans(text))
+    token_count = word_count(text)
     confidence = {"punctuation": 1.0, "pause": 0.78, "end": 0.68, "forced": 0.38}.get(
         boundary_reason, 0.5
     )
@@ -160,6 +165,10 @@ def _segment_from_units(
     )
 
 
+def _words(units: list[TimedUnit]) -> int:
+    return word_count(" ".join(unit.text for unit in units))
+
+
 def _merge_short_segments(
     video_id: str,
     groups: list[tuple[list[TimedUnit], str]],
@@ -172,11 +181,11 @@ def _merge_short_segments(
     index = 0
     while index < len(groups):
         units, reason = groups[index]
-        count = sum(len(tokens_with_spans(unit.text)) for unit in units)
+        count = _words(units)
         if count < 4 and reason != "punctuation" and index + 1 < len(groups):
             following, following_reason = groups[index + 1]
             combined = units + following
-            combined_count = sum(len(tokens_with_spans(unit.text)) for unit in combined)
+            combined_count = _words(combined)
             if (
                 combined[-1].end - combined[0].start <= hard_seconds
                 and combined_count <= hard_tokens
@@ -187,7 +196,7 @@ def _merge_short_segments(
         if count < 4 and merged and merged[-1][1] != "punctuation":
             previous, previous_reason = merged[-1]
             combined = previous + units
-            combined_count = sum(len(tokens_with_spans(unit.text)) for unit in combined)
+            combined_count = _words(combined)
             if (
                 combined[-1].end - combined[0].start <= hard_seconds
                 and combined_count <= hard_tokens
@@ -223,12 +232,12 @@ def segment_payload(
         current.append(unit)
         text = ""
         for item in current:
-            text = join_text(text, item.text)
-        token_count = len(tokens_with_spans(text))
+            text = join_text(text, item.text, pieces=caption_kind != "manual")
+        token_count = word_count(text)
         duration = current[-1].end - current[0].start
         next_unit = units[index + 1] if index + 1 < len(units) else None
         reason: str | None = None
-        if TERMINAL_RE.search(text):
+        if ends_sentence(text, source_language):
             reason = "punctuation"
         elif next_unit is None:
             reason = "end"

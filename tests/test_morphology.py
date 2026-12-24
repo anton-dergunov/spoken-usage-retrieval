@@ -214,7 +214,7 @@ def test_unsupported_language_modes_and_api_errors(tmp_path, monkeypatch):
     )
     response = corpus.search("你好世界", source_language="zh")
     assert response["morphology_available"] is False
-    assert response["morphology_unavailable_reason"] == "No local model"
+    assert "do not change form" in response["morphology_unavailable_reason"]
     assert response["totals_by_mode"] == {"exact": 1, "lemma": 0, "auto": 1}
     with pytest.raises(UnsupportedAnalysisError):
         corpus.search("你好世界", source_language="zh", match_mode="lemma")

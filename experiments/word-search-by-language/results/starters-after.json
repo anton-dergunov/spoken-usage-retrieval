@@ -1,0 +1,2920 @@
+[
+ {
+  "starter": "ar",
+  "language": "ar",
+  "words": 507,
+  "sentences": 732,
+  "found": 604,
+  "found_share": 0.8251,
+  "rejected_words": [],
+  "missed": [
+   [
+    "أخ",
+    "هذا أخي الصغير."
+   ],
+   [
+    "أخذ",
+    "أخذت هدية من صديقتها."
+   ],
+   [
+    "أراد",
+    "أريد أن أتعلم اللغة العربية."
+   ],
+   [
+    "أراد",
+    "ماذا تريد؟"
+   ],
+   [
+    "أغلق",
+    "أغلقت غرفتي قبل الخروج."
+   ],
+   [
+    "أَب",
+    "هذا أبي."
+   ],
+   [
+    "أَحَبَّ",
+    "أحبت الأم طفلها."
+   ],
+   [
+    "أَحْضَرَ",
+    "هل يمكنك أن تحضر لي كوبا من الماء؟"
+   ],
+   [
+    "أَخْبَرَ",
+    "أخبرني بأنه سيأتي غدا."
+   ],
+   [
+    "أَزْرَق",
+    "السماء صافية وزرقاء."
+   ],
+   [
+    "أَصْلَحَ",
+    "حاول أن يصلح خطأه."
+   ],
+   [
+    "أَعْطَى",
+    "أعطني الكتاب من فضلك."
+   ],
+   [
+    "أَعْطَى",
+    "هذا العمل يعطي فرصة للتعلم."
+   ],
+   [
+    "أَلَم",
+    "أشعر بألم في رأسي."
+   ],
+   [
+    "أَمْسَكَ",
+    "أمسكت الأم بيد ابنتها."
+   ],
+   [
+    "أَنْف",
+    "يشم الطعام بأنفه."
+   ],
+   [
+    "أُعْجِبَ",
+    "أعجبت بهذا الكتاب كثيرا."
+   ],
+   [
+    "أُعْجِبَ",
+    "هي تعجب بالمناظر الطبيعية."
+   ],
+   [
+    "أُمّ",
+    "هذه أمي الطيبة."
+   ],
+   [
+    "إِصْبَع",
+    "أشار بإصبعه إلى السماء."
+   ],
+   [
+    "ابن عم",
+    "هذا ابن عمي."
+   ],
+   [
+    "ابْن",
+    "هو من أبناء هذه القبيلة."
+   ],
+   [
+    "اتصل",
+    "اتصلت بصديقي أمس."
+   ],
+   [
+    "اتصل",
+    "هذه الغرفة تتصل بالمطبخ مباشرة."
+   ],
+   [
+    "احْتَاجَ",
+    "هذا المشروع يحتاج إلى مزيد من الوقت."
+   ],
+   [
+    "اخْتَارَ",
+    "يجب عليك أن تختار لونا للغرفة."
+   ],
+   [
+    "اسْم",
+    "ما اسمك؟"
+   ],
+   [
+    "اشْتَرَى",
+    "هل اشتريت الخضراوات؟"
+   ],
+   [
+    "انتظر",
+    "انتظرت الحافلة طويلا."
+   ],
+   [
+    "انتظر",
+    "سأنتظرك أمام المطعم."
+   ],
+   [
+    "باع",
+    "هل تبيعون الخبز هنا؟"
+   ],
+   [
+    "بَرِيد إِلِكْتْرُونِيّ",
+    "أرسلت له بريدا إلكترونيا أمس."
+   ],
+   [
+    "بَكَى",
+    "بكت بسبب الأخبار السيئة."
+   ],
+   [
+    "بَنَى",
+    "يحتاج العمل إلى أن نبني ثقة بيننا."
+   ],
+   [
+    "بَنْطَلُون",
+    "اشتريت بنطلونا جديدا للعمل."
+   ],
+   [
+    "توقف",
+    "توقفت الحافلة عند المحطة."
+   ],
+   [
+    "توقف",
+    "يجب أن تتوقف عن التدخين."
+   ],
+   [
+    "تَذَكَّرَ",
+    "تذكرت اسمه بعد مرور وقت."
+   ],
+   [
+    "تَذَكَّرَ",
+    "يجب أن تتذكر إغلاق الباب."
+   ],
+   [
+    "تَقْوِيم",
+    "خضع المشروع لتقويم شامل."
+   ],
+   [
+    "تَكَلَّمَ",
+    "هي تتكلم العربية جيدا."
+   ],
+   [
+    "ثُعْبَان",
+    "رأيت ثعبانا طويلا بين الأشجار."
+   ],
+   [
+    "جَدَّة",
+    "جدتي تطبخ طعاما لذيذا."
+   ],
+   [
+    "جَدّ",
+    "جدي يحب أن يحكي لنا قصصا قديمة."
+   ],
+   [
+    "جَوَاز سَفَر",
+    "أرني جواز سفرك من فضلك."
+   ],
+   [
+    "جَوْرَب",
+    "لبست جوارب نظيفة قبل أن أرتدي حذائي."
+   ],
+   [
+    "حَدّ",
+    "انتظرنا طويلا عند الحدود بين البلدين."
+   ],
+   [
+    "حَدّ",
+    "لكل شيء حدود."
+   ],
+   [
+    "حَزِين",
+    "يبدو الرجل حزينا بعد فقد صديقه."
+   ],
+   [
+    "حَضَنَ",
+    "حضنت الأم طفلها."
+   ],
+   [
+    "حَضَنَ",
+    "الطائر يحضن بيضه."
+   ],
+   [
+    "حَظّ",
+    "حظي جيد اليوم."
+   ],
+   [
+    "حَظّ",
+    "أتمنى لك حظا سعيدا."
+   ],
+   [
+    "حَمَلَ",
+    "يحمل الطالب مسؤولية كبيرة."
+   ],
+   [
+    "حَمَلَ",
+    "حملت بطفلها الأول."
+   ],
+   [
+    "دفع",
+    "يجب أن ندفع ثمن الطعام."
+   ],
+   [
+    "دفع",
+    "لا تدفع الباب، اسحبه."
+   ],
+   [
+    "دَرَسَ",
+    "درست العربية كثيرا اليوم."
+   ],
+   [
+    "دُبّ",
+    "رأيت دبا كبيرا في الغابة."
+   ],
+   [
+    "رَأَى",
+    "رأيت طائرا جميلا في الحديقة."
+   ],
+   [
+    "رَأَى",
+    "ماذا ترى في هذا الموضوع؟"
+   ],
+   [
+    "رَقَصَ",
+    "رقصت في الحفلة."
+   ],
+   [
+    "زَارَ",
+    "سوف أزور المتحف غدا."
+   ],
+   [
+    "سَائِح",
+    "كثير من السياح يزورون المتحف."
+   ],
+   [
+    "سَاعَدَ",
+    "ساعدت صديقي في دراسته."
+   ],
+   [
+    "سَبَحَ",
+    "سبحت في البحر اليوم."
+   ],
+   [
+    "سَبَحَ",
+    "سبحت الأوراق على سطح الماء."
+   ],
+   [
+    "سَمِعَ",
+    "سمعت صوت العصفور."
+   ],
+   [
+    "سَمِعَ",
+    "سمعت للمعلم في الفصل."
+   ],
+   [
+    "سِنّ",
+    "تؤلمني سني اليوم."
+   ],
+   [
+    "شَاهَدَ",
+    "شاهدت فيلما جميلا مع أصدقائي."
+   ],
+   [
+    "طَارَ",
+    "الطائر يطير في السماء."
+   ],
+   [
+    "طَقْس",
+    "لكل عيد طقوس خاصة."
+   ],
+   [
+    "عاش",
+    "أنا أعيش في القاهرة."
+   ],
+   [
+    "عَرَفَ",
+    "هل تعرف هذا الرجل؟"
+   ],
+   [
+    "عَرَفَ",
+    "لا أعرف الجواب."
+   ],
+   [
+    "عَرَفَ",
+    "هي تعرف كيف تسبح."
+   ],
+   [
+    "عَلَّمَ",
+    "علمني أستاذي اللغة العربية."
+   ],
+   [
+    "عَمَّة",
+    "عمتي تزورنا اليوم."
+   ],
+   [
+    "عَمِلَ",
+    "ماذا عملت اليوم؟"
+   ],
+   [
+    "عَمّ",
+    "عمي يعيش في المدينة."
+   ],
+   [
+    "عَيْن",
+    "فتح عينيه في الصباح."
+   ],
+   [
+    "عُشْب",
+    "تنمو الأعشاب الطبية في الجبال."
+   ],
+   [
+    "عِيدَان طَعَام",
+    "آكل السوشي بعيدان الطعام."
+   ],
+   [
+    "غسل",
+    "غسلت يدي قبل الأكل."
+   ],
+   [
+    "غسل",
+    "يغسل الأب السيارة كل يوم جمعة."
+   ],
+   [
+    "غَنَّى",
+    "غنت فيروز أجمل الأغاني."
+   ],
+   [
+    "فراولة",
+    "أحب أكل الفراولة الطازجة في الصيف."
+   ],
+   [
+    "فَتَحَ",
+    "فتحت المكتب بالمفتاح."
+   ],
+   [
+    "فَتَحَ",
+    "فتحت حسابا جديدا في البنك."
+   ],
+   [
+    "فَقَدَ",
+    "فقدت مفتاحي هذا الصباح."
+   ],
+   [
+    "فَقِير",
+    "تربة هذه المنطقة فقيرة بالمواد الغذائية."
+   ],
+   [
+    "فَكَّرَ",
+    "أفكر في المستقبل."
+   ],
+   [
+    "فَكَّرَ",
+    "فكرت في السفر إلى الخارج."
+   ],
+   [
+    "فَم",
+    "افتح فمك."
+   ],
+   [
+    "فَهِمَ",
+    "أنا أفهم ما تقوله."
+   ],
+   [
+    "فَهِمَ",
+    "هل تفهم معنى هذه الكلمة؟"
+   ],
+   [
+    "فُسْتَان",
+    "اشترت فستانا جميلا للحفل."
+   ],
+   [
+    "فُنْدُق",
+    "حجزنا فندقا قريبا من البحر."
+   ],
+   [
+    "قَابَلَ",
+    "قابلت صديقي في المقهى."
+   ],
+   [
+    "قَابَلَ",
+    "بيتنا يقابل الحديقة العامة."
+   ],
+   [
+    "قَبَّلَ",
+    "قبلت الأم طفلها."
+   ],
+   [
+    "قَرَأَ",
+    "يقرأ كتابا كل مساء."
+   ],
+   [
+    "قَلَم رَصَاص",
+    "اكتب اسمك بقلم رصاص."
+   ],
+   [
+    "كتاب",
+    "يؤمن المسلمون بالكتب السماوية."
+   ],
+   [
+    "كَرِهَ",
+    "أنا أكره الكذب."
+   ],
+   [
+    "كَرِهَ",
+    "هو يكره الخيانة بشدة."
+   ],
+   [
+    "لَبِسَ",
+    "يلبس قميصا أزرق اليوم."
+   ],
+   [
+    "لَعِبَ",
+    "نحن نلعب كرة القدم كل جمعة."
+   ],
+   [
+    "مَعَ",
+    "هل معك قلم؟"
+   ],
+   [
+    "نَامَ",
+    "نمت مبكرا أمس."
+   ],
+   [
+    "نَسِيَ",
+    "نسيت موعد الطبيب."
+   ],
+   [
+    "نَسِيَ",
+    "هل نسيت مفتاح البيت؟"
+   ],
+   [
+    "نَظَرَ",
+    "سننظر في هذه المشكلة غدا."
+   ],
+   [
+    "نَظَّفَ",
+    "يجب أن أنظف مكتبي كل يوم."
+   ],
+   [
+    "نَقْد",
+    "تعرض الكتاب لنقد شديد."
+   ],
+   [
+    "وسادة",
+    "وضعت رأسي على الوسادة لأنني كنت متعبا."
+   ],
+   [
+    "وَالِد",
+    "أحترم والدي كثيرا."
+   ],
+   [
+    "وَجَدَ",
+    "وجدت مفتاحي على الطاولة."
+   ],
+   [
+    "وَجَدَ",
+    "هل وجدت الكتاب الذي كنت تبحث عنه؟"
+   ],
+   [
+    "وَجَدَ",
+    "وجدت الفلم مملا."
+   ],
+   [
+    "وَجْه",
+    "غسل وجهه بالماء."
+   ],
+   [
+    "وَرَقَة",
+    "سقطت الورقة الصفراء من الشجرة في الخريف."
+   ],
+   [
+    "وَرَقَة",
+    "دفعت بورقة من فئة خمسين جنيها."
+   ],
+   [
+    "وَضَعَ",
+    "وضعت الكتاب على الطاولة."
+   ],
+   [
+    "وَقَفَ",
+    "وقفت السيارة أمام المنزل."
+   ],
+   [
+    "وَلَد",
+    "لديهم ثلاثة أولاد."
+   ],
+   [
+    "يَد",
+    "اغسل يديك قبل الأكل."
+   ]
+  ]
+ },
+ {
+  "starter": "de-DE",
+  "language": "de",
+  "words": 507,
+  "sentences": 883,
+  "found": 851,
+  "found_share": 0.9638,
+  "rejected_words": [],
+  "missed": [
+   [
+    "anfangen",
+    "Der Film fängt um acht Uhr an."
+   ],
+   [
+    "anfangen",
+    "Wann fängst du mit der Arbeit an?"
+   ],
+   [
+    "ankommen",
+    "Wann kommt der Zug in Berlin an?"
+   ],
+   [
+    "ankommen",
+    "Es kommt auf das Wetter an."
+   ],
+   [
+    "anrufen",
+    "Ich rufe dich morgen an."
+   ],
+   [
+    "antworten",
+    "Er hat nicht auf meine E-Mail geantwortet."
+   ],
+   [
+    "aufwachen",
+    "Ich wache jeden Morgen um sieben Uhr auf."
+   ],
+   [
+    "Bär",
+    "Im Wald haben wir einen Bären gesehen."
+   ],
+   [
+    "Baum",
+    "Im Herbst verlieren viele Bäume ihre Blätter."
+   ],
+   [
+    "beschäftigen",
+    "Ich kann jetzt nicht sprechen, ich bin sehr beschäftigt."
+   ],
+   [
+    "beschäftigen",
+    "Das Kind ist mit seinem neuen Spielzeug beschäftigt."
+   ],
+   [
+    "beschäftigen",
+    "Sie ist seit drei Jahren bei dieser Firma beschäftigt."
+   ],
+   [
+    "besuchen",
+    "Mein Bruder besucht die Universität in Berlin."
+   ],
+   [
+    "Blatt",
+    "Im Herbst fallen die Blätter von den Bäumen."
+   ],
+   [
+    "brechen",
+    "Er hat den Stock in zwei Teile gebrochen."
+   ],
+   [
+    "brechen",
+    "Sie ist beim Skifahren hingefallen und hat sich den Arm gebrochen."
+   ],
+   [
+    "Brot",
+    "Ich habe mir zwei Käsebrote für die Reise geschmiert."
+   ],
+   [
+    "erzählen",
+    "Er erzählt mir eine spannende Geschichte."
+   ],
+   [
+    "fallen",
+    "Er ist auf dem Eis gefallen."
+   ],
+   [
+    "fallen",
+    "Die Temperaturen sind heute stark gefallen."
+   ],
+   [
+    "fangen",
+    "Sie haben einen großen Fisch gefangen."
+   ],
+   [
+    "haben",
+    "Hast du Hunger?"
+   ],
+   [
+    "schnell",
+    "Ich brauche eine schnelle Antwort."
+   ],
+   [
+    "sich erinnern",
+    "Ich erinnere mich gerne an unsere Reise."
+   ],
+   [
+    "sich erinnern",
+    "Erinnerst du dich noch an ihn?"
+   ],
+   [
+    "studieren",
+    "Er studiert die Speisekarte genau."
+   ],
+   [
+    "unterrichten",
+    "Sie unterrichtet Mathematik an der Universität."
+   ],
+   [
+    "verlieren",
+    "Ich habe meinen Schlüssel verloren."
+   ],
+   [
+    "verlieren",
+    "Unsere Mannschaft hat das Spiel leider verloren."
+   ],
+   [
+    "weh tun",
+    "Mein Knie tut heute sehr weh."
+   ],
+   [
+    "wissen",
+    "Weißt du, wo mein Schlüssel ist?"
+   ],
+   [
+    "zuhören",
+    "Bitte hör mir kurz zu."
+   ]
+  ]
+ },
+ {
+  "starter": "el-GR",
+  "language": "el",
+  "words": 503,
+  "sentences": 827,
+  "found": 783,
+  "found_share": 0.9468,
+  "rejected_words": [],
+  "missed": [
+   [
+    "αγρότης",
+    "Οι αγρότες μαζεύουν τις ελιές το φθινόπωρο."
+   ],
+   [
+    "ακούω",
+    "Άκουσε με προσοχή τι σου λέω."
+   ],
+   [
+    "ακούω",
+    "Άκουσα τα νέα για το ταξίδι."
+   ],
+   [
+    "αστέρι",
+    "Μείναμε σε ένα ξενοδοχείο πέντε αστέρων."
+   ],
+   [
+    "ασφαλής",
+    "Είμαστε ασφαλείς εδώ."
+   ],
+   [
+    "ασφαλής",
+    "Κράτα τα χρήματά σου σε ασφαλές μέρος."
+   ],
+   [
+    "βαριεστημένος",
+    "Μας έδωσε μια βαριεστημένη απάντηση και έφυγε."
+   ],
+   [
+    "γράφω",
+    "Γράφτηκα στο γυμναστήριο χθες."
+   ],
+   [
+    "δίνω",
+    "Μου δίνεις το βιβλίο, σε παρακαλώ;"
+   ],
+   [
+    "ελαφρύς",
+    "Αυτό το κουτί είναι πολύ ελαφρύ."
+   ],
+   [
+    "ελαφρύς",
+    "Έφαγα ένα ελαφρύ γεύμα το μεσημέρι."
+   ],
+   [
+    "κάθομαι",
+    "Κάθισε στην καρέκλα και ξεκουράσου."
+   ],
+   [
+    "κάθομαι",
+    "Θα καθίσω εδώ μέχρι να γυρίσεις."
+   ],
+   [
+    "κάλτσα",
+    "Φόρεσα ζεστές κάλτσες για το κρύο."
+   ],
+   [
+    "κλείνω",
+    "Μην ξεχάσεις να κλείσεις τα φώτα φεύγοντας."
+   ],
+   [
+    "λέω",
+    "Τι λες;"
+   ],
+   [
+    "λέω",
+    "Τι λες να πάμε για καφέ;"
+   ],
+   [
+    "λίμνη",
+    "Τα δέντρα καθρεφτίζονται στα ήσυχα νερά της λίμνης."
+   ],
+   [
+    "μιλώ",
+    "Μιλάς ελληνικά;"
+   ],
+   [
+    "νέος",
+    "Βρήκε μια νέα δουλειά στην Αθήνα."
+   ],
+   [
+    "ξένος",
+    "Δεν πρέπει να μιλάς σε ξένους στον δρόμο."
+   ],
+   [
+    "ξένος",
+    "Έχουμε ξένους στο σπίτι απόψε."
+   ],
+   [
+    "ξέρω",
+    "Ξέρεις τον Γιάννη;"
+   ],
+   [
+    "ξεχνώ",
+    "Πρέπει να ξεχάσεις τις κακές στιγμές."
+   ],
+   [
+    "ξυπνώ",
+    "Μην τον ξυπνάς ακόμα, είναι κουρασμένος."
+   ],
+   [
+    "πέτρα",
+    "Τα παιδιά πετούν πέτρες στη θάλασσα."
+   ],
+   [
+    "πέφτω",
+    "Πρόσεχε μην πέσεις από τη σκάλα."
+   ],
+   [
+    "πετώ",
+    "Μην πετάς τα σκουπίδια κάτω."
+   ],
+   [
+    "πιάνω",
+    "Προσπάθησε να πιάσεις την μπάλα."
+   ],
+   [
+    "πικάντικος",
+    "Αυτή η σάλτσα είναι αρκετά πικάντικη."
+   ],
+   [
+    "πικάντικος",
+    "Μας είπε μια πικάντικη λεπτομέρεια για τη σχέση τους."
+   ],
+   [
+    "πλένω",
+    "Πρέπει να πλένεις τα χέρια σου συχνά."
+   ],
+   [
+    "σκαρφαλώνω",
+    "Τα παιδιά θέλουν να σκαρφαλώσουν στο δέντρο."
+   ],
+   [
+    "σπάζω",
+    "Πρόσεχε μην σπάσεις τα πιάτα."
+   ],
+   [
+    "σύζυγος",
+    "Ο πρόεδρος ήρθε μαζί με τη σύζυγό του."
+   ],
+   [
+    "τοίχος",
+    "Το σπίτι έχει λευκούς τοίχους."
+   ],
+   [
+    "τραβώ",
+    "Μας τραβάς μια φωτογραφία;"
+   ],
+   [
+    "υγιής",
+    "Πρέπει να τρώμε φρούτα για να είμαστε υγιείς."
+   ],
+   [
+    "φέρνω",
+    "Μπορείς να μου φέρεις ένα ποτήρι νερό;"
+   ],
+   [
+    "φιλικός",
+    "Οι δύο χώρες διατηρούν φιλικές σχέσεις."
+   ],
+   [
+    "φοβισμένος",
+    "Το παιδί ήταν φοβισμένο μετά την καταιγίδα."
+   ],
+   [
+    "φοβισμένος",
+    "Μην πλησιάζεις το σκυλί, φαίνεται πολύ φοβισμένο."
+   ],
+   [
+    "φράουλα",
+    "Μου αρέσει να τρώω φρέσκιες φράουλες το καλοκαίρι."
+   ],
+   [
+    "χαμογελώ",
+    "Όταν με είδε, άρχισε να χαμογελάει."
+   ]
+  ]
+ },
+ {
+  "starter": "en-US",
+  "language": "en",
+  "words": 511,
+  "sentences": 867,
+  "found": 862,
+  "found_share": 0.9942,
+  "rejected_words": [],
+  "missed": [
+   [
+    "ask",
+    "They asked us to dinner on Saturday."
+   ],
+   [
+    "bag",
+    "Pack your bags, we are leaving tomorrow."
+   ],
+   [
+    "break",
+    "My phone broke yesterday, so I can't call you."
+   ],
+   [
+    "find",
+    "I found a mistake in the report."
+   ],
+   [
+    "wake up",
+    "Please wake me up at eight o'clock."
+   ]
+  ]
+ },
+ {
+  "starter": "es-ES",
+  "language": "es",
+  "words": 508,
+  "sentences": 886,
+  "found": 837,
+  "found_share": 0.9447,
+  "rejected_words": [],
+  "missed": [
+   [
+    "alto",
+    "Hay una montaña muy alta cerca del pueblo."
+   ],
+   [
+    "alto",
+    "La música está muy alta; bájala un poco, por favor."
+   ],
+   [
+    "amar",
+    "Él ama la música clásica con toda su alma."
+   ],
+   [
+    "aprender",
+    "Tengo que aprenderme este poema para mañana."
+   ],
+   [
+    "bajo",
+    "Habla en voz baja, por favor."
+   ],
+   [
+    "bajo",
+    "En invierno las temperaturas son muy bajas."
+   ],
+   [
+    "coger",
+    "Todas las mañanas cojo el autobús para ir a trabajar."
+   ],
+   [
+    "cortar",
+    "Ella corta las verduras para la ensalada."
+   ],
+   [
+    "despertarse",
+    "Siempre me despierto muy temprano los lunes."
+   ],
+   [
+    "duro",
+    "La cama es demasiado dura para mi espalda."
+   ],
+   [
+    "duro",
+    "La carne estaba muy dura y no pude terminarla."
+   ],
+   [
+    "echar de menos",
+    "Echo mucho de menos a mis padres cuando estoy en el extranjero."
+   ],
+   [
+    "encontrar",
+    "Te encuentro mucho más animado hoy."
+   ],
+   [
+    "ganar",
+    "Siempre me ganas al ajedrez."
+   ],
+   [
+    "grande",
+    "Tengo una gran noticia para ti."
+   ],
+   [
+    "hablar",
+    "Ella habla español muy bien."
+   ],
+   [
+    "largo",
+    "Tuvimos una reunión muy larga."
+   ],
+   [
+    "lavar",
+    "Tienes que lavarte las manos antes de comer."
+   ],
+   [
+    "limpio",
+    "No tengo ninguna camisa limpia para mañana."
+   ],
+   [
+    "llamar",
+    "Mi gato se llama Pablito."
+   ],
+   [
+    "mirar",
+    "Mira esa foto en la pared."
+   ],
+   [
+    "mirar",
+    "Mi habitación mira al mar."
+   ],
+   [
+    "nuevo",
+    "Es una experiencia totalmente nueva para mí."
+   ],
+   [
+    "odiar",
+    "Odio levantarme temprano los lunes."
+   ],
+   [
+    "olvidar",
+    "Siempre olvido las fechas de los cumpleaños."
+   ],
+   [
+    "pagar",
+    "Yo pago los cafés."
+   ],
+   [
+    "parar",
+    "¡Para de hacer ruido!"
+   ],
+   [
+    "parar",
+    "No paro mucho en casa durante la semana."
+   ],
+   [
+    "pensar",
+    "Mañana pienso visitar a mis abuelos."
+   ],
+   [
+    "pesado",
+    "Las maletas son muy pesadas."
+   ],
+   [
+    "poner",
+    "Hace frío, ponte un abrigo antes de salir."
+   ],
+   [
+    "probar",
+    "Quiero probarme estos pantalones antes de comprarlos."
+   ],
+   [
+    "recordar",
+    "No recuerdo dónde puse las llaves."
+   ],
+   [
+    "recordar",
+    "Recuérdame que llame al médico mañana."
+   ],
+   [
+    "romper",
+    "He roto un vaso de cristal sin querer."
+   ],
+   [
+    "romper",
+    "Marta ha roto con su novio."
+   ],
+   [
+    "saber",
+    "Sé dónde vive él."
+   ],
+   [
+    "saltar",
+    "No puedes saltarte las reglas del juego."
+   ],
+   [
+    "sentar",
+    "Voy a sentarme en esta silla porque estoy muy cansado."
+   ],
+   [
+    "sentar",
+    "¿Dónde quieres sentarte?"
+   ],
+   [
+    "solo",
+    "No dijo una sola palabra en toda la reunión."
+   ],
+   [
+    "tener hambre",
+    "¿Tienes mucha hambre o comemos más tarde?"
+   ],
+   [
+    "tener sed",
+    "Después de correr tanto, tengo mucha sed."
+   ],
+   [
+    "tocarse",
+    "No toques los cuadros del museo."
+   ],
+   [
+    "tocarse",
+    "Ella sabe tocar el piano muy bien."
+   ],
+   [
+    "tocarse",
+    "Ahora me toca a mí limpiar la cocina."
+   ],
+   [
+    "tocarse",
+    "Alguien está tocando el timbre."
+   ],
+   [
+    "venir",
+    "Ven aquí, por favor."
+   ],
+   [
+    "vivir",
+    "Vivo en Madrid con mi familia."
+   ]
+  ]
+ },
+ {
+  "starter": "es-MX",
+  "language": "es",
+  "words": 510,
+  "sentences": 895,
+  "found": 847,
+  "found_share": 0.9464,
+  "rejected_words": [],
+  "missed": [
+   [
+    "alto",
+    "La música está demasiado alta."
+   ],
+   [
+    "amar",
+    "¡Amo los tacos de este lugar!"
+   ],
+   [
+    "ayudar",
+    "Este nuevo programa ayuda a terminar el trabajo más rápido."
+   ],
+   [
+    "bajo",
+    "Habla en voz baja, por favor."
+   ],
+   [
+    "caer",
+    "Ten cuidado de no caerte en las escaleras."
+   ],
+   [
+    "corto",
+    "La película fue muy corta."
+   ],
+   [
+    "dar",
+    "¿Puedes darme el libro, por favor?"
+   ],
+   [
+    "despertarse",
+    "Siempre me despierto muy temprano para ir a trabajar."
+   ],
+   [
+    "duro",
+    "La cama era muy dura."
+   ],
+   [
+    "encontrar",
+    "No encuentro mis llaves por ninguna parte."
+   ],
+   [
+    "encontrar",
+    "Encuentro muy aburrida esta película."
+   ],
+   [
+    "escribir",
+    "Tengo que escribirle un correo a mi jefe."
+   ],
+   [
+    "escuchar",
+    "Por favor, escucha al profesor."
+   ],
+   [
+    "esposa",
+    "Le pusieron las esposas al ladrón."
+   ],
+   [
+    "extrañar",
+    "Extraño mucho a mi familia cuando viajo."
+   ],
+   [
+    "fin de semana",
+    "Los fines de semana descanso y veo películas."
+   ],
+   [
+    "flor",
+    "Me regalaron un ramo de flores por mi cumpleaños."
+   ],
+   [
+    "grande",
+    "Ella es una gran artista en su país."
+   ],
+   [
+    "hablar",
+    "Ella habla español muy bien."
+   ],
+   [
+    "jitomate",
+    "Voy a comprar un kilo de jitomates para hacer salsa."
+   ],
+   [
+    "largo",
+    "Tuvimos una reunión larga."
+   ],
+   [
+    "limpio",
+    "La cocina quedó muy limpia después de la fiesta."
+   ],
+   [
+    "llamar",
+    "¿Cómo llamas a este tipo de planta?"
+   ],
+   [
+    "llamar",
+    "Mi perro se llama Max."
+   ],
+   [
+    "malo",
+    "Tuve un mal día en el trabajo."
+   ],
+   [
+    "nuevo",
+    "Tengo una nueva idea para el proyecto."
+   ],
+   [
+    "odiar",
+    "Odio despertarme tan temprano."
+   ],
+   [
+    "oír",
+    "Óyeme cuando te hablo."
+   ],
+   [
+    "olvidar",
+    "Siempre olvido las llaves de la casa."
+   ],
+   [
+    "pagar",
+    "Yo pago los boletos de cine."
+   ],
+   [
+    "pensar",
+    "Siempre pienso mucho en mi familia."
+   ],
+   [
+    "pensar",
+    "Pienso que la película es muy larga."
+   ],
+   [
+    "pensar",
+    "Mañana pienso ir al parque con mis amigos."
+   ],
+   [
+    "pesado",
+    "Esta maleta está muy pesada."
+   ],
+   [
+    "probar",
+    "Puedes probarte esta chamarra en el probador."
+   ],
+   [
+    "recordar",
+    "Por favor, recuérdame que compre leche después del trabajo."
+   ],
+   [
+    "saber",
+    "Sé el número de teléfono de mi madre."
+   ],
+   [
+    "sano",
+    "Es importante llevar una vida sana."
+   ],
+   [
+    "seguro",
+    "¿Estás segura de que quieres ir?"
+   ],
+   [
+    "sentar",
+    "Voy a sentarme en la silla para descansar un momento."
+   ],
+   [
+    "ser",
+    "Son las ocho de la mañana."
+   ],
+   [
+    "tener hambre",
+    "Tengo mucha hambre, ¿podemos ir a comer ya?"
+   ],
+   [
+    "tener sed",
+    "Después de correr bajo el sol, tengo mucha sed."
+   ],
+   [
+    "tocar",
+    "No toques la estufa, está caliente."
+   ],
+   [
+    "tocar",
+    "Ahora me toca a mí lavar los platos."
+   ],
+   [
+    "tomar",
+    "Toma el libro de la mesa."
+   ],
+   [
+    "venir",
+    "Ven aquí ahora mismo."
+   ],
+   [
+    "vivir",
+    "Vivo en la Ciudad de México."
+   ]
+  ]
+ },
+ {
+  "starter": "fr-FR",
+  "language": "fr",
+  "words": 501,
+  "sentences": 846,
+  "found": 749,
+  "found_share": 0.8853,
+  "rejected_words": [],
+  "missed": [
+   [
+    "addition",
+    "L'addition, s'il vous plaît."
+   ],
+   [
+    "aéroport",
+    "Nous devons arriver à l'aéroport deux heures avant le vol."
+   ],
+   [
+    "agriculteur",
+    "L'agriculteur travaille dans les champs toute la journée."
+   ],
+   [
+    "aimer",
+    "J'aime lire des livres le soir."
+   ],
+   [
+    "appeler",
+    "J'appelle mon chat pour qu'il rentre."
+   ],
+   [
+    "appeler",
+    "Comment tu t'appelles ?"
+   ],
+   [
+    "après-midi",
+    "Je travaille tout l'après-midi."
+   ],
+   [
+    "arbre",
+    "Les enfants grimpent dans l'arbre."
+   ],
+   [
+    "argent",
+    "Je n'ai pas assez d'argent pour acheter cette robe."
+   ],
+   [
+    "arrêter",
+    "La police a décidé d'arrêter le voleur."
+   ],
+   [
+    "arriver",
+    "Je n'arrive pas à ouvrir cette porte."
+   ],
+   [
+    "attendre",
+    "J'attends le bus depuis dix minutes."
+   ],
+   [
+    "attendre",
+    "J'attends une réponse importante aujourd'hui."
+   ],
+   [
+    "attraper",
+    "Le chat essaie d'attraper la souris."
+   ],
+   [
+    "attraper",
+    "J'ai peur d'attraper un rhume avec ce froid."
+   ],
+   [
+    "avion",
+    "L'avion décolle à dix heures."
+   ],
+   [
+    "avoir besoin de",
+    "J'ai besoin de vacances pour me reposer."
+   ],
+   [
+    "avoir faim",
+    "Après une longue promenade, j'ai toujours faim."
+   ],
+   [
+    "avoir peur",
+    "J'ai peur des araignées."
+   ],
+   [
+    "avoir soif",
+    "Après une longue course, j'ai très soif."
+   ],
+   [
+    "avoir",
+    "J'ai un chat noir et deux chiens."
+   ],
+   [
+    "avoir",
+    "Tu as froid sans manteau ?"
+   ],
+   [
+    "blanc",
+    "Les montagnes sont couvertes de neige blanche en hiver."
+   ],
+   [
+    "blanc",
+    "Veuillez signer sur la page blanche à la fin du document."
+   ],
+   [
+    "boire",
+    "Je ne bois pas d'alcool quand je conduis."
+   ],
+   [
+    "casser",
+    "Il est tombé de vélo et s'est cassé le bras."
+   ],
+   [
+    "chaud",
+    "Attention, la tasse est encore chaude."
+   ],
+   [
+    "cher",
+    "Cette robe est trop chère pour moi."
+   ],
+   [
+    "cher",
+    "Chère Marie, comment vas-tu ?"
+   ],
+   [
+    "conduire",
+    "Cette route conduit au village."
+   ],
+   [
+    "connaître",
+    "L'entreprise a connu une croissance rapide cette année."
+   ],
+   [
+    "courir",
+    "Je cours toute la journée entre le travail et les courses."
+   ],
+   [
+    "demander",
+    "Elle demande un verre d'eau."
+   ],
+   [
+    "demander",
+    "Je me demande s'il va venir."
+   ],
+   [
+    "dur",
+    "C'est une période dure pour tout le monde."
+   ],
+   [
+    "eau",
+    "Je voudrais un verre d'eau, s'il vous plaît."
+   ],
+   [
+    "école",
+    "Les enfants vont à l'école tous les matins."
+   ],
+   [
+    "écrire",
+    "Victor Hugo a écrit Les Misérables."
+   ],
+   [
+    "éléphant",
+    "L'éléphant mange des feuilles avec sa trompe."
+   ],
+   [
+    "enfant",
+    "L'enfant joue dans le parc avec son ballon."
+   ],
+   [
+    "enseigner",
+    "Elle enseigne le français aux enfants de l'école."
+   ],
+   [
+    "enseigner",
+    "Mon oncle enseigne l'histoire à l'université."
+   ],
+   [
+    "entendre",
+    "J'entends un bruit étrange dans la cuisine."
+   ],
+   [
+    "entendre",
+    "Tu m'entends bien ?"
+   ],
+   [
+    "entendre",
+    "Je m'entends très bien avec mes collègues."
+   ],
+   [
+    "envoyer",
+    "Il a envoyé le ballon très loin."
+   ],
+   [
+    "escalier",
+    "Je monte l'escalier pour aller dans ma chambre."
+   ],
+   [
+    "espérer",
+    "J'espère qu'il fera beau demain pour la randonnée."
+   ],
+   [
+    "étoile",
+    "Regarde, il y a plein d'étoiles dans le ciel ce soir."
+   ],
+   [
+    "être debout",
+    "Tu es déjà debout à cette heure-ci ?"
+   ],
+   [
+    "étudiant",
+    "L'étudiant travaille à la bibliothèque tous les soirs."
+   ],
+   [
+    "faux",
+    "Cette information est fausse."
+   ],
+   [
+    "fermer",
+    "La boulangerie ferme à vingt heures ce soir."
+   ],
+   [
+    "fort",
+    "Elle est très forte en mathématiques."
+   ],
+   [
+    "fort",
+    "La musique est trop forte dans ce café."
+   ],
+   [
+    "habiter",
+    "J'habite dans un petit appartement à Lyon."
+   ],
+   [
+    "herbe",
+    "Il s'est assis sur l'herbe pour lire un livre."
+   ],
+   [
+    "homme",
+    "L'homme a conquis l'espace au vingtième siècle."
+   ],
+   [
+    "hôpital",
+    "Il doit aller à l'hôpital pour sa jambe cassée."
+   ],
+   [
+    "horloge",
+    "L'horloge du salon indique midi."
+   ],
+   [
+    "huile",
+    "Ajoutez un filet d'huile dans la poêle chaude."
+   ],
+   [
+    "huile",
+    "Il faut vérifier le niveau d'huile avant de partir en voyage."
+   ],
+   [
+    "œil",
+    "Elle a un grain de beauté près de l'œil."
+   ],
+   [
+    "inconnu",
+    "Il a peur de l'inconnu."
+   ],
+   [
+    "infirmier",
+    "L'infirmier prend ma tension tous les matins."
+   ],
+   [
+    "inquiet",
+    "Elle est très inquiète pour son fils."
+   ],
+   [
+    "jouer",
+    "Elle joue très bien de la guitare."
+   ],
+   [
+    "jouer",
+    "Cet acteur joue le rôle principal dans le film."
+   ],
+   [
+    "lent",
+    "La circulation est très lente ce matin sur l'autoroute."
+   ],
+   [
+    "manquer",
+    "Tu me manques beaucoup quand tu voyages."
+   ],
+   [
+    "manquer",
+    "Il manque du sel dans cette soupe."
+   ],
+   [
+    "manquer",
+    "J'ai couru, mais j'ai manqué mon train."
+   ],
+   [
+    "marcher",
+    "Mon téléphone ne marche plus très bien."
+   ],
+   [
+    "noir",
+    "La nuit était noire et sans étoiles."
+   ],
+   [
+    "orange",
+    "Le coucher de soleil est magnifique avec toutes ces nuances d'orange."
+   ],
+   [
+    "oreille",
+    "Il m'a murmuré un secret à l'oreille."
+   ],
+   [
+    "oreiller",
+    "Je pose ma tête sur l'oreiller pour dormir."
+   ],
+   [
+    "oublier",
+    "J'ai oublié son nom."
+   ],
+   [
+    "oublier",
+    "Tu as oublié ton parapluie sur la table."
+   ],
+   [
+    "ouvrir",
+    "Elle ouvre la porte pour les invités."
+   ],
+   [
+    "ouvrir",
+    "J'ouvre mon cadeau avec enthousiasme."
+   ],
+   [
+    "ouvrir",
+    "Le magasin ouvre à neuf heures du matin."
+   ],
+   [
+    "parce que",
+    "Je reste à la maison parce qu'il pleut."
+   ],
+   [
+    "pousser",
+    "La curiosité le pousse à poser des questions."
+   ],
+   [
+    "rencontrer",
+    "J'ai rencontré ma femme à l'université."
+   ],
+   [
+    "rencontrer",
+    "J'ai rencontré mon ancien professeur au supermarché."
+   ],
+   [
+    "s'ennuyer",
+    "Je commence à m'ennuyer toute seule dans cette grande maison."
+   ],
+   [
+    "sale",
+    "Ses chaussures sont sales après la promenade dans le jardin."
+   ],
+   [
+    "se souvenir",
+    "Je me souviens de notre premier voyage à Paris."
+   ],
+   [
+    "sentir",
+    "Je sens le vent froid sur mon visage."
+   ],
+   [
+    "serrer dans ses bras",
+    "Elle l'a serré dans ses bras pour le consoler."
+   ],
+   [
+    "table",
+    "Les enfants apprennent les tables de multiplication à l'école."
+   ],
+   [
+    "toilette",
+    "Où sont les toilettes, s'il vous plaît ?"
+   ],
+   [
+    "université",
+    "Elle étudie l'histoire à l'université."
+   ],
+   [
+    "vert",
+    "Elle porte une jolie robe verte."
+   ],
+   [
+    "vert",
+    "Ne mange pas cette pomme, elle est encore verte."
+   ],
+   [
+    "vide",
+    "Les rues sont vides le dimanche matin."
+   ]
+  ]
+ },
+ {
+  "starter": "hi-IN",
+  "language": "hi",
+  "words": 499,
+  "sentences": 780,
+  "found": 738,
+  "found_share": 0.9462,
+  "rejected_words": [],
+  "missed": [
+   [
+    "कभी नहीं",
+    "वह कभी झूठ नहीं बोलता है।"
+   ],
+   [
+    "काम करना",
+    "यह कंप्यूटर ठीक से काम नहीं कर रहा है।"
+   ],
+   [
+    "के पास होना",
+    "मेरे पास एक किताब है।"
+   ],
+   [
+    "खींचना",
+    "दरवाज़ा अपनी ओर खींचो।"
+   ],
+   [
+    "खींचना",
+    "क्या तुम मेरी तस्वीर खींच सकते हो?"
+   ],
+   [
+    "खोलना",
+    "कृपया दरवाज़ा खोलिए।"
+   ],
+   [
+    "चित्र बनाना",
+    "मैं पेंसिल से चित्र बना रहा हूँ।"
+   ],
+   [
+    "चेहरा",
+    "उसके चेहरे पर बहुत उदासी थी।"
+   ],
+   [
+    "जवाब देना",
+    "उसने मेरे सवाल का जवाब नहीं दिया।"
+   ],
+   [
+    "जवाब देना",
+    "बड़ों को उल्टा जवाब नहीं देना चाहिए।"
+   ],
+   [
+    "ठीक करना",
+    "उसने मेरी घड़ी ठीक की।"
+   ],
+   [
+    "ठीक करना",
+    "अध्यापक ने छात्र की गलती ठीक की।"
+   ],
+   [
+    "तोड़ना",
+    "उसने खिलौना तोड़ दिया।"
+   ],
+   [
+    "तोड़ना",
+    "बगीचे से फूल मत तोड़ो।"
+   ],
+   [
+    "तोड़ना",
+    "नियम मत तोड़ो।"
+   ],
+   [
+    "दादा",
+    "मेरे दादाजी बहुत दयालु हैं।"
+   ],
+   [
+    "निकलना",
+    "बादलों के पीछे से सूरज निकल आया।"
+   ],
+   [
+    "निकलना",
+    "मैं अभी घर से निकल रहा हूँ।"
+   ],
+   [
+    "प पढ़ाना",
+    "वह स्कूल में हिंदी पढ़ाता है।"
+   ],
+   [
+    "प पढ़ाना",
+    "वह शाम को बच्चों को पढ़ाती है।"
+   ],
+   [
+    "पकड़ना",
+    "उसने हवा में गेंद पकड़ ली।"
+   ],
+   [
+    "पकड़ना",
+    "मेरा हाथ कसकर पकड़ो।"
+   ],
+   [
+    "पकड़ना",
+    "पुलिस ने चोर को पकड़ लिया।"
+   ],
+   [
+    "पकाना",
+    "मैं रात का खाना पका रहा हूँ।"
+   ],
+   [
+    "पढ़ाई करना",
+    "कल मेरी परीक्षा है, इसलिए मुझे पढ़ाई करनी चाहिए।"
+   ],
+   [
+    "पसंद करना",
+    "उसने अपने लिए एक नई गाड़ी पसंद की।"
+   ],
+   [
+    "पाना",
+    "कड़ी मेहनत के बाद उसने सफलता पाई।"
+   ],
+   [
+    "पैसे देना",
+    "मैंने दुकानदार को पैसे दिए।"
+   ],
+   [
+    "फेंकना",
+    "उसने गेंद मेरी तरफ़ फेंक दी।"
+   ],
+   [
+    "फेंकना",
+    "पुराना कागज़ कूड़ेदान में फेंक दो।"
+   ],
+   [
+    "बंद करना",
+    "बच्चों, शोर करना बंद करो!"
+   ],
+   [
+    "बनाना",
+    "वह लकड़ी की मेज़ बना रहा है।"
+   ],
+   [
+    "बनाना",
+    "मैं रात का खाना बना रही हूँ।"
+   ],
+   [
+    "बैठना",
+    "कृपया कुर्सी पर बैठिए।"
+   ],
+   [
+    "बोलना",
+    "हमेशा सच बोलो।"
+   ],
+   [
+    "महँगा",
+    "यह कार बहुत महँगी है।"
+   ],
+   [
+    "महीना",
+    "साल में बारह महीने होते हैं।"
+   ],
+   [
+    "महीना",
+    "वह एक महीने बाद वापस आएगा।"
+   ],
+   [
+    "रखना",
+    "आप ये पैसे अपने पास रखिए।"
+   ],
+   [
+    "समझना",
+    "मैं इस वाक्य का अर्थ नहीं समझ रहा हूँ।"
+   ],
+   [
+    "सोचना",
+    "हम कल बाहर जाने की सोच रहे हैं।"
+   ],
+   [
+    "हँसना",
+    "वे बहुत ज़ोर से हँस रहे थे।"
+   ]
+  ]
+ },
+ {
+  "starter": "id-ID",
+  "language": "id",
+  "words": 502,
+  "sentences": 800,
+  "found": 795,
+  "found_share": 0.9938,
+  "rejected_words": [],
+  "missed": [
+   [
+    "antre",
+    "Antrean di kasir sangat panjang hari ini."
+   ],
+   [
+    "dompet",
+    "Dia mengeluarkan uang dari dalam dompetnya."
+   ],
+   [
+    "menu",
+    "Boleh saya lihat menunya?"
+   ],
+   [
+    "nenek",
+    "Mari saya bantu, Nek."
+   ],
+   [
+    "senyum",
+    "Dia tersenyum ketika melihat anak itu bermain."
+   ]
+  ]
+ },
+ {
+  "starter": "it-IT",
+  "language": "it",
+  "words": 509,
+  "sentences": 863,
+  "found": 796,
+  "found_share": 0.9224,
+  "rejected_words": [],
+  "missed": [
+   [
+    "acqua",
+    "Bevo un bicchiere d'acqua fresca."
+   ],
+   [
+    "adolescente",
+    "L'adolescente ascolta la musica nella sua camera."
+   ],
+   [
+    "aereo",
+    "Prendiamo l'aereo per andare in vacanza."
+   ],
+   [
+    "aiutare",
+    "Posso aiutarti con le valigie?"
+   ],
+   [
+    "albergo",
+    "L'albergo si trova vicino alla stazione."
+   ],
+   [
+    "anatra",
+    "Stasera cuciniamo l'anatra all'arancia."
+   ],
+   [
+    "angolo",
+    "Il bar si trova proprio dietro l'angolo."
+   ],
+   [
+    "anno",
+    "L'anno scorso sono andato in vacanza in Spagna."
+   ],
+   [
+    "ape",
+    "Un'ape si è posata sul fiore."
+   ],
+   [
+    "ascoltare",
+    "Perché non ascolti mai i miei consigli?"
+   ],
+   [
+    "auto",
+    "Ho comprato un'auto nuova."
+   ],
+   [
+    "autobus",
+    "Prendo l'autobus per andare in centro."
+   ],
+   [
+    "avere sete",
+    "Dopo la corsa sotto il sole, ho molta sete."
+   ],
+   [
+    "ballare",
+    "Questa sedia balla un po'."
+   ],
+   [
+    "bello",
+    "Hai una casa molto bella."
+   ],
+   [
+    "bello",
+    "È stata una bella giornata al parco."
+   ],
+   [
+    "bianco",
+    "Ho comprato una camicia bianca."
+   ],
+   [
+    "buio",
+    "La stanza è buia e non si vede nulla."
+   ],
+   [
+    "chiedere",
+    "Posso chiederti una cosa?"
+   ],
+   [
+    "conoscere",
+    "Piacere di conoscerti."
+   ],
+   [
+    "dire",
+    "Cosa hai detto a Maria?"
+   ],
+   [
+    "dire",
+    "Mi ha detto che domani non viene."
+   ],
+   [
+    "elefante",
+    "L'elefante beve l'acqua con la proboscide."
+   ],
+   [
+    "erba",
+    "I bambini giocano sull'erba."
+   ],
+   [
+    "estate",
+    "Quest'estate andiamo al mare in Sicilia."
+   ],
+   [
+    "estero",
+    "Quest'estate vorrei andare all'estero per le vacanze."
+   ],
+   [
+    "estero",
+    "Molti giovani lavorano all'estero dopo la laurea."
+   ],
+   [
+    "fermarsi",
+    "Posso fermarmi a dormire da te stasera?"
+   ],
+   [
+    "giallo",
+    "Ho comprato una maglietta gialla."
+   ],
+   [
+    "infermiere",
+    "L'infermiere misura la pressione al paziente."
+   ],
+   [
+    "insalata",
+    "Mangio un'insalata fresca a pranzo."
+   ],
+   [
+    "insegnante",
+    "L'insegnante spiega la lezione alla lavagna."
+   ],
+   [
+    "insegnare",
+    "Il professore insegna matematica al liceo."
+   ],
+   [
+    "insegnare",
+    "Puoi insegnarmi a preparare questa ricetta?"
+   ],
+   [
+    "inverno",
+    "L'inverno è molto freddo quest'anno."
+   ],
+   [
+    "isola",
+    "Quest'estate andrò in vacanza su un'isola tropicale."
+   ],
+   [
+    "lanciare",
+    "Il bambino lancia la palla al cane."
+   ],
+   [
+    "mancare",
+    "Manca il sale nella pasta."
+   ],
+   [
+    "mancare",
+    "Mi manchi tanto."
+   ],
+   [
+    "occhio",
+    "Tieni d'occhio la borsa mentre vado a comprare i biglietti."
+   ],
+   [
+    "odiare",
+    "Odio stirare le camicie."
+   ],
+   [
+    "olio",
+    "Aggiungi un filo d'olio nella padella."
+   ],
+   [
+    "olio",
+    "Devo controllare l'olio della macchina."
+   ],
+   [
+    "ombrello",
+    "Prendi l'ombrello prima di uscire perché piove."
+   ],
+   [
+    "ora",
+    "La lezione dura un'ora."
+   ],
+   [
+    "orecchio",
+    "Mi fa male l'orecchio destro."
+   ],
+   [
+    "orologio",
+    "L'orologio sulla parete della cucina segna le otto."
+   ],
+   [
+    "partire",
+    "Il treno parte tra dieci minuti."
+   ],
+   [
+    "partire",
+    "La gara parte da piazza del Duomo."
+   ],
+   [
+    "perdere",
+    "Ho perso le chiavi di casa."
+   ],
+   [
+    "perdere",
+    "La mia squadra ha perso la partita ieri."
+   ],
+   [
+    "pieno",
+    "La strada è piena di persone oggi."
+   ],
+   [
+    "ricordare",
+    "Ricordami di comprare il latte."
+   ],
+   [
+    "rosso",
+    "Ho comprato una macchina rossa."
+   ],
+   [
+    "sapere",
+    "Sai nuotare?"
+   ],
+   [
+    "scrivere",
+    "Questo autore famoso ha scritto molti romanzi storici."
+   ],
+   [
+    "scrivere",
+    "Scrivimi domani quando arrivi a casa."
+   ],
+   [
+    "sedersi",
+    "Voglio sedermi vicino alla finestra."
+   ],
+   [
+    "sedersi",
+    "Si siede sempre allo stesso posto."
+   ],
+   [
+    "svegliarsi",
+    "Di solito mi sveglio alle sette."
+   ],
+   [
+    "tagliare",
+    "Voglio tagliarmi i capelli corti."
+   ],
+   [
+    "ufficio postale",
+    "Vado all'ufficio postale per spedire questo pacco."
+   ],
+   [
+    "ufficio",
+    "Dove si trova l'ufficio informazioni?"
+   ],
+   [
+    "università",
+    "Studio legge all'Università di Bologna."
+   ],
+   [
+    "uomo",
+    "L'uomo cammina veloce sotto la pioggia."
+   ],
+   [
+    "venire",
+    "La torta è venuta benissimo."
+   ],
+   [
+    "volare",
+    "Gli uccelli volano alti nel cielo."
+   ]
+  ]
+ },
+ {
+  "starter": "ja-JP",
+  "language": "ja",
+  "words": 517,
+  "sentences": 811,
+  "found": 805,
+  "found_share": 0.9926,
+  "rejected_words": [],
+  "missed": [
+   [
+    "いっぱい",
+    "コーヒーをもう一杯ください。"
+   ],
+   [
+    "咳",
+    "どうぞ、せきにおつきください。"
+   ],
+   [
+    "咳",
+    "きのうからせきが止まりません。"
+   ],
+   [
+    "来る",
+    "ちょっと飲み物を買ってくる。"
+   ],
+   [
+    "置く",
+    "旅行の前にホテルを予約しておく。"
+   ],
+   [
+    "見る",
+    "この靴を履いてみてもいいですか。"
+   ]
+  ]
+ },
+ {
+  "starter": "ko-KR",
+  "language": "ko",
+  "words": 510,
+  "sentences": 789,
+  "found": 782,
+  "found_share": 0.9911,
+  "rejected_words": [],
+  "missed": [
+   [
+    "공항",
+    "인천공항은 아주 커요."
+   ],
+   [
+    "대답하다",
+    "불러도 대답이 없어요."
+   ],
+   [
+    "돌",
+    "다음 주에 아이의 돌잔치가 있어요."
+   ],
+   [
+    "돕다",
+    "숙제를 도와주세요."
+   ],
+   [
+    "이다",
+    "이것은 사과예요."
+   ],
+   [
+    "주세요",
+    "도와주세요."
+   ],
+   [
+    "컵",
+    "종이컵을 사용하세요."
+   ]
+  ]
+ },
+ {
+  "starter": "nl-NL",
+  "language": "nl",
+  "words": 506,
+  "sentences": 818,
+  "found": 786,
+  "found_share": 0.9609,
+  "rejected_words": [],
+  "missed": [
+   [
+    "aankomen",
+    "We komen om acht uur aan in Amsterdam."
+   ],
+   [
+    "bellen",
+    "Er wordt bij de voordeur gebeld."
+   ],
+   [
+    "blad",
+    "In de herfst vallen alle gele en rode bladeren van de bomen."
+   ],
+   [
+    "boer",
+    "De baby liet een boertje na het drinken."
+   ],
+   [
+    "dorst hebben",
+    "Ik heb altijd dorst na het sporten."
+   ],
+   [
+    "groen",
+    "Wij gebruiken thuis alleen groene stroom."
+   ],
+   [
+    "hard",
+    "Er staat vandaag een harde wind."
+   ],
+   [
+    "houden van",
+    "Ik hou van mijn familie."
+   ],
+   [
+    "klok",
+    "De klokken van de kerk luiden elke zondagochtend."
+   ],
+   [
+    "kussen",
+    "Ze kusten elkaar bij het afscheid."
+   ],
+   [
+    "lesgeven",
+    "Ze vindt het leuk om aan jonge kinderen les te geven."
+   ],
+   [
+    "leuk vinden",
+    "Ik vind dit boek erg leuk."
+   ],
+   [
+    "leuk vinden",
+    "Zij vindt zwemmen leuk."
+   ],
+   [
+    "licht",
+    "Hij draagt een lichtblauw overhemd."
+   ],
+   [
+    "lief",
+    "Lieve Anna, hoe gaat het met je?"
+   ],
+   [
+    "middag",
+    "Rond het middaguur eten we meestal een broodje."
+   ],
+   [
+    "nodig hebben",
+    "Ik heb een nieuwe jas nodig voor de winter."
+   ],
+   [
+    "nodig hebben",
+    "Heb je deze boeken morgen echt nodig?"
+   ],
+   [
+    "oor",
+    "Ik heb een oorontsteking en mijn linkeroor doet pijn."
+   ],
+   [
+    "pasta",
+    "Wil je kaas of chocoladepasta op je brood?"
+   ],
+   [
+    "pijn doen",
+    "Mijn hoofd doet pijn na een lange dag."
+   ],
+   [
+    "pijn doen",
+    "Die woorden deden me echt pijn."
+   ],
+   [
+    "rood",
+    "Zij draagt vandaag een mooie rode jurk."
+   ],
+   [
+    "schaap",
+    "De schapen lopen in de wei."
+   ],
+   [
+    "schoonmaken",
+    "We maken de woonkamer schoon voordat het bezoek komt."
+   ],
+   [
+    "soep",
+    "Ik eet vanavond een kom verse tomatensoep."
+   ],
+   [
+    "staan",
+    "De auto staat voor de deur."
+   ],
+   [
+    "staan",
+    "Wat staat er in de brief?"
+   ],
+   [
+    "station",
+    "Welk radiostation luister jij meestal?"
+   ],
+   [
+    "wakker worden",
+    "Ik word elke ochtend om zeven uur wakker."
+   ],
+   [
+    "werken",
+    "Ik werk vandaag tot vijf uur."
+   ],
+   [
+    "zich herinneren",
+    "Ik kan me haar naam niet meer herinneren."
+   ]
+  ]
+ },
+ {
+  "starter": "pl-PL",
+  "language": "pl",
+  "words": 510,
+  "sentences": 861,
+  "found": 810,
+  "found_share": 0.9408,
+  "rejected_words": [],
+  "missed": [
+   [
+    "boleć",
+    "Boli mnie brzuch."
+   ],
+   [
+    "boleć",
+    "Bardzo boli mnie ząb."
+   ],
+   [
+    "boleć",
+    "Boli mnie, że tak się stało."
+   ],
+   [
+    "but",
+    "Muszę kupić nowe buty na zimę."
+   ],
+   [
+    "czerwony",
+    "Ona ma na sobie czerwoną sukienkę."
+   ],
+   [
+    "czysty",
+    "W górach jest czyste powietrze."
+   ],
+   [
+    "dobry",
+    "Ona jest dobra z matematyki."
+   ],
+   [
+    "droga",
+    "Szukamy najszybszej drogi do stacji benzynowej."
+   ],
+   [
+    "gorący",
+    "Uważaj, herbata jest bardzo gorąca."
+   ],
+   [
+    "gorący",
+    "Dziękujemy za gorące przyjęcie."
+   ],
+   [
+    "gość",
+    "Mamy dzisiaj gości na kolacji."
+   ],
+   [
+    "grać",
+    "Ten aktor zawsze gra w komediach."
+   ],
+   [
+    "iść",
+    "Jak ci idzie nauka polskiego?"
+   ],
+   [
+    "jesień",
+    "Jesienią często pada deszcz."
+   ],
+   [
+    "karta",
+    "Gramy w karty."
+   ],
+   [
+    "młody",
+    "To bardzo młoda osoba."
+   ],
+   [
+    "mieć nadzieję",
+    "Mam nadzieję, że pogoda jutro będzie ładna."
+   ],
+   [
+    "mieć",
+    "Mam nowy samochód i dwoje dzieci."
+   ],
+   [
+    "mieć",
+    "O której godzinie mam jutro przyjść?"
+   ],
+   [
+    "mokry",
+    "Po deszczu trawa jest mokra."
+   ],
+   [
+    "mówić",
+    "Mów mi wszystko, co wiesz."
+   ],
+   [
+    "myśleć",
+    "O czym teraz myślisz?"
+   ],
+   [
+    "myśleć",
+    "Myślę, że to jest bardzo dobry pomysł."
+   ],
+   [
+    "niebezpieczny",
+    "Wchodzenie na lód na jeziorze jest bardzo niebezpieczne."
+   ],
+   [
+    "niedźwiedź",
+    "W lesie można spotkać dzikiego niedźwiedzia."
+   ],
+   [
+    "nieśmiały",
+    "Ona jest bardzo nieśmiała i rzadko odzywa się na spotkaniach."
+   ],
+   [
+    "nieśmiały",
+    "Chłopiec rzucił nieśmiałe spojrzenie w stronę drzwi."
+   ],
+   [
+    "nieuprzejmy",
+    "Jego zachowanie w sklepie było bardzo nieuprzejme."
+   ],
+   [
+    "nosić",
+    "Zawsze noszę przy sobie klucze."
+   ],
+   [
+    "oko",
+    "Zamknij oczy i policz do dziesięciu."
+   ],
+   [
+    "płacić",
+    "Zazwyczaj płacę za zakupy kartą."
+   ],
+   [
+    "para",
+    "Muszę kupić nową parę butów."
+   ],
+   [
+    "patrzeć",
+    "Inaczej patrzę na ten problem niż ty."
+   ],
+   [
+    "posiłek",
+    "Regularne posiłki są bardzo ważne dla zdrowia."
+   ],
+   [
+    "psuć",
+    "Zła pogoda zawsze psuje mi humor."
+   ],
+   [
+    "psuć",
+    "Mleko szybko psuje się w upale."
+   ],
+   [
+    "pusty",
+    "Szklanka jest pusta."
+   ],
+   [
+    "pusty",
+    "W niedzielę rano miasto jest puste."
+   ],
+   [
+    "pusty",
+    "Weź pustą kartkę papieru."
+   ],
+   [
+    "pytać",
+    "Marek często pyta o twoje zdrowie."
+   ],
+   [
+    "rano",
+    "Od rana pada deszcz."
+   ],
+   [
+    "rodzic",
+    "Moi rodzice przyjadą w odwiedziny w weekend."
+   ],
+   [
+    "śmiać się",
+    "Dzieci śmieją się, gdy oglądają bajkę."
+   ],
+   [
+    "sól",
+    "Dodaj trochę soli do zupy."
+   ],
+   [
+    "sprzedawać",
+    "Ten sklep sprzedaje świeże owoce."
+   ],
+   [
+    "targ",
+    "Po długich targach w końcu kupiłem ten stary obraz."
+   ],
+   [
+    "wąż",
+    "W lesie widziałem długiego węża."
+   ],
+   [
+    "wujek",
+    "Powiedz cześć wujkowi."
+   ],
+   [
+    "zimny",
+    "Woda w jeziorze jest bardzo zimna."
+   ],
+   [
+    "znajdować",
+    "Często znajduję ciekawe książki w tym sklepie."
+   ],
+   [
+    "znajdować",
+    "Szpital znajduje się blisko stacji."
+   ]
+  ]
+ },
+ {
+  "starter": "pt-BR",
+  "language": "pt",
+  "words": 512,
+  "sentences": 892,
+  "found": 863,
+  "found_share": 0.9675,
+  "rejected_words": [],
+  "missed": [
+   [
+    "acordar",
+    "Eu acordo sempre às sete da manhã."
+   ],
+   [
+    "amar",
+    "Eu amo muito a minha família."
+   ],
+   [
+    "amar",
+    "Eu amo viajar e conhecer lugares novos."
+   ],
+   [
+    "amarelo",
+    "A banana fica amarela quando está madura."
+   ],
+   [
+    "baixo",
+    "A mesa da sala é bem baixa."
+   ],
+   [
+    "baixo",
+    "A música está muito baixa, não consigo ouvir."
+   ],
+   [
+    "boca",
+    "Comprei um fogão de quatro bocas."
+   ],
+   [
+    "calmo",
+    "Ela está muito calma mesmo com tantos problemas."
+   ],
+   [
+    "certo",
+    "Sua resposta está certa."
+   ],
+   [
+    "certo",
+    "Certas coisas são difíceis de explicar."
+   ],
+   [
+    "cômodo",
+    "A casa tem quatro cômodos principais."
+   ],
+   [
+    "gostar",
+    "Eu gosto muito de viajar nas férias."
+   ],
+   [
+    "jogar",
+    "Não jogue papel no chão."
+   ],
+   [
+    "limpo",
+    "A cozinha está totalmente limpa depois da faxina."
+   ],
+   [
+    "macio",
+    "A carne está bem macia."
+   ],
+   [
+    "molhado",
+    "Minhas roupas ficaram molhadas depois da tempestade."
+   ],
+   [
+    "morno",
+    "A recepção ao novo projeto foi morna."
+   ],
+   [
+    "pai",
+    "Os meus pais moram no interior."
+   ],
+   [
+    "pegar",
+    "Eu pego o ônibus todo dia às sete."
+   ],
+   [
+    "pensar",
+    "Eu penso muito antes de tomar uma decisão."
+   ],
+   [
+    "precisar",
+    "Eu preciso de um café para acordar."
+   ],
+   [
+    "precisar",
+    "Preciso trabalhar amanhã cedo."
+   ],
+   [
+    "querer",
+    "Ele quer aprender a falar português."
+   ],
+   [
+    "sentir saudades",
+    "Eu sinto muitas saudades da minha família."
+   ],
+   [
+    "sujo",
+    "Preciso lavar a roupa suja."
+   ],
+   [
+    "tocar",
+    "Não toque nos quadros da galeria."
+   ],
+   [
+    "tocar",
+    "Ela toca piano muito bem."
+   ],
+   [
+    "vazio",
+    "A geladeira está vazia."
+   ],
+   [
+    "vazio",
+    "Ele me deu uma promessa vazia."
+   ]
+  ]
+ },
+ {
+  "starter": "ru",
+  "language": "ru",
+  "words": 508,
+  "sentences": 856,
+  "found": 837,
+  "found_share": 0.9778,
+  "rejected_words": [],
+  "missed": [
+   [
+    "быть",
+    "Мой друг будет врачом."
+   ],
+   [
+    "быть",
+    "У нас завтра будет время."
+   ],
+   [
+    "день",
+    "В неделе семь дней."
+   ],
+   [
+    "друг",
+    "Она пришла на вечеринку с новым другом."
+   ],
+   [
+    "год",
+    "Ему исполнилось двадцать лет."
+   ],
+   [
+    "головная боль",
+    "Этот проект стал для нас настоящей головной болью."
+   ],
+   [
+    "карта",
+    "Вечером мы часто играем в карты."
+   ],
+   [
+    "лёгкий",
+    "Это было лёгкое задание."
+   ],
+   [
+    "лес",
+    "Мы любим гулять по осеннему лесу."
+   ],
+   [
+    "лето",
+    "Моему брату десять лет."
+   ],
+   [
+    "любить",
+    "Мы любим пить кофе по утрам."
+   ],
+   [
+    "мыть",
+    "Не забудь помыть руки перед едой, я всегда мою их с мылом."
+   ],
+   [
+    "носок",
+    "Я надел тёплые носки перед выходом на улицу."
+   ],
+   [
+    "огонь",
+    "В окнах домов уже горели огни."
+   ],
+   [
+    "парк",
+    "Мы гуляем в парке каждый вечер."
+   ],
+   [
+    "старый",
+    "Мы живём в старом доме."
+   ],
+   [
+    "старый",
+    "Вчера я встретил старого друга."
+   ],
+   [
+    "стоять",
+    "Машина стоит около дома."
+   ],
+   [
+    "выходной",
+    "Я отдыхаю дома в выходные."
+   ]
+  ]
+ },
+ {
+  "starter": "th-TH",
+  "language": "th",
+  "words": 514,
+  "sentences": 770,
+  "found": 768,
+  "found_share": 0.9974,
+  "rejected_words": [],
+  "missed": [
+   [
+    "ทำหาย",
+    "ฉันทำกุญแจหาย"
+   ],
+   [
+    "ทำแตก",
+    "ฉันทำแก้วแตก"
+   ]
+  ]
+ },
+ {
+  "starter": "tr-TR",
+  "language": "tr",
+  "words": 512,
+  "sentences": 848,
+  "found": 836,
+  "found_share": 0.9858,
+  "rejected_words": [],
+  "missed": [
+   [
+    "ada",
+    "Yaz aylarında bu küçük adaya gitmek çok huzurlu."
+   ],
+   [
+    "at",
+    "Hafta sonu ata binmeyi seviyorum."
+   ],
+   [
+    "bedava",
+    "Bu arabayı neredeyse bedavaya aldık."
+   ],
+   [
+    "buzdolabı",
+    "Sütü buzdolabına koydum."
+   ],
+   [
+    "çalmak",
+    "İçeri girmeden önce lütfen kapıyı çalın."
+   ],
+   [
+    "dinlemek",
+    "Lütfen beni dikkatlice dinle."
+   ],
+   [
+    "doktor",
+    "Yarın sabah doktora gideceğim."
+   ],
+   [
+    "dükkân",
+    "Mahallemizdeki küçük dükkândan taze ekmek aldık."
+   ],
+   [
+    "eş",
+    "Eşim yarın akşam yemeğe gelecek."
+   ],
+   [
+    "gelmek",
+    "Yarın bize gelecekler."
+   ],
+   [
+    "maymun",
+    "Hayvanat bahçesinde maymunlar muz yiyordu."
+   ],
+   [
+    "yemek",
+    "Yanlış yere park ettiği için ceza yedi."
+   ]
+  ]
+ },
+ {
+  "starter": "vi-VN",
+  "language": "vi",
+  "words": 511,
+  "sentences": 780,
+  "found": 780,
+  "found_share": 1.0,
+  "rejected_words": [],
+  "missed": []
+ },
+ {
+  "starter": "zh-CN",
+  "language": "zh",
+  "words": 520,
+  "sentences": 790,
+  "found": 790,
+  "found_share": 1.0,
+  "rejected_words": [],
+  "missed": []
+ }
+]

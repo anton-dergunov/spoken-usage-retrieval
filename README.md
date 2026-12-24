@@ -201,7 +201,26 @@ match from Spain. `variety_occurrences` reports how many of `total_occurrences` 
 The variety is an editorial label on the channel, not something detected in the audio, and a channel
 with speakers from several countries matches each of them.
 
-Japanese, Korean, and Chinese need the optional Stanza analyzer and explicitly installed models:
+Chinese, Japanese, Thai and Korean need the `languages` extra to be split into words:
+
+```bash
+uv sync --locked --extra languages
+uv run speech-retrieval reindex
+```
+
+| Language | With the extra | Without it |
+| --- | --- | --- |
+| Chinese, Thai | whole words rank before parts of longer words | found by character |
+| Japanese | also finds other forms: `食べる` finds `食べました` | found by character, only as typed |
+| Korean | finds a word with its particles and other forms: `도서관` finds `도서관에서` | only words standing alone |
+
+Everything else works without it. Chinese matches Traditional and Simplified characters as one.
+Vietnamese respects tones when the query has them: `tối` does not find `tôi`, and `toi` finds both.
+Arabic ignores vowel marks and removes common prefixes and endings, but does not find irregular plurals
+or most other verb forms. The [measurements](experiments/word-search-by-language/README.md) cover 19
+languages.
+
+Stanza is a heavier alternative with explicitly installed models, preferred where one is present:
 
 ```bash
 uv sync --locked --extra nlp
@@ -225,7 +244,7 @@ uv run speech-retrieval reindex --analyzer stanza --models-dir data/models/stanz
 ```
 
 `auto` remains the default and resolves each language to a locally installed Stanza model, then
-simplemma, then Unicode. The build report and `/api/v1/status` expose `analyzer_selection` plus the resolved
+simplemma or the splitter of the `languages` extra, then Unicode. The build report and `/api/v1/status` expose `analyzer_selection` plus the resolved
 analyzer and compatibility identity for every indexed language. Python and HTTP search requests do
 not select another analyzer: they read that language's recorded provenance from the index and reuse
 the same implementation automatically. Search responses expose the resolved `query_analyzer`.
@@ -234,10 +253,10 @@ Without usable morphology, `auto` returns surface matches and `morphology_availa
 an explanation. Explicit `lemma` raises `UnsupportedAnalysisError`; HTTP returns 400 with
 `detail.code: "unsupported_analysis"` and `detail.message`. Incompatible schema or analysis versions
 return a rebuild requirement (HTTP 503). This exact-only fallback applies when indexing selected and
-recorded Unicode. If an existing index records Simplemma or Stanza but that package or model is no
+recorded Unicode. If an existing index records another analyzer but that package or model is no
 longer available to the server, every search returns HTTP 503 rather than silently analyzing the
 query differently. Restore the recorded analyzer or rebuild explicitly with a lighter choice.
-Schema 3 uses token-position lookup; older indexes must be rebuilt from versioned caption caches.
+Indexes built before schema 6 must be rebuilt from versioned caption caches.
 Raw acquisition files remain unchanged.
 
 ### Lazy translation and cache warming

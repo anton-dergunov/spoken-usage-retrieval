@@ -9,6 +9,7 @@ from test_index_search_api import indexed_data
 
 from speech_retrieval import CharacterRange, Settings, create_app
 from speech_retrieval import translations as translation_module
+from speech_retrieval.analysis import UnsupportedAnalysisError
 from speech_retrieval.search import Corpus
 from speech_retrieval.translation_store import TranslationStore
 from speech_retrieval.translations import (
@@ -200,6 +201,20 @@ def service_fixture(tmp_path, provider):
     corpus = Corpus(settings)
     segment_id = corpus.search("la verdad", source_language="es").results[0].segment_id
     return settings, corpus, segment_id, TranslationService.configured(settings, corpus, provider)
+
+
+def test_words_are_not_linked_one_character_at_a_time(tmp_path):
+    _, corpus, segment_id, service = service_fixture(tmp_path, FakeProvider())
+    clip = corpus.clip(segment_id)
+    unsplit = clip.model_copy(
+        update={
+            "source_text": "我去图书馆",
+            "analyzer": clip.analyzer.model_copy(update={"name": "unicode"}),
+        }
+    )
+    with pytest.raises(UnsupportedAnalysisError, match="boundaries"):
+        service._tokenize(unsplit, "en", "I go to the library.")
+    corpus.close()
 
 
 def test_service_coalesces_stages_and_persists_across_restart(tmp_path):

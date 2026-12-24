@@ -1,0 +1,9748 @@
+[
+ {
+  "starter": "ar",
+  "language": "ar",
+  "passages": 3566,
+  "words": 100,
+  "words_with_a_result": 84,
+  "passages_with_the_substring": 3992,
+  "of_those_found": 2027,
+  "passages_found": 2227,
+  "median_ms": 4.5,
+  "max_ms": 131.5,
+  "queries": [
+   {
+    "word": "جَافّ",
+    "substring": 1,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 2.3,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "ذَهَبَ",
+    "substring": 136,
+    "found": 11,
+    "substring_found": 11,
+    "exact": 5,
+    "ms": 6.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " الجامعة، [ذهب] إلى تأسيس",
+     "من النجاة [وذهب] إلى الخار"
+    ]
+   },
+   {
+    "word": "أَحْيَانًا",
+    "substring": 58,
+    "found": 58,
+    "substring_found": 58,
+    "exact": 54,
+    "ms": 28.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ك على أنه [أحيانًا] وغالبًا ي",
+     "[وأحيانًا] أكون مخال"
+    ]
+   },
+   {
+    "word": "مُقَابَلَة",
+    "substring": 20,
+    "found": 38,
+    "substring_found": 19,
+    "exact": 12,
+    "ms": 24.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "عملنا [مقابلة] مع الزهار",
+     "لكن أيضًا [بالمقابل] طرحت ما ي"
+    ]
+   },
+   {
+    "word": "غالي",
+    "substring": 4,
+    "found": 6,
+    "substring_found": 4,
+    "exact": 0,
+    "ms": 4.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "م ترى أنه [غالٍ]، لكن كيف ",
+     "ورة ثمنها [غالٍ]، يعني أيض"
+    ]
+   },
+   {
+    "word": "حَزِين",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 0,
+    "ms": 2.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "اص مشمرين [وحزينة] تعاندنا ت",
+     "لماذا كنت [حزينة] عليها ترا"
+    ]
+   },
+   {
+    "word": "توقف",
+    "substring": 16,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 4.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "أعتقد أنه [توقف].",
+     "يقولون له [توقف] لا نريدها"
+    ]
+   },
+   {
+    "word": "وَالِد",
+    "substring": 18,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 0,
+    "ms": 2.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "عوض فقدان [الوالدة].",
+     "عوض فقدان [الوالدة]."
+    ]
+   },
+   {
+    "word": "شَجَرَة",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 26.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " يدافع عن [شجرة] الزيتون ه",
+     " يدافع عن [شجرة] الزيتون ه"
+    ]
+   },
+   {
+    "word": "اليَوْمَ",
+    "substring": 155,
+    "found": 209,
+    "substring_found": 147,
+    "exact": 132,
+    "ms": 68.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " أتحدث عن [اليوم] فهي مرحلة",
+     " غزة فيها [يومًا] واحدًا أو"
+    ]
+   },
+   {
+    "word": "دَرَسَ",
+    "substring": 53,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ناك لدينا [درس] اسمه المك",
+     "ناك لدينا [درس] اسمه المك"
+    ]
+   },
+   {
+    "word": "رِسَالَة",
+    "substring": 18,
+    "found": 20,
+    "substring_found": 18,
+    "exact": 9,
+    "ms": 13.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " إذا بعثت [رسالة] على الصفح",
+     "سطين وأنا [رسالتي] كانت دراس"
+    ]
+   },
+   {
+    "word": "أُخْت",
+    "substring": 12,
+    "found": 8,
+    "substring_found": 8,
+    "exact": 1,
+    "ms": 4.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " أختك على [أخت] القضية ال",
+     "قولين لي: [أختي] هي أيضًا "
+    ]
+   },
+   {
+    "word": "سَهْل",
+    "substring": 38,
+    "found": 23,
+    "substring_found": 23,
+    "exact": 3,
+    "ms": 7.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[سهل] أن تنتج ص",
+     "لأرض، وهو [السهل] الأخضر با"
+    ]
+   },
+   {
+    "word": "مُحْرَج",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 1,
+    "ms": 3.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ن في موقع [محرج]،",
+     "يعني نقطة [محرجة] وسوداء أم"
+    ]
+   },
+   {
+    "word": "حَجَر",
+    "substring": 3,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 1.8,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "لَيْل",
+    "substring": 125,
+    "found": 25,
+    "substring_found": 24,
+    "exact": 3,
+    "ms": 8.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " عمار كان [ليل] نهار مستغ",
+     "قول: ليست [ليلى] غنام مع ا"
+    ]
+   },
+   {
+    "word": "عَمَّة",
+    "substring": 2,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 3.8,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "أَنْف",
+    "substring": 33,
+    "found": 3,
+    "substring_found": 2,
+    "exact": 1,
+    "ms": 3.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ّد لنا أو [انفِ] أنه نحن ن",
+     "دائمًا في [أنفي] من دون أن"
+    ]
+   },
+   {
+    "word": "مَشْغُول",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 0,
+    "ms": 3.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "طيني، كان [مشغولًا] عندما يقو",
+     "فتصبح أنت [مشغولًا] به يعني ا"
+    ]
+   },
+   {
+    "word": "أَحْضَرَ",
+    "substring": 17,
+    "found": 14,
+    "substring_found": 14,
+    "exact": 8,
+    "ms": 8.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[أحضر] لي تصريحً",
+     "ما هو أنت [أحضره] جاهزًا إذ"
+    ]
+   },
+   {
+    "word": "مَلَابِس",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 0,
+    "ms": 5.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "رًا.‬ ‫طي [الملابس]. سيأخذها ",
+     "‫نعم، لأن [الملابس] ناعمة جدً"
+    ]
+   },
+   {
+    "word": "رِجْل",
+    "substring": 33,
+    "found": 20,
+    "substring_found": 20,
+    "exact": 12,
+    "ms": 9.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "لماذا [رجل] أعمال يأخ",
+     "له على أن [الرجل]"
+    ]
+   },
+   {
+    "word": "سَمَاء",
+    "substring": 21,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 0,
+    "ms": 3.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " فيما بين [السماء] والأرض.",
+     " فيما بين [السماء] والأرض."
+    ]
+   },
+   {
+    "word": "عَاصِفَة",
+    "substring": 7,
+    "found": 9,
+    "substring_found": 7,
+    "exact": 1,
+    "ms": 7.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ولكن حصلت [عاصفة] هبّت على ",
+     "إذاعة صوت [العاصفة]، وهذه نقط"
+    ]
+   },
+   {
+    "word": "حَلِيب",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 0,
+    "ms": 3.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ك واحد بس [الحليب] يا جماعه ",
+     "ك واحد بس [الحليب] يا جماعه "
+    ]
+   },
+   {
+    "word": "حَدِيقَة",
+    "substring": 1,
+    "found": 2,
+    "substring_found": 1,
+    "exact": 2,
+    "ms": 3.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " وردةً من [حديقة] المدرسة.",
+     "سكو سجلها [حديقه] جيولوجيه "
+    ]
+   },
+   {
+    "word": "بَيْت",
+    "substring": 35,
+    "found": 26,
+    "substring_found": 26,
+    "exact": 9,
+    "ms": 13.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ز وأغلقوا [بيت] لحم بالحو",
+     " دخلت إلى [بيتنا]، دارنا ال"
+    ]
+   },
+   {
+    "word": "مَعَ",
+    "substring": 708,
+    "found": 200,
+    "substring_found": 200,
+    "exact": 200,
+    "ms": 49.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ًا يتناسب [مع] الناس الذ",
+     " أي تعاطف [مع] أي مسؤول "
+    ]
+   },
+   {
+    "word": "كَرِهَ",
+    "substring": 14,
+    "found": 4,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 13.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "تدحرج مثل [كرة] الثلج، تج",
+     "مثل لاعبي [الكرة] الاحتياط،"
+    ]
+   },
+   {
+    "word": "مَاء",
+    "substring": 30,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 3.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "هوة وهناك [ماء]، اشرب هذه",
+     "سيلة لحفظ [ماء] الوجه لتس"
+    ]
+   },
+   {
+    "word": "ابنة",
+    "substring": 3,
+    "found": 17,
+    "substring_found": 3,
+    "exact": 4,
+    "ms": 6.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "خص استشهد [ابنه] في الضفة،",
+     "هناك سيدة [وابنها] فعليًا مع"
+    ]
+   },
+   {
+    "word": "سُوبَرْمَارْكِت",
+    "substring": 1,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 2.3,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "سِكِّين",
+    "substring": 2,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 2.5,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "رَخِيص",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 0,
+    "ms": 3.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "آن غالية، [رخيصة]، دع أمرها",
+     "آن غالية، [رخيصة]، دع أمرها"
+    ]
+   },
+   {
+    "word": "وَصَلَ",
+    "substring": 50,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 7,
+    "ms": 6.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "كر؟، وأين [وصل]؟، ولماذا ",
+     " إلى قناة [الوصل] لرجال الأ"
+    ]
+   },
+   {
+    "word": "طَائِرَة",
+    "substring": 1,
+    "found": 6,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 7.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "الذي أعدّ [طائرة] خاصة إلى ",
+     "خارج، خطف [طائرات] ثم اغتيال"
+    ]
+   },
+   {
+    "word": "نَجْم",
+    "substring": 8,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 2.9,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "قَهْوَة",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 2,
+    "ms": 2.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "هذه هناك [قهوة] وهناك ماء",
+     "، وزهورات [وقهوة] جديدة، مم"
+    ]
+   },
+   {
+    "word": "جَبَل",
+    "substring": 6,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 3,
+    "ms": 10.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ريه او في [جبل] تكاليفه م",
+     "ي سر صخور [الجبل] ده؟"
+    ]
+   },
+   {
+    "word": "زِفَاف",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 0,
+    "ms": 7.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "جيل حفلات [الزفاف]‬ ‫رائجًا ",
+     "جيل حفلات [الزفاف]‬ ‫رائجًا "
+    ]
+   },
+   {
+    "word": "رِيح",
+    "substring": 41,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 3.7,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "مُسْتَشْفَى",
+    "substring": 9,
+    "found": 9,
+    "substring_found": 9,
+    "exact": 4,
+    "ms": 5.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "دات دم من [مستشفى] زايد بجهو",
+     "ض الدم من [المستشفى] في رام"
+    ]
+   },
+   {
+    "word": "عَمِلَ",
+    "substring": 236,
+    "found": 96,
+    "substring_found": 96,
+    "exact": 24,
+    "ms": 20.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "أدعوك إلى [عمل] كمائن بقد",
+     "ت في مجال [العمل] السياسي ف"
+    ]
+   },
+   {
+    "word": "هُنَاكَ",
+    "substring": 375,
+    "found": 375,
+    "substring_found": 375,
+    "exact": 354,
+    "ms": 86.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "تخابات ما [هناك] لديك نص د",
+     "كبير بقي، [وهناك] عدد كبير "
+    ]
+   },
+   {
+    "word": "شَاي",
+    "substring": 4,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 3.0,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "كَسَرَ",
+    "substring": 3,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ذا يستطيع [كسر] باب؟‬ ‫نع",
+     "ذا يستطيع [كسر] باب؟‬ ‫نع"
+    ]
+   },
+   {
+    "word": "أَرْضِيَّة",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 2,
+    "ms": 2.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "بحت لدينا [أرضية] الثقة في ",
+     "[الأرضية]،"
+    ]
+   },
+   {
+    "word": "عَائِلَة",
+    "substring": 16,
+    "found": 34,
+    "substring_found": 15,
+    "exact": 5,
+    "ms": 13.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ا أن تطغى [عائلة] على أخرى ",
+     "كن الأسير [عائلته] تشعر أنه "
+    ]
+   },
+   {
+    "word": "رَأَى",
+    "substring": 2,
+    "found": 48,
+    "substring_found": 2,
+    "exact": 11,
+    "ms": 24.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ي استطلاع [رأي] سوف أقول ",
+     " أنا أقول [رأيي] الذي لم أ"
+    ]
+   },
+   {
+    "word": "قَفَزَ",
+    "substring": 5,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 0,
+    "ms": 3.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "طة للوراء [قفزة]",
+     "طة للوراء [قفزة]"
+    ]
+   },
+   {
+    "word": "سليم",
+    "substring": 4,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 0,
+    "ms": 3.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "اص به ليس [سليمًا]، يعني، فأ",
+     "اص به ليس [سليمًا]، يعني، فأ"
+    ]
+   },
+   {
+    "word": "قَوِيّ",
+    "substring": 18,
+    "found": 27,
+    "substring_found": 13,
+    "exact": 9,
+    "ms": 9.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "وجد عندنا [قوى] سياسية مو",
+     "ز بأن حتى [القوى] الوطنية ك"
+    ]
+   },
+   {
+    "word": "طَوِيل",
+    "substring": 26,
+    "found": 26,
+    "substring_found": 26,
+    "exact": 7,
+    "ms": 9.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " عليه وقت [طويل] جدًّا، وأ",
+     " قبل سنين [طويلة]، وأنا ممت"
+    ]
+   },
+   {
+    "word": "طَابِق",
+    "substring": 1,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 1.6,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "مُؤَدَّب",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "لكن نقدنا [مؤدب] باحترام ب",
+     "لكن نقدنا [مؤدب] باحترام ب"
+    ]
+   },
+   {
+    "word": "سَقْف",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 5.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "لا بكم في [سقف] العالم",
+     "اثنين تحت [سقف] واحد مرتي"
+    ]
+   },
+   {
+    "word": "صَغِير",
+    "substring": 20,
+    "found": 20,
+    "substring_found": 20,
+    "exact": 4,
+    "ms": 18.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ن بقي جزء [صغير] غير واضح ",
+     "بة الأسرة [الصغيرة] التي بيته"
+    ]
+   },
+   {
+    "word": "مَبْنَى",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 1,
+    "ms": 4.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ليفه اطول [مبنى] في العالم",
+     " ‫هنا. في [المبنى] (آي)، هنا"
+    ]
+   },
+   {
+    "word": "وَلَد",
+    "substring": 9,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 2.8,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "سَاقَ",
+    "substring": 8,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 1,
+    "ms": 4.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ض على بتر [ساق] زميلٍ له ",
+     " وتمّ بتر [ساقي]، وانتهينا"
+    ]
+   },
+   {
+    "word": "لَحْم",
+    "substring": 27,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 3,
+    "ms": 4.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "غلقوا بيت [لحم] بالحواجز ",
+     "منه [اللحمه]."
+    ]
+   },
+   {
+    "word": "كَبِير",
+    "substring": 43,
+    "found": 43,
+    "substring_found": 43,
+    "exact": 16,
+    "ms": 10.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "رجل، دكان [كبير] الآن لا ي",
+     "ة ومواجهة [كبيرة] تحدث لهم "
+    ]
+   },
+   {
+    "word": "نَظَرَ",
+    "substring": 87,
+    "found": 33,
+    "substring_found": 33,
+    "exact": 4,
+    "ms": 9.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "طيك وجهات [نظر] أو ادعاءا",
+     "ريب وجهات [النظر]،"
+    ]
+   },
+   {
+    "word": "كَتَبَ",
+    "substring": 38,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 2,
+    "ms": 5.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "يث عن شخص [كتب] على الحائ",
+     "ينا مجلات [وكتبًا]، ونقرأ، و"
+    ]
+   },
+   {
+    "word": "عَلَّمَ",
+    "substring": 55,
+    "found": 26,
+    "substring_found": 26,
+    "exact": 6,
+    "ms": 7.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "قماشة هذا [علم] دُفع دمٌ ",
+     "كانت مهمة [للعلم]، لذلك أنت"
+    ]
+   },
+   {
+    "word": "بَاب",
+    "substring": 46,
+    "found": 21,
+    "substring_found": 21,
+    "exact": 8,
+    "ms": 6.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ندما نفتح [باب] محكمة للم",
+     "قط من هذا [الباب] وهذه الرس"
+    ]
+   },
+   {
+    "word": "بَارِد",
+    "substring": 3,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 1,
+    "ms": 6.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "اكل يتقدم [بارد].",
+     "ه في الجو [البارد]، في أغلب "
+    ]
+   },
+   {
+    "word": "غالب",
+    "substring": 9,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 0,
+    "ms": 6.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ه أحيانًا [وغالبًا] يكون هناك",
+     "احد منقسم [غالبًا]، فبالتالي"
+    ]
+   },
+   {
+    "word": "شَمَّ",
+    "substring": 39,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 3.1,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "بَصَل",
+    "substring": 1,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 4.4,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "لَكِنْ",
+    "substring": 505,
+    "found": 483,
+    "substring_found": 483,
+    "exact": 311,
+    "ms": 131.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ك خطابات، [لكن] تعرف آخر ",
+     "ة ممتازة، [ولكن] الآن المش"
+    ]
+   },
+   {
+    "word": "طَبَق",
+    "substring": 7,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 0,
+    "ms": 3.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " تحدّث عن [طبقة] الأوزون إ",
+     "ن ليس فقط [الطبقة]"
+    ]
+   },
+   {
+    "word": "أُمّ",
+    "substring": 333,
+    "found": 56,
+    "substring_found": 54,
+    "exact": 50,
+    "ms": 12.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "لابتدائية [أم] الإعدادية",
+     "[والأم] حتى لو زغ"
+    ]
+   },
+   {
+    "word": "حَيَوَان",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 3,
+    "ms": 4.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ه مش مجرد [حيوان]، ده السوب",
+     "ياك مافيش [حيوانات] تانيه غير"
+    ]
+   },
+   {
+    "word": "قَمَر",
+    "substring": 1,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 4.2,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "دُبّ",
+    "substring": 64,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 3.1,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "طَاوِلَة",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 1,
+    "ms": 3.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "يادات حول [طاولة]",
+     " فوجدت أن [الطاولة] موجودة وس"
+    ]
+   },
+   {
+    "word": "أراد",
+    "substring": 2,
+    "found": 6,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "دعى، وإذا [أراد] أن يلقي خ",
+     "كانت لديه [إرادة] وإدارة هذ"
+    ]
+   },
+   {
+    "word": "بَدَأَ",
+    "substring": 63,
+    "found": 21,
+    "substring_found": 21,
+    "exact": 13,
+    "ms": 7.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " وبالتالي [بدأ] تفكير جدّ",
+     "في الوضع، [وبدأ] يتناقل ال"
+    ]
+   },
+   {
+    "word": "غَرِيب",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 2,
+    "ms": 4.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "وهذا مش [غريب].",
+     "تشفت حاجه [غريبه] جدا."
+    ]
+   },
+   {
+    "word": "حَمَّام",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 1,
+    "ms": 2.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "يعمل [حمام].",
+     "[الحمام] اللي بياخ"
+    ]
+   },
+   {
+    "word": "جِعَة",
+    "substring": 7,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 2.5,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "أَرْسَلَ",
+    "substring": 9,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 3,
+    "ms": 2.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "نان، ماذا [أرسل] لي رسالة ",
+     "حة أتألم، [وأرسل] للمؤسسة ع"
+    ]
+   },
+   {
+    "word": "صَيْف",
+    "substring": 10,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 0,
+    "ms": 2.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "هناك مخيم [صيفي] مدعوم من ",
+     "هناك مخيم [صيفي] مدعوم من "
+    ]
+   },
+   {
+    "word": "شَرِبَ",
+    "substring": 6,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 0,
+    "ms": 3.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "لدهر عليه [وشرب]، مسامحين ",
+     "لدهر عليه [وشرب]، مسامحين "
+    ]
+   },
+   {
+    "word": "هدية",
+    "substring": 1,
+    "found": 3,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 2.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ابلك فيها [هديه] امتى",
+     "الذي كانت [الهدية] فيه بحرق "
+    ]
+   },
+   {
+    "word": "سُوق",
+    "substring": 11,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 2,
+    "ms": 2.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " اني اكبر [سوق] لتجاره ال",
+     "ن فاهم في [السوق] في ايضا ا"
+    ]
+   },
+   {
+    "word": "لوحة",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "خذ سيارة، [لوحة] سيارة معف",
+     "خذ سيارة، [لوحة] سيارة معف"
+    ]
+   },
+   {
+    "word": "نَاعِم",
+    "substring": 9,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 0,
+    "ms": 3.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ارس قمعًا [ناعمًا] حسنًا؟",
+     "ن الملابس [ناعمة] جدًا.‬ ‫ل"
+    ]
+   },
+   {
+    "word": "دفع",
+    "substring": 23,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 2,
+    "ms": 3.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ة هذا علم [دُفع] دمٌ لنضع ",
+     "هذا العلم [دفعنا] دمًا حتى "
+    ]
+   },
+   {
+    "word": "أَحَبَّ",
+    "substring": 44,
+    "found": 35,
+    "substring_found": 35,
+    "exact": 31,
+    "ms": 14.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "بأحد، ولا [أحب] أصلًا ذكر",
+     "[وأحب] أن أكون ق"
+    ]
+   },
+   {
+    "word": "مَطَر",
+    "substring": 6,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 0,
+    "ms": 4.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "يونات مثل [المطر] تنزل على ",
+     "م كنا نحب [المطر] لكن أصبحن"
+    ]
+   },
+   {
+    "word": "وَدُود",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "عني خفيف، [ودود] قليلًا.",
+     "عني خفيف، [ودود] قليلًا."
+    ]
+   },
+   {
+    "word": "اجْتِمَاع",
+    "substring": 52,
+    "found": 29,
+    "substring_found": 29,
+    "exact": 5,
+    "ms": 29.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ا يكون في [اجتماع] أو كذا وك",
+     " لك محاضر [الاجتماعات] الآن دائر"
+    ]
+   },
+   {
+    "word": "مساء",
+    "substring": 4,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 3.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ا، الدنيا [مساء]، الله يمس",
+     "الساعة ١١ [مساءً]،‬"
+    ]
+   },
+   {
+    "word": "طالب",
+    "substring": 23,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 3,
+    "ms": 3.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " بشكل كأي [طالب] فلسطيني.",
+     "، أنا كنت [طالبًا] في الجامع"
+    ]
+   },
+   {
+    "word": "سُعَال",
+    "substring": 5,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 3.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[[سعال]] >> ضربات",
+     "[[سعال]] النفس مش"
+    ]
+   },
+   {
+    "word": "صَدِيق",
+    "substring": 8,
+    "found": 8,
+    "substring_found": 8,
+    "exact": 1,
+    "ms": 5.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "د برهم هو [صديق] ونقابي قب",
+     "عني أعتقد [صديقي] قد يصرّ ع"
+    ]
+   },
+   {
+    "word": "بَطَّة",
+    "substring": 5,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 4.8,
+    "crossing_words": 0,
+    "best_and_worst": []
+   }
+  ],
+  "to_review": [
+   [
+    "سَاقَ",
+    "عه عن بتر [ساقه]،"
+   ],
+   [
+    "اجْتِمَاع",
+    "ل التواصل [الاجتماعي]، يقولون: "
+   ],
+   [
+    "كَبِير",
+    "والتفاصيل [الكبيرة] نكون مع ا"
+   ],
+   [
+    "طَوِيل",
+    " لم أتوقف [طويلًا] عند هذه ا"
+   ],
+   [
+    "عَلَّمَ",
+    "أحدهم لأن [العلم] الخاص به "
+   ],
+   [
+    "لَكِنْ",
+    "عمهم كفى، [ولكن] أيضًا هنا"
+   ],
+   [
+    "اليَوْمَ",
+    "يعيشون كل [يوم] ظلمًا ربم"
+   ],
+   [
+    "قَفَزَ",
+    "طة للوراء [قفزة]"
+   ],
+   [
+    "عَمِلَ",
+    "لمسؤول في [عمله]، ولك مطلق"
+   ],
+   [
+    "سَهْل",
+    "ناك شيئًا [سهلًا] في العصر "
+   ],
+   [
+    "رَأَى",
+    "سعًا لقول [الرأي] الذي أؤمن"
+   ],
+   [
+    "أُمّ",
+    "قة لا ترى [الأم] أو العائل"
+   ],
+   [
+    "مُقَابَلَة",
+    "ق على هذه [المقابلة]؟"
+   ],
+   [
+    "لَيْل",
+    "ضًا، سيدة [ليلى]، على مستو"
+   ],
+   [
+    "قَوِيّ",
+    " مستوى كل [القوى] الوطنية و"
+   ],
+   [
+    "أَحْيَانًا",
+    "إسرائيلية [وأحيانًا] داخلية،"
+   ],
+   [
+    "بَيْت",
+    "أعادك إلى [البيت]، لأنه ليس"
+   ],
+   [
+    "أَحَبَّ",
+    "[وأحب] أن أكون ق"
+   ],
+   [
+    "كَتَبَ",
+    "ينا مجلات [وكتبًا]، ونقرأ، و"
+   ],
+   [
+    "أراد",
+    "رّة، ولكن [الإرادة] كبيرة بال"
+   ],
+   [
+    "ذَهَبَ",
+    "خرجنا منه [وذهبنا] إلى سوريا"
+   ],
+   [
+    "عَاصِفَة",
+    "إذاعة صوت [العاصفة]، وهذه نقط"
+   ],
+   [
+    "صَغِير",
+    " الطلابية [الصغيرة] 11 سنة؟"
+   ],
+   [
+    "دفع",
+    "هذا العلم [دفعنا] دمًا حتى "
+   ],
+   [
+    "عَائِلَة",
+    "دعمك فيها [عائلتك] أو تحدّ م"
+   ],
+   [
+    "ابنة",
+    "ا تقول يا [ابني] يعطونها إ"
+   ],
+   [
+    "وَالِد",
+    "عوض فقدان [الوالدة]."
+   ],
+   [
+    "رِجْل",
+    "له على أن [الرجل]"
+   ],
+   [
+    "مُسْتَشْفَى",
+    "ض الدم من [المستشفى] في رام"
+   ],
+   [
+    "مَشْغُول",
+    "فتصبح أنت [مشغولًا] به يعني ا"
+   ]
+  ]
+ },
+ {
+  "starter": "hi-IN",
+  "language": "hi",
+  "passages": 1768,
+  "words": 100,
+  "words_with_a_result": 89,
+  "passages_with_the_substring": 535,
+  "of_those_found": 350,
+  "passages_found": 936,
+  "median_ms": 6.8,
+  "max_ms": 158.8,
+  "queries": [
+   {
+    "word": "गरीब",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 2.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     ", अरे यार [गरीब] के भी चार",
+     ", अरे यार [गरीब] के भी चार"
+    ]
+   },
+   {
+    "word": "जाना",
+    "substring": 6,
+    "found": 157,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 158.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ंग के लिए [जाना] जाता है.",
+     "की ओर बढ़ [गई] लेकिन उसक"
+    ]
+   },
+   {
+    "word": "आदमी",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 12.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "बदतमीज [आदमी] डरा दिया ",
+     "ूछा तो उस [आदमी] ने उसकी त"
+    ]
+   },
+   {
+    "word": "सीखना",
+    "substring": 1,
+    "found": 6,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 13.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ों को इसे [सीखना] पड़ता है.",
+     " अभी नहीं [सीख] पाई"
+    ]
+   },
+   {
+    "word": "बाल",
+    "substring": 4,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 0,
+    "ms": 17.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "चड़ी जैसे [बालों] वाला आदमी",
+     "चड़ी जैसे [बालों] वाला आदमी"
+    ]
+   },
+   {
+    "word": "चलना",
+    "substring": 2,
+    "found": 19,
+    "substring_found": 2,
+    "exact": 1,
+    "ms": 36.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " दिमाग ने [चलना] छोड़ दिया",
+     " पता नहीं [चलेगा]।"
+    ]
+   },
+   {
+    "word": "कोना",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 16.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ना उसे एक [कोने] में खींच ",
+     "ना उसे एक [कोने] में खींच "
+    ]
+   },
+   {
+    "word": "नमक",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 63.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ग हो, इसी [नमक] को फिर से",
+     "ग हो, इसी [नमक] को फिर से"
+    ]
+   },
+   {
+    "word": "कार",
+    "substring": 16,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 4.4,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "छोटा",
+    "substring": 3,
+    "found": 15,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 38.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " आवन बहुत [छोटा] है, जगह भ",
+     "और चम्मच, [छोटे]-बड़े ब्रश"
+    ]
+   },
+   {
+    "word": "डर",
+    "substring": 20,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 4,
+    "ms": 9.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ेकिन शायद [डर] से बात उस",
+     "से देख के [डरा] मत यार।"
+    ]
+   },
+   {
+    "word": "कंपनी",
+    "substring": 4,
+    "found": 8,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 71.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "रोबोटिक्स [कंपनी] एजाइल रोब",
+     "ताकि [कंपनियों] को एआई सि"
+    ]
+   },
+   {
+    "word": "दुनिया",
+    "substring": 10,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 8.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " यह है कि [दुनिया] भर में स्",
+     "े हुए देश [दुनिया] की मुसीबत"
+    ]
+   },
+   {
+    "word": "साफ़",
+    "substring": 1,
+    "found": 6,
+    "substring_found": 1,
+    "exact": 6,
+    "ms": 8.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ैलाया है, [साफ] दोनों मिल",
+     "हानी [गला [साफ़] करने की आ"
+    ]
+   },
+   {
+    "word": "घर",
+    "substring": 25,
+    "found": 24,
+    "substring_found": 24,
+    "exact": 24,
+    "ms": 15.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ेगा ये कि [घर] के दो बच्",
+     "वे स्टेशन [घर] से मुश्कि"
+    ]
+   },
+   {
+    "word": "लेना",
+    "substring": 2,
+    "found": 93,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 28.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " जाकर पहन [लेना] और निकलने",
+     "उसको [लेने] गए थे"
+    ]
+   },
+   {
+    "word": "बताना",
+    "substring": 4,
+    "found": 14,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 19.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "प किसी को [बताना] नहीं, नही",
+     "रवण को सब [बताती] जाती, जैस"
+    ]
+   },
+   {
+    "word": "सुबह",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 5.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "एक सुबह-[सुबह] बैंगलोर स",
+     "रविवार की [सुबह] कंसल सदन "
+    ]
+   },
+   {
+    "word": "शाम",
+    "substring": 8,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 17.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "वण ने उसी [शाम] डिजिटल मा",
+     " में पूरी [शाम] रेस्टोरें"
+    ]
+   },
+   {
+    "word": "आज",
+    "substring": 25,
+    "found": 13,
+    "substring_found": 13,
+    "exact": 13,
+    "ms": 12.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " व्यवस्था [आज] तकनीक, खा",
+     "ती है मगर [आज] कुछ अलग थ"
+    ]
+   },
+   {
+    "word": "ठंडा",
+    "substring": 6,
+    "found": 9,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 13.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "से उबालकर [ठंडा] किया था औ",
+     "अब ये [ठंडे] हो गए, इन"
+    ]
+   },
+   {
+    "word": "दिल",
+    "substring": 4,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 12.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "उसके [दिल] ने तो कुछ",
+     "उसका [दिल] बैठने लगा"
+    ]
+   },
+   {
+    "word": "बंदर",
+    "substring": 1,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 5.6,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "चाकू",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 7.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "आप इन्हें [चाकू] की हेल्प ",
+     "र आकार के [चाकू] और चम्मच,"
+    ]
+   },
+   {
+    "word": "चम्मच",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 3.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "डेढ़ छोटी [चम्मच] बेकिंग पा",
+     "े चाकू और [चम्मच], छोटे-बड़"
+    ]
+   },
+   {
+    "word": "केला",
+    "substring": 2,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 2.3,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "लड़की",
+    "substring": 5,
+    "found": 6,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 4.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "िस में एक [लड़की] का फेयरवे",
+     " डर दोनों [लड़कियों] के चेहरे "
+    ]
+   },
+   {
+    "word": "कभी नहीं",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "े का वक्त [कभी नहीं] आता यार।",
+     "े का वक्त [कभी नहीं] आता यार।"
+    ]
+   },
+   {
+    "word": "देखना",
+    "substring": 3,
+    "found": 59,
+    "substring_found": 3,
+    "exact": 2,
+    "ms": 14.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "किन यह भी [देखना] होगा कि ह",
+     "खानों में [देखता] हुआ बोला,"
+    ]
+   },
+   {
+    "word": "देश",
+    "substring": 3,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 5.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "बनाते हुए [देश] दुनिया की",
+     "बनाते हुए [देश] दुनिया की"
+    ]
+   },
+   {
+    "word": "टैक्सी",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "मैं [टैक्सी] ले लूंगी।",
+     "मैं [टैक्सी] ले लूंगी।"
+    ]
+   },
+   {
+    "word": "हरा",
+    "substring": 7,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 2.4,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "पाना",
+    "substring": 1,
+    "found": 21,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 12.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "एडजस्ट कर [पाना] आसान नहीं",
+     "कर लें तो [पानी] में उबालत"
+    ]
+   },
+   {
+    "word": "शायद",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 6.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " वापसी जो [शायद] ज्यादा नु",
+     "ं होती तो [शायद] मीरा के ल"
+    ]
+   },
+   {
+    "word": "रखना",
+    "substring": 3,
+    "found": 25,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 10.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "नपान जारी [रखना] चाह रही म",
+     "िन के लिए [रख] दीजिए लेक"
+    ]
+   },
+   {
+    "word": "गर्म",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 21.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " मौसम में [गर्म] पानी डाल ",
+     "अभी ये [गर्म] है थोड़ा "
+    ]
+   },
+   {
+    "word": "तेज़",
+    "substring": 4,
+    "found": 3,
+    "substring_found": 2,
+    "exact": 3,
+    "ms": 12.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ा की आवाज़ [तेज़] थी।",
+     "फ्लेम [तेज] रखिए ताकि"
+    ]
+   },
+   {
+    "word": "ड्रेस",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 11.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ॉट्स वाली [ड्रेस] की और रेड",
+     "उसकी [ड्रेस] के साथ मै"
+    ]
+   },
+   {
+    "word": "लाल",
+    "substring": 6,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 9.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "लती बुझती [लाल] रोशनी को ",
+     " उन सुर्ख [लाल] रंग की ही"
+    ]
+   },
+   {
+    "word": "हवा",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 8.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ो पंखे की [हवा] में भी यह",
+     "ो पंखे की [हवा] में भी यह"
+    ]
+   },
+   {
+    "word": "सही",
+    "substring": 9,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 6.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "े डेटा का [सही] इस्तेमाल ",
+     "[सही] किया।"
+    ]
+   },
+   {
+    "word": "दोस्त",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 2,
+    "ms": 4.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ली जाए तो [दोस्त] याद आ जात",
+     "[दोस्तों] मेरा नाम "
+    ]
+   },
+   {
+    "word": "आसान",
+    "substring": 11,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 6.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "पान हमेशा [आसान] नहीं होता",
+     "इस बार सब [आसान] होगा."
+    ]
+   },
+   {
+    "word": "चीज़",
+    "substring": 1,
+    "found": 4,
+    "substring_found": 1,
+    "exact": 2,
+    "ms": 11.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ो 4000 की [चीज़] 40 हज़ार म",
+     " बुनियादी [चीजें] सीख चुका "
+    ]
+   },
+   {
+    "word": "बेटा",
+    "substring": 8,
+    "found": 8,
+    "substring_found": 8,
+    "exact": 8,
+    "ms": 9.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ा कि उनका [बेटा] अब ओवर अच",
+     "े चाचा का [बेटा] था श्रुति"
+    ]
+   },
+   {
+    "word": "खाना",
+    "substring": 9,
+    "found": 15,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 10.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ों के लिए [खाना] बनाती थी,",
+     " बक्से के [खानों] में देखता"
+    ]
+   },
+   {
+    "word": "जैकेट",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ले रंग की [जैकेट] और कैप लग",
+     "ले रंग की [जैकेट] और कैप लग"
+    ]
+   },
+   {
+    "word": "रोशनी",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 5.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "बुझती लाल [रोशनी] को देखती ",
+     "बुझती लाल [रोशनी] को देखती "
+    ]
+   },
+   {
+    "word": "लेकिन",
+    "substring": 33,
+    "found": 33,
+    "substring_found": 33,
+    "exact": 33,
+    "ms": 10.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "कृतिक हो, [लेकिन] उसे ठीक स",
+     "ओर बढ़ गई [लेकिन] उसकी आंखे"
+    ]
+   },
+   {
+    "word": "बस",
+    "substring": 39,
+    "found": 11,
+    "substring_found": 11,
+    "exact": 11,
+    "ms": 24.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "लगी थी और [बस] चलने ही व",
+     "[बस] इतनी सी थ"
+    ]
+   },
+   {
+    "word": "चाय",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 7.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "सके सामने [चाय] के साथ रख",
+     "श्रुति [चाय] पीती हुई "
+    ]
+   },
+   {
+    "word": "चाची",
+    "substring": 3,
+    "found": 4,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 17.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " मम्मी और [चाची] ने ऐसे आं",
+     "श्रुति के [चाचा] का बेटा थ"
+    ]
+   },
+   {
+    "word": "देना",
+    "substring": 4,
+    "found": 93,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 28.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "फी समय भी [देना] पड़ता है.",
+     "जॉब छोड़ [दी]?"
+    ]
+   },
+   {
+    "word": "किताब",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 0,
+    "ms": 3.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ाई, एक सी [किताबें], एक सी ट्",
+     "ीरों वाली [किताबें] उसे अक्सर"
+    ]
+   },
+   {
+    "word": "गलती",
+    "substring": 1,
+    "found": 5,
+    "substring_found": 1,
+    "exact": 2,
+    "ms": 5.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "समें तेरी [गलती] थोड़ी है।",
+     "ये कहानी [[गला] साफ़ करने"
+    ]
+   },
+   {
+    "word": "तेल",
+    "substring": 2,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "थोड़ा सा [तेल] इसके चारो",
+     "थोड़ा सा [तेल] इसके चारो"
+    ]
+   },
+   {
+    "word": "व्यस्त",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "े काम में [व्यस्त] रहता है।",
+     "े काम में [व्यस्त] रहता है।"
+    ]
+   },
+   {
+    "word": "भाई",
+    "substring": 13,
+    "found": 13,
+    "substring_found": 13,
+    "exact": 13,
+    "ms": 7.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " के मोहित [भाई] की दुकान ",
+     "हील मोहित [भाई] पक्का निक"
+    ]
+   },
+   {
+    "word": "दरवाज़ा",
+    "substring": 1,
+    "found": 2,
+    "substring_found": 1,
+    "exact": 2,
+    "ms": 3.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " हुए उससे [दरवाजा] हल्का सा ",
+     "ी आवाज़ से [दरवाज़ा] खुला और त"
+    ]
+   },
+   {
+    "word": "अस्पताल",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "के शारिटे [अस्पताल] में दान क",
+     "के शारिटे [अस्पताल] में दान क"
+    ]
+   },
+   {
+    "word": "गलत",
+    "substring": 4,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 5.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "छे, बुरे, [गलत], सही सब स",
+     "पर मैं [गलत] थी."
+    ]
+   },
+   {
+    "word": "थाली",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 5.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "वाला वापस [थाली] पर रख दिय",
+     "वाला वापस [थाली] पर रख दिय"
+    ]
+   },
+   {
+    "word": "दर्द होना",
+    "substring": 1,
+    "found": 2,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " कि इसमें [दर्द होना] सामान्य ब",
+     " हुए मुझे [दर्द होता]."
+    ]
+   },
+   {
+    "word": "रात",
+    "substring": 16,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 10.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "फ़ करती और [रात] को कमरे म",
+     "उस [रात] उसे नींद "
+    ]
+   },
+   {
+    "word": "राज़",
+    "substring": 1,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 4.7,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "सपना",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ए और उसका [सपना] पूरा हो ज",
+     "ए और उसका [सपना] पूरा हो ज"
+    ]
+   },
+   {
+    "word": "चेहरा",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 6.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ई मीरा का [चेहरा] देख लेता ",
+     "रोया-रोया [चेहरा] देखकर आई "
+    ]
+   },
+   {
+    "word": "पड़ोसी",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "्तेदार और [पड़ोसी] भी बैठे थ",
+     "्तेदार और [पड़ोसी] भी बैठे थ"
+    ]
+   },
+   {
+    "word": "दोपहर",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 6.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "के अनुसार [दोपहर] में उठी औ",
+     "े की सुबह [दोपहर] में होती "
+    ]
+   },
+   {
+    "word": "फल",
+    "substring": 1,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 4.5,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "चीनी",
+    "substring": 11,
+    "found": 11,
+    "substring_found": 11,
+    "exact": 11,
+    "ms": 11.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ना बढ़िया [चीनी] का सिरा ब",
+     "र आएगा और [चीनी] में घुल क"
+    ]
+   },
+   {
+    "word": "औरत",
+    "substring": 5,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 3.0,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "परिवार",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 1,
+    "ms": 7.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ोहल्ले और [परिवार] की समस्या",
+     "कई [परिवारों] के लिए यह"
+    ]
+   },
+   {
+    "word": "चॉकलेट",
+    "substring": 3,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "बे में से [चॉकलेट] चिप कुकी ",
+     "लने से ना [चॉकलेट] केक का कल"
+    ]
+   },
+   {
+    "word": "सिर",
+    "substring": 9,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 3.3,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "मिलने जाना",
+    "substring": 1,
+    "found": 4,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 8.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ा उदित से [मिलने जाना] था।",
+     "हले मुझसे [मिलकर जाना]।"
+    ]
+   },
+   {
+    "word": "पैसा",
+    "substring": 1,
+    "found": 7,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 7.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "000 से एक [पैसा] भी कम नही",
+     "के भी चार [पैसे] बन जाएंगे"
+    ]
+   },
+   {
+    "word": "चाबी",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "श्रुति को [चाबी] भरने की क",
+     "श्रुति को [चाबी] भरने की क"
+    ]
+   },
+   {
+    "word": "आना",
+    "substring": 2,
+    "found": 59,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 11.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "जाए तब मत [आना] मेरे पास ",
+     "[आ] जाए।"
+    ]
+   },
+   {
+    "word": "कुर्सी",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 5.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[कुर्सी] पर बैठते ",
+     "[कुर्सी] पर बैठते "
+    ]
+   },
+   {
+    "word": "जोड़ा",
+    "substring": 1,
+    "found": 2,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " हील्स का [जोड़ा] जादू से उ",
+     "बू, ये आठ [जोड़े] डाल नीली "
+    ]
+   },
+   {
+    "word": "हमेशा",
+    "substring": 10,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 8.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "स्तनपान [हमेशा] आसान नहीं",
+     "[हमेशा] उसे डांटत"
+    ]
+   },
+   {
+    "word": "नाम",
+    "substring": 14,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 4.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "्तों मेरा [नाम] है नीलेश ",
+     "्तों मेरा [नाम] है नीलेश "
+    ]
+   },
+   {
+    "word": "अक्सर",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 11.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "के दूध को [अक्सर] हम सामान्",
+     "े श्टांगे [अक्सर] ऐसे मामले"
+    ]
+   },
+   {
+    "word": "नौकरी",
+    "substring": 13,
+    "found": 13,
+    "substring_found": 13,
+    "exact": 13,
+    "ms": 6.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ैसी अच्छी [नौकरी] कैसे मिले",
+     "कंपनी में [नौकरी] कर रहा था"
+    ]
+   },
+   {
+    "word": "छुट्टी",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "एगा कि वह [छुट्टी] पर घर नही",
+     "कल [छुट्टी] है ना तेर"
+    ]
+   },
+   {
+    "word": "किस्मत",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "इसे अच्छी [किस्मत] कहो या बु",
+     "े मीरा की [किस्मत] और उसमें "
+    ]
+   },
+   {
+    "word": "कार्ड",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 5.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "न क्रेडिट [कार्ड] लेकर खरीद",
+     "न क्रेडिट [कार्ड] लेकर खरीद"
+    ]
+   },
+   {
+    "word": "मौसम",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 7.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "कि ठंड का [मौसम] है तो हमन",
+     "सर्दी के [मौसम] में बाजार"
+    ]
+   },
+   {
+    "word": "फ़ोन",
+    "substring": 1,
+    "found": 7,
+    "substring_found": 1,
+    "exact": 7,
+    "ms": 5.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " श्रवन के [फोन] में एक मै",
+     "[फोन] पर उसकी ब"
+    ]
+   },
+   {
+    "word": "शादी",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "एक [शादी] के ऑर्डर ",
+     "एक [शादी] के ऑर्डर "
+    ]
+   },
+   {
+    "word": "गीला",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " हल्का सा [गीला] करके कपड़",
+     " हल्का सा [गीला] करके कपड़"
+    ]
+   },
+   {
+    "word": "काला",
+    "substring": 1,
+    "found": 4,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 6.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 200 वाली [काली] फ्लैट सैं",
+     " था और एक [काली], सफ़ेद खि"
+    ]
+   },
+   {
+    "word": "गाना",
+    "substring": 2,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 5.8,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "पकड़ना",
+    "substring": 1,
+    "found": 4,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 5.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "लग ढंग से [पकड़ना] या स्तन स",
+     "़ा सा बैग [पकड़ा] दिया।"
+    ]
+   },
+   {
+    "word": "साल",
+    "substring": 12,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 17.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "एक मां का [साल] में लगभग ",
+     "एक [साल] बाद घर आ "
+    ]
+   },
+   {
+    "word": "पैर",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 1,
+    "ms": 6.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " फिर उसके [पैर] रेड हाई ह",
+     "या मैम के [पैरों] में गिर ज"
+    ]
+   },
+   {
+    "word": "आग",
+    "substring": 10,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 5.9,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "महीना",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "दिसंबर का [महीना] था।",
+     "एक [महीना] बीत गया."
+    ]
+   },
+   {
+    "word": "सेब",
+    "substring": 29,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 3.4,
+    "crossing_words": 0,
+    "best_and_worst": []
+   }
+  ],
+  "to_review": [
+   [
+    "लेना",
+    "ेकिन इसके [लिए] काफी समय "
+   ],
+   [
+    "चलना",
+    "ूरी फिल्म [चलने] लगी।"
+   ],
+   [
+    "जाना",
+    "रात छत पर [गया] तो श्रुति"
+   ],
+   [
+    "छोटा",
+    " बेकरी के [छोटे]-मोटे ऑर्ड"
+   ],
+   [
+    "रखना",
+    "फ्रिज में [रख] दीजिए।"
+   ],
+   [
+    "देखना",
+    "क यही खेल [देखते] हुए रुचि "
+   ],
+   [
+    "आना",
+    " फटाफट ले [आ]।"
+   ],
+   [
+    "देना",
+    "में सिर्फ [दो] घंटे की ध"
+   ],
+   [
+    "पाना",
+    " मुंह में [पानी] आ गया।"
+   ],
+   [
+    "परिवार",
+    "और कुछ [परिवारों] के लिए दा"
+   ],
+   [
+    "खाना",
+    " की कसमें [खाती] थी।"
+   ],
+   [
+    "ठंडा",
+    "अब ये [ठंडे] हो गए, इन"
+   ],
+   [
+    "पैसा",
+    "के भी चार [पैसे] बन जाएंगे"
+   ],
+   [
+    "बताना",
+    " बारे में [बताया]।"
+   ],
+   [
+    "सीखना",
+    "तरीके, जो [सीखने] के इस दौर"
+   ],
+   [
+    "पकड़ना",
+    "हाथ कस के [पकड़े] बाजार में"
+   ],
+   [
+    "मिलने जाना",
+    "हले मुझसे [मिलकर जाना]।"
+   ],
+   [
+    "गलती",
+    "ये कहानी [[गला] साफ़ करने"
+   ],
+   [
+    "किताब",
+    "लेकिन उसे [किताबें] रास ही नह"
+   ],
+   [
+    "काला",
+    "ीली जींस, [काले] रंग की जै"
+   ],
+   [
+    "दोस्त",
+    "[दोस्तों] मेरा नाम "
+   ],
+   [
+    "बाल",
+    "चड़ी जैसे [बालों] वाला आदमी"
+   ],
+   [
+    "डर",
+    "से देख के [डरा] मत यार।"
+   ],
+   [
+    "कंपनी",
+    " यूरोप की [कंपनियों], विश्वविद"
+   ],
+   [
+    "दर्द होना",
+    " हुए मुझे [दर्द होता]."
+   ],
+   [
+    "चीज़",
+    " बुनियादी [चीजें] सीख चुका "
+   ],
+   [
+    "पैर",
+    "या मैम के [पैरों] में गिर ज"
+   ],
+   [
+    "जोड़ा",
+    "बू, ये आठ [जोड़े] डाल नीली "
+   ],
+   [
+    "लड़की",
+    " डर दोनों [लड़कियों] के चेहरे "
+   ],
+   [
+    "कोना",
+    "ना उसे एक [कोने] में खींच "
+   ]
+  ]
+ },
+ {
+  "starter": "ja-JP",
+  "language": "ja",
+  "passages": 2720,
+  "words": 100,
+  "words_with_a_result": 100,
+  "passages_with_the_substring": 3924,
+  "of_those_found": 3924,
+  "passages_found": 4210,
+  "median_ms": 14.2,
+  "max_ms": 487.3,
+  "queries": [
+   {
+    "word": "顔",
+    "substring": 17,
+    "found": 17,
+    "substring_found": 17,
+    "exact": 17,
+    "ms": 6.8,
+    "crossing_words": 10,
+    "best_and_worst": [
+     "った途端に どういう[顔]していいかわかんない",
+     "じゃあ笑[顔]で。"
+    ]
+   },
+   {
+    "word": "スーパー",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 35.7,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "で、僕らの地元では[スーパー]に売ってんですよ。",
+     "な[スーパー]ワントップ体制だった"
+    ]
+   },
+   {
+    "word": "先生",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 17.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "学校の校長[先生]に似てるとかやっぱそ",
+     "ってて、やってる時に[先生]から注文が来るように"
+    ]
+   },
+   {
+    "word": "いっぱい",
+    "substring": 9,
+    "found": 9,
+    "substring_found": 9,
+    "exact": 9,
+    "ms": 267.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "は試合すればするほど[いっぱい]お金もらってたんで、",
+     "ばこう生き物ドラム缶[いっぱい]集めて絞ってなんかを"
+    ]
+   },
+   {
+    "word": "氷",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 5.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[氷]帝選手を目指してまし",
+     "[氷]帝選手を目指してまし"
+    ]
+   },
+   {
+    "word": "強い",
+    "substring": 9,
+    "found": 16,
+    "substring_found": 9,
+    "exact": 9,
+    "ms": 23.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "闘技で世界で 1 番[強い]男になりたいんで。",
+     "明らかに[強]そうすね。"
+    ]
+   },
+   {
+    "word": "ワンピース",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 8.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "とかでかいのたらもう[ワンピース]みたいに",
+     "にハゲたおっさんがね[ワンピース]ピンクのワンピース来"
+    ]
+   },
+   {
+    "word": "秘密",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 4.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[秘密]でもいいですか?",
+     "[秘密]です。"
+    ]
+   },
+   {
+    "word": "オレンジ",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 17.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "すが、この内子という[オレンジ]色の宝石みたいなのが",
+     "すが、この内子という[オレンジ]色の宝石みたいなのが"
+    ]
+   },
+   {
+    "word": "置く",
+    "substring": 1,
+    "found": 5,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 21.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "目標となる人をそばに[置く]。",
+     "も思ってるので、こう[置かれた]環境には結局原因があ"
+    ]
+   },
+   {
+    "word": "病気",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 11.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[病気]が入ってきたら怖いじ",
+     "タ探すより先に白斑の[病気]一般の"
+    ]
+   },
+   {
+    "word": "長い",
+    "substring": 2,
+    "found": 6,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 25.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "バンドでずっともうね[長い]ことやられてるしラジ",
+     "大きめで[長く]運転できるように。"
+    ]
+   },
+   {
+    "word": "天気",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 36.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "その日に[天気]がいいところを調べた",
+     "その日に[天気]がいいところを調べた"
+    ]
+   },
+   {
+    "word": "見る",
+    "substring": 5,
+    "found": 37,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 50.9,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "それを笑顔とかを[見る]のが俺は好きすね。",
+     "ディアに出たりって夢[見る]女の子も結構多いじゃ"
+    ]
+   },
+   {
+    "word": "さようなら",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 43.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[さようなら]。",
+     "[さようなら]。"
+    ]
+   },
+   {
+    "word": "働く",
+    "substring": 1,
+    "found": 8,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 13.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "定年まで元気に[働く]ことで。",
+     "知ってくれたりとか、[働きたい]って言ってくれる男た"
+    ]
+   },
+   {
+    "word": "勝つ",
+    "substring": 1,
+    "found": 5,
+    "substring_found": 1,
+    "exact": 0,
+    "ms": 9.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ちょっと恥ずかしいが[勝っちゃう]んですよ。",
+     "レオナには[勝ちました]。"
+    ]
+   },
+   {
+    "word": "お金",
+    "substring": 28,
+    "found": 28,
+    "substring_found": 28,
+    "exact": 28,
+    "ms": 22.1,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "ればするほどいっぱい[お金]もらってたんで、だか",
+     "[お金]持ちの人。"
+    ]
+   },
+   {
+    "word": "塩",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.0,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "ないから、とりあえず[塩]基配列を見てみようっ",
+     "ないから、とりあえず[塩]基配列を見てみようっ"
+    ]
+   },
+   {
+    "word": "歯医者",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 19.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "そうですごいっつって[歯医者]さんも",
+     "なってきてそれでその[歯医者]行ったらもうあの銀馬"
+    ]
+   },
+   {
+    "word": "ライオン",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 57.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "前はドバイの人たちが[ライオン]とかキリンとかを家に",
+     "前はドバイの人たちが[ライオン]とかキリンとかを家に"
+    ]
+   },
+   {
+    "word": "朝",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 8.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "てたら深夜に終わって[朝]早いみたいな。",
+     "祭り感も含めて、ま、[朝]、うん。"
+    ]
+   },
+   {
+    "word": "石",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 9.1,
+    "crossing_words": 6,
+    "best_and_worst": [
+     "というオレンジ色の宝[石]みたいなのが入ってん",
+     "[石]油をですね、はい。取"
+    ]
+   },
+   {
+    "word": "給料",
+    "substring": 19,
+    "found": 19,
+    "substring_found": 19,
+    "exact": 19,
+    "ms": 13.5,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "今てどういうお[給料]形態なんすか。",
+     "街角[給料]明細。"
+    ]
+   },
+   {
+    "word": "年",
+    "substring": 135,
+    "found": 135,
+    "substring_found": 135,
+    "exact": 135,
+    "ms": 86.2,
+    "crossing_words": 48,
+    "best_and_worst": [
+     "んですね。 2006[年]にこのNVIDIAは",
+     "かっていうのはもう毎[年]考えて新しい"
+    ]
+   },
+   {
+    "word": "立つ",
+    "substring": 2,
+    "found": 7,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 79.1,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "いうか、初めて人前に[立つ]仕事をした時だったの",
+     "ルがなくてセカンド目[立つ]人自分が作るみたい"
+    ]
+   },
+   {
+    "word": "違う",
+    "substring": 23,
+    "found": 30,
+    "substring_found": 23,
+    "exact": 23,
+    "ms": 38.4,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "いく経営者さん、何が[違う]と思いますか?",
+     "すれ[違う]人とかもこの人ここ顎"
+    ]
+   },
+   {
+    "word": "椅子",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 9.8,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "ら、例えば僕がその車[椅子]になってもた志にこう",
+     "ら、例えば僕がその車[椅子]になってもた志にこう"
+    ]
+   },
+   {
+    "word": "いちご",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 23.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "なんで[いちご]さんはやりきれる人な",
+     "[いちご]です。"
+    ]
+   },
+   {
+    "word": "欲しい",
+    "substring": 13,
+    "found": 14,
+    "substring_found": 13,
+    "exact": 12,
+    "ms": 12.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "1 番[欲しい]のはその世界 1 っ",
+     "将棋坊主めっちゃ[欲しかった]からうわ、将棋坊主だ"
+    ]
+   },
+   {
+    "word": "分かる",
+    "substring": 6,
+    "found": 24,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 53.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "チとかちっちゃいやつ[分かる]?",
+     "いうのは[分かり]づらいのは、なんでか"
+    ]
+   },
+   {
+    "word": "国",
+    "substring": 64,
+    "found": 64,
+    "substring_found": 64,
+    "exact": 64,
+    "ms": 35.2,
+    "crossing_words": 54,
+    "best_and_worst": [
+     "ら簡単な ことなの。[国]が豊かになること、大",
+     "下げしないんだったら[国]内の輸業がそれを 同"
+    ]
+   },
+   {
+    "word": "川",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 3.7,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "てて、もちろんママ、[川]崎の臨海部の化学メー",
+     "って言いますけど、石[川]に行くと高箱ガってい"
+    ]
+   },
+   {
+    "word": "世界",
+    "substring": 32,
+    "found": 32,
+    "substring_found": 32,
+    "exact": 32,
+    "ms": 20.1,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "1 番欲しいのはその[世界] 1 っていう称号が",
+     "[世界]中の富を一点に持って"
+    ]
+   },
+   {
+    "word": "ランプ",
+    "substring": 48,
+    "found": 48,
+    "substring_found": 48,
+    "exact": 48,
+    "ms": 24.7,
+    "crossing_words": 48,
+    "best_and_worst": [
+     "けですよ。 大統領ト[ランプ]さんがいるのは共和党",
+     "ゃないか。これが ト[ランプ]の考え方ですよ。はい"
+    ]
+   },
+   {
+    "word": "もう",
+    "substring": 133,
+    "found": 133,
+    "substring_found": 133,
+    "exact": 133,
+    "ms": 101.7,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "ともう日本もね本当に[もう] ベコベコしてなんと",
+     "ないすもんね。やっぱ[もう]い肉というか。"
+    ]
+   },
+   {
+    "word": "橋",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 9.9,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "中高と日本の架け[橋]をしてます。",
+     "突っ込んで高[橋]さんが大変ですよね。"
+    ]
+   },
+   {
+    "word": "昨日",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 8.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[昨日]結婚しました。",
+     "え、[昨日]結婚?"
+    ]
+   },
+   {
+    "word": "終わる",
+    "substring": 3,
+    "found": 20,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 12.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "できない。じゃ、もう[終わる]わけです。",
+     "前半選が[終わった]辺りで中間選挙が 行"
+    ]
+   },
+   {
+    "word": "薬",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 22.6,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "オ医薬品って言って、[薬]って飲む薬多いじゃな",
+     "えば、研究室で色々試[薬]をそのフラスコを振っ"
+    ]
+   },
+   {
+    "word": "村",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 11.2,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "天[村]さんとかとましたよ。",
+     "懐かしい。なんか浜[村]さんとかと一緒に浜口"
+    ]
+   },
+   {
+    "word": "から",
+    "substring": 292,
+    "found": 292,
+    "substring_found": 292,
+    "exact": 292,
+    "ms": 151.0,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "ンです。必ず来ます [から]ね。ぎゃーというのが",
+     "の声が出るかが全然わ[から]ないって状態ではある"
+    ]
+   },
+   {
+    "word": "秋",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 13.2,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "いた噂ですけど、あの[秋]本泰さんがその高箱ガ",
+     "いた噂ですけど、あの[秋]本泰さんがその高箱ガ"
+    ]
+   },
+   {
+    "word": "夜",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 16.4,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "毎日トレーニングして[夜]歌舞伎町に出てって感",
+     "ートナーに今度杉山深[夜]アナウンサーにタッチ"
+    ]
+   },
+   {
+    "word": "食べる",
+    "substring": 1,
+    "found": 7,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 11.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "部バリバリってやって[食べる]んすよ。",
+     "何食べてもですよ。何[食べて]もその唐揚げ食べても"
+    ]
+   },
+   {
+    "word": "大きい",
+    "substring": 12,
+    "found": 13,
+    "substring_found": 12,
+    "exact": 11,
+    "ms": 28.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "災のタイミングが一番[大きい]ターニングポイントだ",
+     "が投票するからそこが[大きく]違う"
+    ]
+   },
+   {
+    "word": "分",
+    "substring": 137,
+    "found": 137,
+    "substring_found": 137,
+    "exact": 137,
+    "ms": 82.3,
+    "crossing_words": 123,
+    "best_and_worst": [
+     "タバコ 3 箱[分]ぐらいかな、大きさで",
+     "自[分]で起業しているので、"
+    ]
+   },
+   {
+    "word": "鼻",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 5.8,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "札束の[鼻]感あるじゃないですか",
+     "[[鼻]息]"
+    ]
+   },
+   {
+    "word": "安全",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 22.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "にそして[安全]に暮らしていけるのは",
+     "ですから[安全]保障上を非常に厳しい"
+    ]
+   },
+   {
+    "word": "財布",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 9.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "旦那さんがいて、お[財布]は別なんすか?",
+     "旦那さんがいて、お[財布]は別なんすか?"
+    ]
+   },
+   {
+    "word": "電車",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 8.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ゃないですか。そして[電車]乗ってたら知らない人",
+     "ゃないですか。そして[電車]乗ってたら知らない人"
+    ]
+   },
+   {
+    "word": "早い",
+    "substring": 6,
+    "found": 8,
+    "substring_found": 6,
+    "exact": 4,
+    "ms": 12.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "いや、[早い]と本当に 5 時前と",
+     "不倫報道から5日後。[早いです]ね。辞任までが、ねー"
+    ]
+   },
+   {
+    "word": "タオル",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 28.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[タオル]巻いてこうテープ貼っ",
+     "[タオル]巻いてるんですか?"
+    ]
+   },
+   {
+    "word": "危ない",
+    "substring": 1,
+    "found": 2,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 9.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "態なので、どうやって[危ない]のかそうじゃないのか",
+     "事なんです。 はい。[危な]すぎるっていう。"
+    ]
+   },
+   {
+    "word": "医者",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 13.4,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "うですごいっつって歯[医者]さんも",
+     "ってきてそれでその歯[医者]行ったらもうあの銀馬"
+    ]
+   },
+   {
+    "word": "眼鏡",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ってないんで、普通の[眼鏡]かけてますし、刺青も",
+     "ってないんで、普通の[眼鏡]かけてますし、刺青も"
+    ]
+   },
+   {
+    "word": "硬い",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "、ま 岩盤的支持層、[硬い]支持層と言われてです",
+     "、ま 岩盤的支持層、[硬い]支持層と言われてです"
+    ]
+   },
+   {
+    "word": "聞く",
+    "substring": 4,
+    "found": 80,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 29.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "本当にそう[聞く]といらねえよ、そんな",
+     "目標[聞いて]もいいですか?"
+    ]
+   },
+   {
+    "word": "車",
+    "substring": 29,
+    "found": 29,
+    "substring_found": 29,
+    "exact": 29,
+    "ms": 55.3,
+    "crossing_words": 11,
+    "best_and_worst": [
+     "レクサスという[車]が 5000 万ぐら",
+     "すよね。みんながアメ[車]を"
+    ]
+   },
+   {
+    "word": "足",
+    "substring": 13,
+    "found": 13,
+    "substring_found": 13,
+    "exact": 13,
+    "ms": 36.5,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "甲羅もちっちゃいし、[足]の身もちっちゃい。",
+     "うことだと ちょっと[足]りないので弾劾もちろ"
+    ]
+   },
+   {
+    "word": "大学",
+    "substring": 14,
+    "found": 14,
+    "substring_found": 14,
+    "exact": 14,
+    "ms": 51.2,
+    "crossing_words": 7,
+    "best_and_worst": [
+     "会社の経営と[大学]の小兵教員をしてます",
+     "すね。はい。トロント[大学]の研究チーム がです"
+    ]
+   },
+   {
+    "word": "時計",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 35.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "シャネルと[時計]、カルティエの時計と",
+     "[時計]が本当に好きなんです"
+    ]
+   },
+   {
+    "word": "いとこ",
+    "substring": 8,
+    "found": 13,
+    "substring_found": 8,
+    "exact": 13,
+    "ms": 202.6,
+    "crossing_words": 13,
+    "best_and_worst": [
+     "単独でも非常に厳し[いとこ]ろがこれ重なっ ちゃ",
+     "プの考え方ですよ。は[い。とこ]ろが ですね、この間"
+    ]
+   },
+   {
+    "word": "象",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 6.1,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "レイキングダウンの印[象]だとホストの方なのか",
+     "人間は第一印[象]で決める時に見た目っ"
+    ]
+   },
+   {
+    "word": "公園",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "その[公園]でカンビールを飲むっ",
+     "ルとかで公園で近くの[公園]でしかもあのこのポテ"
+    ]
+   },
+   {
+    "word": "旅行",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 6.2,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "ま使わなくて、友達と[旅行]行ったり、仲間とバー",
+     "払うぜって。海外の [旅行]客が言うんだったら築"
+    ]
+   },
+   {
+    "word": "卵",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 5.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "言って、タンパク質を[卵]の白身みたいなところ",
+     "言って、タンパク質を[卵]の白身みたいなところ"
+    ]
+   },
+   {
+    "word": "明日",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 14.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "はい。そっか。[明日]ですね。",
+     " TBS ラジオでは[明日] 25 日金曜日の午"
+    ]
+   },
+   {
+    "word": "小さい",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 6.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[小さい]時から今見て、バキで",
+     "もともと[小さい]時から美容師に憧れて"
+    ]
+   },
+   {
+    "word": "客",
+    "substring": 9,
+    "found": 9,
+    "substring_found": 9,
+    "exact": 9,
+    "ms": 8.9,
+    "crossing_words": 9,
+    "best_and_worst": [
+     "ロナの時だったからお[客]さんとさ舞台とお客さ",
+     "お[客]さんがその正さんが良"
+    ]
+   },
+   {
+    "word": "踊る",
+    "substring": 3,
+    "found": 13,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 16.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "たりそもそも物理的に[踊る]みたいなことが",
+     "。えっと、 3 部が[踊りましょう]ということですね。は"
+    ]
+   },
+   {
+    "word": "咳",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 6.6,
+    "crossing_words": 7,
+    "best_and_worst": [
+     "[[咳]払い] そそれでもう",
+     "なってそれを [[咳]払い] がないからそ"
+    ]
+   },
+   {
+    "word": "蛇",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 5.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "もう[蛇]ビ肉色々溶かす溶かし",
+     "食べ物によってはね。[蛇]肉だよ。"
+    ]
+   },
+   {
+    "word": "嫌い",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 6.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "めっちゃ[嫌い]ですね。",
+     "いのはアメリカの車が[嫌い]だから じゃないです"
+    ]
+   },
+   {
+    "word": "目",
+    "substring": 56,
+    "found": 56,
+    "substring_found": 56,
+    "exact": 56,
+    "ms": 28.0,
+    "crossing_words": 29,
+    "best_and_worst": [
+     "ますよね。はい。1回[目]の時もね NOを突き",
+     "氷帝選手を[目]指してまして、ギラン"
+    ]
+   },
+   {
+    "word": "間違い",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 8.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "あの美食の[間違い]ないんです。",
+     "もうここで終わるのは[間違い] ないわけですけども"
+    ]
+   },
+   {
+    "word": "飲む",
+    "substring": 2,
+    "found": 5,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 6.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "品って言って、薬って[飲む]薬多いじゃないですか",
+     "ューしてみんなでお酒[飲ん]だりとか、体験にお金"
+    ]
+   },
+   {
+    "word": "古い",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "鉄鋼とかそういった [古い]アメリカ隆盛した産業",
+     "ね 俺たちアメリカの[古い]産業で働いてる 俺た"
+    ]
+   },
+   {
+    "word": "起きる",
+    "substring": 1,
+    "found": 15,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 11.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "何時ぐらいに[起きる]んですか?",
+     "こを妥当して 革命が[起きて]イランンっていうのは"
+    ]
+   },
+   {
+    "word": "歯",
+    "substring": 24,
+    "found": 24,
+    "substring_found": 24,
+    "exact": 24,
+    "ms": 21.7,
+    "crossing_words": 7,
+    "best_and_worst": [
+     "18 年ぶりに[歯]入れた時にはい。はい",
+     "あと溶かしたりとか前[歯]使ったりとあと指使っ"
+    ]
+   },
+   {
+    "word": "本",
+    "substring": 143,
+    "found": 143,
+    "substring_found": 143,
+    "exact": 143,
+    "ms": 52.9,
+    "crossing_words": 131,
+    "best_and_worst": [
+     " そそれでもう 4 [本]なかった。上下はいは",
+     "ラガラなので、あの、[本]当直前まで誰の声が出"
+    ]
+   },
+   {
+    "word": "月",
+    "substring": 40,
+    "found": 40,
+    "substring_found": 40,
+    "exact": 40,
+    "ms": 84.7,
+    "crossing_words": 16,
+    "best_and_worst": [
+     "、報道されたのが11[月]。はい。",
+     "[月]収か。"
+    ]
+   },
+   {
+    "word": "春",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.6,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "どこからですか？文[春]さんですか? 違うん",
+     "どこからですか？文[春]さんですか? 違うん"
+    ]
+   },
+   {
+    "word": "空",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 8.5,
+    "crossing_words": 7,
+    "best_and_worst": [
+     "イエーイ、お腹[空]いたとか言ってますよ",
+     "その時は親に無理やり[空]手道場連れてかれて、"
+    ]
+   },
+   {
+    "word": "見える",
+    "substring": 2,
+    "found": 12,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 22.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "か、会社で数字として[見える]ところで成長している",
+     "リスクをものすごく [見えてなかった]わけではないみたいな"
+    ]
+   },
+   {
+    "word": "帽子",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "たですね、真っ赤な [帽子]をですね、はい、アッ",
+     "たですね、真っ赤な [帽子]をですね、はい、アッ"
+    ]
+   },
+   {
+    "word": "そこ",
+    "substring": 38,
+    "found": 40,
+    "substring_found": 38,
+    "exact": 40,
+    "ms": 74.2,
+    "crossing_words": 9,
+    "best_and_worst": [
+     "団体があるんすけど、[そこ]のフェザー級のチャン",
+     "事。いうことだからこ[そ、こ]こまで特例の 企業へ"
+    ]
+   },
+   {
+    "word": "です",
+    "substring": 1066,
+    "found": 1096,
+    "substring_found": 1066,
+    "exact": 1066,
+    "ms": 487.3,
+    "crossing_words": 221,
+    "best_and_worst": [
+     "1回チェック入るわけ[です]よ。 大統領トランプ",
+     "子も結構多いじゃない[です]"
+    ]
+   },
+   {
+    "word": "弱い",
+    "substring": 1,
+    "found": 2,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 15.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "れちゃったら気持ちが[弱い]って言われるんで。",
+     "い歯の隣もその強度が[弱く]なるというか隣がない"
+    ]
+   },
+   {
+    "word": "女の子",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 14.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "アに出たりって夢見る[女の子]も結構多いじゃないで",
+     "アに出たりって夢見る[女の子]も結構多いじゃないで"
+    ]
+   },
+   {
+    "word": "と",
+    "substring": 1027,
+    "found": 1027,
+    "substring_found": 1027,
+    "exact": 1027,
+    "ms": 238.0,
+    "crossing_words": 253,
+    "best_and_worst": [
+     "たのがですね、副社長[と]の 不倫ということで",
+     "こいつなんかちょっ[と]格闘できるぞみたいな"
+    ]
+   },
+   {
+    "word": "水",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 8.8,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "्न水、児水っていう[水]ですか、あの、ていう",
+     "でね、あの根[水]っていう直接あの歯に"
+    ]
+   },
+   {
+    "word": "家族",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 11.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[家族]がやっぱ 1 番応援",
+     "とによってですね ご[家族]ですか？と。違うんで"
+    ]
+   },
+   {
+    "word": "お風呂",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 35.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[お風呂]でもつけますよ。",
+     "[お風呂]でもつけますよ。"
+    ]
+   },
+   {
+    "word": "今",
+    "substring": 156,
+    "found": 156,
+    "substring_found": 156,
+    "exact": 156,
+    "ms": 75.1,
+    "crossing_words": 48,
+    "best_and_worst": [
+     "日本で 物価だ非常に[今]ね、苦しんでるわけで",
+     "ってことなんですよ。[今]回 大統領残り2年あ"
+    ]
+   },
+   {
+    "word": "辛い",
+    "substring": 3,
+    "found": 5,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 12.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "楽しい瞬間とか、逆に[辛い]瞬間とかどんな時があ",
+     "[辛かった]ことない。"
+    ]
+   },
+   {
+    "word": "兄",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 7.5,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "社をやられてるか、お[兄]さんの方から。",
+     "お[兄]さんも普段そうやって"
+    ]
+   },
+   {
+    "word": "家",
+    "substring": 49,
+    "found": 49,
+    "substring_found": 49,
+    "exact": 49,
+    "ms": 13.4,
+    "crossing_words": 41,
+    "best_and_worst": [
+     "んかそういうね、こう[家]でうん。",
+     "んで、やっとこう格闘[家]って言えるようになっ"
+    ]
+   },
+   {
+    "word": "あげる",
+    "substring": 1,
+    "found": 4,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 49.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "うところに目を向けて[あげる]といいかなと思います",
+     "その今[あげられた]方も結構前からこう売"
+    ]
+   },
+   {
+    "word": "でも",
+    "substring": 100,
+    "found": 114,
+    "substring_found": 100,
+    "exact": 109,
+    "ms": 144.6,
+    "crossing_words": 26,
+    "best_and_worst": [
+     "単独[でも]非常に厳しいところが",
+     "2年後はい、大統領戦[で、も]う トランプはもうこ"
+    ]
+   }
+  ],
+  "to_review": [
+   [
+    "本",
+    "が多いですよね。 日[本]もそうですよね。日本"
+   ],
+   [
+    "と",
+    "わけですよ。 少なく[と]も商品だけじゃなくて"
+   ],
+   [
+    "です",
+    "子供の時は嬉しかった[です]けどね。"
+   ],
+   [
+    "車",
+    "京急の[車]両。"
+   ],
+   [
+    "目",
+    "ライアントさんと同じ[目]線になれたのかなって"
+   ],
+   [
+    "分",
+    "そういうのってまだ[分]からない状態なので、"
+   ],
+   [
+    "今",
+    "日のたった11日間で[今]度 は復帰ということ"
+   ],
+   [
+    "年",
+    "え、岡金一の肉の塊、[年]越し特馬のため"
+   ],
+   [
+    "お金",
+    "[お金]持ちの人。"
+   ],
+   [
+    "家",
+    "19 歳で格闘[家]やってます。"
+   ],
+   [
+    "客",
+    "自分のそのお[客]様が宣伝とかもしなか"
+   ],
+   [
+    "歯",
+    "んうのも全部なくして[歯]茎きだけになって"
+   ],
+   [
+    "国",
+    "あの[国]境を跨ぐゲノム解析っ"
+   ],
+   [
+    "薬",
+    "えば、研究室で色々試[薬]をそのフラスコを振っ"
+   ],
+   [
+    "いとこ",
+    "とってその非常に難し[い とこ]ろがありますからね。"
+   ],
+   [
+    "ランプ",
+    "見る からですね、ト[ランプ]わけ分かってなかっ"
+   ],
+   [
+    "水",
+    " 年 1 月 6 日[水]曜日の 21 時 3"
+   ],
+   [
+    "月",
+    "平均[月]収でいうとまあ 10"
+   ],
+   [
+    "でも",
+    "[で、も]っと痩せたい、もっと"
+   ],
+   [
+    "村",
+    "天[村]さんとかとましたよ。"
+   ],
+   [
+    "そこ",
+    "こ[そこ]っちの方がね、いいっ"
+   ],
+   [
+    "違う",
+    "すれ[違う]人とかもこの人ここ顎"
+   ],
+   [
+    "塩",
+    "ないから、とりあえず[塩]基配列を見てみようっ"
+   ],
+   [
+    "顔",
+    "っと怖いっすよね、笑[顔]じゃなかったら。"
+   ],
+   [
+    "咳",
+    "そうで自分迎歴 [[咳]払い] 20 まも "
+   ],
+   [
+    "大学",
+    "信州[大学]の手嶋勝弥さんたちは"
+   ],
+   [
+    "世界",
+    "それででも[世界]初の発見。"
+   ],
+   [
+    "足",
+    "発[足]は1993年はい。1"
+   ],
+   [
+    "医者",
+    "ってきてそれでその歯[医者]行ったらもうあの銀馬"
+   ],
+   [
+    "空",
+    "うなんかちょっとその[空]間が彩るようなあのラ"
+   ]
+  ]
+ },
+ {
+  "starter": "ko-KR",
+  "language": "ko",
+  "passages": 3990,
+  "words": 100,
+  "words_with_a_result": 91,
+  "passages_with_the_substring": 3444,
+  "of_those_found": 1553,
+  "passages_found": 1882,
+  "median_ms": 8.35,
+  "max_ms": 148.9,
+  "queries": [
+   {
+    "word": "메뉴",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 14.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 써브웨이 베스트 [메뉴] 3종을 가져왔습니",
+     " 따뜻한] 먹어볼 [메뉴]는요 바로 필리 치"
+    ]
+   },
+   {
+    "word": "세계",
+    "substring": 11,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 34.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "난 저 큰 구멍은 [세계]에서 가장 거대한 ",
+     " 있고 그 안에는 [세계] 최대 규모의 용암"
+    ]
+   },
+   {
+    "word": "거실",
+    "substring": 1,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 4.7,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "카드",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 19.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "뜨는게 이제 오더 [카드]라고 배달하기 좋은",
+     "뜨는게 이제 오더 [카드]라고 배달하기 좋은"
+    ]
+   },
+   {
+    "word": "달",
+    "substring": 48,
+    "found": 11,
+    "substring_found": 11,
+    "exact": 11,
+    "ms": 14.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " [그리고] 1월 [달]부터 모차르트라는 ",
+     "월, 세 우주인은 [달]로 가지 않고"
+    ]
+   },
+   {
+    "word": "웃기다",
+    "substring": 1,
+    "found": 11,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 24.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "가 캐래ㅎㅎ 정말 [웃기다] 인생 제일 어린 ",
+     "있었는데' '엄청 [웃겨] 주셔가지고' '항"
+    ]
+   },
+   {
+    "word": "기차",
+    "substring": 1,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 4.8,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "이름",
+    "substring": 19,
+    "found": 19,
+    "substring_found": 19,
+    "exact": 19,
+    "ms": 24.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "아, [이름]이 쓰여 있구나 진",
+     " 때 빠지지 않는 [이름]입니다 하지만 베르"
+    ]
+   },
+   {
+    "word": "없이",
+    "substring": 12,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 14.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "으면 고민할 필요 [없이] 넙넙에 들어가서 ",
+     " 이거 내 허락도 [없이] 했어"
+    ]
+   },
+   {
+    "word": "치마",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 13.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 죄송해가지고 - [치마]를 좀 놓고 가겠습",
+     "[냅다 [치마] 탈의] 나 깜짝 "
+    ]
+   },
+   {
+    "word": "배",
+    "substring": 96,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 33.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "의 초대 가수는 영[배]밖에 없었거든요 진",
+     "[두 번 구워 두 [배]로 따뜻한] 먹어볼"
+    ]
+   },
+   {
+    "word": "정원",
+    "substring": 2,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 7.9,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "침대",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 11.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "해 보니까 여기를 [침대] 삼아서 요 위에다",
+     "해 보니까 여기를 [침대] 삼아서 요 위에다"
+    ]
+   },
+   {
+    "word": "공원",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "LA] [캠퍼스가 [공원] 수준] 둘째 날 ",
+     "LA] [캠퍼스가 [공원] 수준] 둘째 날 "
+    ]
+   },
+   {
+    "word": "들다",
+    "substring": 6,
+    "found": 36,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 21.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "가 훨씬 더 많이 [들었죠] [구교환] 내 친",
+     "여러분도 한번 꼭 [드셔]보세요 써브웨이"
+    ]
+   },
+   {
+    "word": "맞다",
+    "substring": 2,
+    "found": 65,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 40.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "이 형님하고 아! [맞다] [까마득해진 기억",
+     "한다고요 - 맞아 [맞아]! - 저걸 어떻게"
+    ]
+   },
+   {
+    "word": "화장실",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 26.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "실 한번 실 >> [화장실]에 멋지네.",
+     " 혼잣말] 갑자기 [화장실]이 가고 싶네 - "
+    ]
+   },
+   {
+    "word": "바쁘다",
+    "substring": 1,
+    "found": 2,
+    "substring_found": 1,
+    "exact": 0,
+    "ms": 5.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "은 사람 챙기기도 [바쁘다는] 생각이 들었습니다",
+     "있어서 [여러모로 [바빨] 예정] 그것도 기"
+    ]
+   },
+   {
+    "word": "아침",
+    "substring": 8,
+    "found": 8,
+    "substring_found": 8,
+    "exact": 8,
+    "ms": 13.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "요 앉으세요 이야 [아침] 9시에 라이브가 ",
+     "너무 올려 가지고 [아침]부터 열기가 뜨거워"
+    ]
+   },
+   {
+    "word": "늦게",
+    "substring": 4,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 15.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "쩌려고\" \"그렇게 [늦게] 왔어요\" 그래서 ",
+     "왔어 기간이 너무 [늦게] 나왔어 자 과연 "
+    ]
+   },
+   {
+    "word": "택시",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     ">> 여기 앞에 [택시] 테이블 봐 봐요.",
+     ">> 여기 앞에 [택시] 테이블 봐 봐요."
+    ]
+   },
+   {
+    "word": "신발",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 5.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[대신 새 [신발] 착용] [슬리퍼 ",
+     " 의상 때문에 이 [신발]을 테무에서 급하게"
+    ]
+   },
+   {
+    "word": "오리",
+    "substring": 3,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 3.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     ">> [오리]를 잡아도 되나요,",
+     "[오리] >> 예."
+    ]
+   },
+   {
+    "word": "이기다",
+    "substring": 1,
+    "found": 2,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 6.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 압도적이야 저길 [이길] 수가 없어 아니야",
+     "웃겨ㅠ - 광수야 [이겨] 내! - 버블로 "
+    ]
+   },
+   {
+    "word": "사자",
+    "substring": 1,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 7.0,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "원숭이",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 25.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "여기는 보면은 [원숭이] 띠 그러고 여기는",
+     "원숭이띠 [원숭이]띠."
+    ]
+   },
+   {
+    "word": "친구",
+    "substring": 56,
+    "found": 56,
+    "substring_found": 56,
+    "exact": 56,
+    "ms": 28.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "죠 [구교환] 내 [친구] 교환이 [강기영]",
+     "는 사람들은 어린 [친구]들 있으니까 징-그"
+    ]
+   },
+   {
+    "word": "풀",
+    "substring": 4,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 4.7,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "아들",
+    "substring": 4,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 3.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "짜다 - 사랑하는 [아들] - 가짜다 - 우",
+     "요 우리 사랑하는 [아들] 현우 얘기도 평생"
+    ]
+   },
+   {
+    "word": "치즈",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 7.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "섯이 들어간 필리 [치즈]스테이크 블!",
+     "뉴는요 바로 필리 [치즈]스테이크 컬렉션 필"
+    ]
+   },
+   {
+    "word": "가을",
+    "substring": 10,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 12.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "어, 가을이 [가을]이라는데 다시 올라",
+     "[가을]이에요?"
+    ]
+   },
+   {
+    "word": "아버지",
+    "substring": 8,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 7.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "기 X2 (상이) [아버지]한테 연락 안 왔어",
+     "도 아니잖아요 - [아버지] 같은가 보지 된 "
+    ]
+   },
+   {
+    "word": "맛있다",
+    "substring": 2,
+    "found": 42,
+    "substring_found": 2,
+    "exact": 1,
+    "ms": 32.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "와 [맛있다] 아 망사 내복ㅎㅎ",
+     ">> [맛있게] 드세요."
+    ]
+   },
+   {
+    "word": "바닥",
+    "substring": 14,
+    "found": 12,
+    "substring_found": 12,
+    "exact": 12,
+    "ms": 11.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "이 생태계의 [바닥]에는 광합성 대신 ",
+     " 그 엔데버입니다 [바닥]을 덮은 검은 타일"
+    ]
+   },
+   {
+    "word": "사다",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 7.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "오프닝 [사고] 있었습니다 반세기",
+     "최근에 집에 꿀을 [사] 놨어요 - 아 산"
+    ]
+   },
+   {
+    "word": "달다",
+    "substring": 1,
+    "found": 3,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "가 항상 말하는데 [달다] 그러잖아.",
+     "코 타코는 이렇게 [달지]가 않아."
+    ]
+   },
+   {
+    "word": "다리",
+    "substring": 23,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 4.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     ">> 저희 소금은 [다리]부터 천일염 소금에",
+     "[다리] 한 요 정도."
+    ]
+   },
+   {
+    "word": "직업",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 6.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 요일 하기 전에 [직업] 군인이었어요.",
+     ">> 오늘 [직업] 난이도 어땠어?"
+    ]
+   },
+   {
+    "word": "그릇",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 2.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "보여, 진짜로 이 [그릇].",
+     "보여, 진짜로 이 [그릇]."
+    ]
+   },
+   {
+    "word": "아마",
+    "substring": 8,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 6.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "'전 [아마] 객사했을 거예요'",
+     "것 같아 그지 - [아마] 압도적이야 압도적"
+    ]
+   },
+   {
+    "word": "시장",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 3.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "만 [영화] '국제[시장]2' [기대] 또 ",
+     "그랬습니다만 '국제[시장]2' 기대를 또 해"
+    ]
+   },
+   {
+    "word": "이",
+    "substring": 1584,
+    "found": 702,
+    "substring_found": 631,
+    "exact": 223,
+    "ms": 148.9,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "대표적인 건 [이]를 좀 다듬었어요 ",
+     " 세서 저거는 라면[일까] 풍향고일까 풍향중"
+    ]
+   },
+   {
+    "word": "작다",
+    "substring": 1,
+    "found": 9,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 8.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "이네 - 오 진짜 [작다] - 와 진짜 독보",
+     "을 기점으로 해서 [작은] 사고 없이"
+    ]
+   },
+   {
+    "word": "아기",
+    "substring": 11,
+    "found": 9,
+    "substring_found": 9,
+    "exact": 9,
+    "ms": 4.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "> 그리고 내년에 [아기]를 가질 거예요.",
+     "[아기] 괜찮아?"
+    ]
+   },
+   {
+    "word": "걷다",
+    "substring": 1,
+    "found": 13,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 8.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "하나가 용암유선] [걷다] 보니 넓은 곳에서",
+     "석주까지 1km를 [걷게] 됩니다"
+    ]
+   },
+   {
+    "word": "왜냐하면",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 3.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "아니 [왜냐하면] 이게 올데프보다 ",
+     " 한 해 어땠는지 [왜냐하면] 경환 씨가 작년부"
+    ]
+   },
+   {
+    "word": "박물관",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 6.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "은 보시는 것처럼 [박물관]으로 운영되고 있습",
+     "할 수는 없죠 이 [박물관]에는 진짜 우주선이"
+    ]
+   },
+   {
+    "word": "안녕히 가세요",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 감사드립니다 - [안녕히 가세요] - 조심히 들어가",
+     " 감사드립니다 - [안녕히 가세요] - 조심히 들어가"
+    ]
+   },
+   {
+    "word": "밤",
+    "substring": 4,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 6.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 기적소리 끊어진 [밤]에",
+     "'[밤]을 기다리는 사람들"
+    ]
+   },
+   {
+    "word": "말",
+    "substring": 169,
+    "found": 55,
+    "substring_found": 55,
+    "exact": 55,
+    "ms": 23.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "안 했어 그짓[말]이야 아 왕코? 왕",
+     "마음이 그래 괜히 [말]도 안 되게 떨려"
+    ]
+   },
+   {
+    "word": "행운",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 4.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 이런 상이... [행운]이 저에게 올 줄 ",
+     "게요 지금 본인의 [행운]권 번호가 지금 거"
+    ]
+   },
+   {
+    "word": "분",
+    "substring": 253,
+    "found": 113,
+    "substring_found": 113,
+    "exact": 113,
+    "ms": 26.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "무슨 일이야 여섯 [분]께 방한 내복 선물",
+     "기 오늘 양띠이신 [분]들이 굉장히 많네요"
+    ]
+   },
+   {
+    "word": "카페",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 15.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "아이고, 또 [카페]에 또 차가 나오냐",
+     " 가고 >> 예쁜 [카페] 가고 포장하고 >"
+    ]
+   },
+   {
+    "word": "저녁",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 14.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "내 귀에 닿을 때 [저녁]이 되건 아 뺏길 ",
+     " 같습니다 저희는 [저녁]을 먹으러 갑니다 "
+    ]
+   },
+   {
+    "word": "함께",
+    "substring": 68,
+    "found": 68,
+    "substring_found": 68,
+    "exact": 68,
+    "ms": 41.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "' 수상자 선정] [함께]해 주셨습니다 [처",
+     "만 모든 분위기를 [함께] 이끌어 주셔서 너"
+    ]
+   },
+   {
+    "word": "숙제",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 참 저희 모두의 [숙제]가 되어 버린 버블",
+     " 참 저희 모두의 [숙제]가 되어 버린 버블"
+    ]
+   },
+   {
+    "word": "나비",
+    "substring": 4,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 5.9,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "회의",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 11.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "만!] 자, 자, [회의] 끝!",
+     " 한번 모여가지고 [회의]를 했는데"
+    ]
+   },
+   {
+    "word": "맥주",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "저희 맥주는 저희 [맥주]가 4프로 공식 콜",
+     "저희 맥주는 저희 [맥주]가 4프로 공식 콜"
+    ]
+   },
+   {
+    "word": "여행",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 7.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[수다로 시작해 [여행]까지] [뜬뜬 유니",
+     "니까 진짜 국도로 [여행] 가고 싶어지는 게"
+    ]
+   },
+   {
+    "word": "옷",
+    "substring": 4,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 19.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "기저기서 그러기엔 [옷]이 너무 튄다고 평",
+     " [생각지도 못한 [옷]의 출처]"
+    ]
+   },
+   {
+    "word": "주머니",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 22.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "언젠가는 어? 그 [주머니]에 넣어 놔도 튀어",
+     "가져가 가져가세요 [주머니]에 집어넣어 가져가"
+    ]
+   },
+   {
+    "word": "컵",
+    "substring": 1,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 3.3,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "커플",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 9.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 여기 지금 이제 [커플]?",
+     "그리고 여기 [커플]?"
+    ]
+   },
+   {
+    "word": "방",
+    "substring": 66,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 5.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "그 착륙을 지휘한 [방]이 바로 내일 갈 ",
+     "69년 7월, 이 [방]에 있던 사람들은 "
+    ]
+   },
+   {
+    "word": "시험",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 11.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "주인'의 우주복을 [시험]하며 개선할 점도 ",
+     "위해서였습니다 이 [시험]이 성공하고 넉 달"
+    ]
+   },
+   {
+    "word": "강",
+    "substring": 49,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 그래서 이 두 양[강]으로 가지 않을까 ",
+     " 그래서 이 두 양[강]으로 가지 않을까 "
+    ]
+   },
+   {
+    "word": "할아버지",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 6.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 할아버지 김이다 [할아버지] 김 오예 소문난 ",
+     " 상이네 할머니, [할아버지] 댁에 저희가 창희"
+    ]
+   },
+   {
+    "word": "레몬",
+    "substring": 6,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 10.0,
+    "crossing_words": 1,
+    "best_and_worst": [
+     " 어 아빠의 가든 [레몬] 레몬 나무.",
+     "베르가모트 [레몬]."
+    ]
+   },
+   {
+    "word": "수건",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 11.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "지 덮는데 [기념 [수건]] 왜 주는 거야 ",
+     "답례품으로 시상식 [수건]과 핑계고 달력을 "
+    ]
+   },
+   {
+    "word": "모자",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 8.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "내가 [모자] 빌려줄게 - 어!",
+     "나 [모자] 가져가야 해"
+    ]
+   },
+   {
+    "word": "숲",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 들어가 본 켈프 [숲]입니다 켈프는 식물",
+     " 들어가 본 켈프 [숲]입니다 켈프는 식물"
+    ]
+   },
+   {
+    "word": "비행기",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 4.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 있습니다 여기가 [비행기] 전면에서 보는 조",
+     "을 했었거든요 이 [비행기] 망원경이 바로 소"
+    ]
+   },
+   {
+    "word": "불",
+    "substring": 60,
+    "found": 8,
+    "substring_found": 8,
+    "exact": 8,
+    "ms": 8.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[불]이 밝혀지는지 테스",
+     " 메리 크리스마스 [불] 들어와 불"
+    ]
+   },
+   {
+    "word": "여자",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 8.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "여기 보고 빨리 [여자]친구한테 메시지 하",
+     ">> [여자]친구 >> 여기는?"
+    ]
+   },
+   {
+    "word": "자주",
+    "substring": 6,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 14.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "이 형 나이트 [자주] 다녔거든 네? 근",
+     " '학교 다닐 땐 [자주] 뵙지도 못 했는데"
+    ]
+   },
+   {
+    "word": "바다",
+    "substring": 8,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 7.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "고 영양분이 많은 [바다]에서만 자라서 캘리",
+     "지어는 저 앞쪽에 [바다]가 보이는 걸 처음"
+    ]
+   },
+   {
+    "word": "지도",
+    "substring": 15,
+    "found": 11,
+    "substring_found": 3,
+    "exact": 11,
+    "ms": 21.2,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "써브웨이도 함께한 [지] 3년째입니다 정말",
+     "뭐 하는 거야 [지] 아버지 줘야지 개"
+    ]
+   },
+   {
+    "word": "병",
+    "substring": 2,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 10.9,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "의자",
+    "substring": 8,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 5.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "지기 쉽기 때문에 [의자]에 올리지 않고 보",
+     ".k.a.쓰레기통 [의자]] [인간 트리 맞"
+    ]
+   },
+   {
+    "word": "차",
+    "substring": 99,
+    "found": 19,
+    "substring_found": 19,
+    "exact": 19,
+    "ms": 19.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "구요 [데뷔 2년 [차]] 평균 데뷔 연차",
+     "[차]로 갑니다."
+    ]
+   },
+   {
+    "word": "가족",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 4.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "가자니ㅠ 플린스톤 [가족]의 고인돌 아저씨 ",
+     "할 거 아니면 - [가족] 생각이 나 가지고"
+    ]
+   },
+   {
+    "word": "물고기",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "그 사이사이가 [물고기]와 무척추동물의 집",
+     "만났습니다 주황색 [물고기]는 가리발디라고 부"
+    ]
+   },
+   {
+    "word": "칼",
+    "substring": 7,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 2.5,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "아주",
+    "substring": 31,
+    "found": 12,
+    "substring_found": 12,
+    "exact": 12,
+    "ms": 7.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "낙하산? 낙하산! [아주] 좋아요(?)",
+     "[아주] 오래전 누군가 밤"
+    ]
+   },
+   {
+    "word": "심장",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 4.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "이 있으니까 지금 [심장]이 너무 뛰거든요 ",
+     "- [심장]이 너무 뛰는데 -"
+    ]
+   },
+   {
+    "word": "식사",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 밥친구로서 같이 [식사] 맛있게 하시면서 ",
+     " 밥친구로서 같이 [식사] 맛있게 하시면서 "
+    ]
+   },
+   {
+    "word": "시간",
+    "substring": 61,
+    "found": 59,
+    "substring_found": 59,
+    "exact": 59,
+    "ms": 20.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "아니에요 - 아직 [시간]이 있대ㅎㅎ 아 지",
+     "죄송합니다 [시간]이 없어가지고 [전"
+    ]
+   },
+   {
+    "word": "자다",
+    "substring": 13,
+    "found": 5,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 95.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ㅋㅋㅋ형] [3일째[자기]전에] [중얼중얼해",
+     "후배로서] '내가 [자고] 있어도 괜찮으니 "
+    ]
+   },
+   {
+    "word": "집",
+    "substring": 60,
+    "found": 35,
+    "substring_found": 35,
+    "exact": 35,
+    "ms": 13.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "받고\" \"안전하게 [집]에 돌아왔으면 해서",
+     "닭구이[집]."
+    ]
+   },
+   {
+    "word": "사막",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 2.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "관은 섬, 극지, [사막], 깊은 바다처럼 ",
+     "관은 섬, 극지, [사막], 깊은 바다처럼 "
+    ]
+   },
+   {
+    "word": "공포",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     ">> 왜 이렇게 [공포]예요?",
+     "이거 진짜 [공포]야."
+    ]
+   },
+   {
+    "word": "공항",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     ">> 아, 진짜 [공항] 무서운 걸 어떡하",
+     ">> 아, 진짜 [공항] 무서운 걸 어떡하"
+    ]
+   },
+   {
+    "word": "삼촌",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 8.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "난 너희들한테 [삼촌]뻘이야.",
+     "[삼촌] 어디 가야 돼?"
+    ]
+   },
+   {
+    "word": "버스",
+    "substring": 11,
+    "found": 8,
+    "substring_found": 8,
+    "exact": 8,
+    "ms": 7.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "거하세요] [버: [버스]끊겼어 블: 블써?",
+     ">> [버스]?"
+    ]
+   },
+   {
+    "word": "광장",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 9.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "이 닭구이집이 요 [광장]을 다 지금 운영하",
+     "목이 아니고 여기 [광장] 그런 데네."
+    ]
+   },
+   {
+    "word": "주",
+    "substring": 338,
+    "found": 248,
+    "substring_found": 182,
+    "exact": 9,
+    "ms": 118.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "정 안 되면 이번 [주]까지 저한테 문자로",
+     "들어 주시고자 해 [주셔서]' '너무 그때부터"
+    ]
+   },
+   {
+    "word": "비밀",
+    "substring": 10,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 13.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 업로드 날까지는 [비밀]로 해 주시고요 절",
+     "[똑같은 [비밀], 상반된 리액션]"
+    ]
+   },
+   {
+    "word": "건물",
+    "substring": 9,
+    "found": 9,
+    "substring_found": 9,
+    "exact": 9,
+    "ms": 13.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "똥 이 한 [건물] 끝내려면 얼마나 ",
+     "9번 [건물]에는 국제우주정거장"
+    ]
+   },
+   {
+    "word": "닭",
+    "substring": 18,
+    "found": 13,
+    "substring_found": 13,
+    "exact": 13,
+    "ms": 11.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "다음 주는 엄마 [닭]죽 구워 볶아!",
+     ">> [닭]이야?"
+    ]
+   }
+  ],
+  "to_review": [
+   [
+    "들다",
+    "[블: 블어서[드세요]] [ㅋㅋㅋㅋㅋㅋㅋ"
+   ],
+   [
+    "주",
+    "씨가 이걸 얘기해 [주셔]가지고 근데 많은 "
+   ],
+   [
+    "이",
+    " 남는 순간은 언제[입니까]?"
+   ],
+   [
+    "맞다",
+    "다가도 떨려요 - [맞아요] 시상식이 꼭 그래"
+   ],
+   [
+    "걷다",
+    "는데 비둘기가 막 [걸어] 다니고 그러더라,"
+   ],
+   [
+    "사다",
+    "오프닝 [사고] 있었습니다 반세기"
+   ],
+   [
+    "웃기다",
+    "웃어 주잖아요 안 [웃겨]ㅠ - 광수야 이겨"
+   ],
+   [
+    "맛있다",
+    ">> [맛있네]."
+   ],
+   [
+    "달다",
+    "코 타코는 이렇게 [달지]가 않아."
+   ],
+   [
+    "이기다",
+    " 압도적이야 저길 [이길] 수가 없어 아니야"
+   ],
+   [
+    "작다",
+    "[일상의 [작은] 틈을 큰 웃음으로"
+   ],
+   [
+    "바쁘다",
+    "있어서 [여러모로 [바빨] 예정] 그것도 기"
+   ],
+   [
+    "자다",
+    "후배로서] '내가 [자고] 있어도 괜찮으니 "
+   ]
+  ]
+ },
+ {
+  "starter": "th-TH",
+  "language": "th",
+  "passages": 2998,
+  "words": 100,
+  "words_with_a_result": 100,
+  "passages_with_the_substring": 5276,
+  "of_those_found": 5138,
+  "passages_found": 5138,
+  "median_ms": 31.65,
+  "max_ms": 617.2,
+  "queries": [
+   {
+    "word": "ดู",
+    "substring": 290,
+    "found": 290,
+    "substring_found": 290,
+    "exact": 290,
+    "ms": 59.9,
+    "crossing_words": 122,
+    "best_and_worst": [
+     "ถ้าน้องเขา[ดู]คลิปนี้อยู",
+     "ช้น้ำในการ[ดู]แลสวนครัวต"
+    ]
+   },
+   {
+    "word": "ประตู",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 79.2,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "ื่อย ๆ จาก[ประตู]น้ำจนเกือบ",
+     "นกูอยู่แถว[ประตู]น้ำ กูก็เด"
+    ]
+   },
+   {
+    "word": "กางเกง",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 164.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "สดีเลย >> [กางเกง]เอามาส่งฉั",
+     "ี่มิ้นท์ขา[กางเกง]มันพับขึ้น"
+    ]
+   },
+   {
+    "word": "เมือง",
+    "substring": 44,
+    "found": 44,
+    "substring_found": 44,
+    "exact": 44,
+    "ms": 205.8,
+    "crossing_words": 17,
+    "best_and_worst": [
+     "ยู่ในอำเภอ[เมือง]สุพรรณบุรี",
+     "ห่างจากตัว[เมือง]เชียงใหม่ป"
+    ]
+   },
+   {
+    "word": "สีเหลือง",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 7.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ส้ม ไม่ใช่[สีเหลือง] แกงส้มที่",
+     "ส้ม ไม่ใช่[สีเหลือง] แกงส้มที่"
+    ]
+   },
+   {
+    "word": "ถูก",
+    "substring": 102,
+    "found": 102,
+    "substring_found": 102,
+    "exact": 102,
+    "ms": 23.5,
+    "crossing_words": 56,
+    "best_and_worst": [
+     "ูแบบบอกไม่[ถูก]อะ ร่มรื่น",
+     "นหายไป >> [ถูก]ต้องฮะ >> "
+    ]
+   },
+   {
+    "word": "โรงแรม",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 31.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "งงี้เลย / [โรงแรม]ดี ๆ เลยนะ",
+     "ขาทำเหมือน[โรงแรม]เลย ดูดิ ท"
+    ]
+   },
+   {
+    "word": "ซื้อ",
+    "substring": 53,
+    "found": 53,
+    "substring_found": 53,
+    "exact": 53,
+    "ms": 19.6,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "ม่ต้องไปหา[ซื้อ]อะไรมากมาย",
+     "ที่เป็นผู้[ซื้อ]บริการแทนป"
+    ]
+   },
+   {
+    "word": "แกะ",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 33.5,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "นอะ คือเขา[แกะ]สลักหมดเลย",
+     "ำไปด้วยหิน[แกะ]สลักด้วยหิ"
+    ]
+   },
+   {
+    "word": "ยิ้ม",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 14.6,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "นี่คือควาย[ยิ้ม] อ้าวเหรอ!",
+     "เดินแล้วดู[ยิ้ม]แย้มมากนะ "
+    ]
+   },
+   {
+    "word": "จน",
+    "substring": 117,
+    "found": 87,
+    "substring_found": 87,
+    "exact": 87,
+    "ms": 61.7,
+    "crossing_words": 46,
+    "best_and_worst": [
+     "ต่คนที่ส่ง[จน]จบจริง ๆ ค",
+     "าะตอนนั้นเ[จน]cy"
+    ]
+   },
+   {
+    "word": "บันได",
+    "substring": 8,
+    "found": 8,
+    "substring_found": 8,
+    "exact": 8,
+    "ms": 10.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ว่าเขาขึ้น[บันได]ทุกวันเลยท",
+     "ล่างและคือ[บันได]ชันมาก แสด"
+    ]
+   },
+   {
+    "word": "ผลัก",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 7.1,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "คดีก็จะถูก[ผลัก]ดันส่งกลับ",
+     "แก้ด้วยการ[ผลัก]ภาระให้กับ"
+    ]
+   },
+   {
+    "word": "ขี้เกียจ",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 6.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "- นี่ อย่า[ขี้เกียจ] อย่ากินเห",
+     "น - เรายัง[ขี้เกียจ]เลยอะ ก็เล"
+    ]
+   },
+   {
+    "word": "มะนาว",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 28.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ะกรูดมาแลก[มะนาว] - ยาย - ย",
+     "ะกรูดมาแลก[มะนาว] - ยาย - ย"
+    ]
+   },
+   {
+    "word": "เผ็ด",
+    "substring": 9,
+    "found": 9,
+    "substring_found": 9,
+    "exact": 9,
+    "ms": 65.7,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "โอ้โห[เผ็ด]xี้แตกแน่น",
+     "[เผ็ด]ร้อนดีมาก "
+    ]
+   },
+   {
+    "word": "ถาม",
+    "substring": 46,
+    "found": 46,
+    "substring_found": 46,
+    "exact": 46,
+    "ms": 18.0,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "ไป แล้วเรา[ถาม]ว่าคนไหนพี",
+     "> ก็เลยทวง[ถาม]ไป"
+    ]
+   },
+   {
+    "word": "เข้าใจ",
+    "substring": 37,
+    "found": 37,
+    "substring_found": 37,
+    "exact": 37,
+    "ms": 76.9,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "ยแบบชิมมา [เข้าใจ] เข้าใจควา",
+     "่านตามความ[เข้าใจ]เลยลุยยังไ"
+    ]
+   },
+   {
+    "word": "แห้ง",
+    "substring": 19,
+    "found": 19,
+    "substring_found": 19,
+    "exact": 19,
+    "ms": 33.3,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "ยก -15 คือ[แห้ง] อืมมมมม! ",
+     "ง >> อาหาร[แห้ง]เนี่ยสำหรั"
+    ]
+   },
+   {
+    "word": "สัตว์",
+    "substring": 8,
+    "found": 8,
+    "substring_found": 8,
+    "exact": 8,
+    "ms": 11.1,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "ออ แบบเป็น[สัตว์]ที่อืดอาด ",
+     "อ่ะเฟอร์ขน[สัตว์]ที่เป็นของ"
+    ]
+   },
+   {
+    "word": "ขาย",
+    "substring": 92,
+    "found": 87,
+    "substring_found": 87,
+    "exact": 87,
+    "ms": 27.3,
+    "crossing_words": 17,
+    "best_and_worst": [
+     "ดาแม่เขาจะ[ขาย]โรงเชือด อ",
+     "อยาตามร้าน[ขาย]ยา"
+    ]
+   },
+   {
+    "word": "เตียง",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 102.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "แล้วจัด[เตียง]แบบ... / โ",
+     "เขานอนเป็น[เตียง]หินกันอย่า"
+    ]
+   },
+   {
+    "word": "กังวล",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 31.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ั่วไปเนี่ย[กังวล]ว่าสิทธิ์ใ",
+     ">> อื >> [กังวล]นะ >> เรื่"
+    ]
+   },
+   {
+    "word": "เบา",
+    "substring": 11,
+    "found": 11,
+    "substring_found": 11,
+    "exact": 11,
+    "ms": 82.2,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "ันน่าจะแบบ[เบา]ลงมั้ง เวล",
+     "> ครับ >> [เบา]หวาน >> อื"
+    ]
+   },
+   {
+    "word": "ป้า",
+    "substring": 68,
+    "found": 68,
+    "substring_found": 68,
+    "exact": 68,
+    "ms": 15.6,
+    "crossing_words": 54,
+    "best_and_worst": [
+     "ร แล้วร้าน[ป้า]ก็คือ ร้าน",
+     ">> หรออูนิ[ป้า]ยเหลือง >>"
+    ]
+   },
+   {
+    "word": "ภรรยา",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 5.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[ภรรยา] นี่~ ฉันว",
+     "[ภรรยา] นี่~ ฉันว"
+    ]
+   },
+   {
+    "word": "สวย",
+    "substring": 76,
+    "found": 76,
+    "substring_found": 76,
+    "exact": 76,
+    "ms": 38.3,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "่นะ! / แต่[สวย]มาก สวยมาก",
+     "ชื่นชมความ[สวย]งามจากด้าน"
+    ]
+   },
+   {
+    "word": "ทำอาหาร",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 20.6,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "ี่เรารอป้า[ทำอาหาร]ใช่ป้ะ น้ำ",
+     "ี่เขาเนี่ย[ทำอาหาร]สดทุกเช้าข"
+    ]
+   },
+   {
+    "word": "ถึง",
+    "substring": 149,
+    "found": 149,
+    "substring_found": 149,
+    "exact": 149,
+    "ms": 23.9,
+    "crossing_words": 67,
+    "best_and_worst": [
+     "คนไทย[ถึง]ด่าคนโง่ว่",
+     "[ถึง]ขนาดแบบว่า"
+    ]
+   },
+   {
+    "word": "ช่วย",
+    "substring": 43,
+    "found": 43,
+    "substring_found": 43,
+    "exact": 43,
+    "ms": 23.1,
+    "crossing_words": 7,
+    "best_and_worst": [
+     "าร มันก็จะ[ช่วย]ในเรื่องขอ",
+     "ือ >> พัก็[ช่วย]เหลือสังคม"
+    ]
+   },
+   {
+    "word": "เที่ยว",
+    "substring": 49,
+    "found": 49,
+    "substring_found": 49,
+    "exact": 49,
+    "ms": 61.2,
+    "crossing_words": 29,
+    "best_and_worst": [
+     "งแรก ที่มา[เที่ยว]เชียงใหม่ ",
+     "อเวลาเราไป[เที่ยว]คนเดียวอย่"
+    ]
+   },
+   {
+    "word": "อากาศ",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 97.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ว่าอาหารดี[อากาศ]ดีทั้งปีนะ",
+     "ึมด้วย >> [อากาศ]ตอนกลางวัน"
+    ]
+   },
+   {
+    "word": "เจ็บ",
+    "substring": 13,
+    "found": 13,
+    "substring_found": 13,
+    "exact": 13,
+    "ms": 100.4,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "ย โอ๊ย แม่[เจ็บ]ขาเหรอ?",
+     ">> [เจ็บ]ปวด >> เมื"
+    ]
+   },
+   {
+    "word": "ความฝัน",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 40.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[ความฝัน]กับความเป็",
+     "ว่า[ความฝัน]ฉันน่ะ คือ"
+    ]
+   },
+   {
+    "word": "มี",
+    "substring": 650,
+    "found": 639,
+    "substring_found": 639,
+    "exact": 639,
+    "ms": 130.0,
+    "crossing_words": 82,
+    "best_and_worst": [
+     "ก้าสิบต้อง[มี]เงินเก็บสั",
+     "ค่ะ แถมยัง[มี]โอกาสได้ผล"
+    ]
+   },
+   {
+    "word": "ไม่",
+    "substring": 720,
+    "found": 720,
+    "substring_found": 720,
+    "exact": 720,
+    "ms": 343.1,
+    "crossing_words": 65,
+    "best_and_worst": [
+     "ออ ทีแรกก็[ไม่]ได้เป็นอย่",
+     "าโลกเองโลก[ไม่]ต้องไปพูดถ"
+    ]
+   },
+   {
+    "word": "ม้า",
+    "substring": 11,
+    "found": 11,
+    "substring_found": 11,
+    "exact": 11,
+    "ms": 13.4,
+    "crossing_words": 6,
+    "best_and_worst": [
+     "ะไรรู้ป้ะ [ม้า]หรือลา น้อ",
+     "้วก็ผ้าขาว[ม้า]ปลอมของเขา"
+    ]
+   },
+   {
+    "word": "ปีน",
+    "substring": 14,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 77.8,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "ีเส้นทางไป[ปีน]เขานะคะ แล",
+     "านกว่า 30 [ปีน]ะครับ >> อ"
+    ]
+   },
+   {
+    "word": "ไป",
+    "substring": 666,
+    "found": 666,
+    "substring_found": 666,
+    "exact": 666,
+    "ms": 617.2,
+    "crossing_words": 128,
+    "best_and_worst": [
+     "ี้ที่เราจะ[ไป]ทัวร์กัน ก",
+     "อ่ะมื้อต่อ[ไป]ก็จะ >> ไม"
+    ]
+   },
+   {
+    "word": "วัน",
+    "substring": 241,
+    "found": 241,
+    "substring_found": 241,
+    "exact": 241,
+    "ms": 49.2,
+    "crossing_words": 158,
+    "best_and_worst": [
+     "ะคะ กับ 2 [วัน] 1 คืน ที่",
+     "15 ใช่มั้ย[วัน]ที่ 16 มีบ"
+    ]
+   },
+   {
+    "word": "โกรธ",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 22.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     ">> [โกรธ]พี่หรอตะกี",
+     "โหนั่นยิ่ง[โกรธ] >> น่า"
+    ]
+   },
+   {
+    "word": "ไข่",
+    "substring": 34,
+    "found": 34,
+    "substring_found": 34,
+    "exact": 34,
+    "ms": 36.6,
+    "crossing_words": 22,
+    "best_and_worst": [
+     "ี่ย แล้วก็[ไข่] โอ้ไข่เขา",
+     "ส่วนข้าว[ไข่]เจียวเนี่ย"
+    ]
+   },
+   {
+    "word": "ห้องน้ำ",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 14.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "วียนเดือด [ห้องน้ำ]เป็นแบบบ้า",
+     " คือไปเข้า[ห้องน้ำ]มาแล้วก็รู"
+    ]
+   },
+   {
+    "word": "ตก",
+    "substring": 53,
+    "found": 46,
+    "substring_found": 46,
+    "exact": 46,
+    "ms": 24.7,
+    "crossing_words": 35,
+    "best_and_worst": [
+     "รกัน ก็คือ[ตก]ประมาณคนละ",
+     "ื่อกู้วิกฤ[ตก]าร"
+    ]
+   },
+   {
+    "word": "ผู้ชาย",
+    "substring": 10,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 22.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[ผู้ชาย]เท่านั้นหร",
+     "นปุ๊บก็คือ[ผู้ชาย]เขาก็ทำเต็"
+    ]
+   },
+   {
+    "word": "ผลไม้",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 8.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ากอันเนี้ย[ผลไม้]นะครับ 65 ",
+     "ิงๆแล้วพวก[ผลไม้]ก็มีป้ายเห"
+    ]
+   },
+   {
+    "word": "แข็งแรง",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 41.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ึง อ๋อ เขา[แข็งแรง] อย่าให้รถ",
+     "้ ดูยายยัง[แข็งแรง]อยู่เลยนะ "
+    ]
+   },
+   {
+    "word": "สัตว์เลี้ยง",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "เอออออออ~ [สัตว์เลี้ยง]ปะเนี่ย?",
+     "เอออออออ~ [สัตว์เลี้ยง]ปะเนี่ย?"
+    ]
+   },
+   {
+    "word": "ใบไม้",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 19.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "้องดอกหญ้า[ใบไม้]อันนี้มันจ",
+     "้องดอกหญ้า[ใบไม้]อันนี้มันจ"
+    ]
+   },
+   {
+    "word": "ยาว",
+    "substring": 16,
+    "found": 16,
+    "substring_found": 16,
+    "exact": 16,
+    "ms": 106.9,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "ว เขาจะตอบ[ยาว]เลย เอออออ",
+     "ดได้ในระยะ[ยาว]โดยคนจนและ"
+    ]
+   },
+   {
+    "word": "อาย",
+    "substring": 47,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 289.4,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "ได้ ๆ ไม่เ[อาย]าย - เอาไป",
+     "ได้ ๆ ไม่เ[อาย]าย - เอาไป"
+    ]
+   },
+   {
+    "word": "กิน",
+    "substring": 232,
+    "found": 231,
+    "substring_found": 231,
+    "exact": 231,
+    "ms": 74.3,
+    "crossing_words": 52,
+    "best_and_worst": [
+     "ฮะ กับกาแฟ[กิน]แฟดูฟาย บ้",
+     " - มาทุกคน[กิน]กันต่อ คือ"
+    ]
+   },
+   {
+    "word": "สวน",
+    "substring": 10,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 20.3,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "เองเลยค่ะ [สวน]เอง แล้วก็",
+     "ำในการดูแล[สวน]ครัวตัวเอง"
+    ]
+   },
+   {
+    "word": "ปวดหัว",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 31.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "จ็บหรือว่า[ปวดหัว]มากเป็น AM",
+     "จ็บหรือว่า[ปวดหัว]มากเป็น AM"
+    ]
+   },
+   {
+    "word": "หู",
+    "substring": 40,
+    "found": 17,
+    "substring_found": 17,
+    "exact": 17,
+    "ms": 21.1,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "วมา 2 ขาว [หู]ว ตัวใหญ่ม",
+     "็นกูรวยผิด[หู]ผิดตาเมื่อ"
+    ]
+   },
+   {
+    "word": "ผู้ใหญ่",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 7.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "มคิดเหมือน[ผู้ใหญ่]มาก ในเด็ก",
+     "มคิดเหมือน[ผู้ใหญ่]มาก ในเด็ก"
+    ]
+   },
+   {
+    "word": "องุ่น",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 58.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ดีตัว[องุ่น]เขียวอ่ะไม",
+     "ดีตัว[องุ่น]เขียวอ่ะไม"
+    ]
+   },
+   {
+    "word": "ว่าง",
+    "substring": 23,
+    "found": 22,
+    "substring_found": 22,
+    "exact": 22,
+    "ms": 25.5,
+    "crossing_words": 20,
+    "best_and_worst": [
+     "อ้า xึงเรา[ว่าง]กันมาตั้งน",
+     "พระจันทร์ส[ว่าง]"
+    ]
+   },
+   {
+    "word": "วันหยุด",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 8.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "บบไม่เคยมี[วันหยุด]เลยปีนึงก็",
+     "บบไม่เคยมี[วันหยุด]เลยปีนึงก็"
+    ]
+   },
+   {
+    "word": "เห็น",
+    "substring": 163,
+    "found": 163,
+    "substring_found": 163,
+    "exact": 163,
+    "ms": 83.0,
+    "crossing_words": 13,
+    "best_and_worst": [
+     "์นิดหนึ่ง [เห็น]ปะ แล้วเรา",
+     "มแล้วก็ไม่[เห็น]ด้วยนะที่ใ"
+    ]
+   },
+   {
+    "word": "ฟัง",
+    "substring": 35,
+    "found": 35,
+    "substring_found": 35,
+    "exact": 35,
+    "ms": 15.5,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "บอกอะไรให้[ฟัง] ไม่ ๆๆ โอ",
+     "ันเนี่ย หู[ฟัง]"
+    ]
+   },
+   {
+    "word": "เจอ",
+    "substring": 98,
+    "found": 98,
+    "substring_found": 98,
+    "exact": 98,
+    "ms": 77.9,
+    "crossing_words": 21,
+    "best_and_worst": [
+     " ถ้าที่นี่[เจอ]เนี่ย ถือว",
+     "มา[เจอ]กันนะฮะแล้"
+    ]
+   },
+   {
+    "word": "ร้านขายยา",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 13.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ลินิกก็ได้[ร้านขายยา]ใกล้บ้านก็",
+     "บซื้อยาตาม[ร้านขายยา]"
+    ]
+   },
+   {
+    "word": "เรือ",
+    "substring": 21,
+    "found": 21,
+    "substring_found": 21,
+    "exact": 21,
+    "ms": 56.0,
+    "crossing_words": 12,
+    "best_and_worst": [
+     "น้องพาย[เรือ]ไม่แข็ง บอ",
+     "งการลดก๊าซ[เรือ]นกระจกด้วย"
+    ]
+   },
+   {
+    "word": "แม่น้ำ",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 51.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ั้นเห็นวิว[แม่น้ำ]ด้วย",
+     "าะว่ามันมี[แม่น้ำ]ตรงกลาง ซึ"
+    ]
+   },
+   {
+    "word": "ไม่มี",
+    "substring": 76,
+    "found": 76,
+    "substring_found": 76,
+    "exact": 76,
+    "ms": 86.7,
+    "crossing_words": 9,
+    "best_and_worst": [
+     "าแล้วฉันก็[ไม่มี]เพื่อนจีนไ",
+     " >> เค้าก็[ไม่มี]เงินจะรักษ"
+    ]
+   },
+   {
+    "word": "พื้น",
+    "substring": 17,
+    "found": 17,
+    "substring_found": 17,
+    "exact": 17,
+    "ms": 10.4,
+    "crossing_words": 14,
+    "best_and_worst": [
+     "แต่เป็นแค่[พื้น]หมูหอมใช่ ",
+     "ยมันจะเป็น[พื้น]ที่ศักดิ์ส"
+    ]
+   },
+   {
+    "word": "เด็ก",
+    "substring": 31,
+    "found": 31,
+    "substring_found": 31,
+    "exact": 31,
+    "ms": 70.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ภาพหนังสือ[เด็ก]ที่เราเรีย",
+     "ใจแล้ว ว่า[เด็ก]ที่เกิดมาก"
+    ]
+   },
+   {
+    "word": "เปียก",
+    "substring": 13,
+    "found": 13,
+    "substring_found": 13,
+    "exact": 13,
+    "ms": 53.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "นี้ +5 คือ[เปียก] -15 คือแห",
+     "การทำนาแบบ[เปียก]สลับแห้งเน"
+    ]
+   },
+   {
+    "word": "เงียบ",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 67.5,
+    "crossing_words": 5,
+    "best_and_worst": [
+     "พี่[เงียบ]มาแป๊บดิหอ",
+     "วงนี้รีวิว[เงียบ] ๆ นะคะ จร"
+    ]
+   },
+   {
+    "word": "เกลือ",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 64.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "มูกรอบพริก[เกลือ]ด้วย",
+     "ิกอะไรพริก[เกลือ]บ้างไหมคะ "
+    ]
+   },
+   {
+    "word": "ออฟฟิศ",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 60.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "เวลาอยู่ใน[ออฟฟิศ]เนี่ย กล้อ",
+     "คะ? - ค่ะ [ออฟฟิศ]อยู่แถวนี้"
+    ]
+   },
+   {
+    "word": "เหนื่อย",
+    "substring": 10,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 51.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ตอนเย็นอะ [เหนื่อย]มาก!",
+     "ที่คิดนะ[เหนื่อย]กว่าที่คิด"
+    ]
+   },
+   {
+    "word": "อันตราย",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 14.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ณกัน ว่ามี[อันตราย]แล้ว โบกคื",
+     "[อันตราย] เออ แล้วแ"
+    ]
+   },
+   {
+    "word": "สะพาน",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 10.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ล้วว่าโอเค[สะพาน]เนี้ยถ้าเด",
+     "าตั้งแต่ทำ[สะพาน]พระเจ้าตาก"
+    ]
+   },
+   {
+    "word": "ชนบท",
+    "substring": 8,
+    "found": 8,
+    "substring_found": 8,
+    "exact": 8,
+    "ms": 11.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " น้ำหมักใน[ชนบท]จีนร้านนี้",
+     "์ก็อยู่ที่[ชนบท]จีนนะคะ ซึ"
+    ]
+   },
+   {
+    "word": "ชอบ",
+    "substring": 95,
+    "found": 95,
+    "substring_found": 95,
+    "exact": 95,
+    "ms": 21.7,
+    "crossing_words": 7,
+    "best_and_worst": [
+     "มันเลย มัน[ชอบ]ขโมยของในอ",
+     "(หัวเราะ[ชอบ]ใจ) เขาเรี"
+    ]
+   },
+   {
+    "word": "สีดำ",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "็นสีขาวกับ[สีดำ]อ >> overa",
+     "็นสีขาวกับ[สีดำ]อ >> overa"
+    ]
+   },
+   {
+    "word": "รองเท้า",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 101.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "เดี๋ยวซื้อ[รองเท้า]เดินแคปเดิ",
+     "เอาหน้าถอด[รองเท้า]ใช่"
+    ]
+   },
+   {
+    "word": "ชา",
+    "substring": 149,
+    "found": 149,
+    "substring_found": 149,
+    "exact": 149,
+    "ms": 38.5,
+    "crossing_words": 139,
+    "best_and_worst": [
+     "ที่เปิดท่า[ชา]ครับผม อ๋อ",
+     "ตัวเองพี่เ[ชา]คือมาดูแล"
+    ]
+   },
+   {
+    "word": "เพราะ",
+    "substring": 231,
+    "found": 231,
+    "substring_found": 231,
+    "exact": 231,
+    "ms": 88.7,
+    "crossing_words": 129,
+    "best_and_worst": [
+     "นเยอะ ๆ นะ[เพราะ]ไม่งั้นเป็",
+     "ทองเลย[เพราะ]อะไรบัตรสิ"
+    ]
+   },
+   {
+    "word": "วัว",
+    "substring": 11,
+    "found": 11,
+    "substring_found": 11,
+    "exact": 11,
+    "ms": 9.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "วค่ะทุกคน [วัว]ลาย เจ้าเพ",
+     "มันคือ[วัว]..."
+    ]
+   },
+   {
+    "word": "ครู",
+    "substring": 12,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 26.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ไปเบิ่งแม่[ครู]ชุดเช่า ว่",
+     "แม่[ครู]ชุดเช่า สว"
+    ]
+   },
+   {
+    "word": "ท้อง",
+    "substring": 8,
+    "found": 8,
+    "substring_found": 8,
+    "exact": 8,
+    "ms": 7.5,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "้ง ๆ ที่ใน[ท้อง]อะ ก็ยังมี",
+     "ำให้ร้านใน[ท้อง]ถิ่นเนี่ย"
+    ]
+   },
+   {
+    "word": "ห้องนอน",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 8.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ี่~ อันนี้[ห้องนอน]อีกห้องหนึ",
+     "ถ้าเป็น[ห้องนอน] เราค่อนข้"
+    ]
+   },
+   {
+    "word": "บ่อย",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 7.1,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "าเชียงใหม่[บ่อย]มาก แต่ไม่",
+     "นป้อมาด้วย[บ่อย] ๆ นะคะ แล"
+    ]
+   },
+   {
+    "word": "วัยรุ่น",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 7.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ตัวเป็นแบบ[วัยรุ่น]เจนซี อะ!",
+     "ยายปรับตาม[วัยรุ่น]ยุคนี้เหรอ"
+    ]
+   },
+   {
+    "word": "กระเป๋า",
+    "substring": 18,
+    "found": 18,
+    "substring_found": 18,
+    "exact": 18,
+    "ms": 31.7,
+    "crossing_words": 1,
+    "best_and_worst": [
+     " ใช่ เพราะ[กระเป๋า]อันนี้ มัน",
+     "ยคะแนน แลก[กระเป๋า]เดินทาง แล"
+    ]
+   },
+   {
+    "word": "ชั้น",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 5.5,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "านเรือน 2 [ชั้น]ค่ะ 2 ห้อง",
+     "้ใช้หมูสาม[ชั้น] เดี๋ยวเนี"
+    ]
+   },
+   {
+    "word": "หนัก",
+    "substring": 12,
+    "found": 12,
+    "substring_found": 12,
+    "exact": 12,
+    "ms": 69.0,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "ต่เรียกพี่[หนัก]กว่ายายนะ ",
+     "ารูปตอนน้ำ[หนัก] 90 กว่าเห"
+    ]
+   },
+   {
+    "word": "ที่นี่",
+    "substring": 54,
+    "found": 54,
+    "substring_found": 54,
+    "exact": 54,
+    "ms": 56.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ๆ แล้ว ถ้า[ที่นี่]เจอเนี่ย ถ",
+     "ันตั้งใจมา[ที่นี่]เลยเพราะเค"
+    ]
+   },
+   {
+    "word": "ต่างประเทศ",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 22.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ปะ จริง ๆ [ต่างประเทศ]อะ เขาก็มี",
+     "ะคะ เที่ยว[ต่างประเทศ]เนี่ยเอ็กซ"
+    ]
+   },
+   {
+    "word": "กาแฟ",
+    "substring": 23,
+    "found": 23,
+    "substring_found": 23,
+    "exact": 23,
+    "ms": 154.8,
+    "crossing_words": 5,
+    "best_and_worst": [
+     "ที่ก็คือทำ[กาแฟ] และต้อนคว",
+     "o เป็นร้าน[กาแฟ]ที่เขาจะเป"
+    ]
+   },
+   {
+    "word": "เกาะ",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 229.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ะอกแดงได้ [เกาะ]อกขาวได้ค่",
+     "กับ[เกาะ]อกสีขาว ถ้"
+    ]
+   },
+   {
+    "word": "ร้านค้า",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 15.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "หมือนจะมี [ร้านค้า]นะคะ ตรงนี",
+     "่จริง ๆ อะ[ร้านค้า]เนี่ยจริง "
+    ]
+   },
+   {
+    "word": "รถยนต์",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 185.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ยพวกอะไหล่[รถยนต์] ขายพวกวัส",
+     "ยพวกอะไหล่[รถยนต์] ขายพวกวัส"
+    ]
+   },
+   {
+    "word": "โลก",
+    "substring": 13,
+    "found": 13,
+    "substring_found": 13,
+    "exact": 13,
+    "ms": 21.1,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "นเรื่องของ[โลก]ร้อนด้วย ซ",
+     "หนูได้เปิด[โลก]กว้าง แล้ว"
+    ]
+   },
+   {
+    "word": "มีความสุข",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 14.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "วยกันอย่าง[มีความสุข]ครับ อ๋า อ",
+     "ำให้เราแบบ[มีความสุข]มาก ๆ เลยอ"
+    ]
+   },
+   {
+    "word": "เมนู",
+    "substring": 24,
+    "found": 24,
+    "substring_found": 24,
+    "exact": 24,
+    "ms": 225.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "็จะเป็น 2 [เมนู]นี้ แต่ว่า",
+     "นได้ละเป็น[เมนู]รสชาติ >> "
+    ]
+   },
+   {
+    "word": "แหวน",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 27.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " มีกำไล มี[แหวน] มีกำไล นี",
+     "ลาย ต้นแบบ[แหวน]กับกำไลว่า"
+    ]
+   }
+  ],
+  "to_review": [
+   [
+    "ไป",
+    "> ซึ่งเป็น[ไป]ไม่ได้แน่น"
+   ],
+   [
+    "ดู",
+    "้ >> ได้ก็[ดู]ตัวเธอสิตั"
+   ],
+   [
+    "ไม่",
+    "พรุ่งนี้[ไม่]ต้องไประบา"
+   ],
+   [
+    "เจ็บ",
+    "เขาเกิดบาด[เจ็บ]"
+   ],
+   [
+    "เที่ยว",
+    "จากการท่อง[เที่ยว] ในช่วงสิ้"
+   ],
+   [
+    "เพราะ",
+    "้องจองก่อน[เพราะ]ว่าเวลาเรา"
+   ],
+   [
+    "วัน",
+    "ม่ได้ อ๋อ [วัน]นี้อะ รู้ไ"
+   ],
+   [
+    "ถึง",
+    "แล้วเธอคิด[ถึง]พวกเขา >> "
+   ],
+   [
+    "เรือ",
+    "ยตัวนี้มัน[เรือ]งแสงได้ยัง"
+   ],
+   [
+    "ชา",
+    "ี่ยทำไมพวก[ชา]ยแท้ชอบกิน"
+   ],
+   [
+    "ป้า",
+    "ี่ยมีอาหาร[ป้า]ยเหลืองที่"
+   ],
+   [
+    "มี",
+    "ฮ้ย มันยัง[มี]ความอบอุ่น"
+   ],
+   [
+    "ถูก",
+    "ม่รู้อนาคต[ถูก]ต้องมั้ย >"
+   ],
+   [
+    "พื้น",
+    "ถือว่าเป็น[พื้น]ที่ที่ >> "
+   ],
+   [
+    "ปีน",
+    "เศษ 10 12 [ปีน]ะอยู่กับกิ"
+   ],
+   [
+    "จน",
+    "ตำรว[จน]ะฮะ เห็น.."
+   ],
+   [
+    "สวย",
+    "ชื่นชมความ[สวย]งามจากด้าน"
+   ],
+   [
+    "ไม่มี",
+    " >> เค้าก็[ไม่มี]เงินจะรักษ"
+   ],
+   [
+    "ช่วย",
+    "นี่ยเข้ามา[ช่วย]ดูแลเอกสาร"
+   ],
+   [
+    "เมือง",
+    "ห่างจากตัว[เมือง]เชียงใหม่ป"
+   ],
+   [
+    "กิน",
+    "วอันนี้น่า[กิน]นะเนี่ย >>"
+   ],
+   [
+    "ไข่",
+    "ผัดหมูกรอบ[ไข่]ดาวซุปนี่ "
+   ],
+   [
+    "ว่าง",
+    "ระห[ว่าง]ทางครับก็จ"
+   ],
+   [
+    "ขาย",
+    "สมมุติจะมา[ขาย]ของเราอย่า"
+   ],
+   [
+    "ยาว",
+    "ดได้ในระยะ[ยาว]โดยคนจนและ"
+   ],
+   [
+    "เงียบ",
+    "ค่ะตอนนี้ [เงียบ] ๆ หมดเลยก"
+   ],
+   [
+    "ตก",
+    "ล่นฮอแต๋วแ[ตก]ล่ะ >> โอ้"
+   ],
+   [
+    "บ่อย",
+    "ช่แข็งอะไร[บ่อย] ๆ ก็ไม่ดี"
+   ],
+   [
+    "เบา",
+    "> ครับ >> [เบา]หวาน >> อื"
+   ],
+   [
+    "เห็น",
+    "แก้หรอกไม่[เห็น]ด้วยที่จะใ"
+   ]
+  ]
+ },
+ {
+  "starter": "vi-VN",
+  "language": "vi",
+  "passages": 1947,
+  "words": 100,
+  "words_with_a_result": 97,
+  "passages_with_the_substring": 3077,
+  "of_those_found": 1619,
+  "passages_found": 2076,
+  "median_ms": 8.9,
+  "max_ms": 146.0,
+  "queries": [
+   {
+    "word": "du lịch",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 10.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[du lịch] nè đúng k",
+     "[du lịch] nè đúng k"
+    ]
+   },
+   {
+    "word": "lái xe",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 13.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "> phà các [lái xe] quá trời ",
+     "ôm bữa >> [lái xe] đúng khôn"
+    ]
+   },
+   {
+    "word": "bác sĩ",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 17.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "- Tui xin [bác sĩ] - Tui xin",
+     "i cảnh mà [bác sĩ] á thì nó "
+    ]
+   },
+   {
+    "word": "ảnh",
+    "substring": 86,
+    "found": 35,
+    "substring_found": 35,
+    "exact": 35,
+    "ms": 30.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "n mình nó [ảnh] hưởng - O",
+     "a là điện [ảnh] có cách d"
+    ]
+   },
+   {
+    "word": "thăm",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 3.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ờng - đến [thăm] mình bị g",
+     "p vào nhà [thăm] con mình "
+    ]
+   },
+   {
+    "word": "hiểu",
+    "substring": 40,
+    "found": 40,
+    "substring_found": 40,
+    "exact": 40,
+    "ms": 14.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "rồi tìm [hiểu] mọi thứ t",
+     "u khi bạn [hiểu]"
+    ]
+   },
+   {
+    "word": "cười",
+    "substring": 26,
+    "found": 26,
+    "substring_found": 26,
+    "exact": 26,
+    "ms": 8.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "i, nó mắc [cười], đúng kiể",
+     "bà đó, họ [cười] vào mặt t"
+    ]
+   },
+   {
+    "word": "nhà",
+    "substring": 56,
+    "found": 37,
+    "substring_found": 37,
+    "exact": 37,
+    "ms": 13.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ẻ xong về [nhà] - Một thá",
+     "an phận ở [nhà] nuôi con,"
+    ]
+   },
+   {
+    "word": "chăn",
+    "substring": 2,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 3.9,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "kể",
+    "substring": 20,
+    "found": 20,
+    "substring_found": 20,
+    "exact": 20,
+    "ms": 12.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " cuộc đời [kể] lại của E",
+     "[Kể] cả nếu mẹ"
+    ]
+   },
+   {
+    "word": "muốn",
+    "substring": 49,
+    "found": 49,
+    "substring_found": 49,
+    "exact": 49,
+    "ms": 18.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " sẽ không [muốn] share, cũ",
+     "Tôi không [muốn] phàn nàn "
+    ]
+   },
+   {
+    "word": "bố",
+    "substring": 12,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 8.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "am từ rồi [bố] rất là >>",
+     "á thì ông [bố] là một lã"
+    ]
+   },
+   {
+    "word": "ngày mai",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 4.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " nuôi nổi [ngày mai] tới, đừng",
+     "mai free, [ngày mai] mà có khô"
+    ]
+   },
+   {
+    "word": "gặp",
+    "substring": 18,
+    "found": 18,
+    "substring_found": 18,
+    "exact": 18,
+    "ms": 8.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "cũng từng [gặp] những con",
+     " xong rồi [gặp] nhau xong"
+    ]
+   },
+   {
+    "word": "đau",
+    "substring": 11,
+    "found": 148,
+    "substring_found": 11,
+    "exact": 148,
+    "ms": 13.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " thấy cái [đầu] em vậy kh",
+     "Và [đâu] đồng ý vớ"
+    ]
+   },
+   {
+    "word": "sữa",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 6.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " Con uống [sữa] whey, sữa",
+     " - Mới có [sữa] để nuôi c"
+    ]
+   },
+   {
+    "word": "bệnh viện",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 1.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ở một cái [bệnh viện] quốc tế T",
+     "a một cái [bệnh viện] thì bạn s"
+    ]
+   },
+   {
+    "word": "đóng",
+    "substring": 11,
+    "found": 9,
+    "substring_found": 9,
+    "exact": 9,
+    "ms": 10.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " hôn nhân [đóng] vai trò n",
+     "uất để mà [đóng] vai"
+    ]
+   },
+   {
+    "word": "bàn làm việc",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 13.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "g có trên [bàn làm việc].",
+     "i gì trên [bàn làm việc] >> móc Mó"
+    ]
+   },
+   {
+    "word": "miệng",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 3.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "i mà dùng [miệng] mà nói về",
+     " sức dùng [miệng] của người"
+    ]
+   },
+   {
+    "word": "nghĩ",
+    "substring": 79,
+    "found": 51,
+    "substring_found": 51,
+    "exact": 51,
+    "ms": 9.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ái này em [nghĩ] chắc phổ ",
+     "y và mình [nghĩ]"
+    ]
+   },
+   {
+    "word": "sếp",
+    "substring": 9,
+    "found": 9,
+    "substring_found": 9,
+    "exact": 9,
+    "ms": 8.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "iên là bà [sếp] bà dí tới",
+     "Thế là bà [sếp] bà mới nó"
+    ]
+   },
+   {
+    "word": "hàng",
+    "substring": 14,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 3.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ghĩ ra từ [hàng] rong mà k",
+     "húc khách [hàng] của công "
+    ]
+   },
+   {
+    "word": "gọi điện",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     ", \"Ê phải [gọi điện] cho con m",
+     ", \"Ê phải [gọi điện] cho con m"
+    ]
+   },
+   {
+    "word": "công ty",
+    "substring": 18,
+    "found": 18,
+    "substring_found": 18,
+    "exact": 18,
+    "ms": 15.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ết về một [công ty], nhìn vô ",
+     " hàng của [công ty] đó ấy,"
+    ]
+   },
+   {
+    "word": "xin chào",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "[Xin chào] tất cả mọ",
+     "[Xin chào] tất cả mọ"
+    ]
+   },
+   {
+    "word": "đám cưới",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 9.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "au đi làm [đám cưới] ù cái.",
+     "ng có một [đám cưới] kiểu Las "
+    ]
+   },
+   {
+    "word": "cay",
+    "substring": 1,
+    "found": 5,
+    "substring_found": 1,
+    "exact": 5,
+    "ms": 3.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " nó đem - [cây] kem trước",
+     "g có trái [cây]."
+    ]
+   },
+   {
+    "word": "người lớn",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 5.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "on nớt mà [Người lớn] tới thăm ",
+     "huyện làm [người lớn] và chủ đề"
+    ]
+   },
+   {
+    "word": "ngủ",
+    "substring": 10,
+    "found": 9,
+    "substring_found": 9,
+    "exact": 9,
+    "ms": 4.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "biết buồn [ngủ] - Nó có m",
+     "áng không [ngủ] đi làm ng"
+    ]
+   },
+   {
+    "word": "mang",
+    "substring": 16,
+    "found": 22,
+    "substring_found": 16,
+    "exact": 22,
+    "ms": 11.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "o này lên [mạng] nghe nhạc",
+     "nh bởi vì [mang] tiếng là"
+    ]
+   },
+   {
+    "word": "đứng",
+    "substring": 10,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 13.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " là người [đứng] ra…",
+     "nh kêu em [đứng] đây nói x"
+    ]
+   },
+   {
+    "word": "quên",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 8.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "g bao giờ [quên] được cái ",
+     " chúng ta [quên] xét đến v"
+    ]
+   },
+   {
+    "word": "đúng",
+    "substring": 66,
+    "found": 66,
+    "substring_found": 66,
+    "exact": 66,
+    "ms": 14.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "nh đến đó [Đúng] không ạ?",
+     "i ta dịch [đúng] từng"
+    ]
+   },
+   {
+    "word": "vâng",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 4.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " đấy, chỉ [vâng] thôi á hả",
+     "[Vâng]."
+    ]
+   },
+   {
+    "word": "dài",
+    "substring": 13,
+    "found": 13,
+    "substring_found": 13,
+    "exact": 13,
+    "ms": 6.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "kiểu [thở [dài]] ờ tại sa",
+     "đọc dù nó [dài] thế nhưng"
+    ]
+   },
+   {
+    "word": "mũ",
+    "substring": 9,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 3.2,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "muộn",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 5.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "à con ngủ [muộn] lắm nghe ",
+     "u con ngủ [muộn] mà là kêu"
+    ]
+   },
+   {
+    "word": "đi bộ",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " mà người [đi bộ] người ta ",
+     " mà người [đi bộ] người ta "
+    ]
+   },
+   {
+    "word": "tai",
+    "substring": 12,
+    "found": 63,
+    "substring_found": 2,
+    "exact": 63,
+    "ms": 9.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "iờ em nói [Tại] con uống ",
+     "Những cái [tài] nguyên mà"
+    ]
+   },
+   {
+    "word": "đặt",
+    "substring": 9,
+    "found": 9,
+    "substring_found": 9,
+    "exact": 9,
+    "ms": 15.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "g biết Áp [đặt] những cái",
+     "AI sẽ [đặt] ra những "
+    ]
+   },
+   {
+    "word": "nho",
+    "substring": 12,
+    "found": 46,
+    "substring_found": 0,
+    "exact": 46,
+    "ms": 19.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "í mất trí [nhớ] Tùm lum t",
+     "n các bạn [nhớ] share cái"
+    ]
+   },
+   {
+    "word": "xin lỗi",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 2.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "quản [Xin lỗi] hết chu r",
+     "À [xin lỗi]…"
+    ]
+   },
+   {
+    "word": "bình tĩnh",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 3.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "Lúc đó em [bình tĩnh] - Ngoài m",
+     "gười phải [bình tĩnh] nha."
+    ]
+   },
+   {
+    "word": "sách",
+    "substring": 34,
+    "found": 34,
+    "substring_found": 34,
+    "exact": 34,
+    "ms": 146.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "đó là mua [sách] để làm ch",
+     "hững cuốn [sách] mà nó là "
+    ]
+   },
+   {
+    "word": "lấy",
+    "substring": 18,
+    "found": 18,
+    "substring_found": 18,
+    "exact": 18,
+    "ms": 15.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ch tự cứu [lấy] cuộc đời ",
+     " nhưng mà [lấy] chồng sớm"
+    ]
+   },
+   {
+    "word": "uống",
+    "substring": 28,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 7.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "i Tại con [uống] whey Con ",
+     "ứa này đi [uống] cà phê vớ"
+    ]
+   },
+   {
+    "word": "mưa",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 13.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "60 đã làm [mưa] làm gió k",
+     "ngày ngắm [mưa] chảy qua "
+    ]
+   },
+   {
+    "word": "vé",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 11.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ư một tấm [vé] để Evelyn",
+     ".000đ một [vé]."
+    ]
+   },
+   {
+    "word": "rồi",
+    "substring": 136,
+    "found": 136,
+    "substring_found": 136,
+    "exact": 136,
+    "ms": 23.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " con biết [rồi] - Hai ngư",
+     "hông được [rồi]"
+    ]
+   },
+   {
+    "word": "quần áo",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 5.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "qua mở tủ [quần áo] kiếm đồ l",
+     "qua mở tủ [quần áo] kiếm đồ l"
+    ]
+   },
+   {
+    "word": "ôm",
+    "substring": 55,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 3.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "n thôi mà [ôm] có may mắ",
+     "t con chó [ôm] một con m"
+    ]
+   },
+   {
+    "word": "nghe",
+    "substring": 51,
+    "found": 62,
+    "substring_found": 51,
+    "exact": 62,
+    "ms": 13.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "bao giờ - [nghe] mẹ hát - ",
+     "hông thèm [nghe] những câu"
+    ]
+   },
+   {
+    "word": "ong",
+    "substring": 225,
+    "found": 83,
+    "substring_found": 11,
+    "exact": 83,
+    "ms": 21.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "hức á Thì [ông] bà cũng y",
+     "[Ông] này thì đ"
+    ]
+   },
+   {
+    "word": "văn phòng",
+    "substring": 17,
+    "found": 17,
+    "substring_found": 17,
+    "exact": 17,
+    "ms": 11.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "iấy đó >> [văn phòng] dao >> da",
+     "g làm cho [văn phòng] học không"
+    ]
+   },
+   {
+    "word": "ấm",
+    "substring": 19,
+    "found": 0,
+    "substring_found": 0,
+    "exact": 0,
+    "ms": 3.4,
+    "crossing_words": 0,
+    "best_and_worst": []
+   },
+   {
+    "word": "mềm",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 5.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     ">> Phần [mềm] phần hết ",
+     " phần hết [mềm] mỏng là đ"
+    ]
+   },
+   {
+    "word": "ô",
+    "substring": 873,
+    "found": 14,
+    "substring_found": 14,
+    "exact": 14,
+    "ms": 19.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "làm gì có [ô] cũng hợp ",
+     " >> ô ô ô [ô] cứng thế "
+    ]
+   },
+   {
+    "word": "sớm",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 6.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "từ rất là [sớm] mà mình k",
+     "lấy chồng [sớm],"
+    ]
+   },
+   {
+    "word": "chồng",
+    "substring": 70,
+    "found": 70,
+    "substring_found": 70,
+    "exact": 70,
+    "ms": 15.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " điên với [chồng] - Làm sao",
+     "ng mà lấy [chồng] sớm,"
+    ]
+   },
+   {
+    "word": "chờ",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 17.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "về nhà nó [chờ] ở cửa, nó",
+     "mình ngồi [chờ] trong cái"
+    ]
+   },
+   {
+    "word": "thích",
+    "substring": 44,
+    "found": 44,
+    "substring_found": 44,
+    "exact": 44,
+    "ms": 20.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ất nhiều, [thích] hơn cả th",
+     " mình rất [thích] một điều "
+    ]
+   },
+   {
+    "word": "đầy",
+    "substring": 8,
+    "found": 8,
+    "substring_found": 8,
+    "exact": 8,
+    "ms": 7.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "Nó cũng [đầy] đủ công t",
+     " sống thì [đầy] rẫy những"
+    ]
+   },
+   {
+    "word": "yếu",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 6.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "t quả tất [yếu] là ở khúc",
+     "không một [yếu] tố nào tr"
+    ]
+   },
+   {
+    "word": "khóc",
+    "substring": 12,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 5.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " tôi cùng [khóc] và cùng đ",
+     " cái đoạn [khóc] ở trong p"
+    ]
+   },
+   {
+    "word": "quà",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 5.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "đây là mì [quà]",
+     "n một món [quà] cũng phải"
+    ]
+   },
+   {
+    "word": "hỏi",
+    "substring": 37,
+    "found": 32,
+    "substring_found": 32,
+    "exact": 32,
+    "ms": 11.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "g đã từng [hỏi] mẹ con - ",
+     "ời cho em [hỏi] nha Ở đây"
+    ]
+   },
+   {
+    "word": "bây giờ",
+    "substring": 26,
+    "found": 26,
+    "substring_found": 26,
+    "exact": 26,
+    "ms": 8.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " chị á là [bây giờ] á 18 tuổi",
+     "[Bây giờ] thì bà đã"
+    ]
+   },
+   {
+    "word": "tim",
+    "substring": 6,
+    "found": 16,
+    "substring_found": 6,
+    "exact": 16,
+    "ms": 10.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " vào trái [tim] tan vỡ củ",
+     "g nghe và [tìm] hiểu con "
+    ]
+   },
+   {
+    "word": "đại học",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "nh đi học [đại học] và thạc s",
+     "ọc trường [Đại học]"
+    ]
+   },
+   {
+    "word": "trả tiền",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ơm hay là [trả tiền] điện nó m",
+     "ếu mà bạn [trả tiền] quá ít ch"
+    ]
+   },
+   {
+    "word": "con trai",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 9.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "oài đời á [con trai] mà được c",
+     "ời đó, là [con trai] cưng của "
+    ]
+   },
+   {
+    "word": "lỗi",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 6.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ười sẽ đổ [lỗi] cho kiểm ",
+     "[Lỗi] là do bạn"
+    ]
+   },
+   {
+    "word": "đồng nghiệp",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ếp hay là [đồng nghiệp] trong môi",
+     "ếp hay là [đồng nghiệp] trong môi"
+    ]
+   },
+   {
+    "word": "học",
+    "substring": 45,
+    "found": 26,
+    "substring_found": 26,
+    "exact": 26,
+    "ms": 6.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " tên khoa [học] luôn Mọi ",
+     "a mình đi [học] thêm diễn"
+    ]
+   },
+   {
+    "word": "anh trai",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 9.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " nhân vật [anh trai] này nó rấ",
+     " nhân vật [anh trai] này nó rấ"
+    ]
+   },
+   {
+    "word": "đảo",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 7.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ạc gặp ốc [đảo].",
+     ">> Ra [đảo] đi."
+    ]
+   },
+   {
+    "word": "kính",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 7.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "t cả lòng [kính] trọng, bà",
+     "t cả lòng [kính] trọng, bà"
+    ]
+   },
+   {
+    "word": "thư",
+    "substring": 69,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 6.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "Em mời [thư] ký ra tiế",
+     "[Thư] ký."
+    ]
+   },
+   {
+    "word": "con gái",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 10.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "i mà được [con gái] tới nói c",
+     "à một đứa [con gái]."
+    ]
+   },
+   {
+    "word": "chậm",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 9.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ôi >> nói [chậm] quá.",
+     ">> Nói [chậm] quá mau m"
+    ]
+   },
+   {
+    "word": "buổi sáng",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 4.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "m chí nha [buổi sáng] không ngủ",
+     "m chí nha [buổi sáng] không ngủ"
+    ]
+   },
+   {
+    "word": "máu",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " chân bạn [máu] không.",
+     "iệc Trăng [Máu] nè."
+    ]
+   },
+   {
+    "word": "hoa",
+    "substring": 15,
+    "found": 19,
+    "substring_found": 3,
+    "exact": 19,
+    "ms": 11.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "a hoa hoa [hoa] hoa hoa >",
+     "i sự tổng [hòa] của tất c"
+    ]
+   },
+   {
+    "word": "giờ",
+    "substring": 85,
+    "found": 85,
+    "substring_found": 85,
+    "exact": 85,
+    "ms": 11.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " chưa bao [giờ] - nghe mẹ",
+     "Bây [giờ] thì bà đã"
+    ]
+   },
+   {
+    "word": "tốt bụng",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 2.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "n lành và [tốt bụng].",
+     "n lành và [tốt bụng]."
+    ]
+   },
+   {
+    "word": "giá",
+    "substring": 28,
+    "found": 14,
+    "substring_found": 14,
+    "exact": 14,
+    "ms": 16.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "có thể có [giá] từ vài tr",
+     "Mình đánh [giá] 8/10 điểm"
+    ]
+   },
+   {
+    "word": "tất",
+    "substring": 41,
+    "found": 41,
+    "substring_found": 41,
+    "exact": 41,
+    "ms": 15.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ng như là [tất] cả các an",
+     "iải thích [tất]"
+    ]
+   },
+   {
+    "word": "nguy hiểm",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 3.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " là nhiều [nguy hiểm].",
+     "khúc [nguy hiểm] đó."
+    ]
+   },
+   {
+    "word": "con",
+    "substring": 114,
+    "found": 186,
+    "substring_found": 107,
+    "exact": 186,
+    "ms": 16.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "Mẹ tròn [con] vuông Oke",
+     "[Còn] nếu bạn đ"
+    ]
+   },
+   {
+    "word": "không bao giờ",
+    "substring": 19,
+    "found": 19,
+    "substring_found": 19,
+    "exact": 19,
+    "ms": 24.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " em trước [Không bao giờ] nói xấu v",
+     "à cũng sẽ [không bao giờ] biết là v"
+    ]
+   },
+   {
+    "word": "bàn",
+    "substring": 21,
+    "found": 9,
+    "substring_found": 9,
+    "exact": 9,
+    "ms": 65.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ệ >> trên [bàn] kệ được.",
+     "i gì trên [bàn] làm việc "
+    ]
+   },
+   {
+    "word": "xây",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 4.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "g, tức là [xây] dựng thế ",
+     "ổng lồ về [xây] dựng hình"
+    ]
+   },
+   {
+    "word": "đẹp",
+    "substring": 29,
+    "found": 29,
+    "substring_found": 29,
+    "exact": 29,
+    "ms": 9.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ời phụ nữ [đẹp] như là Ev",
+     "ó chỗ làm [đẹp] y chang n"
+    ]
+   },
+   {
+    "word": "cho",
+    "substring": 200,
+    "found": 210,
+    "substring_found": 195,
+    "exact": 210,
+    "ms": 21.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "rước tiên [cho] em hỏi là",
+     "và tối ưu [cho]"
+    ]
+   },
+   {
+    "word": "vàng",
+    "substring": 11,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 3.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ắng, xám, [vàng] xen kẽ.",
+     " phải vội [vàng], hấp tấp "
+    ]
+   },
+   {
+    "word": "tóc",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 9.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "Và đầu [tóc] xum xuê v",
+     " nhịn cắt [tóc] một tuần "
+    ]
+   },
+   {
+    "word": "ngón tay",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "ăm qua kẽ [ngón tay] thuôn dài",
+     "ăm qua kẽ [ngón tay] thuôn dài"
+    ]
+   },
+   {
+    "word": "nấu",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 47.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "bà thích [nấu] ăn các ch",
+     "bà thích [nấu] ăn các ch"
+    ]
+   },
+   {
+    "word": "cà phê",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 18.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "Quán [cà phê] ngồi nói ",
+     "y đi uống [cà phê] với"
+    ]
+   }
+  ],
+  "to_review": []
+ },
+ {
+  "starter": "zh-CN",
+  "language": "zh",
+  "passages": 941,
+  "words": 100,
+  "words_with_a_result": 100,
+  "passages_with_the_substring": 2358,
+  "of_those_found": 2358,
+  "passages_found": 2397,
+  "median_ms": 7.25,
+  "max_ms": 97.3,
+  "queries": [
+   {
+    "word": "天气",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "城市的气质会要求你 [天气]也会要求你 一定要穿",
+     "两个 第一个就是高温[天气] 让他不想要这个抚养"
+    ]
+   },
+   {
+    "word": "成年人",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 9.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "t 就是把他们当做 [成年人]一样审判 对 一样审",
+     "t 就是把他们当做 [成年人]一样审判 对 一样审"
+    ]
+   },
+   {
+    "word": "住",
+    "substring": 10,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 8.7,
+    "crossing_words": 5,
+    "best_and_worst": [
+     "着去做的 就特别待得[住] 怎么碰在一起做？",
+     "觉得 在这个环境里居[住]是 不需要提心吊胆的"
+    ]
+   },
+   {
+    "word": "红",
+    "substring": 13,
+    "found": 13,
+    "substring_found": 13,
+    "exact": 13,
+    "ms": 6.9,
+    "crossing_words": 12,
+    "best_and_worst": [
+     "爆红 而且是非常非常[红]",
+     "地方 他都会拉着他的[红]毛猩猩的毛绒玩具跟着"
+    ]
+   },
+   {
+    "word": "小时",
+    "substring": 19,
+    "found": 20,
+    "substring_found": 19,
+    "exact": 20,
+    "ms": 18.3,
+    "crossing_words": 15,
+    "best_and_worst": [
+     "面 那已經得有50個[小時]左右的運輸 這個水裡",
+     "当场踢出血 是 然后[小时]候就是"
+    ]
+   },
+   {
+    "word": "国家",
+    "substring": 17,
+    "found": 17,
+    "substring_found": 17,
+    "exact": 17,
+    "ms": 18.6,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "以以这个英文为主体的[国家] 好像就比较没有重叠",
+     "觉得可能去一些 欧美[国家]就是可能大家比较 比"
+    ]
+   },
+   {
+    "word": "渴",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 6.3,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "没没，我想挣的 我是[渴]望着我们的审美 认知",
+     "没没，我想挣的 我是[渴]望着我们的审美 认知"
+    ]
+   },
+   {
+    "word": "厨房",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "先种地 种了菜就拿回[厨房]做饭 按照二十四节气",
+     "先种地 种了菜就拿回[厨房]做饭 按照二十四节气"
+    ]
+   },
+   {
+    "word": "忙",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 6.4,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "是的大家都去[忙]那个对立 就没有人真",
+     "没有人过来能及时地帮[忙]或者制止 嗯 就是好"
+    ]
+   },
+   {
+    "word": "掉",
+    "substring": 11,
+    "found": 11,
+    "substring_found": 11,
+    "exact": 11,
+    "ms": 13.2,
+    "crossing_words": 6,
+    "best_and_worst": [
+     "们就变成他了 就就死[掉]了 但是确实我觉得我",
+     "适应 短视频把杂志干[掉] 像我当年转型的时候"
+    ]
+   },
+   {
+    "word": "再见",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 8.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "聊到这吧 大家下一期[再见]哦 拜拜",
+     "回家不是奢望 跟家人[再见]一次面也"
+    ]
+   },
+   {
+    "word": "梦",
+    "substring": 1,
+    "found": 2,
+    "substring_found": 1,
+    "exact": 2,
+    "ms": 2.4,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "小的时候也有一个[梦]想 在历史上留下一次",
+     "上會恐懼 會害怕做惡[夢] 然後白天又不想醒 "
+    ]
+   },
+   {
+    "word": "容易",
+    "substring": 11,
+    "found": 11,
+    "substring_found": 11,
+    "exact": 11,
+    "ms": 6.1,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "哪一个款式 最[容易]被人上身去试？",
+     "月初 Punch好不[容易]融入了猴群 渐渐的融"
+    ]
+   },
+   {
+    "word": "醒",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.7,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "惡夢 然後白天又不想[醒] 又不想面對這個世界",
+     "女儿是人家已经昏迷不[醒]了 你还用力跳起来去"
+    ]
+   },
+   {
+    "word": "穿",
+    "substring": 20,
+    "found": 20,
+    "substring_found": 20,
+    "exact": 20,
+    "ms": 8.9,
+    "crossing_words": 9,
+    "best_and_worst": [
+     "他们 怎么生活 怎么[穿]搭、怎么买东西 我很",
+     " 一点点的首饰，加上[穿]着 也许在这一家店里"
+    ]
+   },
+   {
+    "word": "兴奋",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 5.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "他一直特别亢奋的那种[兴奋] 就是时时刻刻充满能",
+     "他一直特别亢奋的那种[兴奋] 就是时时刻刻充满能"
+    ]
+   },
+   {
+    "word": "难过",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 3.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "很看了这个消息我也蛮[难过]的 就是日本千叶县的",
+     "动物园也很[难过] 我觉得PUNCH这"
+    ]
+   },
+   {
+    "word": "会议",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 21.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "楼上是我们的小[会议] 以及我们的图书馆 ",
+     "楼上是我们的小[会议] 以及我们的图书馆 "
+    ]
+   },
+   {
+    "word": "拉",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 8.1,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "我小时候还真的就是被[拉]过去 就是打群架 当",
+     "学了阿拉伯语 然后阿[拉]伯语我就 发现我真的"
+    ]
+   },
+   {
+    "word": "朋友",
+    "substring": 15,
+    "found": 15,
+    "substring_found": 15,
+    "exact": 15,
+    "ms": 9.1,
+    "crossing_words": 6,
+    "best_and_worst": [
+     "多90后的年轻人 做[朋友] 我特别喜欢去看他们",
+     "有女朋 但是感觉有女[朋友] 的话还是比较散吧 "
+    ]
+   },
+   {
+    "word": "礼物",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 2.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "所以这次我带来了一个[礼物]",
+     "所以这次我带来了一个[礼物]"
+    ]
+   },
+   {
+    "word": "工作",
+    "substring": 24,
+    "found": 24,
+    "substring_found": 24,
+    "exact": 24,
+    "ms": 12.2,
+    "crossing_words": 5,
+    "best_and_worst": [
+     "钱去 我就回去拼命地[工作] 每天工作到早上五点",
+     "局部是我们自己的设计[工作]室 其他空间都面向所"
+    ]
+   },
+   {
+    "word": "对",
+    "substring": 264,
+    "found": 271,
+    "substring_found": 264,
+    "exact": 271,
+    "ms": 74.5,
+    "crossing_words": 44,
+    "best_and_worst": [
+     "是一回事 你觉得现在[对]你 有什么影响吗？",
+     "定就是要查一下这个词[对]吧"
+    ]
+   },
+   {
+    "word": "喝",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 2.7,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "讲座 也会在这个地方[喝]喝咖啡，动一动",
+     " 约了两家人一块吃吃[喝]喝 每次穿的衣服我都"
+    ]
+   },
+   {
+    "word": "跑",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 5.7,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "他就[跑]过去给我拿回来了 我",
+     "[跑]题得很远 嗯是的 对"
+    ]
+   },
+   {
+    "word": "门",
+    "substring": 30,
+    "found": 30,
+    "substring_found": 30,
+    "exact": 30,
+    "ms": 9.1,
+    "crossing_words": 29,
+    "best_and_worst": [
+     "亚或者北非、印度 （[门]）会有拱形的感觉 包",
+     "我也突然又 想再学一[门]外语啊"
+    ]
+   },
+   {
+    "word": "切",
+    "substring": 12,
+    "found": 12,
+    "substring_found": 12,
+    "exact": 12,
+    "ms": 9.6,
+    "crossing_words": 12,
+    "best_and_worst": [
+     "助我们理解的 像那个[切]片里边 他很多发音都",
+     "我也刷了一些[切]片 他还和另外一个 "
+    ]
+   },
+   {
+    "word": "毛衣",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "啊 羽絨衣啊 （羊）[毛衣]都不穿了",
+     "啊 羽絨衣啊 （羊）[毛衣]都不穿了"
+    ]
+   },
+   {
+    "word": "没有",
+    "substring": 109,
+    "found": 114,
+    "substring_found": 109,
+    "exact": 114,
+    "ms": 50.3,
+    "crossing_words": 5,
+    "best_and_worst": [
+     "爱，都是自己的孩子 [没有]不喜欢的 那你怎么喜",
+     "会的 但是这个事件有[没有]带来一些改变 这是非"
+    ]
+   },
+   {
+    "word": "找到",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 5.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "方向 是可以变现的 [找到]同频的人 找到爱吃我",
+     "去磨耳朵 那你就需要[找到]自己会喜欢的 然后呢"
+    ]
+   },
+   {
+    "word": "鱼",
+    "substring": 1,
+    "found": 5,
+    "substring_found": 1,
+    "exact": 5,
+    "ms": 3.9,
+    "crossing_words": 5,
+    "best_and_worst": [
+     "抓 你把這頭小小的鯨[魚]孩子 吊起來的時候 ",
+     "在海洋館主要負責鯨[魚]的表演訓練 在這個期"
+    ]
+   },
+   {
+    "word": "疼",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 2.4,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "各的考量 一个是出于[疼]爱PUNCH 一个是",
+     "各的考量 一个是出于[疼]爱PUNCH 一个是"
+    ]
+   },
+   {
+    "word": "雨",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 3.6,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "的这个小鞋 拿个这个[雨]伞 还带个兽头 胆敢",
+     "我们的[雨]伞，皮带扣 一点点的"
+    ]
+   },
+   {
+    "word": "说",
+    "substring": 218,
+    "found": 220,
+    "substring_found": 218,
+    "exact": 220,
+    "ms": 36.8,
+    "crossing_words": 67,
+    "best_and_worst": [
+     "忽然之间就大家[说] 要不要一起来做一个",
+     "天上的云 对外国人来[说]cloud 嗯 嗯然"
+    ]
+   },
+   {
+    "word": "头",
+    "substring": 26,
+    "found": 30,
+    "substring_found": 26,
+    "exact": 30,
+    "ms": 9.2,
+    "crossing_words": 24,
+    "best_and_worst": [
+     "就开始进行包装，打卡[头] “你是干什么的呀？",
+     "或者是这个 在纽约街[头]也有人组织抗议 就是"
+    ]
+   },
+   {
+    "word": "新",
+    "substring": 29,
+    "found": 29,
+    "substring_found": 29,
+    "exact": 29,
+    "ms": 10.4,
+    "crossing_words": 19,
+    "best_and_worst": [
+     " 要不要一起来做一个[新]的牌子 你是为什么要",
+     "次想看一章 你想看一[新]的一章"
+    ]
+   },
+   {
+    "word": "接",
+    "substring": 49,
+    "found": 49,
+    "substring_found": 49,
+    "exact": 49,
+    "ms": 16.4,
+    "crossing_words": 49,
+    "best_and_worst": [
+     " 在那站了一天店 就[接]待客人 他们有的人是",
+     "活的相处 方方面面的[接]触 方方面面的相处"
+    ]
+   },
+   {
+    "word": "错",
+    "substring": 18,
+    "found": 18,
+    "substring_found": 18,
+    "exact": 18,
+    "ms": 9.8,
+    "crossing_words": 9,
+    "best_and_worst": [
+     "[错]的地方也能get到他",
+     "中心市中心 你可能走[错]了一条街街道"
+    ]
+   },
+   {
+    "word": "窗户",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 3.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "书馆 有一个很好玩的[窗户] 能够沟通三个空间 ",
+     "子，那边的花片 这些[窗户]都是本地的老东西 给"
+    ]
+   },
+   {
+    "word": "飞机",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "中国到巴西没有直达的[飞机] 因为太远了 整个就",
+     "中国到巴西没有直达的[飞机] 因为太远了 整个就"
+    ]
+   },
+   {
+    "word": "海",
+    "substring": 16,
+    "found": 16,
+    "substring_found": 16,
+    "exact": 16,
+    "ms": 12.0,
+    "crossing_words": 16,
+    "best_and_worst": [
+     "们搬到这里 （广州）[海]珠湿地旁边的城中村",
+     "在[海]洋館主要負責鯨魚的表"
+    ]
+   },
+   {
+    "word": "路",
+    "substring": 25,
+    "found": 25,
+    "substring_found": 25,
+    "exact": 25,
+    "ms": 10.0,
+    "crossing_words": 18,
+    "best_and_worst": [
+     "去走这个高考这条[路] 还是有一定的希望的",
+     "在家里 还游荡在那个[路]上 嗯 然后 像中国"
+    ]
+   },
+   {
+    "word": "信",
+    "substring": 16,
+    "found": 16,
+    "substring_found": 16,
+    "exact": 16,
+    "ms": 8.6,
+    "crossing_words": 16,
+    "best_and_worst": [
+     "是说你能看到他也很自[信] 对吧 在说这个时候",
+     "人民的一个[信]条希望或标准 如果连"
+    ]
+   },
+   {
+    "word": "碗",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.6,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "没办法 那我就是吃这[碗]饭 在爱好上面 我更",
+     "没办法 那我就是吃这[碗]饭 在爱好上面 我更"
+    ]
+   },
+   {
+    "word": "手机",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 5.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "给他说了 他看了一下[手机] 对",
+     "字体看不懂 就拿出来[手机] 用Momo Chi"
+    ]
+   },
+   {
+    "word": "见面",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.1,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "发出邀约啊 然后你们[见面]之后 互相不懂对方的",
+     "他拥抱的是第一次[见面]的这些演员 就我本来"
+    ]
+   },
+   {
+    "word": "旅行",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 3.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "个是上瘾的 我们一起[旅行]了一段时间 她已经意",
+     "我们[旅行]的时候 在中亚或者北"
+    ]
+   },
+   {
+    "word": "请",
+    "substring": 3,
+    "found": 5,
+    "substring_found": 3,
+    "exact": 5,
+    "ms": 5.6,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "尖 给扎穿了 然后再[请]演员来补 你看到外白",
+     "杯的闭幕式 他还被邀[请]去做了一个表演 采取"
+    ]
+   },
+   {
+    "word": "眼镜",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 5.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "式 当有一天 我们的[眼镜] 我们的皮鞋",
+     "翻译器 或者是用翻译[眼镜]的这一刻"
+    ]
+   },
+   {
+    "word": "皮肤",
+    "substring": 1,
+    "found": 2,
+    "substring_found": 1,
+    "exact": 2,
+    "ms": 3.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "“那牠[皮膚]問題可能是什麼導致的",
+     "伊朗音乐直接穿过我的[皮肤]到我的心"
+    ]
+   },
+   {
+    "word": "边界",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 5.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "去解除这些定义 释放[边界]",
+     "去解除这些定义 释放[边界]"
+    ]
+   },
+   {
+    "word": "有时",
+    "substring": 23,
+    "found": 23,
+    "substring_found": 23,
+    "exact": 23,
+    "ms": 19.9,
+    "crossing_words": 23,
+    "best_and_worst": [
+     "[有时]候去逛市场 向（他们",
+     "啊 对 所以啊 而且[有时]候跟AI的话 可能就"
+    ]
+   },
+   {
+    "word": "狗",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 6.1,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "这副模样 热闹的人养[狗] 安静的人养猫 再安",
+     "人想到云 嗯 白云苍[狗] 变幻莫测然后"
+    ]
+   },
+   {
+    "word": "课",
+    "substring": 13,
+    "found": 13,
+    "substring_found": 13,
+    "exact": 13,
+    "ms": 6.6,
+    "crossing_words": 11,
+    "best_and_worst": [
+     " 词但是少量的 这节[课]控制在10个词以内 ",
+     "用的 是有趣的 不像[课]本里边 比较枯燥的那"
+    ]
+   },
+   {
+    "word": "黄",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.2,
+    "crossing_words": 1,
+    "best_and_worst": [
+     " 众矢之的 对 唉老[黄]牛啊哈哈哈 璨叔一看",
+     " 众矢之的 对 唉老[黄]牛啊哈哈哈 璨叔一看"
+    ]
+   },
+   {
+    "word": "是",
+    "substring": 694,
+    "found": 694,
+    "substring_found": 694,
+    "exact": 694,
+    "ms": 91.5,
+    "crossing_words": 267,
+    "best_and_worst": [
+     "接待客人 他们有的人[是]进来以后 才认出来 ",
+     "包括各位两位说的 就[是]系统性的问题 家庭教"
+    ]
+   },
+   {
+    "word": "辣",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 2.8,
+    "crossing_words": 1,
+    "best_and_worst": [
+     " 巴西那么多人 巴西[辣]妹 哈哈哈 最终这总",
+     " 巴西那么多人 巴西[辣]妹 哈哈哈 最终这总"
+    ]
+   },
+   {
+    "word": "穷",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 3.6,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "穷的人会越来越[穷] 他们没有那么多工作",
+     "这种系统 造成的就是[穷]人越穷 那穷人越穷 "
+    ]
+   },
+   {
+    "word": "同事",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 3.5,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "多有故事的人 有一个[同事] 公司解散了失业了 ",
+     "平衡）的状态 我们跟[同事]在一起的时间"
+    ]
+   },
+   {
+    "word": "名字",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 2.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "一只超人气小猴 他的[名字]叫punch",
+     "话就变成羞辱他的那个[名字] 但是大家其实是很喜"
+    ]
+   },
+   {
+    "word": "累",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 3.8,
+    "crossing_words": 6,
+    "best_and_worst": [
+     "赌上生命的一切 那个[累]，累到什么程度呢？",
+     "历史文化文字文学的积[累]在脑中 就在那边发酵"
+    ]
+   },
+   {
+    "word": "风",
+    "substring": 9,
+    "found": 11,
+    "substring_found": 9,
+    "exact": 11,
+    "ms": 4.5,
+    "crossing_words": 10,
+    "best_and_worst": [
+     "粗料精做 希望这个[风]啊、树啊 都能够进入",
+     "钢铁直男 比如说我在[风]口浪尖的时候 可能就"
+    ]
+   },
+   {
+    "word": "输",
+    "substring": 20,
+    "found": 21,
+    "substring_found": 20,
+    "exact": 21,
+    "ms": 6.4,
+    "crossing_words": 20,
+    "best_and_worst": [
+     "傅园慧获得第二名” [输]0.01秒，1%秒 ",
+     "需要一个老师帮助我去[输]出 嗯 但我可能不会"
+    ]
+   },
+   {
+    "word": "广场",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 2.8,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 很漂亮的灯光很足的[广场] 你可能走到那个商场",
+     "要去这个一个地铁站的[广场] 在那边会 有一个和"
+    ]
+   },
+   {
+    "word": "画",
+    "substring": 8,
+    "found": 8,
+    "substring_found": 8,
+    "exact": 8,
+    "ms": 4.3,
+    "crossing_words": 8,
+    "best_and_worst": [
+     "服 日本人看我们的漫[画] 美国人读我们的小说",
+     "所以他那个[画]面有出来 他生下了P"
+    ]
+   },
+   {
+    "word": "带",
+    "substring": 20,
+    "found": 21,
+    "substring_found": 20,
+    "exact": 21,
+    "ms": 6.7,
+    "crossing_words": 13,
+    "best_and_worst": [
+     "瓜 包括会（从家里）[带]玉米来吃 土豆、花生",
+     "我[带]入到其他同学的那个角"
+    ]
+   },
+   {
+    "word": "你好",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 8.3,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "18岁 [你好] 他25岁 差吗 他",
+     "所以[你好]好地去读 一点乐趣都"
+    ]
+   },
+   {
+    "word": "耳朵",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 4.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 在这个过程中 你的[耳朵]会不断 吸收很多很多",
+     "怎么样的 你需要去磨[耳朵] 那你就需要找到自己"
+    ]
+   },
+   {
+    "word": "需要",
+    "substring": 38,
+    "found": 38,
+    "substring_found": 38,
+    "exact": 38,
+    "ms": 13.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "我们也不[需要]去怪罪任何事情 是的",
+     "学习语言 一开始你就[需要]直接开始说 所以我我"
+    ]
+   },
+   {
+    "word": "脚",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 5.5,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "笑说 这个捏雕塑和捏[脚]",
+     "的年轻人啊 甚至用[脚]去踩他的 他已经不省"
+    ]
+   },
+   {
+    "word": "告诉",
+    "substring": 12,
+    "found": 15,
+    "substring_found": 12,
+    "exact": 15,
+    "ms": 12.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "在问 就是有没有人能[告诉]我 他中文到底怎么样",
+     "问题 我觉得这个事件[告诉]我们的是"
+    ]
+   },
+   {
+    "word": "扔",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.2,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "是很满意 我把它到处[扔]",
+     "是很满意 我把它到处[扔]"
+    ]
+   },
+   {
+    "word": "高",
+    "substring": 20,
+    "found": 20,
+    "substring_found": 20,
+    "exact": 20,
+    "ms": 6.8,
+    "crossing_words": 13,
+    "best_and_worst": [
+     "里 我当时的心气有多[高]？",
+     "很多人说在美国 这种[高]度竞争的社会中 这一"
+    ]
+   },
+   {
+    "word": "希望",
+    "substring": 24,
+    "found": 24,
+    "substring_found": 24,
+    "exact": 24,
+    "ms": 6.7,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "这条路 还是有一定的[希望]的 嗯 对就是会不会",
+     "门语言 我觉得这是我[希望]"
+    ]
+   },
+   {
+    "word": "不是",
+    "substring": 85,
+    "found": 85,
+    "substring_found": 85,
+    "exact": 85,
+    "ms": 15.8,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "剧是一样的 难道电影[不是]一个 算计的一个东西",
+     "大的灾难 但是我们是[不是]把这个 视线拉得大一"
+    ]
+   },
+   {
+    "word": "青少年",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 7.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     " 就跟袭击他的那些 [青少年]差不了几岁 嗯 哦",
+     " 就跟袭击他的那些 [青少年]差不了几岁 嗯 哦"
+    ]
+   },
+   {
+    "word": "忘",
+    "substring": 5,
+    "found": 5,
+    "substring_found": 5,
+    "exact": 5,
+    "ms": 9.1,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "没有学的必要 所以你[忘]了也好 啊就忘了就 ",
+     "事件 迟早会被大家淡[忘] 会的 但是这个事件"
+    ]
+   },
+   {
+    "word": "纸",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 9.0,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "我一开始进厂 清点[纸]箱、贴质检标签等等 ",
+     "我一开始进厂 清点[纸]箱、贴质检标签等等 "
+    ]
+   },
+   {
+    "word": "吵",
+    "substring": 2,
+    "found": 2,
+    "substring_found": 2,
+    "exact": 2,
+    "ms": 10.0,
+    "crossing_words": 2,
+    "best_and_worst": [
+     "惜啊 就是感觉大家在[吵]架 还是在互相 就是",
+     "大家一看评论区都是在[吵]架 就没有人去 去表"
+    ]
+   },
+   {
+    "word": "可能",
+    "substring": 117,
+    "found": 117,
+    "substring_found": 117,
+    "exact": 117,
+    "ms": 51.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "就是很不可思议对吧 [可能]在另一个社会 就是觉",
+     " 注重这件事情 他们[可能]觉得这件事情是 一个"
+    ]
+   },
+   {
+    "word": "亲",
+    "substring": 5,
+    "found": 7,
+    "substring_found": 5,
+    "exact": 7,
+    "ms": 17.8,
+    "crossing_words": 7,
+    "best_and_worst": [
+     " 或很多人因为这样 [亲]自到那个动物园去看P",
+     "“[親]愛的遊客朋友們” “"
+    ]
+   },
+   {
+    "word": "推",
+    "substring": 15,
+    "found": 15,
+    "substring_found": 15,
+    "exact": 15,
+    "ms": 97.3,
+    "crossing_words": 12,
+    "best_and_worst": [
+     "啊我已经输入的内容能[推]我一把 输出出来啊 ",
+     "都是 你可以 就是他[推]过来都是比较实用的 "
+    ]
+   },
+   {
+    "word": "山",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 56.0,
+    "crossing_words": 6,
+    "best_and_worst": [
+     "我们是在保俶塔下，北[山] 你最喜欢哪一盆？",
+     "讲什么西藏的故事 讲[山]野的故事 其实没有一"
+    ]
+   },
+   {
+    "word": "害怕",
+    "substring": 10,
+    "found": 10,
+    "substring_found": 10,
+    "exact": 10,
+    "ms": 23.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "生嗎 晚上會恐懼 會[害怕]做惡夢 然後白天又不",
+     "的就是觉得 心里有点[害怕]的感觉啊"
+    ]
+   },
+   {
+    "word": "裤子",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 18.9,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "说 那袖子都到这了 [裤子]拖在地上 这个是不合",
+     "说 那袖子都到这了 [裤子]拖在地上 这个是不合"
+    ]
+   },
+   {
+    "word": "学生",
+    "substring": 17,
+    "found": 17,
+    "substring_found": 17,
+    "exact": 17,
+    "ms": 17.1,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "那个改信伊斯兰教那个[学生]嘛 嗯 他现在好像他",
+     "是的 对 我觉得很多[学生]会把自己的中文学习的"
+    ]
+   },
+   {
+    "word": "血",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 8.8,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "是都给人踢 当场踢出[血] 是 然后小时候就是",
+     "是都给人踢 当场踢出[血] 是 然后小时候就是"
+    ]
+   },
+   {
+    "word": "树",
+    "substring": 7,
+    "found": 7,
+    "substring_found": 7,
+    "exact": 7,
+    "ms": 46.3,
+    "crossing_words": 6,
+    "best_and_worst": [
+     "精做 希望这个风啊、[树]啊 都能够进入到我们",
+     "多年的榕树 顺着这个[树]冠削一个角 出现了一"
+    ]
+   },
+   {
+    "word": "听到",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 20.3,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "了我好想哭 真的 这[听到]让人就真的心里很难过",
+     "你需要[听到]这个语言在 你耳朵里"
+    ]
+   },
+   {
+    "word": "弱",
+    "substring": 3,
+    "found": 3,
+    "substring_found": 3,
+    "exact": 3,
+    "ms": 9.8,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "不要认为你的力量很微[弱]很微小 其实每个人都",
+     "果连这个都变得那么脆[弱] 那我觉得真的要思考"
+    ]
+   },
+   {
+    "word": "今天",
+    "substring": 29,
+    "found": 29,
+    "substring_found": 29,
+    "exact": 29,
+    "ms": 28.0,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "W这样的品牌 你觉得[今天]发生了哪些变化？",
+     "已经在再来一遍了 [今天]我们在看那些短剧的时"
+    ]
+   },
+   {
+    "word": "跳",
+    "substring": 9,
+    "found": 9,
+    "substring_found": 9,
+    "exact": 9,
+    "ms": 34.6,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "昏迷不醒了 你还用力[跳]起来去 踏他的头 嗯",
+     "娃 没想到Punch[跳]到这个娃娃身上之后 "
+    ]
+   },
+   {
+    "word": "饭",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 60.0,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "何人 都离不开好好吃[饭] 好好睡觉，好好生活",
+     "演员里面 有开[饭]店的啊 做这一个生活"
+    ]
+   },
+   {
+    "word": "勇敢",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 3.4,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "是什么程度 如果你很[勇敢]的去交流 你是能跟中",
+     "是什么程度 如果你很[勇敢]的去交流 你是能跟中"
+    ]
+   },
+   {
+    "word": "记得",
+    "substring": 7,
+    "found": 8,
+    "substring_found": 7,
+    "exact": 8,
+    "ms": 6.6,
+    "crossing_words": 0,
+    "best_and_worst": [
+     "第一个回我的消息 我[记得]她的样子 像一团火 ",
+     "就是那些游客 我[记得]我亲眼看到过一个小偷"
+    ]
+   },
+   {
+    "word": "葡萄",
+    "substring": 6,
+    "found": 6,
+    "substring_found": 6,
+    "exact": 6,
+    "ms": 5.6,
+    "crossing_words": 6,
+    "best_and_worst": [
+     "就是法语跟那个跟这个[葡萄]牙语 那我觉得",
+     " 还有葡萄牙人 因为[葡萄]牙语跟西班牙语也很像"
+    ]
+   },
+   {
+    "word": "楼",
+    "substring": 4,
+    "found": 4,
+    "substring_found": 4,
+    "exact": 4,
+    "ms": 16.7,
+    "crossing_words": 4,
+    "best_and_worst": [
+     "顶[楼] 把镜头对着 没有什",
+     "除了二[楼]局部是我们自己的设计"
+    ]
+   },
+   {
+    "word": "爷爷",
+    "substring": 1,
+    "found": 1,
+    "substring_found": 1,
+    "exact": 1,
+    "ms": 2.7,
+    "crossing_words": 1,
+    "best_and_worst": [
+     "有一个老[爷爷]好像每天都来 他80",
+     "有一个老[爷爷]好像每天都来 他80"
+    ]
+   },
+   {
+    "word": "和",
+    "substring": 55,
+    "found": 55,
+    "substring_found": 55,
+    "exact": 55,
+    "ms": 14.3,
+    "crossing_words": 3,
+    "best_and_worst": [
+     "其实我[和]周老师 在那站了一天",
+     "隐忍隐忍是美德 哦以[和]为贵也是美德 但是很"
+    ]
+   },
+   {
+    "word": "长",
+    "substring": 22,
+    "found": 24,
+    "substring_found": 22,
+    "exact": 24,
+    "ms": 85.7,
+    "crossing_words": 20,
+    "best_and_worst": [
+     "对对 年纪逐渐越来越[长]的我 吃了那么多拉美",
+     "后的 一个反应 在很[长]一段时间里"
+    ]
+   }
+  ],
+  "to_review": [
+   [
+    "接",
+    "都要瘋了 “你最開始[接]觸白鯨的時候” “你"
+   ],
+   [
+    "错",
+    "就是因为保镳说谢谢说[错]了 然后甲亢哥给他纠"
+   ],
+   [
+    "画",
+    "就跟您说的 从《外滩[画]报》 变成“一条”的"
+   ],
+   [
+    "说",
+    " 我我觉得巴西对我来[说]就是一个 当然巴西人"
+   ],
+   [
+    "头",
+    "个这个雨伞 还带个兽[头] 胆敢这样出门？"
+   ],
+   [
+    "葡萄",
+    "虽然就是大家看这个 [葡萄]牙语的这个电影 那个"
+   ],
+   [
+    "对",
+    "得 就是在你们大家面[对]这些对立的 这些冲突"
+   ],
+   [
+    "输",
+    "己学语言也是一样 就[输]入过多 输出过少 我"
+   ],
+   [
+    "小时",
+    "不同了 以前我觉得 [小时]候还得拿词典 你要背"
+   ],
+   [
+    "是",
+    "就[是]可能美国没有给我 那"
+   ],
+   [
+    "新",
+    "办了一个中国签证 从[新]疆过了天山 最后到敦"
+   ],
+   [
+    "信",
+    "是说你能看到他也很自[信] 对吧 在说这个时候"
+   ],
+   [
+    "红",
+    "他们就去宜家买了一只[红]毛猩猩的娃娃 没想到"
+   ],
+   [
+    "切",
+    "他就是一个[切]片 后来很多人把原来"
+   ],
+   [
+    "血",
+    "是都给人踢 当场踢出[血] 是 然后小时候就是"
+   ],
+   [
+    "住",
+    "忍不[住]啊 老师职业病 职业"
+   ],
+   [
+    "累",
+    " 然后有一个不断地积[累]和反馈 这个过程不断"
+   ],
+   [
+    "树",
+    "上）院子前面挖的一个[树]根 做了三个桌 钩织"
+   ],
+   [
+    "带",
+    "的人是自己摸索 传帮[带]东西没有跟上 那时代"
+   ],
+   [
+    "有时",
+    "互相理解 但是为什么[有时]候很多"
+   ],
+   [
+    "长",
+    "拍的那些戏都很[长]时间 7个月的戏，1"
+   ],
+   [
+    "忘",
+    "事件 迟早会被大家淡[忘] 会的 但是这个事件"
+   ],
+   [
+    "没有",
+    "目的 不管这个目的有[没有]达到 这个事情其实说"
+   ],
+   [
+    "脚",
+    "嗯拳脚相向了对 对拳[脚]相向 把他打得不省人"
+   ],
+   [
+    "海",
+    "一下” “剛才表演的[海]象牠是從哪裡來的呀”"
+   ],
+   [
+    "课",
+    "时间线啊 我是有做功[课]的啊 嗯 哦太好了 "
+   ],
+   [
+    "醒",
+    "女儿是人家已经昏迷不[醒]了 你还用力跳起来去"
+   ],
+   [
+    "高",
+    "不管水平从初级中级到[高]级"
+   ],
+   [
+    "吵",
+    "大家一看评论区都是在[吵]架 就没有人去 去表"
+   ],
+   [
+    "学生",
+    "是的 对 我觉得很多[学生]会把自己的中文学习的"
+   ]
+  ]
+ }
+]
