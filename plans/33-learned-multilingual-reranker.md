@@ -1,9 +1,9 @@
-# Plan 13: Learned multilingual reranker
+# Plan 33: Learned multilingual reranker
 
-**Status:** Planned, optional. **Start only if** Plan 12's report shows good clips left outside the top 20
+**Status:** Planned, optional. **Start only if** Plan 27's report shows good clips left outside the top 20
 that its simple model cannot bring in.
 
-**Depends on:** Plans 11 and 12
+**Depends on:** Plans 26 and 27
 
 ## Outcome
 
@@ -22,8 +22,8 @@ logistic ranker.
 
 ## Current state
 
-- Plan 12 supplies an auditable feature baseline and a leakage-safe evaluation harness.
-- Plan 11 supplies a small human gold set, an optional calibrated judge, and a larger written-example
+- Plan 27 supplies an auditable feature baseline and a leakage-safe evaluation harness.
+- Plan 26 supplies a small human gold set, an optional calibrated judge, and a larger written-example
   distant-supervision set.
 - Human labels will initially be few and Spanish-heavy, making an unconstrained model comparison
   likely to overfit.
@@ -44,11 +44,11 @@ logistic ranker.
   note.
 - Fine-tune the three-class judgment task or an ordinal equivalent, then derive a ranking score that
   rewards `excellent` and penalizes `bad`.
-- Consider a two-stage schedule: pretrain on Plan 11's distant-supervision data, then fine-tune on
+- Consider a two-stage schedule: pretrain on Plan 26's distant-supervision data, then fine-tune on
   human labels. This is the standard remedy for a small gold set and is worth reporting either way.
 - Human labels receive full weight. Calibrated judge labels may expand training with lower sample
   weight and explicit provenance; development and test headline results remain human-only.
-- Compare against Plan 12 under identical candidate pools and splits. Evaluate overall and by
+- Compare against Plan 27 under identical candidate pools and splits. Evaluate overall and by
   language and query type when sample sizes support a meaningful reading.
 - Keep artifacts external by default because of size, but permit a licensed model, config or result
   to be published when practical. Runtime loading is optional and falls back cleanly to the logistic
@@ -60,7 +60,7 @@ logistic ranker.
 
 1. Freeze dataset and split versions and write a single reproducible configuration covering base
    model revision, input format, seed, optimization, label weights, and hardware/software.
-2. Run the zero-shot cross-encoder comparison against Plan 12's baseline on the development set and
+2. Run the zero-shot cross-encoder comparison against Plan 27's baseline on the development set and
    record it as its own result row before any training.
 3. Encode query, matched form, source sentence, and a small provenance marker without leaking video
    identity or target labels. Document truncation and non-Latin handling.

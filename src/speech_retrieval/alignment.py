@@ -242,7 +242,7 @@ class AlignmentModel:
 
 
 #: The default profile. One model for every language, best available quality, and
-#: non-commercial terms. Chosen deliberately for this research corpus; see the Plan 10 report.
+#: non-commercial terms. Chosen deliberately for this research corpus; see the Plan 29 report.
 MMS_MODEL = AlignmentModel(
     model_id="MahmoudAshraf/mms-300m-1130-forced-aligner",
     license="cc-by-nc-4.0",

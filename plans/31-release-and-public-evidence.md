@@ -1,9 +1,9 @@
-# Plan 15: Release and public evidence
+# Plan 31: Release and public evidence
 
 **Status:** Planned
 
 **Depends on:** nothing. It comes last because it describes results, so it follows the experiments worth
-publishing. It does not wait for Plan 14.
+publishing. It does not wait for Plan 32.
 
 ## Outcome
 

@@ -1,24 +1,19 @@
-# Plan 17: Passage extraction methods and side-by-side evaluation
+# Plan 25: Passage extraction methods and side-by-side evaluation
 
-**Status:** Planned, in three stages. **Stage 1 comes first in the whole roadmap.** It changes passages, and
-so their IDs, which Plan 11's labels, Plan 12's features and Plan 10's cached alignments refer to.
+**Status:** Planned, in two stages.
 
-**Depends on:** nothing. Uses the audio cache built in Plan 09. Its measured costs are an input to Plan
-16's resource caps. Videos with no target-language captions, or that mix two languages, are out of scope
-until [Plan 18](18-target-language-speech-spans.md) resumes.
+**Depends on:** [Plan 23](23-passage-fixes.md), whose rules are the baseline here. Uses the audio cache built
+in Plan 28. Its measured costs are an input to Plan 30's resource caps. Videos with no target-language
+captions, or that mix two languages, are out of scope until [Plan 34](34-target-language-speech-spans.md).
 
 ## Stages
 
-1. **Fix the known defects** (arm A1 below). They need no model and no blind study: compare passages before
-   and after on real captions in several languages, read the changed ones, and ship them in one release.
-2. **Pilot.** Compare the old rules (A0), the fixed rules (A1), and the strongest model candidates (A3, A4),
-   with the Gemini ceiling (A7) to show how much room is left. About 40 Spanish passages, a good part
-   of them from the automatic tracks without punctuation, where the methods should differ most.
-3. **Full comparison**, with the remaining arms and languages, **only if the pilot shows a gap** between the
-   fixed rules and the ceiling. Otherwise record that and stop.
-
-Acervo's readings support this order: badly cut passages were the one failure that made it change its
-clip-choosing prompt.
+1. **Pilot.** Compare the current rules (A0), the same rules with a pause length fitted to each video (A1),
+   and the strongest model candidates (A3, A4), with the Gemini ceiling (A7) to show how much room is left.
+   About 40 Spanish passages, a good part of them from the automatic tracks without punctuation, where the
+   methods should differ most.
+2. **Full comparison**, with the remaining arms and languages, **only if the pilot shows a gap** between the
+   rules and the ceiling. Otherwise record that and stop.
 
 ## Outcome
 
@@ -37,21 +32,11 @@ alternative. `segment_payload` in `captions.py` accumulates caption units and cl
 of: terminal punctuation, end of track, a gap of `0.9 s` or more, or `>= 15 s` / `>= 32` words.
 `_merge_short_segments` then merges groups under four words forward, then backward.
 
-**Fixed in 0.6.0** (December 2026): sentence endings for Chinese, Japanese, Hindi, Arabic and Greek; word
-counts and joins without spaces for Chinese, Japanese and Thai; sound labels such as `[music]` in seven
-more languages. Passages ending at punctuation went from 19% to 77% in Japanese and 72% to 98% in Hindi.
-Chinese stayed poor (70% cut by the length limit), because its captions have almost no punctuation.
+[Plan 23](23-passage-fixes.md) fixes the defects that need no comparison. What is left for this plan, as
+measured on 2026-12-24:
 
-**Still wrong**, each checked against the code on 2026-12-24:
-
-- **Sound labels stay in the text for English, Russian, French and German**: `[music]`, `[laughter]`,
-  `[музыка]`, `[смех]`. English and Russian have enabled channels. Eight cached Russian videos contain
-  `[музыка]` 300 times.
-- **Abbreviations end a sentence**: `El Sr. García` becomes two passages.
-- **A trailing `…` ends a sentence with full confidence**, though in authored subtitles it often means that
-  the sentence continues, and such a split can never be merged back.
-- **Speaker changes are ignored**: `- ¿Vienes mañana conmigo` / `- No puedo` become one passage. `join_text`
-  also joins text after a trailing dash without a space.
+- **Chinese is poor**: 70% of passages are cut by the length limit, because its captions have almost no
+  punctuation.
 - **One pause length for two kinds of timing.** 0.9 s applies both to gaps between authored cues, which
   reflect display time, and to gaps between automatic words, whose end is itself an estimate. None of
   the limits can be set from outside.
@@ -68,13 +53,13 @@ deliberately stops at the first two."* This plan takes the next steps and measur
 
 | Question | Plan |
 | --- | --- |
-| **Which** occurrence should we show? (ranking, diversity) | 11, 12 |
+| **Which** occurrence should we show? (ranking, diversity) | 26, 27 |
 | **Where does the shown passage start and end?** | **this plan** |
-| How precise are the *timestamps* of that passage? | 10 |
-| Is the caption *text itself* correct? | 09 |
+| How precise are the *timestamps* of that passage? | 29 |
+| Is the caption *text itself* correct? | 28 |
 
 The comparison unit holds the occurrence fixed and varies only the span, so this work is orthogonal
-to ranking and runs before Plan 11 exists.
+to ranking and runs before Plan 26 exists.
 
 ### Standing authorization for local audio
 
@@ -115,7 +100,7 @@ separate blind card.
 Each arm records model size, peak RSS, and seconds per hour of captions **measured on the DS923+**,
 plus a `pi_viable` field of `yes` / `no` / `untested` derived from peak RSS and architecture. Never
 report a Pi number that was not measured on a Pi. An arm with no DS923+ measurement cannot be
-promoted. These measurements are the natural input to Plan 16's resource caps.
+promoted. These measurements are the natural input to Plan 30's resource caps.
 
 One **non-promotable ceiling arm** (Gemini) is judged blind alongside the rest, marked
 `promotable: false` and excluded from the promotion gate by construction. It exists so a result can
@@ -124,9 +109,8 @@ mediocre".
 
 ### Target languages, and per-language winners are allowed
 
-For stages 2 and 3, the target set is **English, Spanish, French, German, Japanese, Korean, Italian, Hindi, Chinese,
-Portuguese, and Russian**. Stage 1 must not make any of the 19 starter languages worse, so its
-before-and-after check also covers Arabic, Thai, Vietnamese and the rest.
+The target set is **English, Spanish, French, German, Japanese, Korean, Italian, Hindi, Chinese,
+Portuguese, and Russian**.
 
 **A single global winner is not required.** Where a method wins distinctively for one language, that
 language uses it. This is a design requirement: the strategy configuration is a **per-language map
@@ -151,8 +135,8 @@ for the cost table and the Pi target instead of consuming a card.
 
 | # | Arm | Model | Cost on DS923+ | Why it is not redundant |
 | --- | --- | --- | --- | --- |
-| A0 | `heuristic-v1` — current production, unchanged | none | 0 | **The control.** Without it no improvement is attributable. |
-| A1 | `heuristic-v2` — the heuristic work below | none | 0 | Fixes known defects at no deployment cost. Shipped in stage 1. |
+| A0 | `heuristic-v1` — production after Plan 23, unchanged | none | 0 | **The control.** Without it no improvement is attributable. |
+| A1 | `heuristic-v2` — A0 with the pause rule below | none | 0 | The best that rules alone can do, at no deployment cost. |
 | A2 | `stanza-ssplit` — Stanza's own sentence boundaries | ~0.7 MB/lang plus torch; optional, not in production | negligible | Represents the whole punctuation-driven family. Its predicted degeneracy on unpunctuated tracks is a result worth recording. |
 | A3 | `sat-text` — SaT `sat-12l-sm`, text only, timing ignored | 559 MB ONNX | ~2–4 min/hour | Pure-text state of the art. `sat-3l-sm` (428 MB, ~30 s/hour) is measured as the Pi-viable fallback, not carded. |
 | A4 | `sat-fused` — SaT `predict_proba` per-character boundary probability fused with the pause signal and A1's caps | same | same | The only arm using both signals jointly, and the most likely winner. Genuinely different output from A3. |
@@ -165,7 +149,7 @@ for the cost table and the Pi target instead of consuming a card.
 **A6 changes the displayed text, which is a product decision beyond this plan.** Whisper re-derives
 the transcript rather than segmenting captions, so it cannot be scored on the same character
 offsets, and adopting it would mean showing ASR output instead of caption text — exactly the trust
-question Plan 09 exists to answer, and mapping it back onto caption text needs Plan 10's alignment.
+question Plan 28 exists to answer, and mapping it back onto caption text needs Plan 29's alignment.
 Judge it blind like any other card; if it wins, the report states what adopting it would require
 rather than treating it as a drop-in.
 
@@ -200,33 +184,11 @@ through the stale `punctuators` wrapper (0.0.7, 2024, which hard-depends on torc
 inference), keeping the subtoken-to-word alignment so boundaries land on word indices. That
 alignment is the main cost of A5 and is not optional. A6 produces its own timeline entirely.
 
-### Heuristic work (arm A1, promotable on its own)
+### The pause rule (arm A1)
 
-Each item is separately testable and needs no model:
-
-Items 1, 3 and 4 shipped in 0.6.0, apart from rarer scripts that no catalogue uses. They stay listed as
-the record of what A1 is.
-
-1. **Terminators (done).** Hardcode the terminal class — CJK `。！？．‼⁇⁈⁉`, danda `।॥`, Arabic `؟۔`, Greek
-   `;` (U+037E and ASCII), Armenian `։`, Ethiopic `።`, Tibetan `།` — plus CJK closing marks
-   `」』）】》〉〕`. Hardcode rather than adding a `regex` dependency for `\p{Sentence_Terminal}`:
-   deterministic, dependency-free, and pinned for reproducibility.
-2. **Demote `…`** to its own low-confidence reason, or drop it from the terminal class. Test both.
-   Guard against abbreviation and decimal false positives (`Sr.`, `p. ej.`, `e.g.`, a lone initial,
-   digits either side of a period).
-3. **Script-aware token counting (done, with other weights)**: each Han/kana/Thai/Lao/Khmer codepoint counts about one (Han
-   1.0, kana ~0.5); spaced scripts unchanged; Hangul stays on the word rule, since Korean uses
-   spaces.
-4. **No-space join (done)** when both sides are in a no-space script, plus full-width punctuation in
-   `SPACE_BEFORE_PUNCTUATION_RE` and `SPACE_AFTER_OPEN_RE`.
-5. **Speaker turns**: leading `-`/`—`, `>>`, and `NAME:` become hard boundaries, and stop gluing
-   across them. Generalize `ANNOTATION_RE` from its hardcoded word lists to bracketed spans
-   plus `♪`/`♫` — lyrics are arguably an exclusion, not merely a boundary, for a learning corpus.
-6. **Pause threshold**: separate values for manual and automatic tracks, and prefer a **per-video
-   percentile of inter-onset gaps (p90–p95) over an absolute constant** — self-calibrating, with no
-   per-language config table. Expose the 0.4 s word-duration cap, which directly determines the gap
-   signal.
-7. Remove the dead `video_id` and `video_duration` parameters from `_merge_short_segments`.
+Use separate values for authored and automatic tracks, and prefer a **per-video percentile of the gaps
+between word starts (p90–p95) over an absolute constant**: it calibrates itself, with no table per language.
+Expose the 0.4 s limit on word duration, which directly determines the gap.
 
 **Discourse-marker trimming** (`bueno`, `pues`, `o sea`, `well`, `um`, `ну`, `вот`, `えーと`, `那个`)
 belongs at **display time, not index time**: for a learner, fillers are authentic spoken usage and
@@ -280,7 +242,7 @@ per-video-cap sampling pattern from `experiments/audio-caption-reliability/capti
 One occurrence per screen; every distinct passage is a shuffled, unlabeled card under a seeded
 permutation stored in the worksheet.
 
-1. **Play the clip**, then read the passages. Audio is base64-embedded from the Plan 09 cache over
+1. **Play the clip**, then read the passages. Audio is base64-embedded from the Plan 28 cache over
    the union range, so the page stays offline and the judgment is made against speech, not text.
 2. **Pick the single best card** (required).
 3. **Mark every card acceptable to show a learner** (multi-select) — the product-relevant absolute
@@ -297,7 +259,7 @@ permutation stored in the worksheet.
 until the best-card choice is recorded, reusing the `gated[]` and `gate()` mechanism and its
 locked-in tests from `experiments/audio-caption-reliability/review_app.py`. Seeing "this one came
 from the pause rule" before judging would anchor the verdict exactly as the ASR reference would in
-Plan 09.
+Plan 28.
 
 ### Languages and rounds
 
@@ -325,7 +287,7 @@ assessed through a translation.
 A schema-constrained Gemini judge replicates the same N-way choice, calibrated against Rounds 1–3.
 The report states per-language agreement (Krippendorff's alpha or Cohen's kappa) and the correlation
 of judge win-rates with human win-rates **before** any judge-only language is reported. Judge rows
-carry `label_source: "llm"` with prompt, model and provider version, matching Plan 11's policy that
+carry `label_source: "llm"` with prompt, model and provider version, matching Plan 26's policy that
 human labels are the only headline evidence.
 
 ### Metrics
@@ -360,12 +322,11 @@ only by the LLM judge in Round 4 may not receive an override at all, since judge
 headline evidence.
 
 Otherwise record the negative result and keep the baseline. **A1 is judged on the same gate but may
-be promoted independently**, since it needs no model and fixes outright bugs.
+be promoted independently**, since it needs no model.
 
 ## Implementation work
 
-Stage 1 is steps 1 and 2. Stage 2 needs steps 3 and 5–7, with only A3, A4 and A7 from step 4. The rest is
-stage 3.
+Stage 1 needs steps 1–3 and 5–7, with only A3, A4 and A7 from step 4. The rest is stage 2.
 
 1. **Extract a two-pass `PassageStrategy` protocol** into a new `src/speech_retrieval/passages.py`,
    mirroring the `TextAnalyzer` protocol at `analysis.py:92-97`: take the **whole**
@@ -374,9 +335,7 @@ stage 3.
    unit at a time, which no model arm can use — SaT alone wants blocks of at least 256 subtokens.
    Register the existing algorithm as `heuristic-v1`; default behaviour is unchanged and
    `tests/test_captions.py` must pass byte-for-byte.
-2. **Ship A1 next**, all boundary changes in **one** release. Every changed passage gets a new ID, so the
-   index needs a `reindex`, and Acervo falls back to the video and time it stored for clips whose passage
-   changed. Report how many of its stored clips are affected.
+2. **Add A1** as a second registered strategy.
 3. **Add an anchor extraction helper** producing method-independent occurrence anchors over the
    concatenated unit stream, reusing `text.tokens_with_spans` and the query normalization in
    `search.py`, plus a `passage_for_anchor` accessor per strategy.
@@ -388,13 +347,13 @@ stage 3.
    **A8**, which need no alignment but the most compute. All sit behind a new
    `segmentation-experiments` optional extra. Each arm records name, version, model id and parameter
    hash, and is skipped with a recorded reason for any language its model does not cover.
-5. **Create `experiments/passage-extraction/`** in the Plan 04 and Plan 09 shape: a pure logic
+5. **Create `experiments/passage-extraction/`** in the Plan 04 and Plan 28 shape: a pure logic
    module plus a staged runner named `run_passages.py` — never `run.py`, since mypy treats duplicate
    module names across experiment directories as a conflict — a frozen `config.json`, a
    `result-schema-v1.json` generated from the Pydantic models with a drift test, and artifacts under
    the gitignored `data/experiments/passage-extraction/<run-id>/`. Stages:
    `prepare`, `extract`, `audio`, `gloss`, `review-export`, `review-html`, `review-import`,
-   `judge`, `report`. The `audio` stage reuses the Plan 09 cache and `AudioClipRange` over the
+   `judge`, `report`. The `audio` stage reuses the Plan 28 cache and `AudioClipRange` over the
    union range with `padding=0`, as existing callers do.
 6. **Predeclare the sample** in both strata before any output is examined, with a
    `duplicate_review_fraction` for self-agreement and a frozen-sample test asserting rows are never
@@ -445,9 +404,7 @@ production index.
   one card; the blinding gate strings are present, using the same assertion idiom as
   `tests/test_audio_caption_reliability_experiment.py`; every flag has an anchor over 30 characters
   and the UI option lists match the `Literal[...]` members; worksheet export and import round-trip;
-  the rendered page contains no `http://` or `https://`; and direct assertions on each A1 fix — CJK
-  terminators, script-aware token counts, no-space joins, speaker-turn splitting, and the `…`
-  demotion.
+  the rendered page contains no `http://` or `https://`; and direct assertions on the A1 pause rule.
 - `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv build`.
 - Confirm `speech-retrieval reindex` output is unchanged after step 1 — same segment count, same
   segment IDs — **before** any arm work begins.

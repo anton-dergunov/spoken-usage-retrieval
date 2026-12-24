@@ -48,7 +48,7 @@ ALIGNER_ID = "wav2vec2-ctc-forced-align-v1"
 MAX_WINDOW_SECONDS = 30.0
 
 #: Below this mean per-word CTC probability the alignment is reported as failed rather than
-#: returned. Provisional until the Plan 10 experiment's sample review calibrates it.
+#: returned. Provisional until the Plan 29 experiment's sample review calibrates it.
 MIN_MEAN_CONFIDENCE = 0.10
 
 #: Below this share of matched characters the result is 'partial' rather than 'complete'.
@@ -281,7 +281,7 @@ def merge_overlaps(words: list[TimedWord]) -> list[TimedWord]:
 def read_wave(path: Path) -> tuple[np.ndarray, int]:
     """Read a prepared clip with the standard library.
 
-    Plan 09 publishes clips as 16 kHz mono signed 16-bit PCM WAV, so no audio I/O library is
+    Plan 28 publishes clips as 16 kHz mono signed 16-bit PCM WAV, so no audio I/O library is
     needed -- and deliberately not torchaudio's, which moved to TorchCodec and broke this
     repository's feature extraction once already.
     """

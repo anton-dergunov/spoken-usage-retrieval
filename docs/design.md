@@ -333,7 +333,7 @@ horizontal overflow.
   context, POS, or features. Neither route retrieves discontinuous expressions, paraphrases, or
   spelling corrections. See the [morphology benchmark](../experiments/morphological-retrieval/README.md).
 - Token streams keep the index compact, but corpus updates still rebuild the full disposable index.
-  Incremental replacement remains Plan 14 work.
+  Incremental replacement remains Plan 32 work.
 - A video can disable embedding or disappear after indexing, so the viewer always exposes a
   timestamped link back to the source.
 
@@ -342,13 +342,13 @@ horizontal overflow.
 What the baseline cannot yet answer. Each linked plan carries the method:
 
 - How far do caption cue boundaries and caption text diverge from real speech
-  ([Plan 09](../plans/09-audio-and-caption-reliability.md))?
+  ([Plan 28](../plans/28-audio-and-caption-reliability.md))?
 - Does forced alignment beat cue timing enough to justify its cost, and for which source classes
-  ([Plan 10](../plans/10-forced-alignment.md))?
+  ([Plan 29](../plans/29-forced-alignment.md))?
 - Do retrieved clips actually help a learner, and can any ranker beat the deterministic baseline
-  ([Plan 11](../plans/11-evaluation-labeling-and-llm-judge.md),
-  [Plan 12](../plans/12-ranking-features-and-diversification.md),
-  [Plan 13](../plans/13-learned-multilingual-reranker.md))?
+  ([Plan 26](../plans/26-evaluation-labeling-and-llm-judge.md),
+  [Plan 27](../plans/27-ranking-features-and-diversification.md),
+  [Plan 33](../plans/33-learned-multilingual-reranker.md))?
 - Would embedding retrieval add candidates that exact and lemma lookup miss? Not planned yet; it
   needs the evaluation set before it can be measured at all.
 

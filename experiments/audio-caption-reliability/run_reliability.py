@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preflight, sample, prepare, transcribe, score, review, and report Plan 09's benchmark.
+"""Preflight, sample, prepare, transcribe, score, review, and report Plan 28's benchmark.
 
 Every stage checkpoints after each item, so an interrupted long run loses at most the item
 in flight. Stage failures are recorded against the frozen sample row; the sample is never

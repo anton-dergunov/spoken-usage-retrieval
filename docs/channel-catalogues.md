@@ -152,7 +152,7 @@ with the checker above, and then reviewed by the owner. The evidence per languag
 rejected candidates, variety labels) is in [`experiments/channel-catalogues/`](../experiments/channel-catalogues/README.md).
 To add a language, follow the same brief: research about 1.5× the target count, check, write the
 file with every channel disabled, and commit the evidence next to the others. Only English and
-Russian enable new channels (four each, for Plan 10's multilingual validation), because every
+Russian enable new channels (four each, for Plan 29's multilingual validation), because every
 enabled channel costs Acervo a nightly download; a language with nothing enabled is skipped. The
 manual chat-assistant prompt used for the Chinese draft is kept in
 [`channel-catalogue-prompt.md`](channel-catalogue-prompt.md).

@@ -1,9 +1,9 @@
-# Plan 16: Deployment portability
+# Plan 30: Deployment portability
 
 **Status:** Planned
 
-**Depends on:** nothing that is missing: the aligner from Plan 10 exists. Goes together with the rest of
-Plan 10, and later runs under the worker loop of Plan 14, part B.
+**Depends on:** nothing that is missing: the aligner from Plan 29 exists. Goes together with the rest of
+Plan 29, and later runs under the worker loop of Plan 32.
 
 ## Outcome
 
@@ -15,7 +15,7 @@ for derived work; predictable resource use does, because the host is running oth
 
 - Everything is developed and measured on one MacBook Air M2. The alignment path selects MPS
   automatically, which no deployment target will have.
-- Plan 10 measured the CPU-only fallback and found it comfortable: **12.9× realtime on two threads,
+- Plan 29 measured the CPU-only fallback and found it comfortable: **12.9× realtime on two threads,
   2.18 GB peak RSS** for MMS-300M, essentially the same for the Apache-2.0 XLSR checkpoint. See
   [the forced-alignment report](../experiments/forced-alignment/README.md).
 - Extrapolating to a 4-core Zen NAS (Ryzen V1500B class, 2.0 GHz, AVX2) gives an estimated 4–5×
@@ -27,7 +27,7 @@ for derived work; predictable resource use does, because the host is running oth
 - `Settings` already has `alignment_device` and `alignment_threads`, so capping is configuration
   rather than new code.
 - `ffmpeg`/`ffprobe` are resolved by name from `PATH` and their versions are recorded in clip
-  manifests. The developer machine has 4.4.4; the Plan 09 pilot recorded 9.0.1. Any image must pin
+  manifests. The developer machine has 4.4.4; the Plan 28 pilot recorded 9.0.1. Any image must pin
   a version and record it, because clip preparation uses `-accurate_seek` and validates duration
   against a tolerance.
 
@@ -38,10 +38,10 @@ for derived work; predictable resource use does, because the host is running oth
   only configuration this plan supports. x86-64 with AVX2 is a requirement; ARM-based NAS models are
   explicitly out of scope.
 - **Add an ONNX Runtime emission backend behind the existing `CtcEmissionBackend` protocol.** Plan
-  10 deliberately built one algorithm over a swappable emissions source for this. ONNX Runtime plus
+  29 deliberately built one algorithm over a swappable emissions source for this. ONNX Runtime plus
   an int8-quantized encoder replaces ~2.5 GB of torch with ~300 MB of runtime and roughly halves
   resident memory. Treat it as an optimization to be *measured*, not assumed: quantization changes
-  emissions, so it must be scored against the PyTorch path on the Plan 10 sample before being
+  emissions, so it must be scored against the PyTorch path on the Plan 29 sample before being
   recommended, and the report must state the quality delta in milliseconds.
 - **Two images, not one.** A slim service image with no ML dependencies, and a worker image with the
   derived-work extras. The subtitle-only baseline must remain deployable without either model stack,
@@ -67,16 +67,16 @@ for derived work; predictable resource use does, because the host is running oth
 3. Add `OnnxCtcBackend` implementing `CtcEmissionBackend`, plus an export script that converts a
    checkpoint and records the exporting versions in provenance. Provenance must distinguish an ONNX
    int8 result from a PyTorch result, because they are not bit-identical.
-4. Extend the Plan 10 experiment with an `onnx` system so the quantization delta is measured on the
+4. Extend the Plan 29 experiment with an `onnx` system so the quantization delta is measured on the
    same sample and the same reference, rather than in a separate benchmark.
 5. Add a compose file with the caps above, and a worker entrypoint that processes derived work in a
-   bounded loop and shuts down on a signal. Connect it to Plan 14's queue if that exists by then;
+   bounded loop and shuts down on a signal. Connect it to Plan 32's queue if that exists by then;
    otherwise a simple bounded pass.
 6. Document the operational surface: volumes and which are precious, environment variables, expected
    throughput and memory per worker, how to check progress, and how to stop derived work without
    stopping search.
 7. Record measured CPU-only throughput and peak RSS on the actual target hardware, replacing Plan
-   10's extrapolation with a measurement.
+   29's extrapolation with a measurement.
 
 ## Public interfaces and data
 
@@ -93,7 +93,7 @@ for derived work; predictable resource use does, because the host is running oth
 - `doctor` inside each image reports honestly, including the alignment model and **its license**.
 - The ONNX backend produces group sequences satisfying the same invariants as the PyTorch path, and
   the unit fixtures run against both backends.
-- The measured quality delta between ONNX int8 and PyTorch is recorded in the Plan 10 report; if it
+- The measured quality delta between ONNX int8 and PyTorch is recorded in the Plan 29 report; if it
   is large enough to matter, int8 is not recommended and the reason is published.
 - A worker held at its CPU and memory caps completes a bounded batch without exceeding them, and
   stops cleanly on SIGTERM.
@@ -106,4 +106,4 @@ for derived work; predictable resource use does, because the host is running oth
 - ARM NAS hardware, or any host without AVX2.
 - Publishing images to a public registry.
 - Making alignment mandatory anywhere, or bundling model weights into an image.
-- Replacing Plan 14's queue with a deployment-specific scheduler.
+- Replacing Plan 32's queue with a deployment-specific scheduler.

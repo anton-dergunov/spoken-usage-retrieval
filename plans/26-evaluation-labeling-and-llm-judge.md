@@ -1,9 +1,9 @@
-# Plan 11: Evaluation, labeling, and LLM judge
+# Plan 26: Evaluation, labeling, and LLM judge
 
 **Status:** Planned
 
-**Depends on:** [Plan 17](17-passage-extraction-comparison.md), at least its stage 1. A label belongs to
-one passage, and changing where passages start and end gives every changed passage a new ID. Labels
+**Depends on:** [Plan 23](23-passage-fixes.md), and best after the pilot of
+[Plan 25](25-passage-extraction-comparison.md). A label belongs to one passage, and changing where passages start and end gives every changed passage a new ID. Labels
 collected before that would be lost. The rubric and the pilot can be prepared earlier.
 
 ## Outcome
@@ -60,7 +60,7 @@ rubric and one label set for both.
 ### Distant supervision for training data
 
 Human labels will be too few to train anything beyond a small logistic model, so this plan also
-defines a cheap, larger, clearly-marked silver source for Plans 12 and 13:
+defines a cheap, larger, clearly-marked silver source for Plans 27 and 33:
 
 - Curated dictionary example sentences are positives and random corpus segments containing the same
   headword are negatives. This is the approach in
@@ -72,7 +72,7 @@ defines a cheap, larger, clearly-marked silver source for Plans 12 and 13:
   [English GDEX dataset](https://github.com/MuhammadYaseenKhan/english-gdex), which stays a local-only
   research candidate until its absent or unclear license is resolved.
 - State the domain gap plainly. These are written, curated sentences, so they supervise *general
-  example goodness* — the query-independent half of Plan 12's feature split — and not spoken-clip
+  example goodness* — the query-independent half of Plan 27's feature split — and not spoken-clip
   usefulness. They are pretraining and feature-validation material, never evaluation data.
 - The LLM judge is the second silver source, with its own provenance and lower weight.
 

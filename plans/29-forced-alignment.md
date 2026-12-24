@@ -1,10 +1,10 @@
-# Plan 10: Forced alignment
+# Plan 29: Forced alignment
 
 **Status:** In progress. The aligner, its cache and the Spanish measurement are done, but **no user sees
 the result yet**: nothing outside the experiment creates alignments, and the player does not draw them.
 
-**Depends on:** the audio cache (built in Plan 09), not Plan 09's study. Running it on the server also
-needs [Plan 16](16-deployment-portability.md): audio, ffmpeg and the alignment packages are not in the
+**Depends on:** the audio cache (built in Plan 28), not Plan 28's study. Running it on the server also
+needs [Plan 30](30-deployment-portability.md): audio, ffmpeg and the alignment packages are not in the
 production image.
 
 ## Outcome
@@ -35,7 +35,7 @@ manual-caption material instead of requiring full-corpus alignment.
   are wav2vec2-family CTC models and `torchaudio.functional.forced_align` is the same Viterbi step
   for both. Load checkpoints through `transformers` rather than `torchaudio.pipelines`, whose
   surface has been moving, and keep only `forced_align` from torchaudio. This also makes an ONNX
-  backend (Plan 16) a backend change rather than a rewrite.
+  backend (Plan 30) a backend change rather than a rewrite.
 - Two model profiles, licensing recorded as first-class provenance:
   - `mms` — `MahmoudAshraf/mms-300m-1130-forced-aligner`, the HuggingFace port of the
     [MMS_FA bundle](https://docs.pytorch.org/audio/stable/tutorials/forced_alignment_for_multilingual_data_tutorial.html).
@@ -57,7 +57,7 @@ manual-caption material instead of requiring full-corpus alignment.
 - Align the bounded clip around a segment before considering full-video work. Return timed source
   character ranges, unmatched ranges, coverage, confidence, and provenance.
 - Use this priority order: a clip the user opens, then remaining manual-caption videos, then
-  automatic-caption refinement when capacity is idle and Plan 09 shows a benefit.
+  automatic-caption refinement when capacity is idle and Plan 28 shows a benefit.
 - Fall back to original cue timing whenever a model is unavailable, the language is unsupported,
   audio is missing, or output does not meet documented sample-derived checks. Never interpolate
   fake word times to hide low coverage.
@@ -77,7 +77,7 @@ cached alignment works, producing and drawing one does not.
    and relevant settings. A failed result may be retried after its inputs or implementation change.
 5. Expose alignment availability and progressive timing through clip lookup, with cue-level timing in
    the same response as fallback, and pass it to the player's `sourceTiming` prop. **Left:** the player side.
-6. Allow a synchronous bounded request during development and connect the work to Plan 14's priority
+6. Allow a synchronous bounded request during development and connect the work to Plan 32's priority
    queue when that exists, without inventing a separate alignment service. **Left:** all of it. Start with
    a command that aligns given segment IDs, and align only authored tracks.
 7. Record a benchmark comparing the permissive path against MMS and against reviewed timing on a

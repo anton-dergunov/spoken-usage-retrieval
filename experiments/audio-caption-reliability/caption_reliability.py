@@ -1,4 +1,4 @@
-"""Frozen configuration, deterministic sampling, and aggregation for Plan 09.
+"""Frozen configuration, deterministic sampling, and aggregation for Plan 28.
 
 Everything here is pure and dependency-light so the schemas, the sample, and the report
 arithmetic can be tested offline. Provider, ASR, and model adapters live in ``run.py``.

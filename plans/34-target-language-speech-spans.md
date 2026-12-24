@@ -1,18 +1,18 @@
-# Plan 18: Target-language speech spans from audio
+# Plan 34: Target-language speech spans from audio
 
-**Status:** Paused. The spike is concluded and its method works on labelled real audio, but the product
-does not need it now: the corpus takes only videos with captions in the target language, and the owner
-would leave out lesson channels that mix two languages, which this plan is for. **Resume when** a
-language cannot get enough captioned videos. The open questions below still block using it.
+**Status:** Later. The owner wants this eventually, after the other plans. The spike is concluded and its
+method works on labelled real audio, but the product does not need it now: the corpus takes only videos with captions in the target language, and the owner
+would leave out lesson channels that mix two languages, which this plan is for. It matters sooner if a
+language cannot get enough captioned videos in Plan 24. The open questions below still block using it.
 
-**Depends on:** the audio cache (built in Plan 09). Blocks Plan 17 only for videos without
-target-language captions or with interleaved lesson-language speech. Its costs feed Plan 16.
+**Depends on:** the audio cache (built in Plan 28). Blocks Plan 25 only for videos without
+target-language captions or with interleaved lesson-language speech. Its costs feed Plan 30.
 
 ## Outcome
 
 For any catalogue video, produce the time spans spoken in the catalogue's target language, each with
 a transcript and word timings, from **audio and the target language alone**, at a precision a
-learner can trust. These spans become an ASR unit source that Plan 17's passage strategies consume
+learner can trust. These spans become an ASR unit source that Plan 25's passage strategies consume
 like caption units.
 
 ## Current state

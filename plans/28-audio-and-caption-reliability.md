@@ -1,4 +1,4 @@
-# Plan 09: Audio cache and caption-reliability benchmark
+# Plan 28: Audio cache and caption-reliability benchmark
 
 **Status:** In progress. Audio download, clip preparation, scoring and the review page are built. A
 pilot of 48 Spanish segments ran on 2026-09-07 and is **invalid as a measurement**: for some videos
@@ -61,7 +61,7 @@ attached would be infrastructure for its own sake.
 
 ### Features this produces
 
-- The run yields per-segment signals that Plan 12 can use, and naming them here is the reason the
+- The run yields per-segment signals that Plan 27 can use, and naming them here is the reason the
   audio work is worth doing at all:
   - caption-to-ASR agreement per segment, a direct estimate of transcript trustworthiness;
   - speaking rate in tokens or syllables per second;
@@ -70,7 +70,7 @@ attached would be infrastructure for its own sake.
     [TorchAudio-SQUIM](https://arxiv.org/abs/2304.01448), which predicts STOI, PESQ and MOS without a
     clean reference.
 - SQUIM was trained to assess speech enhancement, not spontaneous YouTube audio, so a sample review
-  must confirm its scores separate clips a human agrees are hard to follow before Plan 12 consumes
+  must confirm its scores separate clips a human agrees are hard to follow before Plan 27 consumes
   them. Publish that check, positive or negative.
 - These signals are also what a future "I want clearer speech" search preference would be built on;
   this plan measures them and does not add the preference.
@@ -94,9 +94,9 @@ What is left:
    category, keeping per-item results so aggregates can be audited, and end with an explicit
    recommendation for each source class: use directly, attach a score, verify selectively, replace
    with ASR, or collect more evidence. Say where the policy takes effect: the caption-kind term in
-   `quality_score`, a filter at index time, or a feature for Plan 12.
+   `quality_score`, a filter at index time, or a feature for Plan 27.
 6. Record the sample review that decides whether each acoustic feature is trustworthy enough for
-   Plan 12.
+   Plan 27.
 7. Document expected disk use from a measured sample and the legal and provider considerations a
    researcher should review for their intended corpus.
 
@@ -138,5 +138,5 @@ What is left:
 - Automatic disk quotas, cloud object storage, or distributed media processing.
 - Declaring ASR output to be perfect transcription or benchmarking every ASR model.
 - Shipping continuous ASR verification before the experiment demonstrates value.
-- Forced alignment, which Plan 10 owns, and ranking integration, which Plan 12 owns.
+- Forced alignment, which Plan 29 owns, and ranking integration, which Plan 27 owns.
 - Producing a statistically universal study of YouTube caption quality.

@@ -1,18 +1,18 @@
-# Plan 12: Ranking features and diversification
+# Plan 27: Ranking features and diversification
 
 **Status:** Planned
 
-**Depends on:** Plan 11 (Plan 03 is complete)
+**Depends on:** Plan 26 (Plan 03 is complete)
 
 ## Outcome
 
 Put better clips in the top 20, which is all that Acervo's model ever sees (see
-[Plan 11](11-evaluation-labeling-and-llm-judge.md)). Replace the opaque hand score with a reproducible feature table and an interpretable logistic
+[Plan 26](26-evaluation-labeling-and-llm-judge.md)). Replace the opaque hand score with a reproducible feature table and an interpretable logistic
 baseline for `usable-or-better`, then improve the existing diversity pass if that helps.
 Every ranking experiment remains comparable with deterministic and random baselines.
 
 The first version needs no audio and no models: text, metadata and match features are enough for a
-useful ranker, and the acoustic signals from Plan 09 join later as optional inputs.
+useful ranker, and the acoustic signals from Plan 28 join later as optional inputs.
 
 ## Current state
 
@@ -25,7 +25,7 @@ useful ranker, and the acoustic signals from Plan 09 join later as optional inpu
   channel, and 248 of the 251 indexed Spanish videos come from three channels.
 - Those signals are not stored or versioned, so an experiment cannot reproduce a score or separate
   general segment quality from query-specific match quality.
-- Plan 11 supplies human labels, leakage-safe splits, and an optional distant-supervision set.
+- Plan 26 supplies human labels, leakage-safe splits, and an optional distant-supervision set.
 
 ## Decisions
 
@@ -43,9 +43,9 @@ useful ranker, and the acoustic signals from Plan 09 join later as optional inpu
   formulas blindly.
 - Version feature definitions and missing-value behavior. Migrate the existing deterministic signals
   into the registry first so current behavior is reproducible as a baseline row rather than deleted.
-- Acoustic and alignment features from Plans 09 and 10 — caption-to-ASR agreement, speaking rate, VAD
+- Acoustic and alignment features from Plans 28 and 29 — caption-to-ASR agreement, speaking rate, VAD
   speech ratio, intelligibility estimate, alignment coverage — join the query-independent group only
-  where Plan 09's sample review found them trustworthy. Every one of them is optional, and search
+  where Plan 28's sample review found them trustworthy. Every one of them is optional, and search
   must rank correctly when they are absent.
 - Train a regularized logistic regression for the binary target `usable` or `excellent`. Preserve
   calibrated probability, coefficient, and per-result contribution inspection. Interpretability is a
@@ -72,7 +72,7 @@ useful ranker, and the acoustic signals from Plan 09 join later as optional inpu
    match-dependent features from the analyzed query and result without mutating the corpus.
 3. Wire in the optional acoustic and alignment features behind availability checks, with explicit
    missing indicators rather than imputed zeros.
-4. Build leakage-safe training and evaluation matrices from Plan 11 labels, fit a seeded regularized
+4. Build leakage-safe training and evaluation matrices from Plan 26 labels, fit a seeded regularized
    logistic model, and save the configuration, coefficients, preprocessing, dataset version, and
    metrics.
 5. Add `ranked` variants for the existing deterministic score and the promoted logistic model, and
@@ -114,4 +114,4 @@ useful ranker, and the acoustic signals from Plan 09 join later as optional inpu
   models.
 - Treating GDEX formulas or external quality estimates as universal labels.
 - Complex diversity optimization before a simple source-aware rule is measured.
-- Neural ranking, which Plan 13 owns and which must beat this baseline to ship.
+- Neural ranking, which Plan 33 owns and which must beat this baseline to ship.

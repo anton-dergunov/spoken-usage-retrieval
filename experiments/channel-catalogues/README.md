@@ -33,7 +33,7 @@ The files were generated and lightly checked, then reviewed and accepted by the 
   disabled, only when still clearly valuable, with the reason written into their description. Each
   catalogue stops at 30 channels; most languages had more clean candidates than that, and each
   README lists the best ones left out.
-- **Enabled sets:** English and Russian each enable four complementary channels (Plan 10's
+- **Enabled sets:** English and Russian each enable four complementary channels (Plan 29's
   multilingual validation needs them). A bounded smoke acquisition (`--limit 8 --scan-limit 10`)
   confirmed that captions download: 8 of 8 transcripts for each language, at least one per enabled
   channel. Every other language enables nothing, so Acervo's nightly update skips it.
@@ -143,7 +143,7 @@ Mexican channels is what would sharpen this.
 
 Two probes per channel at one point in time, from one network; a title heuristic; no listening; and
 descriptions partly written from the agents' general knowledge (each README says where). Caption
-quality was not measured; Plan 09 covers that.
+quality was not measured; Plan 28 covers that.
 
 ## Reproduce
 
