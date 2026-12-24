@@ -8,7 +8,7 @@ succeeded at what a pilot is for. [`experiments/index.md`](../index.md) therefor
 for this experiment.
 
 Implements the benchmark half of
-[Plan 28](../../plans/28-audio-and-caption-reliability.md).
+[Plan 28](../../plans/28-which-captions-to-trust.md).
 
 ## Decision and hypothesis
 

@@ -1,6 +1,8 @@
 # Plan 32: Incremental indexing
 
-**Status:** Waiting for its trigger: a rebuild that is slow enough to hurt.
+**Status:** Waiting for its trigger: a rebuild that is slow enough to hurt, or a decision in
+[Plan 28](28-which-captions-to-trust.md) to recognize speech ourselves. In that case this plan moves to the front, because
+each video then takes a long time and must be processed only once.
 
 **Depends on:** nothing. It also takes over the alignment and feature jobs of Plans 27, 28 and 29 when they exist.
 

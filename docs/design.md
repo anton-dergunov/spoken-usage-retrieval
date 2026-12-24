@@ -342,7 +342,7 @@ horizontal overflow.
 What the baseline cannot yet answer. Each linked plan carries the method:
 
 - How far do caption cue boundaries and caption text diverge from real speech
-  ([Plan 28](../plans/28-audio-and-caption-reliability.md))?
+  ([Plan 28](../plans/28-which-captions-to-trust.md))?
 - Does forced alignment beat cue timing enough to justify its cost, and for which source classes
   ([Plan 29](../plans/29-forced-alignment.md))?
 - Do retrieved clips actually help a learner, and can any ranker beat the deterministic baseline

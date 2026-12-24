@@ -12,7 +12,7 @@ baseline for `usable-or-better`, then improve the existing diversity pass if tha
 Every ranking experiment remains comparable with deterministic and random baselines.
 
 The first version needs no audio and no models: text, metadata and match features are enough for a
-useful ranker, and the acoustic signals from Plan 28 join later as optional inputs.
+useful ranker, and signals that need audio may join later as optional inputs.
 
 ## Current state
 
@@ -43,10 +43,10 @@ useful ranker, and the acoustic signals from Plan 28 join later as optional inpu
   formulas blindly.
 - Version feature definitions and missing-value behavior. Migrate the existing deterministic signals
   into the registry first so current behavior is reproducible as a baseline row rather than deleted.
-- Acoustic and alignment features from Plans 28 and 29 — caption-to-ASR agreement, speaking rate, VAD
-  speech ratio, intelligibility estimate, alignment coverage — join the query-independent group only
-  where Plan 28's sample review found them trustworthy. Every one of them is optional, and search
-  must rank correctly when they are absent.
+- One signal that needs audio may join the query-independent group: how far the captions and our own
+  recognition disagree, which may mark speech that is hard to follow. Use it only if
+  [Plan 28](28-which-captions-to-trust.md) finds that it does. It is optional, and search must rank correctly
+  without it. Others, such as speaking rate, are added only when a measured problem calls for them.
 - Train a regularized logistic regression for the binary target `usable` or `excellent`. Preserve
   calibrated probability, coefficient, and per-result contribution inspection. Interpretability is a
   deliberate requirement here, not a limitation: it is what makes the ranker debuggable and what

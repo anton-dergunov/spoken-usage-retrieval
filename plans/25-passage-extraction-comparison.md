@@ -2,8 +2,8 @@
 
 **Status:** Planned, in two stages.
 
-**Depends on:** [Plan 23](23-passage-fixes.md), whose rules are the baseline here. Uses the audio cache built
-in Plan 28. Its measured costs are an input to Plan 30's resource caps. Videos with no target-language
+**Depends on:** [Plan 23](23-passage-fixes.md), whose rules are the baseline here, and [Plan 28](28-which-captions-to-trust.md),
+which decides whose text is cut. If we recognize the speech ourselves, reconsider this plan. Uses the existing audio cache. Its measured costs are an input to Plan 30's resource caps. Videos with no target-language
 captions, or that mix two languages, are out of scope until [Plan 34](34-target-language-speech-spans.md).
 
 ## Stages
@@ -242,7 +242,7 @@ per-video-cap sampling pattern from `experiments/audio-caption-reliability/capti
 One occurrence per screen; every distinct passage is a shuffled, unlabeled card under a seeded
 permutation stored in the worksheet.
 
-1. **Play the clip**, then read the passages. Audio is base64-embedded from the Plan 28 cache over
+1. **Play the clip**, then read the passages. Audio is base64-embedded from the audio cache over
    the union range, so the page stays offline and the judgment is made against speech, not text.
 2. **Pick the single best card** (required).
 3. **Mark every card acceptable to show a learner** (multi-select) — the product-relevant absolute
@@ -259,7 +259,7 @@ permutation stored in the worksheet.
 until the best-card choice is recorded, reusing the `gated[]` and `gate()` mechanism and its
 locked-in tests from `experiments/audio-caption-reliability/review_app.py`. Seeing "this one came
 from the pause rule" before judging would anchor the verdict exactly as the ASR reference would in
-Plan 28.
+the caption pilot.
 
 ### Languages and rounds
 
@@ -347,13 +347,13 @@ Stage 1 needs steps 1–3 and 5–7, with only A3, A4 and A7 from step 4. The re
    **A8**, which need no alignment but the most compute. All sit behind a new
    `segmentation-experiments` optional extra. Each arm records name, version, model id and parameter
    hash, and is skipped with a recorded reason for any language its model does not cover.
-5. **Create `experiments/passage-extraction/`** in the Plan 04 and Plan 28 shape: a pure logic
+5. **Create `experiments/passage-extraction/`** in the shape of `experiments/audio-caption-reliability/`: a pure logic
    module plus a staged runner named `run_passages.py` — never `run.py`, since mypy treats duplicate
    module names across experiment directories as a conflict — a frozen `config.json`, a
    `result-schema-v1.json` generated from the Pydantic models with a drift test, and artifacts under
    the gitignored `data/experiments/passage-extraction/<run-id>/`. Stages:
    `prepare`, `extract`, `audio`, `gloss`, `review-export`, `review-html`, `review-import`,
-   `judge`, `report`. The `audio` stage reuses the Plan 28 cache and `AudioClipRange` over the
+   `judge`, `report`. The `audio` stage reuses the audio cache and `AudioClipRange` over the
    union range with `padding=0`, as existing callers do.
 6. **Predeclare the sample** in both strata before any output is examined, with a
    `duplicate_review_fraction` for self-agreement and a frozen-sample test asserting rows are never

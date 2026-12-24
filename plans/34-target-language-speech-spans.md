@@ -1,12 +1,15 @@
 # Plan 34: Target-language speech spans from audio
 
-**Status:** Later. The owner wants this eventually, after the other plans. The spike is concluded and its
-method works on labelled real audio, but the product does not need it now: the corpus takes only videos with captions in the target language, and the owner
-would leave out lesson channels that mix two languages, which this plan is for. It matters sooner if a
-language cannot get enough captioned videos in Plan 24. The open questions below still block using it.
+**Status:** Waiting for [Plan 28](28-which-captions-to-trust.md). The first experiment is finished and its method works on labelled real
+audio. If Plan 28 decides that we recognize speech ourselves, for all languages or only some, this becomes the **first step** of
+that pipeline: recognition must run only on speech in the target language, and a video with too little of it is dropped.
+If YouTube's automatic captions are good enough, it waits; the owner still wants it eventually. The open questions
+below still block using it.
 
-**Depends on:** the audio cache (built in Plan 28). Blocks Plan 25 only for videos without
-target-language captions or with interleaved lesson-language speech. Its costs feed Plan 30.
+**Why it was started:** some lesson channels have no captions in the target language, and switch between two languages
+within seconds. Whisper does not notice the switch: it turned English speech into fluent Chinese.
+
+**Depends on:** the existing audio cache. Its costs must be measured on the NAS.
 
 ## Outcome
 

@@ -2,8 +2,8 @@
 
 **Status:** Planned.
 
-**Depends on:** nothing. Best after [Plan 23](23-passage-fixes.md), so that the new captions are indexed once, by the
-fixed rules.
+**Depends on:** [Plan 28](28-which-captions-to-trust.md), which decides which captions to download. Otherwise thousands of videos could be
+fetched with the wrong kind. Best after [Plan 23](23-passage-fixes.md) too, so that they are indexed once, by the fixed rules.
 
 ## Outcome
 

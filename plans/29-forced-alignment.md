@@ -3,7 +3,10 @@
 **Status:** In progress. The aligner, its cache and the Spanish measurement are done, but **no user sees
 the result yet**: nothing outside the experiment creates alignments, and the player does not draw them.
 
-**Depends on:** the audio cache (built in Plan 28), not Plan 28's study. Running it on the server also
+**Waits for:** [Plan 28](28-which-captions-to-trust.md). If YouTube's automatic captions are used, they already have word times
+and this plan is shelved. If we recognize the speech ourselves, it is needed only where it beats the recognizer's own times.
+
+**Depends on:** the existing audio cache. Running it on the server also
 needs [Plan 30](30-deployment-portability.md): audio, ffmpeg and the alignment packages are not in the
 production image.
 
