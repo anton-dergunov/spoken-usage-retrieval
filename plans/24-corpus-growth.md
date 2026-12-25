@@ -53,6 +53,34 @@ correctly. The gap is that updates stop downloading.
    [`docs/channel-catalogues.md`](../docs/channel-catalogues.md), and update the reason given there for keeping them off.
 6. Report videos per language and channel, so that a thin or one-sided corpus is visible.
 
+## Deployment to Acervo
+
+**Version 0.7.0 is committed but was never tagged or deployed** (decided 25 December 2026). Acervo still runs 0.6.1, so this
+plan's release brings both changes at once. The owner commits, tags and deploys; the session prepares the release and gives
+these steps.
+
+1. Choose the version. 0.7.0 is still free, because it has no tag. If the number changes, change it in `pyproject.toml`,
+   `packages/react/package.json` and `uv.lock`, and in the heading "Upgrading a host to 0.7.0" in
+   [`docs/hosting.md`](../docs/hosting.md). Add there whatever this plan changes for a host.
+2. Tag the release and push the tag. GitHub then builds the release files.
+3. In the Acervo repository, put the version, the tag, the file names and the checksums from the release's `SHA256SUMS` into
+   `deploy/acervo/speech/pin.json`, and deploy Acervo as usual.
+4. Rebuild the index on the server. The index has a new column, so clip search is unavailable until this finishes:
+
+   ```bash
+   docker exec acervo-speech-retrieval-1 speech-retrieval reindex
+   ```
+
+5. In Acervo, press **Update now** in Settings ▸ Clips, or wait for the nightly update. It fetches automatic captions for the 67
+   videos that still use creator captions (58 Spanish, 7 English, 2 Russian); until then they are missing from search.
+6. Turn on the new channels in Settings ▸ Clips. The server keeps its own channel lists, so the release does not enable any.
+
+What to expect: at least 192 of the 412 clips that Acervo had stored on 25 December 2026 lose their passage and use the saved video and
+time instead ([evidence](../experiments/passage-fixes/README.md)). Clips saved since then from videos with creator captions do too.
+
+Filling the corpus starts only with this deployment. The checks below that need the server come after it, so they do not
+keep the plan open: record them as a follow-up for the owner.
+
 ## Verification
 
 - With nothing new published, two updates in a row both add videos, and a language at its target adds none.
