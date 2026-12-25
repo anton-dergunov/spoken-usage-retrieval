@@ -12,7 +12,7 @@
           "id": "easy-german",
           "name": "Easy German",
           "url": "https://www.youtube.com/@EasyGerman/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Germany"
           ],
@@ -66,7 +66,7 @@
           "id": "hotel-matze",
           "name": "Hotel Matze",
           "url": "https://www.youtube.com/@HotelMatze/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Germany"
           ],
@@ -286,7 +286,7 @@
           "id": "37-grad",
           "name": "37 Grad",
           "url": "https://www.youtube.com/@37Grad/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Germany"
           ],
@@ -322,7 +322,7 @@
           "id": "galileo",
           "name": "Galileo",
           "url": "https://www.youtube.com/@GalileoOffiziell/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Germany"
           ],

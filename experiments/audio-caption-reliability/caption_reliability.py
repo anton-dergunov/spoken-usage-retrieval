@@ -6,6 +6,7 @@ arithmetic can be tested offline. Provider, ASR, and model adapters live in ``ru
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import math
@@ -336,11 +337,11 @@ def load_inventory(data_dir: Path, languages: Sequence[str]) -> list[Candidate]:
     """Join indexed segments with their source-track metadata for provenance and channel."""
     candidates: list[Candidate] = []
     for language in languages:
-        segments_path = Path(data_dir) / "derived" / "corpora" / language / "segments.jsonl"
+        segments_path = Path(data_dir) / "derived" / "corpora" / language / "segments.jsonl.gz"
         if not segments_path.is_file():
             continue
         metadata_cache: dict[tuple[str, str], dict[str, Any] | None] = {}
-        with segments_path.open(encoding="utf-8") as stream:
+        with gzip.open(segments_path, "rt", encoding="utf-8") as stream:
             for line in stream:
                 line = line.strip()
                 if not line:

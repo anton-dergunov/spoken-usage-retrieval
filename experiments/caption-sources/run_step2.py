@@ -16,6 +16,7 @@ The numbers of step 2 stay in the ignored output directory until the owner has l
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import re
@@ -345,10 +346,17 @@ def draw_clips(
             for language, count in wanted.items():
                 lemmas = {
                     token["lemma"]
-                    for line in (
-                        output / "index" / kind / "derived/corpora" / language / "segments.jsonl"
+                    for line in gzip.decompress(
+                        (
+                            output
+                            / "index"
+                            / kind
+                            / "derived/corpora"
+                            / language
+                            / "segments.jsonl.gz"
+                        ).read_bytes()
                     )
-                    .read_text(encoding="utf-8")
+                    .decode()
                     .splitlines()
                     for token in json.loads(line)["analysis"]["tokens"]
                     if token["lemma"]

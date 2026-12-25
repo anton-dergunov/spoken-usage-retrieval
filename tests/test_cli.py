@@ -101,7 +101,7 @@ def test_repository_compatibility_entry_points_keep_script_defaults(monkeypatch,
         "config_path": Path("config/channels/es.json"),
         "data_dir": Path("data"),
         "limit": 10,
-        "scan_limit": 25,
+        "scan_limit": 500,
     }
     assert json.loads(capsys.readouterr().out)["complete"] is True
 

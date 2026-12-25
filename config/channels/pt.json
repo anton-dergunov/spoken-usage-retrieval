@@ -51,7 +51,7 @@
           "id": "inteligencia-ltda",
           "name": "Inteligência Ltda",
           "url": "https://www.youtube.com/@inteligencialtda/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Brazil",
             "São Paulo"
@@ -89,7 +89,7 @@
           "id": "marcos-nicolino",
           "name": "Marcos Nicolino",
           "url": "https://www.youtube.com/@marcosnicolino/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Brazil"
           ],
@@ -256,7 +256,7 @@
           "id": "manual-do-mundo",
           "name": "Manual do Mundo",
           "url": "https://www.youtube.com/@manualdomundo/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Brazil"
           ],
@@ -310,7 +310,7 @@
           "id": "estevam-pelo-mundo",
           "name": "Estevam Pelo Mundo",
           "url": "https://www.youtube.com/@Estevam/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Brazil"
           ],

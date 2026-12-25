@@ -1,4 +1,5 @@
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -143,6 +144,7 @@ def creator_video(tmp_path, language="es"):
                     }
                 ],
                 "complete": True,
+                "enumerated_at": datetime.now(UTC).isoformat(),
             }
         )
     )
@@ -418,9 +420,14 @@ def test_acquisition_preserves_authored_secondary_tracks_and_excludes_generated(
         "downloaded",
     ]
     fail_english = False
+    # The next check of the video, a week or more later, fetches what is missing.
+    manifest["enumerated_at"] = "2026-01-01T00:00:00+00:00"
+    (video_dir / "manifest.json").write_text(json.dumps(manifest))
     rerun = acquire(config_path=config_path, data_dir=data_dir, limit=1, runner=runner)
     assert downloaded_languages == ["es-orig", "en", "es", "fr", "en"]
     assert rerun["authored_secondary_cached"] == 2
     assert rerun["authored_secondary_downloaded"] == 1
     assert rerun["authored_secondary_failed"] == 0
-    assert json.loads((video_dir / "manifest.json").read_text())["complete"] is True
+    repaired = json.loads((video_dir / "manifest.json").read_text())
+    assert (repaired["complete"], repaired["availability"]["status"]) == (True, "available")
+    assert (rerun["videos"], rerun["stopped"]) == ([], "exhausted")

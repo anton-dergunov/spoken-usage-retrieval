@@ -30,7 +30,7 @@
           "id": "marc-marie-isa-vinden-iets",
           "name": "Marc-Marie & Isa Vinden Iets",
           "url": "https://www.youtube.com/@MarcMarieIsaVindenIets/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Netherlands"
           ],
@@ -90,7 +90,7 @@
           "id": "pauw-en-de-wit",
           "name": "Pauw & De Wit",
           "url": "https://www.youtube.com/@pauwendewit/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Netherlands"
           ],
@@ -169,7 +169,7 @@
           "id": "enzo-knol",
           "name": "Enzo Knol",
           "url": "https://www.youtube.com/@EnzoKnol/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Netherlands"
           ],
@@ -521,7 +521,7 @@
           "id": "achter-de-schermen",
           "name": "Achter de Schermen",
           "url": "https://www.youtube.com/@achterdeschermen.podcast/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Flanders"
           ],

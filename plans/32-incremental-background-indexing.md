@@ -15,16 +15,19 @@ the work resumable and orders it by priority. Users would notice no difference e
 
 Read how long recent updates took on the server from `GET /api/v1/corpus/operations`. Start when a rebuild
 takes more than about 30 minutes there, or when alignment jobs (Plan 29) need a queue. The 30 minutes are a
-proposal, not a measured limit. Disk space is not a reason: the owner accepts an index of about 7 GB on the NAS and
-the laptop.
+proposal, not a measured limit. **Expect this soon:** updates now add up to 100 videos a night, about 60 hours of video, which
+adds about 80 seconds to every rebuild at the laptop's speed. That reaches 30 minutes after about three weeks, and sooner on a
+slower server. Acervo stops following an update after six hours.
 
 ## Current state
 
 - Indexing works and is safe: the new index replaces the old one only when it is complete, so search keeps
   running during a rebuild.
-- Measured on 2026-12-24 on the development laptop: 261 videos and 61,645 segments in 67 s, about 500 MB of
-  memory, a 395 MB index. If this grows in proportion, the target of [Plan 24](24-corpus-growth.md) (19 languages
-  with 250 videos each) takes about 20 minutes and 7 GB. The server's own time is not known.
+- Measured on 2026-12-25 on the development laptop: 259 videos with 60 hours and 61,174 segments in 79 s, about 460 MB of
+  memory, a 188 MB index. In proportion, 19 languages with 500 videos each (about 5,500 hours, because most channels have longer
+  videos than the Spanish ones) take about two hours. The server's own time is not known.
+- Most of the time is spent analyzing text in Python, spread over many small steps; writing the index is a small part. Passages do not
+  change once made, so keeping their analysis between builds may already be enough.
 - There is no pause, retry history, priority, or progress per stage.
 
 ## Decisions

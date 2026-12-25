@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
@@ -9,18 +10,19 @@ from collections import Counter, defaultdict
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, TextIO
+from typing import Any, BinaryIO
 
 from ._version import __version__
 from .analysis import Analysis, AnalyzedToken, get_analyzer
-from .blocking import is_blocked_channel
-from .captions import captions_are_used, segments_from_files
+from .cached_videos import exclusion
+from .captions import segments_from_files
 from .catalogue import Channel, load_catalogue_directory
 from .identity import (
     CACHE_SCHEMA_VERSION,
     DATABASE_SCHEMA_VERSION,
     REPORT_SCHEMA_VERSION,
 )
+from .packing import pack
 from .text import has_unspaced_script, label_spans, tokens_with_spans, without_gaps
 
 SCHEMA = """
@@ -79,21 +81,22 @@ CREATE TABLE segments (
     token_count INTEGER NOT NULL,
     -- The text names a sound or marks music. For ranking; not part of the API.
     has_sound_label INTEGER NOT NULL,
-    segments_json TEXT NOT NULL,
-    analysis_json TEXT NOT NULL,
+    -- Compressed JSON (packing.py). Uncompressed, these two were a third of the index.
+    segments_packed BLOB NOT NULL,
+    analysis_packed BLOB NOT NULL,
     analyzed_token_count INTEGER NOT NULL
 );
 CREATE INDEX segments_language ON segments(source_language, video_key, segment_id);
 CREATE TABLE token_streams (
-    stream_id TEXT PRIMARY KEY,
-    source_language TEXT NOT NULL,
+    -- A number, because every word of the stream repeats it twice.
+    stream_id INTEGER PRIMARY KEY,
     segment_id TEXT NOT NULL REFERENCES segments(segment_id),
-    kind TEXT NOT NULL CHECK(kind IN ('exact', 'lemma')),
+    name TEXT NOT NULL CHECK(name IN ('unicode', 'analyzed-surface', 'lemma')),
     token_count INTEGER NOT NULL
-) WITHOUT ROWID;
-CREATE INDEX token_streams_segment ON token_streams(source_language, segment_id, kind);
+);
+CREATE INDEX token_streams_segment ON token_streams(segment_id, name);
 CREATE TABLE stream_tokens (
-    stream_id TEXT NOT NULL REFERENCES token_streams(stream_id),
+    stream_id INTEGER NOT NULL REFERENCES token_streams(stream_id),
     source_language TEXT NOT NULL,
     kind TEXT NOT NULL CHECK(kind IN ('exact', 'lemma')),
     position INTEGER NOT NULL,
@@ -138,12 +141,14 @@ CREATE TABLE language_stats (
 """
 
 
-def _metadata_rows(raw_root: Path) -> list[tuple[Path, Path, dict[str, Any]]]:
-    rows: list[tuple[Path, Path, dict[str, Any]]] = []
+def _metadata_rows(
+    raw_root: Path, channels: dict[tuple[str, str], Channel]
+) -> list[tuple[Path, Path, dict[str, Any], str | None]]:
+    """Every cached transcript, with the reason to leave it out, if there is one."""
+    rows: list[tuple[Path, Path, dict[str, Any], str | None]] = []
     if not raw_root.exists():
         return rows
-    metadata_paths: list[Path] = []
-    refused: set[Path] = set()
+    metadata_paths: list[tuple[Path, dict[str, Any]]] = []
     for video_dir in sorted(path for path in raw_root.glob("*/*") if path.is_dir()):
         manifest_path = video_dir / "manifest.json"
         if manifest_path.exists():
@@ -152,12 +157,10 @@ def _metadata_rows(raw_root: Path) -> list[tuple[Path, Path, dict[str, Any]]]:
                 canonical = manifest["canonical_source_track_id"]
             except (OSError, json.JSONDecodeError, KeyError, TypeError) as error:
                 raise ValueError(f"invalid caption manifest: {manifest_path}") from error
-            metadata_paths.append(video_dir / str(canonical) / "metadata.json")
-            if manifest.get("refused_captions"):
-                refused.add(metadata_paths[-1])
+            metadata_paths.append((video_dir / str(canonical) / "metadata.json", manifest))
         else:
-            metadata_paths.extend(sorted(video_dir.glob("*/metadata.json")))
-    for metadata_path in metadata_paths:
+            metadata_paths.extend((path, {}) for path in sorted(video_dir.glob("*/metadata.json")))
+    for metadata_path, manifest in metadata_paths:
         captions_path = metadata_path.with_name("subtitles.raw.json3")
         if not captions_path.exists():
             raise ValueError(f"cached transcript has no captions: {metadata_path.parent}")
@@ -182,10 +185,11 @@ def _metadata_rows(raw_root: Path) -> list[tuple[Path, Path, dict[str, Any]]]:
         caption_checksum = hashlib.sha256(captions_path.read_bytes()).hexdigest()
         if metadata.get("content_sha256") != caption_checksum:
             raise ValueError(f"{captions_path}: content checksum does not match metadata")
-        metadata["usable"] = metadata_path not in refused and captions_are_used(
-            metadata["caption_kind"], metadata["source_language"]
-        )
-        rows.append((metadata_path, captions_path, metadata))
+        channel = channels.get((metadata["source_language"], metadata["channel_config_id"]))
+        reason = exclusion(manifest, metadata, channel)
+        if (manifest.get("availability") or {}).get("status") == "available":
+            metadata["playable_in_embed"] = True  # asked again since the download
+        rows.append((metadata_path, captions_path, metadata, reason))
     return rows
 
 
@@ -279,11 +283,10 @@ def _insert_token_streams(
     ) -> None:
         if not rows:
             return
-        stream_id = f"{segment_id}:{name}"
-        connection.execute(
-            "INSERT INTO token_streams VALUES (?, ?, ?, ?, ?)",
-            (stream_id, language, segment_id, kind, token_count),
-        )
+        stream_id = connection.execute(
+            "INSERT INTO token_streams(segment_id, name, token_count) VALUES (?, ?, ?)",
+            (segment_id, name, token_count),
+        ).lastrowid
         connection.executemany(
             "INSERT INTO stream_tokens VALUES (?, ?, ?, ?, ?, ?, ?)",
             [
@@ -395,38 +398,35 @@ def build_index(
 
     A blocked channel (`blocking.py`) is always left out, listed or not. So is a video that still
     has creator captions in a language whose clips come from automatic ones, which an update switches,
-    and a video whose captions an update refused.
+    a video whose captions an update refused, and one that can no longer be played.
     """
     if not 1 <= max_ngram <= 8:
         raise ValueError("max_ngram must be between 1 and 8")
-    all_rows = _metadata_rows(data_dir / "raw" / "corpora")
+    channels = _catalogue_channels(catalogue_dir)
+    all_rows = _metadata_rows(data_dir / "raw" / "corpora", channels)
     if not all_rows:
         location = data_dir / "raw" / "corpora"
         raise ValueError(f"no versioned cached transcripts found under {location}")
-    cached_rows = [row for row in all_rows if not is_blocked_channel(row[2].get("channel_id"))]
-    blocked_videos = len(all_rows) - len(cached_rows)
-    if not cached_rows:
-        raise ValueError("every cached transcript belongs to a blocked channel")
-    unusable: Counter[str] = Counter(
-        row[2]["source_language"] for row in cached_rows if not row[2]["usable"]
-    )
-    cached_rows = [row for row in cached_rows if row[2]["usable"]]
-    if not cached_rows:
-        raise ValueError("no cached video has usable captions; run an update to download them")
-    channels = _catalogue_channels(catalogue_dir)
-    disabled = {key for key, channel in channels.items() if not channel.enabled}
-    raw_rows = [
-        row
-        for row in cached_rows
-        if (row[2]["source_language"], row[2]["channel_config_id"]) not in disabled
-    ]
-    excluded: Counter[str] = Counter(
+    raw_rows = [row[:3] for row in all_rows if row[3] is None]
+    excluded = Counter(row[3] for row in all_rows)
+
+    def left_out(reason: str) -> dict[str, int]:
+        counts = Counter(row[2]["source_language"] for row in all_rows if row[3] == reason)
+        return dict(sorted(counts.items()))
+
+    disabled = Counter(
         f"{row[2]['source_language']}/{row[2]['channel_config_id']}"
-        for row in cached_rows
-        if (row[2]["source_language"], row[2]["channel_config_id"]) in disabled
+        for row in all_rows
+        if row[3] == "disabled"
     )
     if not raw_rows:
-        raise ValueError("every cached transcript belongs to a disabled channel")
+        if excluded["disabled"]:
+            raise ValueError("every cached transcript belongs to a disabled channel")
+        if excluded["unavailable"]:
+            raise ValueError("no cached video can be played any more")
+        if excluded["captions"]:
+            raise ValueError("no cached video has usable captions; run an update to download them")
+        raise ValueError("every cached transcript belongs to a blocked channel")
 
     models_dir = (models_dir or data_dir / "models" / "stanza").resolve()
     analyzers = {
@@ -448,13 +448,18 @@ def build_index(
     os.close(file_descriptor)
     temporary_db = Path(temporary_name)
     temporary_segments: dict[str, Path] = {}
-    segment_outputs: dict[str, TextIO] = {}
+    segment_files: dict[str, BinaryIO] = {}
+    segment_outputs: dict[str, gzip.GzipFile] = {}
     language_counts: dict[str, Counter[str]] = defaultdict(Counter)
     caption_counts: Counter[str] = Counter()
     boundary_counts: Counter[str] = Counter()
     segment_count = 0
     occurrence_count = 0
     connection: sqlite3.Connection | None = None
+
+    def open_files() -> list[gzip.GzipFile | BinaryIO]:
+        # The compressor first: closing it writes its last bytes into the file.
+        return [*segment_outputs.values(), *segment_files.values()]
 
     try:
         connection = sqlite3.connect(temporary_db)
@@ -500,39 +505,43 @@ def build_index(
                 language_dir = derived_root / language
                 language_dir.mkdir(parents=True, exist_ok=True)
                 descriptor, name = tempfile.mkstemp(
-                    prefix="segments-", suffix=".jsonl.tmp", dir=language_dir
+                    prefix="segments-", suffix=".jsonl.gz.tmp", dir=language_dir
                 )
-                segment_outputs[language] = os.fdopen(descriptor, "w", encoding="utf-8")
+                segment_files[language] = os.fdopen(descriptor, "wb")
+                # Without a name and a time inside, the same captions always give the same file.
+                segment_outputs[language] = gzip.GzipFile(
+                    filename="",
+                    mode="wb",
+                    compresslevel=6,
+                    fileobj=segment_files[language],
+                    mtime=0,
+                )
                 temporary_segments[language] = Path(name)
             _insert_video(
                 connection, metadata, channels.get((language, metadata["channel_config_id"]))
             )
             caption_counts[metadata["caption_kind"]] += 1
             language_counts[language]["videos"] += 1
+            language_counts[language][f"channel:{metadata['channel_config_id']}"] += 1
             language_counts[language][f"caption:{metadata['caption_kind']}"] += 1
             segments = segments_from_files(metadata_path, captions_path)
             for segment in segments:
                 analysis = analyzers[language].analyze(segment.text).validate(segment.text)
-                analysis_json = json.dumps(
-                    analysis.as_dict(), ensure_ascii=False, separators=(",", ":")
+                line = json.dumps(
+                    {
+                        **segment.as_dict(),
+                        "analysis": analysis.as_dict(),
+                        "analysis_schema_version": 1,
+                    },
+                    ensure_ascii=False,
                 )
-                segment_outputs[language].write(
-                    json.dumps(
-                        {
-                            **segment.as_dict(),
-                            "analysis": analysis.as_dict(),
-                            "analysis_schema_version": 1,
-                        },
-                        ensure_ascii=False,
-                    )
-                    + "\n"
-                )
+                segment_outputs[language].write(f"{line}\n".encode())
                 connection.execute(
                     """
                     INSERT INTO segments(
                         segment_id, source_language, track_id, video_key, text, start, end,
                         clip_start, clip_end, boundary_reason, boundary_confidence, quality_score,
-                        token_count, has_sound_label, segments_json, analysis_json,
+                        token_count, has_sound_label, segments_packed, analysis_packed,
                         analyzed_token_count
                     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
@@ -551,12 +560,8 @@ def build_index(
                         segment.quality_score,
                         segment.token_count,
                         segment.has_sound_label,
-                        json.dumps(
-                            [asdict(item) for item in segment.segments],
-                            ensure_ascii=False,
-                            separators=(",", ":"),
-                        ),
-                        analysis_json,
+                        pack([asdict(item) for item in segment.segments]),
+                        pack(analysis.as_dict()),
                         len(analysis.tokens),
                     ),
                 )
@@ -596,15 +601,17 @@ def build_index(
         connection.execute("PRAGMA optimize")
         connection.close()
         connection = None
-        for output in segment_outputs.values():
+        for output in open_files():
             output.close()
         temporary_db.replace(index_dir / "corpus.sqlite3")
         for language, temporary_path in temporary_segments.items():
-            temporary_path.replace(derived_root / language / "segments.jsonl")
+            temporary_path.replace(derived_root / language / "segments.jsonl.gz")
+            # Written uncompressed before 0.7.0.
+            (derived_root / language / "segments.jsonl").unlink(missing_ok=True)
     except Exception:
         if connection is not None:
             connection.close()
-        for output in segment_outputs.values():
+        for output in open_files():
             if not output.closed:
                 output.close()
         temporary_db.unlink(missing_ok=True)
@@ -616,6 +623,11 @@ def build_index(
     for language, counts in sorted(language_counts.items()):
         languages[language] = {
             "videos": counts["videos"],
+            "channels": {
+                key.removeprefix("channel:"): value
+                for key, value in sorted(counts.items())
+                if key.startswith("channel:")
+            },
             "segments": counts["segments"],
             "occurrences": counts["occurrences"],
             "caption_kinds": {
@@ -640,9 +652,10 @@ def build_index(
         "segment_count": segment_count,
         "occurrence_count": occurrence_count,
         "caption_kinds": dict(sorted(caption_counts.items())),
-        "excluded_disabled_channels": dict(sorted(excluded.items())),
-        "excluded_blocked_videos": blocked_videos,
-        "excluded_unusable_captions": dict(sorted(unusable.items())),
+        "excluded_disabled_channels": dict(sorted(disabled.items())),
+        "excluded_blocked_videos": excluded["blocked"],
+        "excluded_unusable_captions": left_out("captions"),
+        "excluded_unavailable_videos": left_out("unavailable"),
         "boundaries": dict(sorted(boundary_counts.items())),
         "languages": languages,
         "database": str(index_dir / "corpus.sqlite3"),

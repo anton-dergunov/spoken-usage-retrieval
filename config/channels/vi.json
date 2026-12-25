@@ -67,7 +67,7 @@
           "id": "vtv-talk",
           "name": "VTV Talk",
           "url": "https://www.youtube.com/@VTVTALK/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Northern Vietnam"
           ],
@@ -132,7 +132,7 @@
           "id": "ban-muon-hen-ho",
           "name": "Bạn Muốn Hẹn Hò",
           "url": "https://www.youtube.com/@banmuonhenhomcv/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Southern Vietnam",
             "Northern Vietnam",
@@ -178,7 +178,7 @@
           "id": "lam-vlog",
           "name": "Lâm Vlog",
           "url": "https://www.youtube.com/channel/UConnM5zwOP9vG_LPTYbRsAg/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Southern Vietnam"
           ],
@@ -216,7 +216,7 @@
           "id": "phong-bui",
           "name": "Phong Bụi",
           "url": "https://www.youtube.com/@phongbuiyoutube/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Southern Vietnam"
           ],

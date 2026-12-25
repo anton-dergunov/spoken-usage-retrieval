@@ -7,10 +7,10 @@ import subprocess
 import sys
 import tempfile
 import time
-from collections import Counter
+from collections import Counter, deque
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
@@ -23,6 +23,13 @@ from .audio_acquisition import (
     yt_dlp_version,
 )
 from .blocking import is_blocked_channel
+from .cached_videos import (
+    CachedVideo,
+    SkippedVideos,
+    cached_videos,
+    read_json,
+    write_json,
+)
 from .captions import automatic_units, captions_are_used
 from .catalogue import Catalogue, Channel, canonical_language, load_catalogue
 from .identity import (
@@ -33,14 +40,37 @@ from .identity import (
     video_key,
 )
 from .language_check import text_is_in
+from .provider_answers import is_refusal, unavailable_reason
 from .text import LABEL_RE
 
-# Between two videos whose captions are switched, so that a long list does not look like an attack.
-SWITCH_DELAY = 1.5
+# Between two videos, so that a long list does not look like an attack.
+VIDEO_DELAY = 1.5
+# A channel is listed this much further back than what is already known of it.
+LISTING_MARGIN = 30
+# Videos looked at for each one wanted. Without a limit, a channel that has no captions would be
+# read to its end in one night; Chinese needs three or four.
+ATTEMPTS_PER_VIDEO = 4
+# YouTube adds automatic captions some time after the upload, so a new video is asked about again.
+CAPTIONS_MAY_COME = timedelta(days=7)
+# Cached videos checked for deletion per language and update, and how long an answer is good for.
+RECHECKS = 5
+RECHECK_AFTER = timedelta(days=7)
 
 
 class AcquisitionError(RuntimeError):
     pass
+
+
+class Refused(AcquisitionError):
+    """YouTube asks us to slow down. The whole update stops, and the next one goes on from here."""
+
+
+class Unavailable(AcquisitionError):
+    """The video cannot be played in an embedded player. `reason` is counted in the report."""
+
+    def __init__(self, reason: str) -> None:
+        super().__init__(f"the video cannot be played: {reason.replace('_', ' ')}")
+        self.reason = reason
 
 
 class NoUsableCaptions(AcquisitionError):
@@ -50,11 +80,14 @@ class NoUsableCaptions(AcquisitionError):
         "no_automatic_captions": "no captions recognized from the speech in {language}",
         "other_original_audio": "the original audio is not in {language}",
         "text_in_other_language": "the text of the captions is not in {language}",
+        "empty_captions": "the captions in {language} are empty",
     }
 
     def __init__(self, reason: str, language: str) -> None:
         super().__init__(self.MESSAGES[reason].format(language=language))
         self.reason = reason
+        #: The video is so new that YouTube may still add captions.
+        self.may_change = False
 
 
 @dataclass(frozen=True)
@@ -77,6 +110,20 @@ def _run_ytdlp(arguments: Sequence[str]) -> str:
         )
         raise AcquisitionError(message)
     return result.stdout
+
+
+def _stopping_at_refusals(runner: Runner) -> Runner:
+    """The runner, raising `Refused` when YouTube asks us to stop, whatever was being fetched."""
+
+    def run(arguments: Sequence[str]) -> str:
+        try:
+            return runner(arguments)
+        except Exception as error:
+            if is_refusal(str(error)):
+                raise Refused(str(error)) from error
+            raise
+
+    return run
 
 
 def _json_output(arguments: Sequence[str], runner: Runner) -> dict[str, Any]:
@@ -236,11 +283,7 @@ def _cached_transcript(
 
 
 def _read_manifest(video_dir: Path) -> dict[str, Any]:
-    try:
-        manifest = json.loads((video_dir / "manifest.json").read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
-    return manifest if isinstance(manifest, dict) else {}
+    return read_json(video_dir / "manifest.json")
 
 
 def _needs_check(manifest: dict[str, Any], language: str) -> bool:
@@ -304,19 +347,12 @@ def _cached_manifest(
             }
             changed = True
         if changed:
-            _write_json(video_dir / "manifest.json", manifest)
+            write_json(video_dir / "manifest.json", manifest)
         cached = dict(manifest)
         cached["tracks"] = [{**track, "status": "cached"} for track in manifest.get("tracks", [])]
         return cached
     except (OSError, ValueError, KeyError, TypeError):
         return None
-
-
-def _write_json(path: Path, payload: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temporary.replace(path)
 
 
 def discover_channel(channel: Channel, scan_limit: int, runner: Runner) -> list[dict[str, Any]]:
@@ -332,6 +368,7 @@ def discover_channel(channel: Channel, scan_limit: int, runner: Runner) -> list[
                 "title": entry.get("title") or entry["id"],
                 "duration": entry.get("duration"),
                 "live_status": entry.get("live_status"),
+                "availability": entry.get("availability"),
             }
         )
     return candidates
@@ -385,6 +422,8 @@ def _download_track(
             raise AcquisitionError("caption download produced no json3 file")
         caption_payload = json.loads(caption_files[0].read_text(encoding="utf-8"))
         if not caption_payload.get("events"):
+            if is_source:
+                raise NoUsableCaptions("empty_captions", catalogue.language)
             raise AcquisitionError("caption file contains no events")
         if is_source and track.kind == "automatic":
             text = " ".join(unit.text for unit in automatic_units(caption_payload))
@@ -489,6 +528,8 @@ def _acquire_video_audio(
     if info is None:
         try:
             info = _json_output(["--skip-download", url], runner)
+        except Refused:
+            raise
         except Exception as error:
             failure = record_audio_failure(
                 data_dir,
@@ -531,6 +572,15 @@ def _acquire_video_audio(
     }
 
 
+def _is_new(info: dict[str, Any]) -> bool:
+    """Whether a video was uploaded in the last days. Unknown counts as old."""
+    try:
+        uploaded = datetime.strptime(str(info.get("upload_date")), "%Y%m%d").replace(tzinfo=UTC)
+    except ValueError:
+        return False
+    return datetime.now(UTC) - uploaded < CAPTIONS_MAY_COME
+
+
 def _refuse_blocked(video: dict[str, Any]) -> None:
     if is_blocked_channel(video.get("channel_id")):
         raise AcquisitionError("channel is blocked")
@@ -544,6 +594,7 @@ def _download_one(
     runner: Runner,
     *,
     data_dir: Path,
+    info: dict[str, Any] | None = None,
     with_audio: bool = False,
     media_runner: Runner | None = None,
     ffprobe: str = "ffprobe",
@@ -551,6 +602,7 @@ def _download_one(
     audio_policy: AudioFormatPolicy | None = None,
     tool_version: str | None = None,
 ) -> dict[str, Any]:
+    """Cache the captions of one video. `info` saves the request when it was just asked for."""
     provider = "youtube"
     provider_video_id = candidate["id"]
     stable_video_key = video_key(provider, catalogue.language, provider_video_id)
@@ -595,9 +647,14 @@ def _download_one(
         expected_video_key=stable_video_key,
     )
     try:
-        info = _json_output(["--skip-download", candidate["url"]], runner)
+        if info is None:
+            info = _json_output(["--skip-download", candidate["url"]], runner)
+    except Refused:
+        raise
     except Exception as error:
         if legacy_cached is None:
+            if (answer := unavailable_reason(str(error))) and answer[1]:
+                raise Unavailable(answer[0]) from error
             raise
         _refuse_blocked(legacy_cached)
         legacy_manifest = {
@@ -633,7 +690,7 @@ def _download_one(
             "enumeration_error": str(error),
             "enumerated_at": datetime.now(UTC).isoformat(),
         }
-        _write_json(video_dir / "manifest.json", legacy_manifest)
+        write_json(video_dir / "manifest.json", legacy_manifest)
         audio = _no_audio()
         if with_audio:
             cached_audio = audio_availability(
@@ -684,6 +741,8 @@ def _download_one(
     duration = info.get("duration")
     if duration is not None and float(duration) < 60:
         raise AcquisitionError("video is shorter than 60 seconds")
+    if info.get("playable_in_embed") is False:
+        raise Unavailable("not_embeddable")
     try:
         track = select_caption_track(info, catalogue.language)
         source_status, metadata = _download_track(
@@ -701,9 +760,10 @@ def _download_one(
     except NoUsableCaptions as refusal:
         if _needs_check(recorded, catalogue.language):
             # Remembered, so that later updates do not ask YouTube about this video again.
-            _write_json(
+            write_json(
                 video_dir / "manifest.json", {**recorded, "refused_captions": refusal.reason}
             )
+        refusal.may_change = refusal.reason != "text_in_other_language" and _is_new(info)
         raise
     source_track_id = metadata["track_id"]
     records: list[dict[str, Any]] = [
@@ -720,11 +780,14 @@ def _download_one(
         }
     ]
     failures: list[dict[str, str]] = []
+    provider_refusal: str | None = None
     for secondary in authored_tracks(info):
         secondary_id = track_id(stable_video_key, secondary.kind, secondary.language)
         if secondary_id == source_track_id:
             continue
         try:
+            if provider_refusal:
+                raise AcquisitionError("not requested after YouTube refused")
             secondary_status, secondary_metadata = _download_track(
                 track=secondary,
                 is_source=False,
@@ -751,6 +814,8 @@ def _download_one(
                 }
             )
         except Exception as error:
+            if isinstance(error, Refused):
+                provider_refusal = str(error)  # The source captions are here, so the video is kept.
             records.append(
                 {
                     "track_id": secondary_id,
@@ -779,9 +844,9 @@ def _download_one(
         "complete": not failures,
         "enumerated_at": datetime.now(UTC).isoformat(),
     }
-    _write_json(video_dir / "manifest.json", manifest)
+    write_json(video_dir / "manifest.json", manifest)
     audio = _no_audio()
-    if with_audio:
+    if with_audio and not provider_refusal:
         audio = _acquire_video_audio(
             data_dir=data_dir,
             catalogue=catalogue,
@@ -801,21 +866,40 @@ def _download_one(
         "metadata": metadata,
         "manifest": manifest,
         "secondary_failures": failures,
+        "refused": provider_refusal,
         "audio": audio,
     }
 
 
+class _Pause:
+    """Waits before every video but the first."""
+
+    def __init__(self, seconds: float) -> None:
+        self.seconds = seconds
+        self.started = False
+
+    def __call__(self) -> None:
+        if self.started and self.seconds:
+            time.sleep(self.seconds)
+        self.started = True
+
+
 def _switch_captions(
-    catalogue: Catalogue, raw_root: Path, runner: Runner, *, data_dir: Path, report: dict[str, Any]
+    catalogue: Catalogue,
+    raw_root: Path,
+    runner: Runner,
+    *,
+    data_dir: Path,
+    report: dict[str, Any],
+    pause: _Pause,
 ) -> None:
     """Give every cached video whose captions were chosen by older rules the right ones.
 
-    A channel scan sees only the newest videos, so this goes through the cache. The creator track
+    A channel scan passes over cached videos, so this goes through the cache. The creator track
     stays there as a secondary one. A video without usable captions is left out of the index and
     is not asked about again.
     """
     channels = {channel.id: channel for channel in catalogue.channels}
-    waiting = False
     for path in sorted(raw_root.glob("*/manifest.json")):
         manifest = _read_manifest(path.parent)
         if not _needs_check(manifest, catalogue.language):
@@ -838,10 +922,8 @@ def _switch_captions(
             )
             if not channel.enabled or is_blocked_channel(metadata.get("channel_id")):
                 continue
-            if waiting and runner is _run_ytdlp:
-                time.sleep(SWITCH_DELAY)
-            waiting = True
-            _download_one(
+            pause()
+            result = _download_one(
                 {"id": metadata["video_id"], "url": metadata["url"], "title": metadata["title"]},
                 channel,
                 catalogue,
@@ -850,14 +932,223 @@ def _switch_captions(
                 data_dir=data_dir,
             )
             report["captions_switched"] += manifest["source_selection"] == "authored_source"
+            if result.get("refused"):
+                raise Refused(result["refused"])
+        except Refused:
+            raise
         except NoUsableCaptions as refusal:
             report["captions_refused"][refusal.reason] += 1
         except Exception as error:
             report["failures"].append(
                 {"video_id": manifest.get("video_id"), "stage": "captions", "error": str(error)}
             )
-            if "429" in str(error):
-                return  # YouTube asks to slow down. The next update goes on from here.
+
+
+def _recheck(
+    catalogue: Catalogue,
+    raw_root: Path,
+    runner: Runner,
+    *,
+    data_dir: Path,
+    report: dict[str, Any],
+    pause: _Pause,
+) -> None:
+    """Ask again about the cached videos that were not asked about for the longest time.
+
+    One that can no longer be played leaves the index, and its captions stay. It is asked about
+    again in its turn, so a video that comes back returns. A failed request proves nothing.
+    """
+    limit = (datetime.now(UTC) - RECHECK_AFTER).isoformat()
+    waiting = [
+        video
+        for video in cached_videos(data_dir, catalogue)
+        if video.manifest
+        and video.exclusion in (None, "unavailable")
+        and video.checked_at < limit
+        and not _needs_check(video.manifest, catalogue.language)
+    ]
+    for video in sorted(waiting, key=lambda item: (item.checked_at, item.video_id))[:RECHECKS]:
+        pause()
+        before = video.manifest.get("availability") or {}
+        availability = {**before, "checked_at": datetime.now(UTC).isoformat()}
+        availability.pop("error", None)
+        info: dict[str, Any] | None = None
+        reason: str | None = None
+        certain = True
+        try:
+            url = str(video.metadata.get("url") or f"https://youtu.be/{video.video_id}")
+            info = _json_output(["--skip-download", url], runner)
+            reason = "not_embeddable" if info.get("playable_in_embed") is False else None
+        except Refused:
+            raise
+        except Exception as error:
+            availability["error"] = str(error)
+            answer = unavailable_reason(str(error))
+            if answer is not None:
+                reason, certain = answer
+        report["rechecked"] += 1
+        if reason and (certain or before.get("unconfirmed")):
+            report["unavailable"] += before.get("status") != "unavailable"
+            availability |= {"status": "unavailable", "reason": reason}
+            availability.pop("unconfirmed", None)
+        elif reason and before.get("status") != "unavailable":
+            # Asked again by the next update, which decides.
+            availability |= {"unconfirmed": True, "checked_at": ""}
+        elif info is not None:
+            availability = {"status": "available", "checked_at": availability["checked_at"]}
+            if not video.manifest.get("complete"):
+                _retry_secondary_tracks(video, info, catalogue, raw_root, runner, data_dir, report)
+        manifest = _read_manifest(video.directory)
+        write_json(video.directory / "manifest.json", {**manifest, "availability": availability})
+
+
+def _retry_secondary_tracks(
+    video: CachedVideo,
+    info: dict[str, Any],
+    catalogue: Catalogue,
+    raw_root: Path,
+    runner: Runner,
+    data_dir: Path,
+    report: dict[str, Any],
+) -> None:
+    """Fetch the creator tracks that failed when the video was downloaded."""
+    channel = next((item for item in catalogue.channels if item.id == video.channel), None)
+    if channel is None:
+        return
+    candidate = {
+        "id": video.video_id,
+        "url": video.metadata["url"],
+        "title": video.metadata["title"],
+    }
+    try:
+        result = _download_one(
+            candidate, channel, catalogue, raw_root, runner, data_dir=data_dir, info=info
+        )
+    except AcquisitionError:
+        return  # Its captions are still cached, and only the extra ones are missing.
+    _count_secondary_tracks(result, report)
+    if result.get("refused"):
+        raise Refused(result["refused"])
+
+
+def _count_secondary_tracks(result: dict[str, Any], report: dict[str, Any]) -> int:
+    tracks = [
+        track
+        for track in (result.get("manifest") or {}).get("tracks", [])
+        if not track.get("is_source")
+    ]
+    for status in ("downloaded", "cached", "failed"):
+        report[f"authored_secondary_{status}"] += sum(
+            track.get("status") == status for track in tracks
+        )
+    return len(tracks)
+
+
+class _Uploads:
+    """The videos of one channel that are new to us, newest first.
+
+    The channel is listed only as far back as needed, and further when everything seen is known.
+    """
+
+    def __init__(
+        self,
+        channel: Channel,
+        *,
+        known: Callable[[str], bool],
+        known_count: int,
+        scan_limit: int,
+        runner: Runner,
+        report: dict[str, Any],
+    ) -> None:
+        self.channel = channel
+        self.known = known
+        self.scan_limit = scan_limit
+        self.runner = runner
+        self.report = report
+        self.next_depth = min(scan_limit, known_count + LISTING_MARGIN)
+        self.queue: deque[dict[str, Any]] = deque()
+        self.seen: set[str] = set()
+        self.ended = False
+        self.listed = False
+
+    def next(self) -> dict[str, Any] | None:
+        while not self.queue and not self.ended:
+            self._list()
+        return self.queue.popleft() if self.queue else None
+
+    def _list(self) -> None:
+        depth = self.next_depth
+        try:
+            videos = discover_channel(self.channel, depth, self.runner)
+        except Refused:
+            raise
+        except Exception as error:
+            self.report["failures"].append(
+                {"channel": self.channel.id, "stage": "discovery", "error": str(error)}
+            )
+            self.ended = True
+            return
+        self.listed = True
+        self.ended = depth >= self.scan_limit or len(videos) < depth
+        self.next_depth = min(self.scan_limit, depth * 2)
+        for video in videos:
+            if video["id"] in self.seen:
+                continue
+            self.seen.add(video["id"])
+            if self.known(video["id"]):
+                continue
+            if reason := _not_worth_asking(video):
+                self.report["skipped"][reason] += 1
+            else:
+                self.queue.append(video)
+
+
+def _not_worth_asking(video: dict[str, Any]) -> str | None:
+    """What the listing already says against a video. Not remembered, since all of it can change."""
+    if video.get("live_status") in {"is_live", "is_upcoming"}:
+        return "live"
+    if video.get("duration") is not None and float(video["duration"]) < 60:
+        return "short"
+    if video.get("availability") in {"subscriber_only", "premium_only"}:
+        return "members_only"
+    return None
+
+
+def _video_record(
+    result: dict[str, Any], channel: str, report: dict[str, Any], *, secondary_tracks: int
+) -> dict[str, Any]:
+    """The report's entry for one video, with its audio counted."""
+    metadata = result["metadata"]
+    audio = result.get("audio") or _no_audio()
+    if audio["status"] in {"downloaded", "cached", "failed"}:
+        report[f"audio_{audio['status']}"] += 1
+    if audio["status"] == "failed":
+        report["audio_failures"].append(
+            {
+                "video_key": metadata["video_key"],
+                "video_id": result["video_id"],
+                "channel": channel,
+                "error": audio["error"],
+                "error_code": audio["error_code"],
+            }
+        )
+    return {
+        "video_key": metadata["video_key"],
+        "video_id": result["video_id"],
+        "track_id": metadata["track_id"],
+        "channel": channel,
+        "status": result["status"],
+        "source_language": metadata["source_language"],
+        "caption_kind": metadata["caption_kind"],
+        "caption_language": metadata["caption_language"],
+        "title": metadata["title"],
+        "source_selection": (
+            "authored_source" if metadata["caption_kind"] == "manual" else "automatic_source"
+        ),
+        "authored_secondary_tracks": secondary_tracks,
+        "authored_secondary_failures": result.get("secondary_failures", []),
+        "audio": audio,
+    }
 
 
 def acquire(
@@ -865,9 +1156,12 @@ def acquire(
     config_path: Path,
     data_dir: Path,
     limit: int = 10,
-    scan_limit: int = 25,
+    target: int | None = None,
+    scan_limit: int = 500,
     runner: Runner = _run_ytdlp,
     with_audio: bool = False,
+    #: Cached videos to add audio to; `limit` when not given.
+    audio_limit: int | None = None,
     media_runner: Runner | None = None,
     ffprobe: str = "ffprobe",
     #: Injected in tests so the audio path does not depend on a real ffprobe being installed.
@@ -876,8 +1170,17 @@ def acquire(
     probe_runner: Any = None,
     audio_policy: AudioFormatPolicy | None = None,
 ) -> dict[str, Any]:
-    if limit < 1:
-        raise ValueError("limit must be at least 1")
+    """Download the captions of up to `limit` new videos of one language.
+
+    None are downloaded once the language has `target` usable videos. Older cached videos are looked
+    after first: their captions are switched to automatic ones, and a few are checked for deletion.
+
+    `stopped` in the report says why it ended: at the `target`, at the `limit`, with the channels
+    `exhausted` as far back as `scan_limit`, because every channel `failed` to be listed, or because
+    YouTube `refused`. Only the last two leave `complete` false.
+    """
+    if limit < 0:
+        raise ValueError("limit must not be negative")
     catalogue = load_catalogue(config_path)
     channels = catalogue.enabled_channels
     if not channels:
@@ -892,10 +1195,14 @@ def acquire(
         "analyzer_id": ANALYZER_ID,
         "started_at": datetime.now(UTC).isoformat(),
         "requested": limit,
+        "target": target,
         "scan_limit_per_channel": scan_limit,
         "channels": [channel.id for channel in channels],
         "videos": [],
         "failures": [],
+        "skipped": Counter(),
+        "rechecked": 0,
+        "unavailable": 0,
         "captions_switched": 0,
         "captions_refused": Counter(),
         "authored_secondary_downloaded": 0,
@@ -907,126 +1214,186 @@ def acquire(
         "audio_failed": 0,
         "audio_failures": [],
     }
-    tool_version = yt_dlp_version() if with_audio else None
+    audio: dict[str, Any] = {"with_audio": False}
+    pause = _Pause(VIDEO_DELAY if runner is _run_ytdlp else 0)
+    media_runner = _stopping_at_refusals(media_runner or runner)
+    runner = _stopping_at_refusals(runner)
     if with_audio:
+        tool_version = yt_dlp_version()
         report["audio_tool_versions"] = {"yt_dlp": tool_version}
-    queues: list[list[dict[str, Any]]] = []
-    for channel in channels:
-        try:
-            queues.append(discover_channel(channel, scan_limit, runner))
-        except Exception as error:
-            queues.append([])
-            report["failures"].append(
-                {"channel": channel.id, "stage": "discovery", "error": str(error)}
-            )
-
-    positions = [0] * len(channels)
+        audio = {
+            "with_audio": True,
+            "media_runner": media_runner,
+            "ffprobe": ffprobe,
+            "probe_runner": probe_runner,
+            "audio_policy": audio_policy,
+            "tool_version": tool_version,
+        }
     raw_root = data_dir / "raw" / "corpora" / catalogue.language
-    _switch_captions(catalogue, raw_root, runner, data_dir=data_dir, report=report)
-    while len(report["videos"]) < limit:
-        attempted = False
-        for channel_index, channel in enumerate(channels):
-            if len(report["videos"]) >= limit:
-                break
-            position = positions[channel_index]
-            if position >= len(queues[channel_index]):
-                continue
-            attempted = True
-            candidate = queues[channel_index][position]
-            positions[channel_index] += 1
-            if candidate.get("live_status") in {"is_live", "is_upcoming"}:
-                report["failures"].append(
-                    {"video_id": candidate["id"], "channel": channel.id, "error": "live video"}
-                )
-                continue
-            if candidate.get("duration") is not None and float(candidate["duration"]) < 60:
-                report["failures"].append(
-                    {"video_id": candidate["id"], "channel": channel.id, "error": "short video"}
-                )
-                continue
-            try:
-                result = _download_one(
-                    candidate,
-                    channel,
-                    catalogue,
-                    raw_root,
-                    runner,
-                    data_dir=data_dir,
-                    with_audio=with_audio,
-                    media_runner=media_runner,
-                    ffprobe=ffprobe,
-                    probe_runner=probe_runner,
-                    audio_policy=audio_policy,
-                    tool_version=tool_version,
-                )
-                metadata = result["metadata"]
-                manifest = result.get("manifest") or {}
-                secondary_tracks = [
-                    track for track in manifest.get("tracks", []) if not track.get("is_source")
-                ]
-                report["authored_secondary_downloaded"] += sum(
-                    track.get("status") == "downloaded" for track in secondary_tracks
-                )
-                report["authored_secondary_cached"] += sum(
-                    track.get("status") == "cached" for track in secondary_tracks
-                )
-                report["authored_secondary_failed"] += sum(
-                    track.get("status") == "failed" for track in secondary_tracks
-                )
-                audio = result.get("audio") or _no_audio()
-                if audio["status"] == "downloaded":
-                    report["audio_downloaded"] += 1
-                elif audio["status"] == "cached":
-                    report["audio_cached"] += 1
-                elif audio["status"] == "failed":
-                    report["audio_failed"] += 1
-                    report["audio_failures"].append(
-                        {
-                            "video_key": metadata["video_key"],
-                            "video_id": result["video_id"],
-                            "channel": channel.id,
-                            "error": audio["error"],
-                            "error_code": audio["error_code"],
-                        }
-                    )
-                report["videos"].append(
-                    {
-                        "video_key": metadata["video_key"],
-                        "video_id": result["video_id"],
-                        "track_id": metadata["track_id"],
-                        "channel": channel.id,
-                        "status": result["status"],
-                        "source_language": metadata["source_language"],
-                        "caption_kind": metadata["caption_kind"],
-                        "caption_language": metadata["caption_language"],
-                        "title": metadata["title"],
-                        "source_selection": (
-                            "authored_source"
-                            if metadata["caption_kind"] == "manual"
-                            else "automatic_source"
-                        ),
-                        "authored_secondary_tracks": len(secondary_tracks),
-                        "authored_secondary_failures": result.get("secondary_failures", []),
-                        "audio": audio,
-                    }
-                )
-            except Exception as error:
-                if isinstance(error, NoUsableCaptions):
-                    key = video_key("youtube", catalogue.language, candidate["id"])
-                    if _read_manifest(raw_root / key).get("refused_captions"):
-                        continue  # Counted among the cached videos already.
-                    report["captions_refused"][error.reason] += 1
-                report["failures"].append(
-                    {"video_id": candidate["id"], "channel": channel.id, "error": str(error)}
-                )
-        if not attempted:
-            break
+    usable: Counter[str] = Counter()
+    upkeep: dict[str, Any] = {"data_dir": data_dir, "report": report, "pause": pause}
+
+    def count_usable() -> set[str]:
+        """Count the usable videos, and return every video that needs no download."""
+        videos = list(cached_videos(data_dir, catalogue))
+        usable.clear()
+        usable.update(video.channel for video in videos if video.exclusion is None)
+        # One without a manifest was interrupted, so the scan may finish it.
+        return {video.video_id for video in videos if video.manifest}
+
+    count_usable()
+    report["cached"] = usable.total()
+    try:
+        _switch_captions(catalogue, raw_root, runner, **upkeep)
+        _recheck(catalogue, raw_root, runner, **upkeep)
+        known = count_usable()
+        report["stopped"] = _download_new(
+            catalogue, raw_root, runner, usable=usable, known=known, audio=audio, **upkeep
+        )
+        if with_audio:
+            most = limit if audio_limit is None else audio_limit
+            _add_missing_audio(catalogue, raw_root, runner, most=most, audio=audio, **upkeep)
+    except Refused as error:
+        report["stopped"] = "refused"
+        report["failures"].append({"stage": "refused", "error": str(error)})
+        count_usable()
 
     report["completed_at"] = datetime.now(UTC).isoformat()
-    report["successful"] = len(report["videos"])
-    report["complete"] = len(report["videos"]) == limit
+    report["successful"] = sum(item["status"] == "downloaded" for item in report["videos"])
+    report["usable"] = usable.total()
+    report["usable_by_channel"] = {channel.id: usable[channel.id] for channel in channels}
+    report["complete"] = report["stopped"] not in {"refused", "failed"}
     report["audio_complete"] = not with_audio or all(
         item["audio"]["status"] in {"downloaded", "cached"} for item in report["videos"]
     )
-    _write_json(data_dir / "reports" / f"acquisition-{catalogue.language}.json", report)
+    write_json(data_dir / "reports" / f"acquisition-{catalogue.language}.json", report)
     return report
+
+
+def _download_new(
+    catalogue: Catalogue,
+    raw_root: Path,
+    runner: Runner,
+    *,
+    usable: Counter[str],
+    known: set[str],
+    audio: dict[str, Any],
+    data_dir: Path,
+    report: dict[str, Any],
+    pause: _Pause,
+) -> str:
+    """Take new videos from the channels in turns. Returns why it stopped."""
+    target, limit = report["target"], report["requested"]
+    room = limit if target is None else max(0, target - usable.total())
+    wanted = min(limit, room)
+    at_end = "limit" if limit < room or target is None else "target"
+    if not wanted:
+        return at_end
+    skipped = SkippedVideos(data_dir, catalogue.language)
+    uploads = {
+        channel.id: _Uploads(
+            channel,
+            known=lambda video_id: video_id in known or video_id in skipped,
+            known_count=usable[channel.id] + skipped.of_channel(channel.id),
+            scan_limit=report["scan_limit_per_channel"],
+            runner=runner,
+            report=report,
+        )
+        for channel in catalogue.enabled_channels
+    }
+    added = attempts = 0
+    while True:
+        tried = False
+        # The channel with the fewest videos goes first, so that none dominates the language.
+        for channel in sorted(catalogue.enabled_channels, key=lambda item: usable[item.id]):
+            if added >= wanted:
+                return at_end
+            if attempts >= wanted * ATTEMPTS_PER_VIDEO:
+                return "limit"
+            candidate = uploads[channel.id].next()
+            if candidate is None:
+                continue
+            tried = True
+            attempts += 1
+            pause()
+            try:
+                result = _download_one(
+                    candidate, channel, catalogue, raw_root, runner, data_dir=data_dir, **audio
+                )
+            except Refused:
+                raise
+            except NoUsableCaptions as error:
+                report["captions_refused"][error.reason] += 1
+                if not error.may_change:
+                    skipped.add(candidate["id"], channel=channel.id, reason=error.reason)
+                continue
+            except Unavailable as error:
+                report["skipped"][error.reason] += 1
+                skipped.add(candidate["id"], channel=channel.id, reason=error.reason)
+                continue
+            except Exception as error:
+                report["failures"].append(
+                    {"video_id": candidate["id"], "channel": channel.id, "error": str(error)}
+                )
+                continue
+            known.add(candidate["id"])
+            if result["status"] == "downloaded":
+                added += 1
+                usable[channel.id] += 1
+            count = _count_secondary_tracks(result, report)
+            record = _video_record(result, channel.id, report, secondary_tracks=count)
+            report["videos"].append(record)
+            if refusal := result.get("refused"):
+                raise Refused(refusal)
+            if is_refusal(record["audio"]["error"] or ""):
+                raise Refused(record["audio"]["error"])
+        if not tried:
+            listed = any(item.listed for item in uploads.values())
+            return "exhausted" if listed else "failed"
+
+
+def _add_missing_audio(
+    catalogue: Catalogue,
+    raw_root: Path,
+    runner: Runner,
+    *,
+    most: int,
+    audio: dict[str, Any],
+    data_dir: Path,
+    report: dict[str, Any],
+    pause: _Pause,
+) -> None:
+    """Download audio for at most this many cached videos that have none."""
+    done = {item["video_key"] for item in report["videos"]}
+    channels = {channel.id: channel for channel in catalogue.channels}
+    missing: list[tuple[bool, CachedVideo]] = []
+    for video in cached_videos(data_dir, catalogue):
+        key = str(video.metadata["video_key"])
+        if video.exclusion or not video.manifest or key in done or video.channel not in channels:
+            continue
+        found = audio_availability(data_dir, language=catalogue.language, video_key=key)
+        if found.ready:
+            report["audio_cached"] += 1
+        else:
+            missing.append((found.status == "failed", video))
+    # Those that failed before come last, so that they do not keep the others waiting.
+    missing.sort(key=lambda item: item[0])
+    for _, video in missing[:most]:
+        pause()
+        result = _download_one(
+            {
+                "id": video.video_id,
+                "url": video.metadata["url"],
+                "title": video.metadata["title"],
+            },
+            channels[video.channel],
+            catalogue,
+            raw_root,
+            runner,
+            data_dir=data_dir,
+            **audio,
+        )
+        record = _video_record(result, video.channel, report, secondary_tracks=0)
+        report["videos"].append(record)
+        if is_refusal(record["audio"]["error"] or ""):
+            raise Refused(record["audio"]["error"])

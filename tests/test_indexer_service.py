@@ -25,7 +25,8 @@ def test_update_once_covers_enabled_languages_and_records_success(tmp_path, monk
         language = kwargs["config_path"].stem
         return {
             "completed_at": "2026-09-06T12:00:00+00:00",
-            "videos": [{"status": "cached"}],
+            "videos": [],
+            "cached": 1,
             "failures": [],
             "complete": True,
             "source_language": language,
@@ -65,7 +66,8 @@ def test_update_once_continues_after_language_failure_and_preserves_last_success
             raise RuntimeError("provider unavailable")
         return {
             "completed_at": "2026-09-06T12:00:00+00:00",
-            "videos": [{"status": "cached"}],
+            "videos": [],
+            "cached": 1,
             "failures": [],
             "complete": True,
         }

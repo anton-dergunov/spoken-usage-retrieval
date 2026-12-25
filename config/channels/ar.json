@@ -163,7 +163,7 @@
           "id": "tpp-network",
           "name": "TPP Network",
           "url": "https://www.youtube.com/@tpp.network/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Egypt"
           ],
@@ -199,7 +199,7 @@
           "id": "ahmed-rafat",
           "name": "Ahmed Rafat (مذيع الشارع)",
           "url": "https://www.youtube.com/@AhmedRafat/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Egypt"
           ],
@@ -259,7 +259,7 @@
           "id": "mtv-lebanon",
           "name": "MTV Lebanon",
           "url": "https://www.youtube.com/@mtvlebanon/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Levant",
             "Lebanon"
@@ -362,7 +362,7 @@
           "id": "thmanyah-podcasts",
           "name": "Thmanyah (إذاعة ثمانية)",
           "url": "https://www.youtube.com/@thmanyahPodcasts/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Gulf",
             "Saudi Arabia",

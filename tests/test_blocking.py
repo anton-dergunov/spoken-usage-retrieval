@@ -98,7 +98,9 @@ def test_a_blocked_channel_is_not_downloaded_even_when_enabled(
     calls.clear()
     report = run()
     assert report["videos"] == []
-    assert [item["error"] for item in report["failures"]] == ["channel is blocked"]
+    # A cached video is passed over. A new one is asked about, which tells its channel.
+    expected = [] if cached else ["channel is blocked"]
+    assert [item["error"] for item in report["failures"]] == expected
     assert not any("--sub-langs" in arguments for arguments in calls)
 
 

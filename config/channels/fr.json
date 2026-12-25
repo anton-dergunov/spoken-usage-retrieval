@@ -12,7 +12,7 @@
           "id": "legend",
           "name": "LEGEND",
           "url": "https://www.youtube.com/@legendmedia/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "France"
           ],
@@ -30,7 +30,7 @@
           "id": "konbini",
           "name": "Konbini France",
           "url": "https://www.youtube.com/@konbini/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "France"
           ],
@@ -48,7 +48,7 @@
           "id": "zack-en-roue-libre",
           "name": "ZACK (Zack en roue libre)",
           "url": "https://www.youtube.com/@ZackNani/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "France"
           ],
@@ -602,7 +602,7 @@
           "id": "easy-french",
           "name": "Easy French",
           "url": "https://www.youtube.com/@EasyFrench/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "France"
           ],

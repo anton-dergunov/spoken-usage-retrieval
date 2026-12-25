@@ -343,6 +343,8 @@ export interface LanguageStatus {
   configured_channels: number;
   enabled_channels: number;
   videos: number;
+  /** Indexed videos by channel ID, with 0 for an enabled channel that has none. */
+  channels: Record<string, number>;
   segments: number;
   occurrences: number;
   caption_kinds: Record<string, number>;

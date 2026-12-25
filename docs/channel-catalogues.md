@@ -6,8 +6,8 @@ channel is worth indexing, so the corpus can be audited by reading the file.
 
 ## What a catalogue does
 
-- **Discovery and acquisition** read only `enabled: true` channels. `update` downloads captions for
-  them round-robin, and a language whose catalogue enables nothing is skipped without error.
+- **Discovery and acquisition** read only `enabled: true` channels. `update` takes new videos from them
+  in turns, so that no channel dominates a language, and a language whose catalogue enables nothing is skipped without error.
 - **Index builds** leave out cached videos of a channel marked `enabled: false`, so disabling a
   channel takes its clips out of search at the next build, and enabling it again brings them back
   without a download. A channel removed from the file altogether keeps its clips.
@@ -26,7 +26,7 @@ channel is worth indexing, so the corpus can be audited by reading the file.
   overwrites, a packaged catalogue for that language added in a later release will not replace it.
 - **Acervo** runs `channels seed` at container start and a nightly `update`. A newly committed
   catalogue with enabled channels starts costing Acervo's bandwidth and disk at the next pinned
-  release, so enable channels deliberately.
+  release. Enabling a channel in a file the host already has changes nothing there: do that in Acervo, Settings ▸ Clips.
 
 Nothing but catalogue JSON belongs in `config/channels/`: the whole directory is packaged and loaded,
 and a file that does not validate breaks loading.
@@ -151,10 +151,15 @@ per language, following [`experiments/channel-catalogues/BRIEF.md`](../experimen
 with the checker above, and then reviewed by the owner. The evidence per language (check records,
 rejected candidates, variety labels) is in [`experiments/channel-catalogues/`](../experiments/channel-catalogues/README.md).
 To add a language, follow the same brief: research about 1.5× the target count, check, write the
-file with every channel disabled, and commit the evidence next to the others. Only English and
-Russian enable new channels (four each, for Plan 29's multilingual validation), because every
-enabled channel costs Acervo a nightly download; a language with nothing enabled is skipped. The
-manual chat-assistant prompt used for the Chinese draft is kept in
+file with every channel disabled, and commit the evidence next to the others.
+
+**Every language has four or five channels enabled** since 0.7.0. Until then 15 of them had none, because every enabled channel
+was scanned each night. An update now stops asking about a language that has its videos, and limits what it downloads
+in total. The starters are mostly unscripted speech, with automatic captions on at least four of five sampled videos and recent
+uploads. News and politics were avoided where possible. With 500 videos wanted per language, four channels give about 125
+each, so enabling more channels is what adds variety.
+
+The manual chat-assistant prompt used for the Chinese draft is kept in
 [`channel-catalogue-prompt.md`](channel-catalogue-prompt.md).
 
 ## Tracker
@@ -167,21 +172,21 @@ manual chat-assistant prompt used for the Chinese draft is kept in
 | Chinese (Mandarin) | zh-CN | `zh.json` | Drafted with a chat assistant, hand-edited | 5 |
 | English | en-US | `en.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
 | Russian | ru | `ru.json` | Reviewed (generated December 2026), 29 channels | 4 starter channels |
-| German | de-DE | `de.json` | Reviewed (generated December 2026), 30 channels | none |
-| French | fr-FR | `fr.json` | Reviewed (generated December 2026), 30 channels | none |
-| Italian | it-IT | `it.json` | Reviewed (generated December 2026), 30 channels | none |
-| Portuguese | pt-BR | `pt.json` | Reviewed (generated December 2026), 29 channels | none |
-| Japanese | ja-JP | `ja.json` | Reviewed (generated December 2026), 30 channels | none |
-| Korean | ko-KR | `ko.json` | Reviewed (generated December 2026), 30 channels | none |
-| Arabic | ar | `ar.json` | Reviewed (generated December 2026), 30 channels | none |
-| Hindi | hi-IN | `hi.json` | Reviewed (generated December 2026), 30 channels | none |
-| Turkish | tr-TR | `tr.json` | Reviewed (generated December 2026), 30 channels | none |
-| Vietnamese | vi-VN | `vi.json` | Reviewed (generated December 2026), 30 channels | none |
-| Indonesian | id-ID | `id.json` | Reviewed (generated December 2026), 30 channels | none |
-| Polish | pl-PL | `pl.json` | Reviewed (generated December 2026), 30 channels | none |
-| Dutch | nl-NL | `nl.json` | Reviewed (generated December 2026), 30 channels | none |
-| Greek | el-GR | `el.json` | Reviewed (generated December 2026), 29 channels | none |
-| Thai | th-TH | `th.json` | Reviewed (generated December 2026), 30 channels | none |
+| German | de-DE | `de.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| French | fr-FR | `fr.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| Italian | it-IT | `it.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| Portuguese | pt-BR | `pt.json` | Reviewed (generated December 2026), 29 channels | 4 starter channels |
+| Japanese | ja-JP | `ja.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| Korean | ko-KR | `ko.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| Arabic | ar | `ar.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| Hindi | hi-IN | `hi.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| Turkish | tr-TR | `tr.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| Vietnamese | vi-VN | `vi.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| Indonesian | id-ID | `id.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| Polish | pl-PL | `pl.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| Dutch | nl-NL | `nl.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| Greek | el-GR | `el.json` | Reviewed (generated December 2026), 29 channels | 4 starter channels |
+| Thai | th-TH | `th.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
 
 A language is searchable by exact match as soon as it has a corpus. Lemma search needs an analyzer
 for it, and Chinese, Japanese, Thai and Korean are searched best with the `languages` extra; see the

@@ -29,8 +29,12 @@ class Settings:
     port: int = 8000
     enable_channel_mutations: bool = False
     operator_token: str | None = field(default=None, repr=False)
-    acquisition_limit: int = 10
-    scan_limit: int = 25
+    #: Usable videos per enabled language. An update stops adding to a language that has them.
+    target_videos: int = 500
+    #: New videos per update, shared between the languages that are below the target.
+    acquisition_limit: int = 100
+    #: How far back in a channel an update may go, in videos.
+    scan_limit: int = 500
     with_audio: bool = False
     ffmpeg_path: str = "ffmpeg"
     ffprobe_path: str = "ffprobe"
@@ -73,8 +77,8 @@ class Settings:
             object.__setattr__(self, "web_dist", Path(self.web_dist))
         if not 1 <= self.port <= 65_535:
             raise ValueError("port must be between 1 and 65535")
-        if self.acquisition_limit < 1 or self.scan_limit < 1:
-            raise ValueError("acquisition and scan limits must be at least 1")
+        if self.target_videos < 1 or self.acquisition_limit < 1 or self.scan_limit < 1:
+            raise ValueError("target, acquisition and scan limits must be at least 1")
         if not 1 <= self.max_ngram <= 8:
             raise ValueError("max_ngram must be between 1 and 8")
         if self.analyzer not in {"auto", "unicode", "simplemma", "stanza"}:
@@ -123,6 +127,7 @@ class Settings:
             "port": int,
             "enable_channel_mutations": _boolean,
             "operator_token": str,
+            "target_videos": int,
             "acquisition_limit": int,
             "scan_limit": int,
             "with_audio": _boolean,

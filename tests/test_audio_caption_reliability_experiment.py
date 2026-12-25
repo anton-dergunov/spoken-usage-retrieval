@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 import json
 import re
 import shutil
@@ -281,11 +282,10 @@ def build_corpus(tmp_path: Path, *, videos=2, segments_per_video=3):
                     "token_count": len(text.split()),
                 }
             )
-    path = tmp_path / "derived" / "corpora" / "es" / "segments.jsonl"
+    path = tmp_path / "derived" / "corpora" / "es" / "segments.jsonl.gz"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        "\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n", encoding="utf-8"
-    )
+    text = "\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n"
+    path.write_bytes(gzip.compress(text.encode()))
     return rows
 
 

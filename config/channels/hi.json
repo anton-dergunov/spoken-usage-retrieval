@@ -46,7 +46,7 @@
           "id": "ranveer-allahbadia",
           "name": "रणवीर अल्लाहबादिया (Ranveer Allahbadia)",
           "url": "https://www.youtube.com/@ranveerallahbadia/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "India"
           ],
@@ -80,7 +80,7 @@
           "id": "neelesh-misra",
           "name": "Neelesh Misra",
           "url": "https://www.youtube.com/@NeeleshMisra/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "India"
           ],
@@ -123,7 +123,7 @@
           "id": "gaon-connection",
           "name": "Gaon Connection TV",
           "url": "https://www.youtube.com/@GaonConnectionTV/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "India"
           ],
@@ -420,7 +420,7 @@
           "id": "nomadic-indian",
           "name": "Nomadic Indian",
           "url": "https://www.youtube.com/@NomadicIndian/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "India"
           ],

@@ -12,7 +12,7 @@
           "id": "gairoku-ch",
           "name": "街録ch〜あなたの人生、教えて下さい〜",
           "url": "https://www.youtube.com/@gairokuch/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Japan"
           ],
@@ -48,7 +48,7 @@
           "id": "rehacq",
           "name": "ReHacQ−リハック−【公式】",
           "url": "https://www.youtube.com/@rehacq/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Japan"
           ],
@@ -145,7 +145,7 @@
           "id": "omocoro-channel",
           "name": "オモコロチャンネル",
           "url": "https://www.youtube.com/@omocorochannel/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Japan"
           ],
@@ -343,7 +343,7 @@
           "id": "suit-travel",
           "name": "Suit Travel",
           "url": "https://www.youtube.com/@SuitTravel/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Japan"
           ],

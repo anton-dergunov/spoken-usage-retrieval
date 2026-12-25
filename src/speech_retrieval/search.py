@@ -27,6 +27,7 @@ from .contracts import (
     Suggestion,
 )
 from .identity import DATABASE_SCHEMA_VERSION
+from .packing import unpack
 from .service import activity_is_alive, read_update_state
 from .settings import Settings
 from .stopwords import stopwords
@@ -148,7 +149,7 @@ class Corpus:
         candidates_json = json.dumps(candidate_sets)
         return connection.execute(
             """
-            SELECT streams.segment_id, first.stream_id, first.position AS token_start,
+            SELECT streams.segment_id, streams.name AS stream_name, first.position AS token_start,
                    first.char_start, last.char_end, streams.token_count,
                    (
                        SELECT group_concat(ordered.normalized, ' ')
@@ -181,7 +182,7 @@ class Corpus:
                   )
               )
             ORDER BY streams.segment_id,
-                     CASE WHEN first.stream_id LIKE '%:unicode' THEN 0 ELSE 1 END,
+                     CASE WHEN streams.name = 'unicode' THEN 0 ELSE 1 END,
                      first.position, first.stream_id
             """,
             (
@@ -206,18 +207,21 @@ class Corpus:
         """
         starts: dict[str, set[int]] = {}
         ends: dict[str, set[int]] = {}
-        streams = sorted({f"{match['segment_id']}:analyzed-surface" for match in matches.values()})
+        segments = sorted({match["segment_id"] for match in matches.values()})
         for row in connection.execute(
-            """SELECT stream_id, char_start, char_end FROM stream_tokens
-            WHERE stream_id IN (SELECT value FROM json_each(?))""",
-            (json.dumps(streams),),
+            """SELECT streams.segment_id, tokens.char_start, tokens.char_end
+            FROM token_streams streams
+            JOIN stream_tokens tokens ON tokens.stream_id = streams.stream_id
+            WHERE streams.name = 'analyzed-surface'
+              AND streams.segment_id IN (SELECT value FROM json_each(?))""",
+            (json.dumps(segments),),
         ):
-            starts.setdefault(row["stream_id"], set()).add(row["char_start"])
-            ends.setdefault(row["stream_id"], set()).add(row["char_end"])
+            starts.setdefault(row["segment_id"], set()).add(row["char_start"])
+            ends.setdefault(row["segment_id"], set()).add(row["char_end"])
         for match in matches.values():
-            stream = f"{match['segment_id']}:analyzed-surface"
-            match["splits_words"] = stream in starts and not (
-                match["char_start"] in starts[stream] and match["char_end"] in ends[stream]
+            segment = match["segment_id"]
+            match["splits_words"] = segment in starts and not (
+                match["char_start"] in starts[segment] and match["char_end"] in ends[segment]
             )
 
     def search(
@@ -392,9 +396,7 @@ class Corpus:
             def add_matches(rows: list[sqlite3.Row], kind: str, size: int) -> None:
                 for row in rows:
                     occurrence_id = f"{row['segment_id']}:{row['char_start']}:{row['char_end']}"
-                    priority = (
-                        0 if row["stream_id"].endswith(":unicode") else 1 if kind == "exact" else 2
-                    )
+                    priority = 0 if row["stream_name"] == "unicode" else 1 if kind == "exact" else 2
                     match = matches.get(occurrence_id)
                     if match is None:
                         match = {
@@ -570,7 +572,7 @@ class Corpus:
                 """
                 SELECT
                     s.segment_id, s.text, s.start, s.end, s.clip_start, s.clip_end,
-                    s.segments_json, s.analysis_json, s.boundary_reason,
+                    s.segments_packed, s.analysis_packed, s.boundary_reason,
                     s.boundary_confidence, s.track_id, v.video_key, v.provider, v.video_id,
                     v.url, v.title, v.channel_id, v.channel, v.varieties_json,
                     v.regions_json, v.speech_style_json, v.duration, v.thumbnail,
@@ -586,7 +588,7 @@ class Corpus:
         results: list[dict[str, Any]] = []
         for candidate in selected:
             row = full_by_segment[candidate["segment_id"]]
-            stored_analysis = json.loads(row["analysis_json"])
+            stored_analysis = unpack(row["analysis_packed"])
             matched_tokens = [
                 token
                 for token in stored_analysis["tokens"]
@@ -618,7 +620,7 @@ class Corpus:
                     "sentence_end": row["end"],
                     "clip_start": row["clip_start"],
                     "clip_end": row["clip_end"],
-                    "segments": json.loads(row["segments_json"]),
+                    "segments": unpack(row["segments_packed"]),
                     "boundary": {
                         "reason": row["boundary_reason"],
                         "confidence": row["boundary_confidence"],
@@ -770,9 +772,21 @@ class Corpus:
                 FROM transcripts GROUP BY source_language, caption_kind
                 """
             ).fetchall()
+            channel_rows = connection.execute(
+                """
+                SELECT source_language, channel_config_id, COUNT(*) AS count
+                FROM videos GROUP BY source_language, channel_config_id
+                """
+            ).fetchall()
         indexed_languages = sorted(
             {row["source_language"] for row in count_rows if row["kind"] == "videos"}
         )
+        channels: dict[str, dict[str, int]] = {
+            catalogue.language: {channel.id: 0 for channel in catalogue.enabled_channels}
+            for catalogue in catalogues
+        }
+        for row in channel_rows:
+            channels.setdefault(row["source_language"], {})[row["channel_config_id"]] = row["count"]
         counts: dict[str, dict[str, int]] = {}
         for row in count_rows:
             counts.setdefault(row["source_language"], {})[row["kind"]] = row["count"]
@@ -792,6 +806,7 @@ class Corpus:
                     "configured_channels": len(catalogue.channels) if catalogue else 0,
                     "enabled_channels": len(catalogue.enabled_channels) if catalogue else 0,
                     "videos": language_counts.get("videos", 0),
+                    "channels": dict(sorted(channels.get(language, {}).items())),
                     "segments": language_counts.get("segments", 0),
                     "occurrences": language_counts.get("occurrences", 0),
                     "caption_kinds": captions.get(language, {}),
@@ -849,7 +864,7 @@ class Corpus:
                 """
                 SELECT
                     s.segment_id, s.source_language, s.text, s.start, s.end,
-                    s.clip_start, s.clip_end, s.segments_json, s.analysis_json,
+                    s.clip_start, s.clip_end, s.segments_packed, s.analysis_packed,
                     s.boundary_reason, s.boundary_confidence, s.quality_score, s.track_id,
                     v.video_key, v.provider, v.video_id, v.url, v.title, v.channel_id,
                     v.channel, v.varieties_json, v.regions_json, v.speech_style_json, v.duration, v.thumbnail,
@@ -863,7 +878,7 @@ class Corpus:
             ).fetchone()
         if row is None:
             raise KeyError(segment_id)
-        analysis = json.loads(row["analysis_json"])
+        analysis = unpack(row["analysis_packed"])
         return Clip.model_validate(
             {
                 "segment_id": row["segment_id"],
@@ -873,7 +888,7 @@ class Corpus:
                 "sentence_end": row["end"],
                 "clip_start": row["clip_start"],
                 "clip_end": row["clip_end"],
-                "segments": json.loads(row["segments_json"]),
+                "segments": unpack(row["segments_packed"]),
                 "boundary": {
                     "reason": row["boundary_reason"],
                     "confidence": row["boundary_confidence"],

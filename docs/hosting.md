@@ -54,13 +54,24 @@ Every setting is `SPEECH_RETRIEVAL_` plus the field name. The ones a container m
 | `SPEECH_RETRIEVAL_ENABLE_CHANNEL_MUTATIONS` | Only if the host offers channel management. |
 | `SPEECH_RETRIEVAL_OPERATOR_TOKEN` | **Required** with the two above: binding a non-loopback host with mutations enabled and no token makes `create_app` refuse to start. |
 
+These decide how large the corpus gets and how fast. The defaults suit a nightly update:
+
+| Variable | Default | Meaning |
+| --- | ---: | --- |
+| `SPEECH_RETRIEVAL_TARGET_VIDEOS` | 500 | Usable videos per enabled language. A language that has them gets no more. |
+| `SPEECH_RETRIEVAL_ACQUISITION_LIMIT` | 100 | New videos per update, shared between the languages below the target. |
+| `SPEECH_RETRIEVAL_SCAN_LIMIT` | 500 | How many videos back in a channel an update may go. |
+
+Allow about 4 MB of disk per hour of video, captions and index together, and room for a second copy of the index while it is
+rebuilt. With all 19 languages at the target that is roughly 25 GB. Raise the acquisition limit only if updates are never refused.
+
 ### Storage, and which half is precious
 
 `data_dir` holds two very different things, and a host that puts them on one volume will eventually
 lose the expensive one:
 
 ```
-<data_dir>/raw/          acquired captions — bandwidth, and not politely re-fetchable
+<data_dir>/raw/          acquired captions, and which videos have none — not politely re-fetchable
 <data_dir>/index/        the search index — rebuilt from raw/ by `reindex`
 <data_dir>/derived/      segments, translations, alignments — rebuildable, except translations
 <data_dir>/reports/      what the last run did, plus the operation lock
@@ -114,7 +125,21 @@ with an atomic rename, and readers open a fresh read-only connection per query, 
 straddles the swap still sees one consistent snapshot. A PID lock in `reports/` serializes it
 against another `update` or `reindex`.
 
-Cached captions are not re-downloaded. The channel scan itself always makes network calls.
+**What an update does.** For each enabled language, the one with the fewest videos first:
+
+1. It checks up to 5 cached videos that were not checked for the longest time. One that is private, removed or no longer
+   embeddable leaves the index, and returns if it comes back. Its captions stay cached. A failed request changes nothing.
+2. It downloads new videos, going back in each channel from the newest one, until the language has its share of the
+   acquisition limit. Channels take turns, and the one with the fewest videos goes first. Cached captions are not
+   downloaded again, and videos without usable captions are remembered in `raw/skipped/`. To ask about them
+   again, delete that file.
+
+**When YouTube refuses (HTTP 429), the whole update stops**, builds the index from what it has, and reports `successful: false`. The
+next scheduled update goes on from there. Do not retry at once.
+
+Each language in the summary says in `stopped` why it ended: `target`, `limit`, `exhausted` (the channels have no more), `failed` (no
+channel could be listed) or `refused`. Only the last two make the update unsuccessful: a language below its target is not a failure.
+`GET /api/v1/status` lists the indexed videos of every channel, so a thin or one-sided language is easy to see.
 
 **Run it from the same image that serves.** The index records which analyzer built it and readiness
 refuses an index built by a different analyzer version, so one image that both builds and serves
@@ -146,17 +171,25 @@ cached. After an upgrade that extends the list, run `reindex`. The build report 
 
 **Clips come from automatic captions, except in Chinese.** A cached video that has only creator captions is left
 out of the index until an update has fetched its automatic ones. Every update looks through the cache for such videos,
-beyond the acquisition limit, and asks YouTube about each only once. It also checks older videos whose automatic
+in addition to the acquisition limit, and asks YouTube about each only once. It also checks older videos whose automatic
 captions may be a machine translation. `captions_switched` and `captions_refused`
 in the update's summary count them, and the build report lists the ones left out under `excluded_unusable_captions`.
 
 ### Upgrading a host to 0.7.0
 
-- **Run `reindex` at once, then `update`.** The index has a new column, so search answers 503 until `reindex`
+- **Run `reindex` at once, then `update`.** The index has a new format, so search answers 503 until `reindex`
   finishes. `reindex` leaves out the videos that still have creator captions, and `update` brings them back with
   automatic ones. If YouTube refuses (HTTP 429), the next update goes on from there.
 - **Many `segment_id`s change**: all of the switched videos, and the passages that the new rules cut differently. A host that
   stored one should fall back to the video and the time that it saved with it.
+- **The corpus now grows by itself**, by up to 100 videos per update and to 500 per enabled language. Until now an update stopped at 10
+  videos per language, cached ones included. An acquisition limit you set yourself now means new videos for all languages together.
+- **Each enabled language takes a share of the 100.** Enable the languages you need first; with fewer languages each fills faster.
+  The packaged catalogues now enable four channels in every language, but that does not change a catalogue you already have.
+- **Watch the time of an update.** It rebuilds the whole index, which takes about 80 seconds per 60 hours of video on a
+  laptop. 100 new videos are about 60 hours, so the time grows every night.
+- In the update's summary, `cached` is now the number of usable videos a language already had.
+- `derived/corpora/<language>/segments.jsonl` is now compressed, as `segments.jsonl.gz`.
 
 ### Upgrading a host from 0.4.0 or earlier
 

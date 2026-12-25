@@ -446,6 +446,10 @@ class LanguageStatus(ContractModel):
     configured_channels: int
     enabled_channels: int
     videos: int
+    channels: dict[str, int] = Field(
+        default_factory=dict,
+        description="Indexed videos by channel ID, with 0 for an enabled channel that has none.",
+    )
     segments: int
     occurrences: int
     caption_kinds: dict[str, int]
@@ -575,12 +579,37 @@ class CorpusStatistics(ContractModel):
     )
 
 
+UpdateStop = Literal["target", "limit", "exhausted", "failed", "refused"]
+
+
 class LanguageUpdate(ContractModel):
     source_language: str
     downloaded: int
-    cached: int
+    cached: int = Field(description="Usable videos the language had before this update.")
     failures: int
-    complete: bool
+    complete: bool = Field(
+        description=(
+            "False when YouTube refused requests before the language was done, or when none of its "
+            "channels could be listed. A language still below its target is complete."
+        )
+    )
+    videos: int = Field(default=0, description="Usable videos after this update.")
+    target: int | None = Field(default=None, description="Usable videos wanted.")
+    stopped: UpdateStop | None = Field(
+        default=None,
+        description=(
+            "Why no more videos were added: the target or this update's limit was reached, the "
+            "channels have no more, none of them could be listed, or YouTube refused requests."
+        ),
+    )
+    skipped: dict[str, int] = Field(
+        default_factory=dict,
+        description="New videos passed over although they may have captions, by reason.",
+    )
+    rechecked: int = Field(default=0, description="Cached videos checked for deletion.")
+    unavailable: int = Field(
+        default=0, description="Cached videos found to be gone or no longer embeddable."
+    )
     audio_requested: int = 0
     audio_downloaded: int = 0
     audio_cached: int = 0

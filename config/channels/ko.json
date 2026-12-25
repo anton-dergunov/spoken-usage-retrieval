@@ -48,7 +48,7 @@
           "id": "zzanbro",
           "name": "짠한형 신동엽",
           "url": "https://www.youtube.com/@zzanbro/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "South Korea"
           ],
@@ -146,7 +146,7 @@
           "id": "creal",
           "name": "씨리얼",
           "url": "https://www.youtube.com/@creal.official/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "South Korea"
           ],
@@ -226,7 +226,7 @@
           "id": "wonji",
           "name": "원지의하루",
           "url": "https://www.youtube.com/@im1G/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "South Korea"
           ],
@@ -347,7 +347,7 @@
           "id": "kbs-human",
           "name": "KBS HUMAN 뭉클티비",
           "url": "https://www.youtube.com/@KBSHUMAN/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "South Korea"
           ],

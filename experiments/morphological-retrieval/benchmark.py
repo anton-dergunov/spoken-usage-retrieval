@@ -8,6 +8,7 @@ only the versioned cache contract.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import platform
@@ -47,8 +48,8 @@ def measure_query(corpus: Corpus, query: str, mode: str, repeats: int) -> dict:
 
 
 def prefix_terms(root: Path) -> list[str]:
-    segments = root / "derived" / "corpora" / "es" / "segments.jsonl"
-    for line in segments.read_text().splitlines():
+    segments = root / "derived" / "corpora" / "es" / "segments.jsonl.gz"
+    for line in gzip.decompress(segments.read_bytes()).decode().splitlines():
         tokens = tokens_with_spans(json.loads(line)["text"])
         if len(tokens) >= 5:
             return [token.text for token in tokens[:5]]

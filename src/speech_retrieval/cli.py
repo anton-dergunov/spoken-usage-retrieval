@@ -90,6 +90,7 @@ def _settings(args: argparse.Namespace) -> Settings:
         "host",
         "port",
         "enable_channel_mutations",
+        "target_videos",
         "acquisition_limit",
         "scan_limit",
         "with_audio",
@@ -507,8 +508,18 @@ def _parser() -> argparse.ArgumentParser:
     update = commands.add_parser("update", help="Acquire enabled channels and rebuild the index.")
     _common(update)
     update.add_argument("--once", action="store_true")
-    update.add_argument("--limit", dest="acquisition_limit", type=int)
-    update.add_argument("--scan-limit", type=int)
+    update.add_argument(
+        "--target", dest="target_videos", type=int, help="Usable videos wanted per language."
+    )
+    update.add_argument(
+        "--limit",
+        dest="acquisition_limit",
+        type=int,
+        help="New videos in this update, shared between the languages below the target.",
+    )
+    update.add_argument(
+        "--scan-limit", type=int, help="How many videos back in a channel an update may go."
+    )
     update.add_argument("--max-ngram", type=int)
     update.add_argument("--analyzer", choices=("auto", "unicode", "simplemma", "stanza"))
     update.add_argument("--with-audio", action=argparse.BooleanOptionalAction, default=None)
@@ -697,7 +708,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 def download_subtitles_main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=10)
-    parser.add_argument("--scan-limit", type=int, default=25)
+    parser.add_argument("--scan-limit", type=int, default=500)
     parser.add_argument("--channels", type=Path, default=Path("config/channels/es.json"))
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     args = parser.parse_args(argv)

@@ -85,7 +85,7 @@
           "id": "giatioxi-podcast",
           "name": "GiatiOxi Podcast",
           "url": "https://www.youtube.com/@GiatiOxiPodcast/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Greece"
           ],
@@ -146,7 +146,7 @@
           "id": "radio-arvyla",
           "name": "Ράδιο Αρβύλα",
           "url": "https://www.youtube.com/@RADIOARVYLAofficial/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Greece"
           ],
@@ -243,7 +243,7 @@
           "id": "akis-petretzikis",
           "name": "Άκης Πετρετζίκης",
           "url": "https://www.youtube.com/@akis_petretzikis/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Greece"
           ],
@@ -420,7 +420,7 @@
           "id": "lifo-tv",
           "name": "LiFO TV",
           "url": "https://www.youtube.com/@LiFOTV/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Greece"
           ],

@@ -12,7 +12,7 @@
           "id": "raditya-dika",
           "name": "Raditya Dika",
           "url": "https://www.youtube.com/@radityadika/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Indonesia",
             "Jakarta"
@@ -32,7 +32,7 @@
           "id": "curhat-bang-denny-sumargo",
           "name": "CURHAT BANG Denny Sumargo",
           "url": "https://www.youtube.com/@curhatbang/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Indonesia",
             "Jakarta"
@@ -311,7 +311,7 @@
           "id": "narasi-newsroom",
           "name": "Narasi Newsroom",
           "url": "https://www.youtube.com/@NarasiNewsroom/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Indonesia"
           ],
@@ -471,7 +471,7 @@
           "id": "nex-carlos",
           "name": "Nex Carlos",
           "url": "https://www.youtube.com/@NexCarlos/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Indonesia"
           ],

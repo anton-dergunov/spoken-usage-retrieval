@@ -1377,6 +1377,14 @@
             "title": "Caption Kinds",
             "type": "object"
           },
+          "channels": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Indexed videos by channel ID, with 0 for an enabled channel that has none.",
+            "title": "Channels",
+            "type": "object"
+          },
           "configured": {
             "title": "Configured",
             "type": "boolean"
@@ -1465,6 +1473,7 @@
             "type": "integer"
           },
           "cached": {
+            "description": "Usable videos the language had before this update.",
             "title": "Cached",
             "type": "integer"
           },
@@ -1483,6 +1492,7 @@
             "type": "integer"
           },
           "complete": {
+            "description": "False when YouTube refused requests before the language was done, or when none of its channels could be listed. A language still below its target is complete.",
             "title": "Complete",
             "type": "boolean"
           },
@@ -1494,9 +1504,66 @@
             "title": "Failures",
             "type": "integer"
           },
+          "rechecked": {
+            "default": 0,
+            "description": "Cached videos checked for deletion.",
+            "title": "Rechecked",
+            "type": "integer"
+          },
+          "skipped": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "New videos passed over although they may have captions, by reason.",
+            "title": "Skipped",
+            "type": "object"
+          },
           "source_language": {
             "title": "Source Language",
             "type": "string"
+          },
+          "stopped": {
+            "anyOf": [
+              {
+                "enum": [
+                  "target",
+                  "limit",
+                  "exhausted",
+                  "failed",
+                  "refused"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why no more videos were added: the target or this update's limit was reached, the channels have no more, none of them could be listed, or YouTube refused requests.",
+            "title": "Stopped"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Usable videos wanted.",
+            "title": "Target"
+          },
+          "unavailable": {
+            "default": 0,
+            "description": "Cached videos found to be gone or no longer embeddable.",
+            "title": "Unavailable",
+            "type": "integer"
+          },
+          "videos": {
+            "default": 0,
+            "description": "Usable videos after this update.",
+            "title": "Videos",
+            "type": "integer"
           }
         },
         "required": [

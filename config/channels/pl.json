@@ -30,7 +30,7 @@
           "id": "matura-to-bzdura",
           "name": "MaturaToBzdura",
           "url": "https://www.youtube.com/@MaturaToBzdura/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Poland"
           ],
@@ -127,7 +127,7 @@
           "id": "7-metrow-pod-ziemia",
           "name": "7 metrów pod ziemią",
           "url": "https://www.youtube.com/@7metrówpodziemią/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Poland"
           ],
@@ -382,7 +382,7 @@
           "id": "uwaga-tvn",
           "name": "Uwaga! TVN",
           "url": "https://www.youtube.com/@UwagaTVN/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Poland"
           ],
@@ -468,7 +468,7 @@
           "id": "ksiazulo",
           "name": "Książulo",
           "url": "https://www.youtube.com/@ksiazulo/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Poland"
           ],

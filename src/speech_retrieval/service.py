@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from collections import Counter
 from datetime import UTC, datetime
@@ -8,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .acquisition import Runner, acquire
+from .cached_videos import usable_by_channel
 from .catalogue import load_catalogue_directory
 from .contracts import FailureRecord, LanguageUpdate, UpdateSummary
 from .indexing import build_index
@@ -185,22 +187,58 @@ class Indexer:
                 audio_complete=not self.settings.with_audio,
             )
 
+        target = self.settings.target_videos
+        have = {
+            catalogue.language: usable_by_channel(self.settings.data_dir, catalogue).total()
+            for catalogue in enabled
+        }
+        # The language with the fewest videos goes first: when YouTube refuses halfway, it is the
+        # one that needed the update most.
+        enabled.sort(key=lambda catalogue: (have[catalogue.language], catalogue.language))
+        remaining = self.settings.acquisition_limit
+        below_target = sum(count < target for count in have.values())
+        refused = False
         for catalogue in enabled:
+            count = have[catalogue.language]
+            share = 0
+            if count < target:
+                # An equal part of what is left, so what one language does not use goes to the next.
+                share = math.ceil(remaining / below_target)
+                below_target -= 1
+            if refused:
+                languages.append(
+                    LanguageUpdate(
+                        source_language=catalogue.language,
+                        downloaded=0,
+                        cached=count,
+                        failures=0,
+                        complete=count >= target,
+                        videos=count,
+                        target=target,
+                        stopped="target" if count >= target else "refused",
+                    )
+                )
+                continue
             try:
                 arguments: dict[str, Any] = {
                     "config_path": self.settings.catalogue_dir / f"{catalogue.language}.json",
                     "data_dir": self.settings.data_dir,
-                    "limit": self.settings.acquisition_limit,
+                    "limit": share,
+                    "target": target,
                     "scan_limit": self.settings.scan_limit,
                 }
                 if self.settings.with_audio:
                     arguments["with_audio"] = True
+                    arguments["audio_limit"] = math.ceil(
+                        self.settings.acquisition_limit / len(enabled)
+                    )
                     arguments["ffprobe"] = self.settings.ffprobe_path
                 if self.runner is not None:
                     arguments["runner"] = self.runner
                 report = acquire(**arguments)
                 downloaded = sum(item.get("status") == "downloaded" for item in report["videos"])
-                cached = sum(item.get("status") == "cached" for item in report["videos"])
+                remaining -= downloaded
+                refused = report.get("stopped") == "refused"
                 for item in report["failures"]:
                     failures.append(
                         FailureRecord(
@@ -227,9 +265,15 @@ class Indexer:
                     LanguageUpdate(
                         source_language=catalogue.language,
                         downloaded=downloaded,
-                        cached=cached,
+                        cached=int(report.get("cached", 0)),
                         failures=len(report["failures"]),
                         complete=bool(report["complete"]),
+                        videos=int(report.get("usable", 0)),
+                        target=target,
+                        stopped=report.get("stopped"),
+                        skipped=dict(report.get("skipped", {})),
+                        rechecked=int(report.get("rechecked", 0)),
+                        unavailable=int(report.get("unavailable", 0)),
                         audio_requested=len(report["videos"])
                         if report.get("audio_requested")
                         else 0,
@@ -254,9 +298,11 @@ class Indexer:
                     LanguageUpdate(
                         source_language=catalogue.language,
                         downloaded=0,
-                        cached=0,
+                        cached=count,
                         failures=1,
                         complete=False,
+                        videos=count,
+                        target=target,
                         audio_complete=not self.settings.with_audio,
                     )
                 )

@@ -93,7 +93,7 @@
           "id": "az-once-konustum",
           "name": "Candaş Tolga Işık ile Az Önce Konuştum",
           "url": "https://www.youtube.com/@candastolgaileazoncekonustum/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Turkey"
           ],
@@ -129,7 +129,7 @@
           "id": "kutsal-motor",
           "name": "Kutsal Motor",
           "url": "https://www.youtube.com/@KutsalMotor/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Turkey"
           ],
@@ -233,7 +233,7 @@
           "id": "guldur-guldur-show",
           "name": "Güldür Güldür Show",
           "url": "https://www.youtube.com/@guldurguldurtv/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Turkey"
           ],
@@ -377,7 +377,7 @@
           "id": "gezgin-coban",
           "name": "Gezgin Çoban",
           "url": "https://www.youtube.com/@gezgincoban/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Turkey"
           ],

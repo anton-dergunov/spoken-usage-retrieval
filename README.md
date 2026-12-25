@@ -44,8 +44,8 @@ npm ci --prefix packages/react
 npm --prefix packages/react run build
 npm ci --prefix web
 
-# Cache captions from every enabled catalogue and rebuild data/index/corpus.sqlite3.
-uv run speech-retrieval update --once --limit 10
+# Cache captions of 20 new videos from the enabled channels and rebuild data/index/corpus.sqlite3.
+uv run speech-retrieval update --once --limit 20
 
 # Build and serve the interface at http://127.0.0.1:8000.
 npm --prefix web run build
@@ -57,8 +57,9 @@ translation, copy `.env.example`, set `GEMINI_API_KEY`, and optionally change th
 demo languages. With no key, the player uses a directly available authored target-language caption
 track when one was acquired, otherwise it remains source-only.
 
-`update --once` is the only quick-start command that contacts YouTube. Its limit counts usable cached
-transcripts per enabled language, not attempted videos, and repeat runs reuse valid cache entries.
+`update --once` is the only quick-start command that contacts YouTube. Its limit counts new videos and is
+shared between the enabled languages, so with few videos some languages get one or none. Run it again to add
+more: each run goes further back in the channels, until every language has 500 usable videos (`--target`).
 Use `reindex` to rebuild solely from immutable local caption caches. The repository scripts remain
 available as compatibility wrappers, but the installed CLI exposes only the stable command set.
 
@@ -121,7 +122,7 @@ media requests and writes no media files.
 # Requires ffmpeg and ffprobe on PATH; check them first.
 uv run speech-retrieval doctor --json
 
-# Acquire captions as usual and, for the same selected videos, one audio-only source each.
+# Acquire captions as usual, and one audio-only source for each new video and for cached ones without it.
 uv run speech-retrieval update --once --with-audio
 
 # Inspect raw and derived usage by language, channel, and video.

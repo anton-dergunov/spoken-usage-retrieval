@@ -15,6 +15,7 @@ Every stage checkpoints after each item, so an interrupted run resumes rather th
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import statistics
 import sys
@@ -112,11 +113,11 @@ def track_metadata(data_dir: Path, language: str) -> dict[str, list[dict[str, An
 
 
 def load_segments(data_dir: Path, language: str) -> list[dict[str, Any]]:
-    path = data_dir / "derived" / "corpora" / language / "segments.jsonl"
+    path = data_dir / "derived" / "corpora" / language / "segments.jsonl.gz"
     if not path.is_file():
         return []
     rows = []
-    with path.open(encoding="utf-8") as stream:
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
         for line in stream:
             line = line.strip()
             if line:

@@ -12,7 +12,7 @@ const statusResponse = {
   analyzer_id: "unicode-script-v2",
   configured_languages: ["es"], enabled_languages: ["es"], indexed_languages: ["es"],
   languages: [{ source_language: "es", configured: true, enabled: true, indexed: true,
-    configured_channels: 24, enabled_channels: 4, videos: 10, segments: 321, occurrences: 4000,
+    configured_channels: 24, enabled_channels: 4, videos: 10, channels: { one: 10 }, segments: 321, occurrences: 4000,
     caption_kinds: { manual: 2, automatic: 8 }, analyzer_id: "unicode-script-v2" }],
   videos: 10, segments: 321, occurrences: 4000, caption_kinds: { manual: 2, automatic: 8 },
   channel_mutations_enabled: false,

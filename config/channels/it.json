@@ -85,7 +85,7 @@
           "id": "tintoria",
           "name": "Tintoria Podcast",
           "url": "https://www.youtube.com/@tintoriapodcast/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Italy"
           ],
@@ -103,7 +103,7 @@
           "id": "one-more-time",
           "name": "Podcast One More Time di Luca Casadei",
           "url": "https://www.youtube.com/@OneMoreTimePodcast/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Italy"
           ],
@@ -201,7 +201,7 @@
           "id": "nicolo-balini",
           "name": "Nicolò Balini (Human Safari)",
           "url": "https://www.youtube.com/@safariumano/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Italy"
           ],
@@ -361,7 +361,7 @@
           "id": "geopop",
           "name": "Geopop",
           "url": "https://www.youtube.com/@geopop/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Italy"
           ],
