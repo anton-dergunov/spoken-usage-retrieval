@@ -1,10 +1,8 @@
 # Plan 34: Target-language speech spans from audio
 
-**Status:** Waiting for [Plan 28](28-which-captions-to-trust.md). The first experiment is finished and its method works on labelled real
-audio. If Plan 28 decides that we recognize speech ourselves, for all languages or only some, this becomes the **first step** of
-that pipeline: recognition must run only on speech in the target language, and a video with too little of it is dropped.
-If YouTube's automatic captions are good enough, it waits; the owner still wants it eventually. The open questions
-below still block using it.
+**Status:** Waiting. The first experiment is finished and its method works on labelled real audio. It is the **first step** of
+[Plan 35](35-chinese-speech-recognition.md): recognition must run only on speech in the target language, and a video with too little of it is
+dropped. The other 18 languages use YouTube's captions and do not need it. The open questions below still block using it.
 
 **Why it was started:** some lesson channels have no captions in the target language, and switch between two languages
 within seconds. Whisper does not notice the switch: it turned English speech into fluent Chinese.

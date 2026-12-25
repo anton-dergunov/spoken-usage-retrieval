@@ -8,7 +8,7 @@ succeeded at what a pilot is for. [`experiments/index.md`](../index.md) therefor
 for this experiment.
 
 Implements the benchmark half of
-[Plan 28](../../plans/28-which-captions-to-trust.md).
+[the caption experiment](../caption-sources/README.md).
 
 ## Decision and hypothesis
 

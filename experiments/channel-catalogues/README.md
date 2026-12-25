@@ -58,7 +58,7 @@ version it used.
    listing and only titles from the locale one. hi, tr, vi, ko, pl and nl, checked with the earlier
    version, show no sign of the problem (no channel flagged Shorts-only without probes).
 
-A fourth was fixed after the run, on 24 December 2026, for [Plan 28](../../plans/28-which-captions-to-trust.md).
+A fourth was fixed after the run, on 24 December 2026, for [the caption experiment](../caption-sources/README.md).
 The saved records were not re-made. The declared and the recognized language disagree in only 11 of the 2,135
 saved probes, so few flags could change.
 
@@ -156,7 +156,7 @@ Mexican channels is what would sharpen this.
 
 Two probes per channel at one point in time, from one network; a title heuristic; no listening; and
 descriptions partly written from the agents' general knowledge (each README says where). Caption
-quality was not measured; Plan 28 covers that.
+quality was not measured here; [the caption experiment](../caption-sources/README.md) covers that.
 
 ## Reproduce
 

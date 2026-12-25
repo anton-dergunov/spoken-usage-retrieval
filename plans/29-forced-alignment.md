@@ -1,10 +1,11 @@
 # Plan 29: Forced alignment
 
-**Status:** In progress. The aligner, its cache and the Spanish measurement are done, but **no user sees
-the result yet**: nothing outside the experiment creates alignments, and the player does not draw them.
+**Status:** Shelved on 25 December 2026. Automatic captions already have a time for every word, and in 118 of 118 clips the word was
+said when it lit up ([evidence](../experiments/caption-sources/README.md)). The aligner, its cache and the Spanish
+measurement stay in the code, unused.
 
-**Waits for:** [Plan 28](28-which-captions-to-trust.md). If YouTube's automatic captions are used, they already have word times
-and this plan is shelved. If we recognize the speech ourselves, it is needed only where it beats the recognizer's own times.
+**When to take it up again:** for Chinese, whose creator captions have no word times, and only if the times that come with our own
+recognition ([Plan 35](35-chinese-speech-recognition.md)) are not good enough.
 
 **Depends on:** the existing audio cache. Running it on the server also
 needs [Plan 30](30-deployment-portability.md): audio, ffmpeg and the alignment packages are not in the
@@ -60,7 +61,7 @@ manual-caption material instead of requiring full-corpus alignment.
 - Align the bounded clip around a segment before considering full-video work. Return timed source
   character ranges, unmatched ranges, coverage, confidence, and provenance.
 - Use this priority order: a clip the user opens, then remaining manual-caption videos, then
-  automatic-caption refinement when capacity is idle and Plan 28 shows a benefit.
+  nothing else: automatic captions do not need it.
 - Fall back to original cue timing whenever a model is unavailable, the language is unsupported,
   audio is missing, or output does not meet documented sample-derived checks. Never interpolate
   fake word times to hide low coverage.

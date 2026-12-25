@@ -1,0 +1,5204 @@
+[
+ {
+  "id": "automatic/en/seg_03df7862247173ebca96",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/the-2-johnnies",
+  "video_id": "RNDitKF2bvo",
+  "word": "comic",
+  "match": [
+   42,
+   47
+  ],
+  "start": 564.24,
+  "end": 567.4,
+  "boundary": "punctuation",
+  "uploaded": "20261023",
+  "caption": "And then, right, do you know there's like Comic-Con?",
+  "whisper": "and then right Do you know there's like Comic Con",
+  "difference": 0.0,
+  "item": "680f1137bc3a30",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_074bd8f06b69dd49e9c9",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/abc-news-in-depth",
+  "video_id": "tcAzb1kgk0E",
+  "word": "populist",
+  "match": [
+   75,
+   83
+  ],
+  "start": 142.6,
+  "end": 152.24,
+  "boundary": "punctuation",
+  "uploaded": "20261020",
+  "caption": ">> You talk about the fact that a stagnant economy offers opportunities to populist parties, but you say that chasing their policies does not work.",
+  "whisper": "You talk about the fact that a stagnant economy offers opportunities to populist parties, but you say that chasing their policies does not work.",
+  "difference": 0.0,
+  "item": "ed9fe6a30df556",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_0ccc6099f64e8cbd90e0",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/the-spinoff",
+  "video_id": "hziCiTAhBXA",
+  "word": "resignation",
+  "match": [
+   3,
+   14
+  ],
+  "start": 2831.68,
+  "end": 2840.32,
+  "boundary": "punctuation",
+  "uploaded": "20251117",
+  "caption": "My resignation will be effective from midnight on Monday the 18th of July and I will advise the speaker accordingly today.",
+  "whisper": "My resignation will be effective from midnight on Monday the 18th of July and I will advise the Speaker accordingly today.",
+  "difference": 0.0,
+  "item": "68dcb4ed92e7d3",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_131be34fef0cedd10d3d",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/kara-and-nate",
+  "video_id": "zBiG9v7I9W0",
+  "word": "fifty",
+  "match": [
+   156,
+   161
+  ],
+  "start": 417.75,
+  "end": 429.46,
+  "boundary": "forced",
+  "uploaded": "20190907",
+  "caption": "this is probably the most interesting Airbnb that we've ever stayed in look how much space we have we just came from Switzerland where it was a hundred and fifty dollars per",
+  "whisper": "home! This is probably the most interesting Airbnb that we've ever stayed in. Look how much space we have We just came from Switzerland where it was a hundred and fifty dollars per",
+  "difference": 0.0303,
+  "item": "72b00614af41ed",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_145308f2f6333bdd55cb",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/smarter-every-day",
+  "video_id": "wuKlZtYJzCA",
+  "word": "basket",
+  "match": [
+   56,
+   62
+  ],
+  "start": 1047.822,
+  "end": 1052.222,
+  "boundary": "punctuation",
+  "uploaded": "20261219",
+  "caption": "A little bit more of a significant operation to get the basket inside with the Jayhawk.",
+  "whisper": "A little bit more of a significant operation to get the basket inside with a Jayhawk.",
+  "difference": 0.0625,
+  "item": "9c1384f7152c29",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_18c77768d37b1129e15e",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/wired",
+  "video_id": "71DIMRukVAQ",
+  "word": "umbrella",
+  "match": [
+   41,
+   49
+  ],
+  "start": 13.84,
+  "end": 16.12,
+  "boundary": "punctuation",
+  "uploaded": "20221028",
+  "caption": "Special effects makeup is a really broad umbrella.",
+  "whisper": "Special effects makeup is a really broad umbrella.",
+  "difference": 0.0,
+  "item": "965092883bb735",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_22681b24ebaf9e72f994",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/rnz",
+  "video_id": "5KZjo6Mcbe4",
+  "word": "nurse",
+  "match": [
+   21,
+   27
+  ],
+  "start": 427.0,
+  "end": 429.0,
+  "boundary": "pause",
+  "uploaded": "20260223",
+  "caption": "Young professionals, nurses,",
+  "whisper": "Young professionals, nurses,",
+  "difference": 0.0,
+  "item": "f1f112eec86466",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_344bef9933b2fcc51970",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/the-spinoff",
+  "video_id": "hziCiTAhBXA",
+  "word": "surprise",
+  "match": [
+   18,
+   26
+  ],
+  "start": 328.08,
+  "end": 329.36,
+  "boundary": "punctuation",
+  "uploaded": "20251117",
+  "caption": ">> So it wouldn't surprise you.",
+  "whisper": "So it wouldn't surprise you if you did win?",
+  "difference": 0.4444,
+  "item": "d44599ef346a3d",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_379934a57bdb6312dd69",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/ryan-trahan",
+  "video_id": "1w3XaMSIeR8",
+  "word": "lunch",
+  "match": [
+   22,
+   27
+  ],
+  "start": 2389.32,
+  "end": 2390.64,
+  "boundary": "punctuation",
+  "uploaded": "20260912",
+  "caption": "I got pizza again for lunch.",
+  "whisper": "I got pizza again for lunch.",
+  "difference": 0.0,
+  "item": "6d755f5f55013e",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_3cb0dec4abc30417100d",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/taskmaster",
+  "video_id": "JPPr6iBaQOY",
+  "word": "epic",
+  "match": [
+   55,
+   59
+  ],
+  "start": 975.101,
+  "end": 985.502,
+  "boundary": "punctuation",
+  "uploaded": "20230708",
+  "caption": "John, I feel like with you we change genre from Dara's epic film about a Roman warrior to just a horror film of a just an awful lunatic in a caravan.",
+  "whisper": "John, I feel like with you we changed genre from Dara's epic film about a Roman warrior to just a horror film of an awful lunatic in a caravan.",
+  "difference": 0.1034,
+  "item": "138f2e976aabd8",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_3cfbc43ba750f0bae593",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/npr",
+  "video_id": "xvZcU9j0UyA",
+  "word": "ideology",
+  "match": [
+   133,
+   141
+  ],
+  "start": 48.52,
+  "end": 58.44,
+  "boundary": "forced",
+  "uploaded": "20250128",
+  "caption": "and offices and 30 days to submit a plan to achieve the mandates in the order the order also stops the military from teaching gender ideology or that the documents America was",
+  "whisper": "and offices, and 30 days to submit a plan to to achieve the mandates in the order. The order also stops the military from teaching gender ideology or that the documents America was",
+  "difference": 0.0303,
+  "item": "12c40e6a5c2508",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_401119e10fd56408f855",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/taskmaster",
+  "video_id": "JPPr6iBaQOY",
+  "word": "drove",
+  "match": [
+   50,
+   55
+  ],
+  "start": 383.935,
+  "end": 392.815,
+  "boundary": "punctuation",
+  "uploaded": "20230708",
+  "caption": "Um, so I watched a TV program, uh, where somebody drove, uh, accidentally, obviously, into some water and they drowned.",
+  "whisper": "So, I watched a TV programme where somebody drove accidentally, obviously, into some water and they drowned.",
+  "difference": 0.2353,
+  "item": "590dc3849412ca",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_4148133c4891e200656f",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/hot-ones",
+  "video_id": "Lz0pUA5iTsY",
+  "word": "bronco",
+  "match": [
+   5,
+   12
+  ],
+  "start": 379.84,
+  "end": 385.28,
+  "boundary": "punctuation",
+  "uploaded": "20240613",
+  "caption": "Like Broncos guard Mark Schlereth getting that nickname Stink because he used to piss his pads during games.",
+  "whisper": "Like, Broncos guard Mark Schlereth getting that nickname stink because he used to piss his pads during games?",
+  "difference": 0.0,
+  "item": "c9fa7a4eff78ff",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_421fff3c03b9f963f717",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/60-minutes",
+  "video_id": "VEj5I4CBbgU",
+  "word": "manipulate",
+  "match": [
+   0,
+   12
+  ],
+  "start": 55.84,
+  "end": 58.44,
+  "boundary": "punctuation",
+  "uploaded": "20251201",
+  "caption": "manipulating the building blocks of life.",
+  "whisper": "manipulating the building blocks of life.",
+  "difference": 0.0,
+  "item": "613389fe25de96",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_4ce89bf46be3d10118ba",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/npr",
+  "video_id": "xvZcU9j0UyA",
+  "word": "memo",
+  "match": [
+   44,
+   48
+  ],
+  "start": 166.92,
+  "end": 179.999,
+  "boundary": "forced",
+  "uploaded": "20250128",
+  "caption": "Grant and loan programs this afternoon in a memo to executive departments and agencies the Office of Management and budget directs agencies to review all federal financial assistance programs to identify those",
+  "whisper": "grant and loan programs this afternoon. In a memo to executive departments and agencies, The Office of Management and Budget directs agencies to review all federal financial assistance programs to identify those that",
+  "difference": 0.0303,
+  "item": "4d5060cfab0299",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_4dac9ea1a20a17ebfc45",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/good-mythical-morning",
+  "video_id": "UBSzoTpZ0zc",
+  "word": "spice",
+  "match": [
+   25,
+   30
+  ],
+  "start": 825.44,
+  "end": 830.44,
+  "boundary": "pause",
+  "uploaded": "20250117",
+  "caption": "jellified H there's some spice in this one they're a little bit harder",
+  "whisper": "Hmm. Hmm, there's some spice in this one. They're a little bit harder",
+  "difference": 0.1538,
+  "item": "666aa6be4d0cfe",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "effort"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_4e3323c0908e58fee49d",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/veritasium",
+  "video_id": "WbM7GP7QoEM",
+  "word": "freak",
+  "match": [
+   17,
+   22
+  ],
+  "start": 1469.107,
+  "end": 1473.027,
+  "boundary": "punctuation",
+  "uploaded": "20261125",
+  "caption": "Far from being a freak event, rogue waves turn out to be surprisingly common.",
+  "whisper": "Far from being a freak event, rogue waves turn out to be surprisingly common.",
+  "difference": 0.0,
+  "item": "5c1e098a748279",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_542b9219f28ed182f82c",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/60-minutes",
+  "video_id": "VEj5I4CBbgU",
+  "word": "profound",
+  "match": [
+   13,
+   21
+  ],
+  "start": 651.76,
+  "end": 653.36,
+  "boundary": "punctuation",
+  "uploaded": "20251201",
+  "caption": "I mean, it's profound concern.",
+  "whisper": "I mean, it's a profound concern. It's",
+  "difference": 0.2857,
+  "item": "abe0a7225db66f",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_5bff30d47fe7b5a6901c",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/easy-english",
+  "video_id": "ePUNaOW8EZQ",
+  "word": "laugh",
+  "match": [
+   23,
+   28
+  ],
+  "start": 420.095,
+  "end": 423.395,
+  "boundary": "punctuation",
+  "uploaded": "20261202",
+  "caption": "You can always make me laugh even when I'm like really sad.",
+  "whisper": "You can always make me laugh, even when I'm, like, really sad.",
+  "difference": 0.0,
+  "item": "2b28650d15aca9",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_5e9a24f7ab1bcf7e7480",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/easy-english",
+  "video_id": "ePUNaOW8EZQ",
+  "word": "propose",
+  "match": [
+   24,
+   32
+  ],
+  "start": 97.2,
+  "end": 99.3,
+  "boundary": "punctuation",
+  "uploaded": "20261202",
+  "caption": "I mean I I haven't even proposed yet to be honest.",
+  "whisper": "I mean I haven't even proposed yet to her.",
+  "difference": 0.3333,
+  "item": "472da30ddf1608",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null,
+  "repeat": {
+   "item": "ebf563de527808",
+   "first": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "effort"
+   },
+   "final": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "effort"
+   },
+   "closer": "captions",
+   "closer_filled_in": false,
+   "cannot_judge": false,
+   "note": null
+  }
+ },
+ {
+  "id": "automatic/en/seg_72c2afb02a20098dd5f2",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/channel-5",
+  "video_id": "cNohbgowbd0",
+  "word": "deport",
+  "match": [
+   141,
+   147
+  ],
+  "start": 141.04,
+  "end": 151.44,
+  "boundary": "forced",
+  "uploaded": "20210411",
+  "caption": "guys from minnesota yes i'm from norway she's from norway yeah what's norway it's a country in europe scandinavia she's an illegal immigrant deport ingrid now norway's boring there's a reason i'm",
+  "whisper": "Are you guys from Minnesota? Yes. I'm from Norway. She's from Norway, yeah. What's Norway? It's a country in Europe Scandinavia. She's an illegal immigrant deep or Ingrid now. No, it's boring. There's a reason I'm",
+  "difference": 0.1667,
+  "item": "8c527904906f6c",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_7ee13123978843e27080",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/kara-and-nate",
+  "video_id": "zBiG9v7I9W0",
+  "word": "bass",
+  "match": [
+   13,
+   17
+  ],
+  "start": 478.53,
+  "end": 489.02,
+  "boundary": "forced",
+  "uploaded": "20190907",
+  "caption": "didn't sound bass too hot we can unpack all of our stuff and put it out of the way not like in the middle of the floor look how high the ceiling",
+  "whisper": "Didn't sound very soft We can unpack all of our stuff and put it somewhere out of the way not like in the middle of the floor Look how high the ceiling",
+  "difference": 0.125,
+  "item": "253b8c804e0cab",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_87330dbf390713241d46",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/veritasium",
+  "video_id": "WbM7GP7QoEM",
+  "word": "globe",
+  "match": [
+   82,
+   87
+  ],
+  "start": 70.8,
+  "end": 78.14,
+  "boundary": "punctuation",
+  "uploaded": "20261125",
+  "caption": "For just over 3 weeks, they analyzed satellite images of oceans from all over the globe, looking for any sign of a giant wave.",
+  "whisper": "for all. For just over three weeks, they analyzed satellite images of oceans from all over the globe, looking for any sign of a giant wave.",
+  "difference": 0.1154,
+  "item": "aa5ddbe646beda",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_87488053eb9d065b2319",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/hot-ones",
+  "video_id": "Lz0pUA5iTsY",
+  "word": "insanity",
+  "match": [
+   34,
+   42
+  ],
+  "start": 583.32,
+  "end": 585.32,
+  "boundary": "punctuation",
+  "uploaded": "20240613",
+  "caption": "This one's called The Bomb Beyond Insanity.",
+  "whisper": "this one's called da bomb beyond insanity",
+  "difference": 0.1429,
+  "item": "0d2a3e6e41ec26",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null,
+  "repeat": {
+   "item": "04733ca63b568d",
+   "first": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "yes"
+   },
+   "final": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "yes"
+   },
+   "closer": "captions",
+   "closer_filled_in": false,
+   "cannot_judge": false,
+   "note": null
+  }
+ },
+ {
+  "id": "automatic/en/seg_87a8e65acc6746588bd4",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/abc-news-in-depth",
+  "video_id": "tcAzb1kgk0E",
+  "word": "medium",
+  "match": [
+   28,
+   34
+  ],
+  "start": 254.2,
+  "end": 258.239,
+  "boundary": "punctuation",
+  "uploaded": "20261020",
+  "caption": "make things better over the medium to long run.",
+  "whisper": "make things better over the medium to long run. And there's got to",
+  "difference": 0.3077,
+  "item": "93564145524538",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_8a04541dbf43843ee0db",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/tom-scott",
+  "video_id": "QdPBNbWylK8",
+  "word": "type",
+  "match": [
+   17,
+   21
+  ],
+  "start": 467.495,
+  "end": 470.495,
+  "boundary": "punctuation",
+  "uploaded": "20261221",
+  "caption": "this casting the type and you're going to see the machine later.",
+  "whisper": "casting the type, and you're going to see the R-Top machine later.",
+  "difference": 0.2308,
+  "item": "924b961fb26b68",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "closer": "neither",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null,
+  "repeat": {
+   "item": "f5af1081826032",
+   "first": {
+    "said": "yes",
+    "text": "small",
+    "easy": "effort"
+   },
+   "final": {
+    "said": "yes",
+    "text": "small",
+    "easy": "effort"
+   },
+   "closer": "neither",
+   "closer_filled_in": false,
+   "cannot_judge": false,
+   "note": null
+  }
+ },
+ {
+  "id": "automatic/en/seg_8d5b2acdd11bfb7310ff",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/tom-scott",
+  "video_id": "QdPBNbWylK8",
+  "word": "stamp",
+  "match": [
+   27,
+   34
+  ],
+  "start": 573.997,
+  "end": 580.297,
+  "boundary": "punctuation",
+  "uploaded": "20261221",
+  "caption": "It applied its own ink and stamped page after page as long as you kept your fingers out of the way.",
+  "whisper": "it applied its own ink and stamped page after page, as long as you kept your fingers out of the way.",
+  "difference": 0.0,
+  "item": "11dfb98c6dd248",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_9f171b402566b6fdbb13",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/rnz",
+  "video_id": "5KZjo6Mcbe4",
+  "word": "partner",
+  "match": [
+   18,
+   26
+  ],
+  "start": 1038.0,
+  "end": 1041.839,
+  "boundary": "punctuation",
+  "uploaded": "20260223",
+  "caption": "A government that partners with business to create jobs and raise wages.",
+  "whisper": "A government that partners with business to create jobs and raise wages.",
+  "difference": 0.0,
+  "item": "259637b05104ba",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_b3c70bd0bb71f65ca4ff",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/jolly",
+  "video_id": "-KafV-No2uM",
+  "word": "interfere",
+  "match": [
+   62,
+   71
+  ],
+  "start": 1130.64,
+  "end": 1136.56,
+  "boundary": "punctuation",
+  "uploaded": "20261222",
+  "caption": "It is enough for a man to understand his own business and not interfere with other people's.",
+  "whisper": "It is enough for a man to understand his own business and not interfere with other people's.",
+  "difference": 0.0,
+  "item": "bed5e130cb2f44",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null,
+  "repeat": {
+   "item": "bbbc59bf73a601",
+   "first": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "yes"
+   },
+   "final": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "yes"
+   },
+   "closer": "same",
+   "closer_filled_in": true,
+   "cannot_judge": false,
+   "note": null
+  }
+ },
+ {
+  "id": "automatic/en/seg_b8690a6f61e6be4520bc",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/channel-5",
+  "video_id": "cNohbgowbd0",
+  "word": "pepper",
+  "match": [
+   117,
+   123
+  ],
+  "start": 603.279,
+  "end": 608.959,
+  "boundary": "forced",
+  "uploaded": "20210411",
+  "caption": "think that black people are inherently more violent you know when they're going out and they're shooting people with pepper walls and stuff like that they're doing that stuff just simply because",
+  "whisper": "they think that black people are inherently more violent. You know, when they're going out and they're shooting people with pepper balls and stuff like that, they're doing that stuff just simply because",
+  "difference": 0.0606,
+  "item": "2c951abf1450fe",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_bdaf33156c45f817d777",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/wired",
+  "video_id": "71DIMRukVAQ",
+  "word": "uniformity",
+  "match": [
+   109,
+   119
+  ],
+  "start": 736.779,
+  "end": 747.059,
+  "boundary": "forced",
+  "uploaded": "20221028",
+  "caption": "doing a different than flesh paint scheme in the eye area ultimately, so I'm not quite as concerned with the uniformity of that in the eye area, and I'm going to be",
+  "whisper": "doing a different than flesh paint scheme in the eye area ultimately so I'm not quite as concerned with the uniformity of that in the eye area and I'm going to be",
+  "difference": 0.0,
+  "item": "3639b5a2042d1a",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_c31da699762d87e243ef",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/jubilee",
+  "video_id": "FJt1omPF4Pk",
+  "word": "generosity",
+  "match": [
+   136,
+   146
+  ],
+  "start": 682.64,
+  "end": 692.64,
+  "boundary": "punctuation",
+  "uploaded": "20250810",
+  "caption": ">> I find that I mean, maybe this is just my definition of being soft, going through life with like respecting, kindness, and just like generosity, um, happiness.",
+  "whisper": "I find that, I mean, maybe this is just my definition of being soft, going through life with like respecting kindness and just like generosity, happiness.",
+  "difference": 0.0385,
+  "item": "f3f297496ea2b2",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_c9837c0869fd5bd69c9d",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/jubilee",
+  "video_id": "FJt1omPF4Pk",
+  "word": "score",
+  "match": [
+   136,
+   141
+  ],
+  "start": 924.079,
+  "end": 931.76,
+  "boundary": "punctuation",
+  "uploaded": "20250810",
+  "caption": "That relationship with my dad and hearing those things or going to basketball tournaments and winning and being like, \"Well, you didn't score enough for the team.\"",
+  "whisper": "That relationship with my dad and hearing those things or going to basketball tournaments and winning and being like, well, you didn't score enough for the team.",
+  "difference": 0.0,
+  "item": "bf06b18df92f57",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_d46280b5e341060a23d5",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/linus-tech-tips",
+  "video_id": "37xnWApYqqE",
+  "word": "animation",
+  "match": [
+   74,
+   84
+  ],
+  "start": 287.4,
+  "end": 296.72,
+  "boundary": "forced",
+  "uploaded": "20260219",
+  "caption": "And whether you like it or not, the smooth transitions and the fun little animations that come with liquid glass really do make the device feel luxurious, even if it can make",
+  "whisper": "And whether you like it or not, the smooth transitions and the fun little animations that come with liquid glass really do make the device feel luxurious, even if it can make",
+  "difference": 0.0,
+  "item": "fde9f8b561f8d1",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_de32c5911061f56f12ef",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/good-mythical-morning",
+  "video_id": "UBSzoTpZ0zc",
+  "word": "allegiance",
+  "match": [
+   148,
+   158
+  ],
+  "start": 635.88,
+  "end": 646.44,
+  "boundary": "forced",
+  "uploaded": "20250117",
+  "caption": "to taste like this tastes like chicken noodle soup that has a matab ball in it but it but it's more flavorful but it's if you really if you have an allegiance",
+  "whisper": "to taste like. This tastes like chicken noodle soup that has a matzo ball in it. but it's more flavorful. But if you really, if you have an allegiance",
+  "difference": 0.1379,
+  "item": "76afa519581511",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_e03a1481722174a1eb33",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/cbc-news",
+  "video_id": "S4-LCaGkhyY",
+  "word": "concession",
+  "match": [
+   107,
+   117
+  ],
+  "start": 87.96,
+  "end": 96.8,
+  "boundary": "punctuation",
+  "uploaded": "20261222",
+  "caption": "do we transition from our current labor relations agreements with non-for-profit and move to these private concession management practices.",
+  "whisper": "do we transition from our current labor relations agreements with not-for-profit and move to these private concession management practices.",
+  "difference": 0.0476,
+  "item": "146f68e49713cd",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_e17f0fb40993cbe22246",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/linus-tech-tips",
+  "video_id": "37xnWApYqqE",
+  "word": "text",
+  "match": [
+   88,
+   92
+  ],
+  "start": 376.64,
+  "end": 386.12,
+  "boundary": "punctuation",
+  "uploaded": "20260219",
+  "caption": "The fact that they put the dictation key in the exact same spot as the send button in a text message is downright unacceptable.",
+  "whisper": "The fact that they put the dictation key in the exact same spot as the send button in a text message is downright unacceptable.",
+  "difference": 0.0,
+  "item": "c4d0b12ca9bbc2",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_e85007f6a8c614bbf98c",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/smarter-every-day",
+  "video_id": "wuKlZtYJzCA",
+  "word": "duty",
+  "match": [
+   72,
+   76
+  ],
+  "start": 1744.59,
+  "end": 1750.75,
+  "boundary": "punctuation",
+  "uploaded": "20261219",
+  "caption": ">> Sometimes some days are, you know, there's some long days, some long duty days, but in general, life in the Coast Guard goes pretty quick.",
+  "whisper": "Some days are, you know, there's some long days, some long duty days, but in general, life in the Coast Guard goes pretty quick.",
+  "difference": 0.0417,
+  "item": "dc3c200e459373",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_efbf85d11b97616788f3",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/jolly",
+  "video_id": "-KafV-No2uM",
+  "word": "brandy",
+  "match": [
+   17,
+   23
+  ],
+  "start": 1346.24,
+  "end": 1348.48,
+  "boundary": "punctuation",
+  "uploaded": "20261222",
+  "caption": "We have put some brandy [music] in the cream.",
+  "whisper": "put. We have put some brandy in the cream.",
+  "difference": 0.2222,
+  "item": "9702ab6d36cc19",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/en/seg_fd63ecb033ed300028c1",
+  "kind": "automatic",
+  "language": "en",
+  "channel_id": "en/ryan-trahan",
+  "video_id": "1w3XaMSIeR8",
+  "word": "liechtenstein",
+  "match": [
+   28,
+   41
+  ],
+  "start": 1195.88,
+  "end": 1198.32,
+  "boundary": "punctuation",
+  "uploaded": "20260912",
+  "caption": "It's a beautiful morning in Liechtenstein, if you were curious.",
+  "whisper": "It's a beautiful morning in Liechtenstein, if you were curious.",
+  "difference": 0.0,
+  "item": "767548bc2e785d",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null,
+  "repeat": {
+   "item": "124500253ebeca",
+   "first": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "yes"
+   },
+   "final": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "yes"
+   },
+   "closer": "same",
+   "closer_filled_in": true,
+   "cannot_judge": false,
+   "note": null
+  }
+ },
+ {
+  "id": "automatic/es/seg_052d862bfae621f7b3d7",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/gelatina",
+  "video_id": "5C_OFis2gQ0",
+  "word": "motivar",
+  "match": [
+   69,
+   76
+  ],
+  "start": 532.737,
+  "end": 539.777,
+  "boundary": "punctuation",
+  "uploaded": "20261223",
+  "caption": "No, no, ese ese es el gran el gran punto y esto es son las cosas que motivan este tipo de charlas.",
+  "whisper": "No, ese es el gran punto y estas son las cosas que motivan este tipo de charlas.",
+  "difference": 0.3529,
+  "item": "a616faf24b06d8",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_06dd05297072b09e5041",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/luzu-tv",
+  "video_id": "leJi1r8HLCI",
+  "word": "pis",
+  "match": [
+   44,
+   47
+  ],
+  "start": 436.879,
+  "end": 438.999,
+  "boundary": "punctuation",
+  "uploaded": "20261021",
+  "caption": "Vos que estás en casa, si no activas con el pis no.",
+  "whisper": "vos que estás en casa si no activás con el pitbull no se va a",
+  "difference": 0.3333,
+  "item": "04839e1168b324",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_123bbff53650aaf53f98",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/luzu-tv",
+  "video_id": "pNxBfefGe4c",
+  "word": "queja",
+  "match": [
+   16,
+   21
+  ],
+  "start": 339.834,
+  "end": 341.634,
+  "boundary": "punctuation",
+  "uploaded": "20261223",
+  "caption": "¡Ay, después se queja del asado!",
+  "whisper": "¡Ay, después se queja del asado!",
+  "difference": 0.0,
+  "item": "edf397e83bda2b",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_1314a107951f252c02c2",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/easy-spanish",
+  "video_id": "EwGoHl1oqiI",
+  "word": "reciclar",
+  "match": [
+   16,
+   23
+  ],
+  "start": 375.815,
+  "end": 377.295,
+  "boundary": "punctuation",
+  "uploaded": "20261219",
+  "caption": "Los regalos los reciclo.",
+  "whisper": "Los regalos los reciclo.",
+  "difference": 0.0,
+  "item": "69932c3d62f396",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_142212ac24e37906be96",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/television-publica",
+  "video_id": "8aLdwsgf9xs",
+  "word": "marco",
+  "match": [
+   63,
+   68
+  ],
+  "start": 837.699,
+  "end": 846.799,
+  "boundary": "punctuation",
+  "uploaded": "20261127",
+  "caption": "El barril criollo era un precio político del petróleo para del marco de precios cuidados y toda esa locura de precios políticos en la economía.",
+  "whisper": "criollo. El barril criollo era un precio político del petróleo. Dentro del marco de precios cuidados y toda esa locura de precios políticos en la economía.",
+  "difference": 0.0769,
+  "item": "43c23550967bc1",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_17920ec772790e8f1836",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/olga",
+  "video_id": "IBWtbHdu14U",
+  "word": "bola",
+  "match": [
+   37,
+   41
+  ],
+  "start": 1257.32,
+  "end": 1259.6,
+  "boundary": "punctuation",
+  "uploaded": "20261012",
+  "caption": "No, que nombre nuevo recontra le dan bola a la flauta.",
+  "whisper": "No, es que en Hombre Nuevo recontra le dan bola a la flauta Te vas a",
+  "difference": 0.375,
+  "item": "fcedde2ccc4875",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_253b204b4e6c66b1250d",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/gelatina",
+  "video_id": "5C_OFis2gQ0",
+  "word": "desarrollar",
+  "match": [
+   20,
+   33
+  ],
+  "start": 661.818,
+  "end": 664.978,
+  "boundary": "pause",
+  "uploaded": "20261223",
+  "caption": "Conforme vos te vas desarrollando y vamos logrando cambiar",
+  "whisper": "conforme vos te vas desarrollando y vamos logrando cambiar",
+  "difference": 0.0,
+  "item": "eb52705e2117ff",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_2921cad80373e6b0a36e",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/enchufetv",
+  "video_id": "PLftsj-R_IY",
+  "word": "velador",
+  "match": [
+   32,
+   39
+  ],
+  "start": 153.892,
+  "end": 156.652,
+  "boundary": "punctuation",
+  "uploaded": "20261220",
+  "caption": "Verás, este, ya, pon esto en el velador de tu mamá.",
+  "whisper": "Espera, este... Ya, pon esto en el velador de tu mamá.",
+  "difference": 0.0909,
+  "item": "fa4fe7b1e23129",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_2cee39a1526d6a00f1de",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/olga",
+  "video_id": "IBWtbHdu14U",
+  "word": "invierno",
+  "match": [
+   76,
+   84
+  ],
+  "start": 8.08,
+  "end": 14.839,
+  "boundary": "punctuation",
+  "uploaded": "20261012",
+  "caption": "Yo pensé que el mes de volver con el ex debiera ser eh mayo para agarrar el invierno cuando empieza a aparecer el frío.",
+  "whisper": "Yo pensé, el mes de volver con el ex debiera ser mayo. Para agarrar el invierno. Cuando empieza a aparecer el frío.",
+  "difference": 0.0909,
+  "item": "a9c562cc77e0f1",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_32c61c0d062e072664e4",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/quantumfracture",
+  "video_id": "3ZbRHzimXOA",
+  "word": "plasmar",
+  "match": [
+   64,
+   72
+  ],
+  "start": 308.68,
+  "end": 314.52,
+  "boundary": "punctuation",
+  "uploaded": "20190803",
+  "caption": "Y aunque aún queda mucho por aclarar, lo que sabemos ha quedado plasmado en este informe especial del IPCC.",
+  "whisper": "Y aunque aún queda mucho por aclarar, lo que sabemos ha quedado plasmado en este informe especial del IPCC.",
+  "difference": 0.0,
+  "item": "770f2971591371",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_40e878bd6f6cf5216b3d",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/rtve",
+  "video_id": "v5dKxKcZEpA",
+  "word": "soler",
+  "match": [
+   39,
+   44
+  ],
+  "start": 989.519,
+  "end": 994.159,
+  "boundary": "punctuation",
+  "uploaded": "20261001",
+  "caption": "de lo que tengas de trama, pero bueno, suele ser te recogen a las 7.",
+  "whisper": "de lo que tengas de trama, pero bueno, suele ser que te recogen a las 7.",
+  "difference": 0.0625,
+  "item": "232baad9f621eb",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_4353d3cd477b05c53cc7",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/trasnoche-paranormal",
+  "video_id": "U6uu0jYL2L4",
+  "word": "hallar",
+  "match": [
+   90,
+   97
+  ],
+  "start": 673.76,
+  "end": 682.16,
+  "boundary": "punctuation",
+  "uploaded": "20260728",
+  "caption": "Rufina Cambaceres, la joven que murió dos veces, enterrada supuestamente con catalepsia y hallada con el ataúd arañado.",
+  "whisper": "Rufina Cambaceres, la joven que murió dos veces enterrada supuestamente con catalepsia y hallada con el ataúd arañado.",
+  "difference": 0.0,
+  "item": "5dc66c06427031",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_477d930e903bf8e212e1",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/trasnoche-paranormal",
+  "video_id": "U6uu0jYL2L4",
+  "word": "existente",
+  "match": [
+   16,
+   26
+  ],
+  "start": 543.24,
+  "end": 544.96,
+  "boundary": "punctuation",
+  "uploaded": "20260728",
+  "caption": "Los cementerios existentes colapsaban.",
+  "whisper": "Los cementerios existentes colapsaban.",
+  "difference": 0.0,
+  "item": "a7cb486f93c225",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_48eac9503c01ba729ae9",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/ter",
+  "video_id": "LNv9PevSRLo",
+  "word": "tragedia",
+  "match": [
+   44,
+   52
+  ],
+  "start": 348.61,
+  "end": 355.999,
+  "boundary": "pause",
+  "uploaded": "20210406",
+  "caption": "que tú pudieras haber hecho para evitar esa tragedia es la ausencia más absoluta de responsabilidad entonces pues en ese sentido como que es tranquilizador sabes",
+  "whisper": "que tú pudieras haber hecho para evitar esa tragedia. Es la ausencia más absoluta de responsabilidad. Entonces, pues en ese sentido como que es tranquilizador, ¿sabes?",
+  "difference": 0.0,
+  "item": "5e2eac469ca459",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_4a391e9d46c22c126d9e",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/luzu-tv",
+  "video_id": "leJi1r8HLCI",
+  "word": "pausar",
+  "match": [
+   6,
+   11
+  ],
+  "start": 524.68,
+  "end": 525.399,
+  "boundary": "punctuation",
+  "uploaded": "20261021",
+  "caption": "Bien, pause.",
+  "whisper": "bien, pausa, te",
+  "difference": 0.6667,
+  "item": "b27cfb7b19aab0",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_552bf4f117e12ff62930",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/yordi-rosado",
+  "video_id": "xf0rQAIwW3E",
+  "word": "rollo",
+  "match": [
+   57,
+   62
+  ],
+  "start": 614.08,
+  "end": 621.36,
+  "boundary": "punctuation",
+  "uploaded": "20260802",
+  "caption": "Entonces ahí puedes tener trabajo eh siempre, pero en el rollo de la cantada y todo, pues sí, quién sabe, realmente quizás pronto.",
+  "whisper": "Entonces ahí puedes tener trabajo siempre, pero en el rollo de la cantada y todo, pues sí, quién sabe, realmente quizás pronto.",
+  "difference": 0.0455,
+  "item": "27fb677d33ab96",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_5bbd2dd6a97efdffb853",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/yordi-rosado",
+  "video_id": "xf0rQAIwW3E",
+  "word": "enamorado",
+  "match": [
+   60,
+   69
+  ],
+  "start": 259.359,
+  "end": 266.8,
+  "boundary": "forced",
+  "uploaded": "20260802",
+  "caption": "Porque pues o sea, que le digas eso a alguien de cual estás enamorado y él también de ti y que el otro pues lo que si quiere formar una familia, pues",
+  "whisper": "Porque, o sea, que le digas eso a alguien de cual estás enamorado y él también de ti y que el otro, pues, si quiere formar una familia, pues,",
+  "difference": 0.1034,
+  "item": "56af722e4026d2",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_5da27246d12b4deee0ea",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/luisito-comunica",
+  "video_id": "XQM0MZYUweI",
+  "word": "proceder",
+  "match": [
+   94,
+   101
+  ],
+  "start": 720.32,
+  "end": 730.679,
+  "boundary": "forced",
+  "uploaded": "20210305",
+  "caption": "pero sí no no está ya muy muy muy oscuro así que bueno Esto nos pone a pensar en la noche que procede no O sea se se duermen nada más quién",
+  "whisper": "sí, no, no, está ya muy muy muy oscuro. Así que bueno, esto nos pone a pensar en la noche que procede, ¿no? O sea, se duermen nada más, ¿quién",
+  "difference": 0.0667,
+  "item": "602e0a05c4856e",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_66e48ead1e267ccf318e",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/la-ruina",
+  "video_id": "iZQDDsmF57k",
+  "word": "terrorista",
+  "match": [
+   95,
+   105
+  ],
+  "start": 459.319,
+  "end": 469.18,
+  "boundary": "pause",
+  "uploaded": "20230219",
+  "caption": "en la cara tsunami religioso y todo esto cómo se llame eso a mi lado es hombre nada Yo he sido terrorista",
+  "whisper": "pedo en la cara. Recursor de explosión. tsunami religioso y todo esto a mi lado es nada yo he sido terrorista",
+  "difference": 0.4286,
+  "item": "8bb569aa79dda9",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_6f32d68fc63e8ae7fc81",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/quantumfracture",
+  "video_id": "3ZbRHzimXOA",
+  "word": "chaleco",
+  "match": [
+   94,
+   101
+  ],
+  "start": 44.8,
+  "end": 50.76,
+  "boundary": "punctuation",
+  "uploaded": "20190803",
+  "caption": "Los del perro y la flauta tienen pinta de estar exagerando un poco y los de los náuticos y el chaleco absurdo parecen estar muy a la defensiva.",
+  "whisper": "Los y los de los náuticos y el chaleco absurdo parecen estar muy a la defensiva.",
+  "difference": 0.75,
+  "item": "e2ad5195b9ce61",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_71360af9481a86777465",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/the-wild-project",
+  "video_id": "Cuewq_zaqc4",
+  "word": "superficial",
+  "match": [
+   3,
+   14
+  ],
+  "start": 249.574,
+  "end": 252.974,
+  "boundary": "pause",
+  "uploaded": "20261014",
+  "caption": "es superficial y estamos en un momento una cultura superficial",
+  "whisper": "es superficial y estamos en un momento de una cultura superficial",
+  "difference": 0.0909,
+  "item": "a05a956efc96e9",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_807bb50cabf7c33946d3",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/luisito-comunica",
+  "video_id": "XQM0MZYUweI",
+  "word": "metralleta",
+  "match": [
+   4,
+   14
+  ],
+  "start": 777.0,
+  "end": 778.799,
+  "boundary": "pause",
+  "uploaded": "20210305",
+  "caption": "una metralleta y asegurando",
+  "whisper": "una metralleta y asegurando",
+  "difference": 0.0,
+  "item": "f7f209790a309e",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_83a4b1c40da69fe3d651",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/vice-en-espanol",
+  "video_id": "qunK8SEEwj0",
+  "word": "atroz",
+  "match": [
+   61,
+   66
+  ],
+  "start": 68.32,
+  "end": 75.4,
+  "boundary": "punctuation",
+  "uploaded": "20261220",
+  "caption": "Las causas de la epidemia son bien conocidas y apuntan a una atroz complicidad entre las grandes farmacéuticas y el sector médico.",
+  "whisper": "Las causas de la epidemia son bien conocidas y apuntan a una atroz complicidad entre las grandes farmacéuticas y el sector médico.",
+  "difference": 0.0,
+  "item": "9aad990a7a9235",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_89333e45c154d862b89a",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/enchufetv",
+  "video_id": "PLftsj-R_IY",
+  "word": "arma",
+  "match": [
+   65,
+   69
+  ],
+  "start": 393.175,
+  "end": 396.255,
+  "boundary": "punctuation",
+  "uploaded": "20261220",
+  "caption": "¿Por qué me salté todos esos videos de tutoriales para quitar un arma?",
+  "whisper": "¿Por qué me salté todos esos videos de tutoriales para quitar un arma?",
+  "difference": 0.0,
+  "item": "3795af7bd56362",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_98959323afa1e9d95594",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/la-ruina",
+  "video_id": "iZQDDsmF57k",
+  "word": "sendos",
+  "match": [
+   106,
+   112
+  ],
+  "start": 339.38,
+  "end": 355.0,
+  "boundary": "forced",
+  "uploaded": "20230219",
+  "caption": "y el pedo también Y entonces se abre la puerta y aparecen dos señores vestidos perfectamente de traje con sendos micrófonos todo muy sutil eh un tal y de",
+  "whisper": "y el pedo también y entonces se abre la puerta y aparecen dos señores vestidos perfectamente de traje con sendos micrófonos, todo muy sutil y un tal",
+  "difference": 0.1111,
+  "item": "c210f4c8c4e5b4",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_9ee98becbdc6bf034958",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/luzu-tv",
+  "video_id": "pNxBfefGe4c",
+  "word": "prehistoria",
+  "match": [
+   55,
+   66
+  ],
+  "start": 93.86,
+  "end": 96.699,
+  "boundary": "punctuation",
+  "uploaded": "20261223",
+  "caption": "Aparte la palabra confitura Confitura me hace el de la prehistoria.",
+  "whisper": "Aparte de la palabra confituras. Confituras me hace",
+  "difference": 0.875,
+  "item": "b647a0e0f7751a",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "effort"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_a9e03830566fa5a84024",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/canal-encuentro",
+  "video_id": "ncRvkwUAeso",
+  "word": "intocable",
+  "match": [
+   61,
+   70
+  ],
+  "start": 1329.179,
+  "end": 1338.96,
+  "boundary": "forced",
+  "uploaded": "20230906",
+  "caption": "como los platónicos que decían que los números eran una cosa Intocable e inmodificable pero también están los formalistas que decían que más allá de los números lo que le importaba realmente",
+  "whisper": "como los platónicos, que decían que los números eran una cosa intocable e inmodificable. Pero también están los formalistas, que decían que más allá de los números, lo que importaba realmente",
+  "difference": 0.0323,
+  "item": "542146049ecd83",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_abcdc1081dc19005b86b",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/spanish-after-hours",
+  "video_id": "X0B5kn3RICQ",
+  "word": "buscar",
+  "match": [
+   49,
+   55
+  ],
+  "start": 37.1,
+  "end": 43.5,
+  "boundary": "punctuation",
+  "uploaded": "20261206",
+  "caption": "Una cosa que me gusta mucho hacer en la playa es buscar entre las piedras.",
+  "whisper": "Una cosa que me gusta mucho hacer en la playa es buscar entre las piedras.",
+  "difference": 0.0,
+  "item": "a2e87dae8861e7",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_b1be4ed6ed26903e164c",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/vice-en-espanol",
+  "video_id": "qunK8SEEwj0",
+  "word": "bosque",
+  "match": [
+   92,
+   98
+  ],
+  "start": 947.161,
+  "end": 952.641,
+  "boundary": "punctuation",
+  "uploaded": "20261220",
+  "caption": "Digo, supongo que, viendo lo mal que parece estar todo, entiendo por qué alguien se iría al bosque.",
+  "whisper": "Digo, supongo que, viendo lo mal que parece estar todo, entiendo por qué alguien se iría al bosque.",
+  "difference": 0.0,
+  "item": "a99285b97770f8",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_b2389bdcc0f38703e259",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/blender",
+  "video_id": "QFYYjd9FM7E",
+  "word": "tic",
+  "match": [
+   102,
+   105
+  ],
+  "start": 767.859,
+  "end": 775.019,
+  "boundary": "punctuation",
+  "uploaded": "20261223",
+  "caption": "Sí, porque yo siento que que muchas veces si aprendés el juego y sabés jugar, sin darte cuenta, tiki, tic, tic, tic, tic, llegaste.",
+  "whisper": "Sí, porque yo siento que muchas veces si aprendés el juego, sabés jugar, sin darte cuenta, tic, tic, tic, tic, tic, llegaste.",
+  "difference": 0.1364,
+  "item": "99c479f3b81764",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_b90557f30e88cadf6fc4",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/television-publica",
+  "video_id": "8aLdwsgf9xs",
+  "word": "semanal",
+  "match": [
+   60,
+   67
+  ],
+  "start": 21.399,
+  "end": 31.6,
+  "boundary": "punctuation",
+  "uploaded": "20261127",
+  "caption": "Bienvenidos a otra emisión de Economista, nuestro encuentro semanal de economía aquí en Canal 7 y tengo el gusto de compartirlo con mi amigo Ramiro Castiñeira.",
+  "whisper": "bienvenidos a otra emisión de Economista, nuestro encuentro semanal de economía aquí en Canal 7 y tengo el gusto de compartirlo con mi amigo Ramiro Castiñeguera.",
+  "difference": 0.0385,
+  "item": "d8a501ffee0206",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_c4ddaede441507d91542",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/dw-espanol",
+  "video_id": "nTgg3acjMJo",
+  "word": "consejo",
+  "match": [
+   45,
+   52
+  ],
+  "start": 133.879,
+  "end": 142.84,
+  "boundary": "punctuation",
+  "uploaded": "20261224",
+  "caption": "En la Fundación Libertad y Progreso, en cuyo consejo académico figuran altos cargos del gobierno argentino, opinan que el nivel salarial actual no es el deseable, pero lo justifican.",
+  "whisper": "En la Fundación Libertad y Progreso, Eso, en cuyo consejo académico figuran altos cargos del gobierno argentino, opinan que el nivel salarial actual no es el deseable, pero lo justifican.",
+  "difference": 0.0333,
+  "item": "8287822c00b20b",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_cc7000f83de4440e0fd8",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/canal-encuentro",
+  "video_id": "ncRvkwUAeso",
+  "word": "coincidencia",
+  "match": [
+   53,
+   66
+  ],
+  "start": 795.74,
+  "end": 806.36,
+  "boundary": "forced",
+  "uploaded": "20230906",
+  "caption": "con cada nueva regla que me entero más me olvido las coincidencias que tiene la ciclobola con el fútbol Bravo Eh me saco el sombrero no tengo sombrero pero me lo saco",
+  "whisper": "en serio, ¿eh? con cada nueva regla que me entero, más me olvido las coincidencias que tiene la ciclobola con el fútbol. Bravo, ¿eh? Me saco el sombrero. No tengo sombrero, pero me lo saco.",
+  "difference": 0.0857,
+  "item": "814b7f4e89e625",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_d2bbe662437f8e73211d",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/filo-news",
+  "video_id": "H-6ZUkplX2c",
+  "word": "querer",
+  "match": [
+   22,
+   28
+  ],
+  "start": 36.68,
+  "end": 39.679,
+  "boundary": "punctuation",
+  "uploaded": "20261223",
+  "caption": "Como esa sensación de querer convertirme en una supermujer.",
+  "whisper": "Como esa sensación de querer convertirme en una supermujer,",
+  "difference": 0.0,
+  "item": "96ca66ea65e6e6",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null,
+  "repeat": {
+   "item": "d31d4ea4a389cb",
+   "first": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "yes"
+   },
+   "final": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "yes"
+   },
+   "closer": "same",
+   "closer_filled_in": true,
+   "cannot_judge": false,
+   "note": null
+  }
+ },
+ {
+  "id": "automatic/es/seg_e3b0b8496c1fab2921e1",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/ter",
+  "video_id": "LNv9PevSRLo",
+  "word": "posicionado",
+  "match": [
+   0,
+   11
+  ],
+  "start": 105.659,
+  "end": 115.47,
+  "boundary": "forced",
+  "uploaded": "20210406",
+  "caption": "posicionado pero lo malo es que ahora se empezó a pensar que tenía plumas ha pasado de esto a esto en el imaginario colectivo entonces claro ese cambio de branding tendrá la",
+  "whisper": "posicionado. Pero lo malo es que ahora se ha empezado a pensar que tenía plumas. O sea, ha pasado de esto a esto en el imaginario colectivo Entonces, claro, ese cambio de branding Tendrá la",
+  "difference": 0.1143,
+  "item": "181522f5d55895",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_e7fefd7d972001d8f108",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/filo-news",
+  "video_id": "2Gsq26JKZZg",
+  "word": "buzo",
+  "match": [
+   69,
+   73
+  ],
+  "start": 534.717,
+  "end": 540.497,
+  "boundary": "punctuation",
+  "uploaded": "20261222",
+  "caption": "Hoy acá, antes de la largada, estaban todos entrando en calor con el buzo puesto, yo estaba en jeans, sacándome fotos y hablando con Leo.",
+  "whisper": "Hoy acá, antes de la largada. Estaban todos entrando en calor con el buzo puesto. Yo estaba en jeans, sacándome fotos y hablando con Leo.",
+  "difference": 0.0,
+  "item": "5f41a2d8e4bbff",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "no"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "no"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_e9f85a6c1f3a693afae6",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/blender",
+  "video_id": "QFYYjd9FM7E",
+  "word": "tedioso",
+  "match": [
+   60,
+   67
+  ],
+  "start": 1066.202,
+  "end": 1073.122,
+  "boundary": "punctuation",
+  "uploaded": "20261223",
+  "caption": "Vamos a Y yo siento que bueno, esta parte puede ser un poco tediosa, pero siento que la receta es bastante fácil para que lo hagas.",
+  "whisper": "Y yo siento que, bueno, esta parte puede ser un poco... un poco tediosa, pero siento que la receta es bastante fácil para que lo hagas. ¡Sí!",
+  "difference": 0.1852,
+  "item": "f9f6aecab1b568",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_ebb98aa2897b679d2f68",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/filo-news",
+  "video_id": "H-6ZUkplX2c",
+  "word": "paralelismo",
+  "match": [
+   75,
+   86
+  ],
+  "start": 817.459,
+  "end": 826.419,
+  "boundary": "forced",
+  "uploaded": "20261223",
+  "caption": "¿Cómo vivís esa realidad de muchos de lo que de los que te consumen con el paralelismo de el mundo de las redes, que por ahí es un ideal de hay mucha",
+  "whisper": "¿cómo vivís esa realidad de muchos de los que te consumen con el paralelismo del mundo de las redes que por ahí es un ideal de hay mucha",
+  "difference": 0.1786,
+  "item": "ace706ba256c17",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/es/seg_fbe490e1f43a5d271bde",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/the-wild-project",
+  "video_id": "Cuewq_zaqc4",
+  "word": "arca",
+  "match": [
+   107,
+   111
+  ],
+  "start": 261.734,
+  "end": 269.854,
+  "boundary": "pause",
+  "uploaded": "20261014",
+  "caption": "tenga la pirula a ver suéltala que yo creo que quieres cargar un poco la Magic a ver dime que prefieres un arca de Noé",
+  "whisper": "la pirula a ver suéltala que yo creo que quieres cargar un poco la magic a ver dime ¿qué prefieres? un arca de Noé",
+  "difference": 0.0833,
+  "item": "fa4b026f62fdb7",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null,
+  "repeat": {
+   "item": "c815f7f7024e61",
+   "first": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "yes"
+   },
+   "final": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "yes"
+   },
+   "closer": "captions",
+   "closer_filled_in": false,
+   "cannot_judge": false,
+   "note": null
+  }
+ },
+ {
+  "id": "automatic/es/seg_fe8e34389308fa604ece",
+  "kind": "automatic",
+  "language": "es",
+  "channel_id": "es/rtve",
+  "video_id": "v5dKxKcZEpA",
+  "word": "don",
+  "match": [
+   0,
+   4
+  ],
+  "start": 404.759,
+  "end": 406.8,
+  "boundary": "punctuation",
+  "uploaded": "20261001",
+  "caption": "doña Leucadia de Figueroa.",
+  "whisper": "Doña Leucadia de Figueroa",
+  "difference": 0.0,
+  "item": "034b923d403dfb",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_02199927f49305d3cbc6",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/pognali",
+  "video_id": "KZxQH2ABu5k",
+  "word": "мастика",
+  "match": [
+   0,
+   7
+  ],
+  "start": 15.11,
+  "end": 26.13,
+  "boundary": "forced",
+  "uploaded": "20170920",
+  "caption": "мастики что ребята это моя рубрика стоит не стоит и предыдущем ролике я проронил следующую фразу как но мне кажется в двадцать первом веке все таки важно мобильно все надо брать с",
+  "whisper": "я зовут Дима Сриков Ребята, это моя рубрика стоит не стоит И в предыдущем ролике я проронил следующую фразу Но мне кажется в 21 веке все таки важна мобильность Все надо брать с",
+  "difference": 0.303,
+  "item": "472954fe97713f",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_0a4c35b9c28559a7ccd5",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/redaktsiya",
+  "video_id": "T8KIMEClJUk",
+  "word": "оценка",
+  "match": [
+   7,
+   13
+  ],
+  "start": 851.56,
+  "end": 856.88,
+  "boundary": "punctuation",
+  "uploaded": "20260317",
+  "caption": "По его оценке, ослабление санкций может дать России до 10 млрд долларов дополнительных доходов.",
+  "whisper": "По его оценке, ослабление санкций может дать России до 10 миллиардов долларов дополнительных доходов.",
+  "difference": 0.0714,
+  "item": "3206293141c390",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_135bd5de234411eee1dd",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/lapenko",
+  "video_id": "m5nuau0ZH4s",
+  "word": "полуда",
+  "match": [
+   0,
+   6
+  ],
+  "start": 1485.12,
+  "end": 1487.6,
+  "boundary": "pause",
+  "uploaded": "20261126",
+  "caption": "полуду [музыка] слоём ма",
+  "whisper": "Черный мак",
+  "difference": 2.0,
+  "item": "e5b69a7521d4ec",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "no"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "no"
+  },
+  "closer": "neither",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_25114c634ccf80acd84f",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/antropogenez",
+  "video_id": "ZCVcA9wdzIE",
+  "word": "вождь",
+  "match": [
+   25,
+   30
+  ],
+  "start": 177.692,
+  "end": 181.092,
+  "boundary": "punctuation",
+  "uploaded": "20261027",
+  "caption": "Он монолитен, как единый вождь итальянского народа.",
+  "whisper": "Он монолитен, как един вождь итальянского народа.",
+  "difference": 0.1429,
+  "item": "ff742f463764e0",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_285ac859d611298e0dfb",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/antropogenez",
+  "video_id": "ZCVcA9wdzIE",
+  "word": "том",
+  "match": [
+   68,
+   71
+  ],
+  "start": 26.799,
+  "end": 35.319,
+  "boundary": "punctuation",
+  "uploaded": "20261027",
+  "caption": "И вот здесь, рядом со знаменитыми нубийскими пирамидами, я говорю о том, что у нас будет не вторая серия, а целый сериал.",
+  "whisper": "И вот здесь, рядом с знаменитыми нубийскими пирамидами, я говорю о том, что у нас будет не вторая серия, а целый сериал.",
+  "difference": 0.0455,
+  "item": "dcf155aef5352d",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_29c5a935956075170157",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/skazhi-gordeevoy",
+  "video_id": "3iQtiFxmKhU",
+  "word": "придумать",
+  "match": [
+   55,
+   64
+  ],
+  "start": 2439.4,
+  "end": 2443.719,
+  "boundary": "punctuation",
+  "uploaded": "20200918",
+  "caption": "Причём на тот момент я вообще думала, что протез можно придумать, нарисовать, ну, дизайн, а он нет.",
+  "whisper": "Причем на тот момент я вообще думала, что протез можно придумать, нарисовать, но дизайн, а он нет.",
+  "difference": 0.1176,
+  "item": "a10ab3a5274475",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_29f8572df51673a002e2",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/topless",
+  "video_id": "Pd8DujHKap0",
+  "word": "бита",
+  "match": [
+   12,
+   16
+  ],
+  "start": 1227.105,
+  "end": 1229.505,
+  "boundary": "punctuation",
+  "uploaded": "20261126",
+  "caption": "Получаем 24 бита на пиксель.",
+  "whisper": "Получаем 24 бита на пиксель.",
+  "difference": 0.0,
+  "item": "06a4f98e114ccf",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_2b946e117c7bd0b687fa",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/a-pogovorit",
+  "video_id": "RwxtCWpK2gU",
+  "word": "бундестаг",
+  "match": [
+   53,
+   63
+  ],
+  "start": 1103.97,
+  "end": 1114.77,
+  "boundary": "forced",
+  "uploaded": "20171221",
+  "caption": "7 по поводу который происходит там мальчик который в бундестаге высота выступил девочка которую за расима затравили темы понимает то конечно может она чего-то не знает там исторически что происходило какие",
+  "whisper": "7 поводу который происходит там мальчик который в бундестаге вы ступил девочка которую за россии мы затравили темы понимают да конечно может она чего-то не знает там исторически что происходило какие были",
+  "difference": 0.2424,
+  "item": "d1f9feee6d1777",
+  "first": {
+   "said": "yes",
+   "text": "no",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "no",
+   "easy": "no"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_2e665eff85df9f665b5e",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/improvizatsiya",
+  "video_id": "LXrNEhP-7qE",
+  "word": "сенсация",
+  "match": [
+   177,
+   185
+  ],
+  "start": 15.139,
+  "end": 29.88,
+  "boundary": "forced",
+  "uploaded": "20220330",
+  "caption": "в прошедшую пятницу на телеканале тнт состоялась последняя 1 8 проекта импровизация команды перед тем как вступить вы так четвертьфиналов играющие команды вы дали нам настоящую сенсацию мамами дева мария santa lucia",
+  "whisper": "",
+  "difference": 32.0,
+  "item": "50a0b8822bf8bd",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_384c4d8b38f480977761",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/arzamas",
+  "video_id": "C-L9CvMKI6w",
+  "word": "отпилить",
+  "match": [
+   25,
+   31
+  ],
+  "start": 449.96,
+  "end": 465.08,
+  "boundary": "forced",
+  "uploaded": "20160614",
+  "caption": "шведы увидев что русские отпили лодки поняли русские пойдут на приступ или лягут здесь все либо взойдут на стену русских было в пять раз больше чем",
+  "whisper": "Шведы, увидев, что русские отпихнули лодки, поняли, русские пойдут на приступ И либо лягут здесь все, либо взойдут на стену. Русских было в пять раз больше, чем",
+  "difference": 0.1111,
+  "item": "a0f865f2896cfb",
+  "first": {
+   "said": "yes",
+   "text": "no",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "no",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_3b1fe87ce2235715137a",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/topless",
+  "video_id": "Pd8DujHKap0",
+  "word": "пластика",
+  "match": [
+   46,
+   55
+  ],
+  "start": 1488.507,
+  "end": 1491.507,
+  "boundary": "punctuation",
+  "uploaded": "20261126",
+  "caption": "и платите по всему миру хоть с телефона, хоть пластиком.",
+  "whisper": "и платите по всему миру, хоть с телефона, хоть пластиком.",
+  "difference": 0.0,
+  "item": "26225973556cc2",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_3c855f7601132ace2ddd",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/easy-russian",
+  "video_id": "fIRGZATOVIk",
+  "word": "произношение",
+  "match": [
+   28,
+   40
+  ],
+  "start": 33.719,
+  "end": 36.36,
+  "boundary": "pause",
+  "uploaded": "20261222",
+  "caption": "Я заметила, что сложности в произношении",
+  "whisper": "Я заметила, что сложности в произношении",
+  "difference": 0.0,
+  "item": "13f04a07390f03",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_4085757725cdd3e85c44",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/skazhi-gordeevoy",
+  "video_id": "3iQtiFxmKhU",
+  "word": "воспитание",
+  "match": [
+   68,
+   78
+  ],
+  "start": 218.64,
+  "end": 222.16,
+  "boundary": "pause",
+  "uploaded": "20200918",
+  "caption": "А как они будут разговаривать, если им, с одной стороны религиозное воспитание дают,",
+  "whisper": "А как они будут разговаривать, с одной стороны, религиозное воспитание дают,",
+  "difference": 0.1818,
+  "item": "00cd298c07f8a6",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_46af3d1bf0666d87e0f4",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/easy-russian",
+  "video_id": "fIRGZATOVIk",
+  "word": "платформа",
+  "match": [
+   28,
+   37
+  ],
+  "start": 375.8,
+  "end": 378.08,
+  "boundary": "punctuation",
+  "uploaded": "20261222",
+  "caption": "У Easy Rus теперь есть своя платформа.",
+  "whisper": "У Изи Рашен теперь есть своя платформа.",
+  "difference": 0.2857,
+  "item": "0a50bf019e9128",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_49b5ef6552ef9f9c226a",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/slovo-molvim",
+  "video_id": "inQDOFD65ec",
+  "word": "сноска",
+  "match": [
+   70,
+   78
+  ],
+  "start": 644.2,
+  "end": 654.52,
+  "boundary": "punctuation",
+  "uploaded": "20260705",
+  "caption": "Ну даже если и а-а можно перепроверить, ну всё это, как говорится, со сносками, галочками, звёздочками, то есть что имеется ввиду, тут ну я не знаю.",
+  "whisper": "Но даже если и можно перепроверить, Но все это, как говорится, со сносками, галочками, звездочками. То есть, что имеется в виду, я не знаю.",
+  "difference": 0.375,
+  "item": "23c3503d5f1f69",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_52e0537c41b9665d0e12",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/sts",
+  "video_id": "DXwlhSEgJVM",
+  "word": "пресса",
+  "match": [
+   92,
+   98
+  ],
+  "start": 364.56,
+  "end": 378.36,
+  "boundary": "forced",
+  "uploaded": "20231104",
+  "caption": "запрещённого Ну куда ты спрячешь я думаю там новость типа это знаешь какая-нибудь желтушная пресса типа в вали карнавал в коротком топе показала идеальную фигуру идеальное декольте вырез обычно обычно знаете",
+  "whisper": "Ну, куда ты спрячешь? Я думаю, там новость, типа, это, знаешь, какая-нибудь желтушная пресса. Тоже так думаю. Валя Карнавал в коротком топе показала идеальную декольте. Обычно, знаете,",
+  "difference": 0.3214,
+  "item": "ff0cbf423e94cc",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "neither",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_53290ad863944934acb6",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/slovo-molvim",
+  "video_id": "inQDOFD65ec",
+  "word": "канал",
+  "match": [
+   84,
+   89
+  ],
+  "start": 1117.84,
+  "end": 1124.68,
+  "boundary": "punctuation",
+  "uploaded": "20260705",
+  "caption": "Своё мнение по поводу экономики России пишите в комментариях, подписывайтесь на мой канал, это очень важно для продвижения.",
+  "whisper": "Своё мнение по поводу экономики России пишите в комментариях. Подписывайтесь на мой канал, это очень важно для продвижения.",
+  "difference": 0.0,
+  "item": "8590d113e523dc",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_58580ba10cc71c52fb06",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/ostorozhno-sobchak",
+  "video_id": "Gwg6oGJfP-o",
+  "word": "доиграться",
+  "match": [
+   43,
+   52
+  ],
+  "start": 1607.96,
+  "end": 1612.12,
+  "boundary": "punctuation",
+  "uploaded": "20240405",
+  "caption": "Ты с кем, нахуй, играешься, [__] [__] Один доигрался уже, нахуй.",
+  "whisper": "",
+  "difference": 9.0,
+  "item": "722af6436f261e",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_58f0f69fd49f0a273f79",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/nastoyashchee-vremya-dok",
+  "video_id": "mOxVOjqPAgU",
+  "word": "университет",
+  "match": [
+   175,
+   186
+  ],
+  "start": 198.319,
+  "end": 213.959,
+  "boundary": "forced",
+  "uploaded": "20240929",
+  "caption": "с имперских времён не очень изменилась как В целом и весь старый центр Хельсинки выстроены таким провинциальным амам имперскому Петербургу своя ь свой кафедральный собор свой университет свой",
+  "whisper": "с имперских времен не очень изменилась. Как в целом и весь старый центр Хельсинки, выстроенный таким провинциальным аммажем имперскому Петербургу. Своя Сенатская площадь, свой кафедральный собор, свой университет, свой",
+  "difference": 0.1724,
+  "item": "32576e341e592e",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_59040932b80078d3542e",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/pognali",
+  "video_id": "KZxQH2ABu5k",
+  "word": "сравниться",
+  "match": [
+   161,
+   170
+  ],
+  "start": 135.36,
+  "end": 148.9,
+  "boundary": "forced",
+  "uploaded": "20170920",
+  "caption": "язык не повернется сказать что это полноценный компьютер потому что это обычный ваш телефон который вводится на большой экран следовательно он в любом случае не сравнится по производительности не со стационарным компьютером",
+  "whisper": "меня язык не повернется сказать, что это полноценный компьютер Потому что это обычный ваш телефон, который вводится на большой экран. Следовательно, он в любом случае не сравнится по производительности ни с стационарным компьютером,",
+  "difference": 0.0909,
+  "item": "1c4c4ad2b7a1a7",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_6c52229f3a9f11ff3d9c",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/postnauka",
+  "video_id": "_dLhol1q0uE",
+  "word": "трансформация",
+  "match": [
+   23,
+   36
+  ],
+  "start": 39.559,
+  "end": 54.569,
+  "boundary": "forced",
+  "uploaded": "20191206",
+  "caption": "конечном счете тяжелую трансформации 90 если мы от считаем еще одно поколение мы придем к сегодняшнему дню и отсюда 20-е годы то есть которые скажут скоро наступит а на рынок",
+  "whisper": "конечном счете тяжелой трансформации 90-х. Если мы отсчитаем еще одно поколение, мы придем к сегодняшнему дню. И отсюда в 2020-е годы, которые скоро наступят, на рынок",
+  "difference": 0.3929,
+  "item": "ef7caa510ebdf5",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_73c120d54803262d8a28",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/sts",
+  "video_id": "DXwlhSEgJVM",
+  "word": "импровизировать",
+  "match": [
+   57,
+   72
+  ],
+  "start": 278.56,
+  "end": 290.479,
+  "boundary": "forced",
+  "uploaded": "20231104",
+  "caption": "плохо неплохо так Ну тогда мы можем начать уже чуть-чуть импровизировать тем боле ну подожди а правила Есть правила А да первая игра мы почему с тобой общаемся потому что первая",
+  "whisper": "Жанра, неплохо, неплохо. Так, ну тогда мы можем начать уже чуть-чуть импровизировать. Let's go. Ну подожди. А правила, есть правила. А, давай. Да, первая игра, мы почему с тобой общаемся? Потому что первая",
+  "difference": 0.1471,
+  "item": "9bca5d58cd38a7",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_8928fa1e87b68b1a80cc",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/stand-up-club-1",
+  "video_id": "3RgcYxtXX4M",
+  "word": "подбежать",
+  "match": [
+   21,
+   30
+  ],
+  "start": 1477.88,
+  "end": 1480.76,
+  "boundary": "punctuation",
+  "uploaded": "20250531",
+  "caption": "Главное потом к нему подбежать и на камеру показать вот так.",
+  "whisper": "главное потом к нему подбежать и на камеру показать да,",
+  "difference": 0.2,
+  "item": "8558a96d53ab35",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_8cc385d5d88a77dfbee7",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/zhizn-drugikh",
+  "video_id": "6a8-E0PV1Aw",
+  "word": "размерить",
+  "match": [
+   32,
+   43
+  ],
+  "start": 1136.69,
+  "end": 1151.75,
+  "boundary": "forced",
+  "uploaded": "20190217",
+  "caption": "венецианцам которые ведут такой размеренный образ жизни тысячи туристов ежедневно фотографирует фасады венецианских домов но вот что скрывается за этими славными если бы я жила венеции то каким бы был мой",
+  "whisper": "венецианцам, которые ведут такой размеренный образ жизни. Тысячи туристов ежедневно фотографируют фасады венецианских домов. Но вот что скрывается за этими ставнями? Если бы я жила в Венеции, то каким бы был мой",
+  "difference": 0.0938,
+  "item": "e5b7201c2e5951",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_95718757dbdfb254b653",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/zhizn-drugikh",
+  "video_id": "6a8-E0PV1Aw",
+  "word": "гладить",
+  "match": [
+   32,
+   37
+  ],
+  "start": 2127.89,
+  "end": 2140.7,
+  "boundary": "forced",
+  "uploaded": "20190217",
+  "caption": "все а то ли считаются взрослыми гладя для вас напали вечер до ботвы идти в бар с подругами посидеть выпить вина поговорит конечно ненавижу сидеть дома я хожу с друзьями в бар",
+  "whisper": "Все остальные считаются взрослыми. Клаудия, для вас это нормальный вечер? Я говорю, так вот выйти в бар с подругами, посидеть, выпить вина, поговорить. Конечно, ненавижу сидеть дома. Я хожу с друзьями в бары, в рестораны, в",
+  "difference": 0.4444,
+  "item": "abd131caab5f71",
+  "first": {
+   "said": "yes",
+   "text": "no",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "no",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_a33e3282c34ecf2f947d",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/varlamov",
+  "video_id": "j701Wi_u2kI",
+  "word": "поучаствовать",
+  "match": [
+   22,
+   35
+  ],
+  "start": 1360.799,
+  "end": 1364.559,
+  "boundary": "punctuation",
+  "uploaded": "20250614",
+  "caption": "Но в теории они могут поучаствовать и в обстреле самого Ирана.",
+  "whisper": "Но в теории они могут поучаствовать и в обстреле самого Ирана.",
+  "difference": 0.0,
+  "item": "2e69397772847b",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_b1ad43444761ecc07d05",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/stand-up-club-1",
+  "video_id": "3RgcYxtXX4M",
+  "word": "лишнее",
+  "match": [
+   50,
+   56
+  ],
+  "start": 2219.04,
+  "end": 2224.119,
+  "boundary": "punctuation",
+  "uploaded": "20250531",
+  "caption": "Что вы будет как бы внимание на тебе слишком, да, лишнее или как?",
+  "whisper": "Что будет, как бы, внимание на тебе слишком лишнее? Но",
+  "difference": 0.4,
+  "item": "d364acd9ac4c26",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null,
+  "repeat": {
+   "item": "1a4cb53b761b8e",
+   "first": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "yes"
+   },
+   "final": {
+    "said": "yes",
+    "text": "yes",
+    "easy": "effort"
+   },
+   "closer": "captions",
+   "closer_filled_in": false,
+   "cannot_judge": false,
+   "note": null
+  }
+ },
+ {
+  "id": "automatic/ru/seg_b37ccc13d69e5a701a9c",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/ostorozhno-sobchak",
+  "video_id": "Gwg6oGJfP-o",
+  "word": "преувеличивать",
+  "match": [
+   5,
+   18
+  ],
+  "start": 472.919,
+  "end": 475.159,
+  "boundary": "punctuation",
+  "uploaded": "20240405",
+  "caption": "Я не преувеличиваю белорусского президента.",
+  "whisper": "я не преувеличиваю белорусского президента.",
+  "difference": 0.0,
+  "item": "358a399b987081",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_b46425a9c42188545a05",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/lapenko",
+  "video_id": "m5nuau0ZH4s",
+  "word": "пылать",
+  "match": [
+   40,
+   46
+  ],
+  "start": 2097.48,
+  "end": 2102.4,
+  "boundary": "punctuation",
+  "uploaded": "20261126",
+  "caption": "Мой дидлор, мой дид, [музыка] а в груди пылает.",
+  "whisper": "А я и я и я. А на груди плылает",
+  "difference": 0.8,
+  "item": "705e745e1ad298",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_baf7913578f110ee1743",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/vekshito",
+  "video_id": "pGaKl-w3urw",
+  "word": "севера",
+  "match": [
+   30,
+   35
+  ],
+  "start": 284.72,
+  "end": 289.2,
+  "boundary": "punctuation",
+  "uploaded": "20190601",
+  "caption": "По моей памяти первая мировая война началась в 1914 году.",
+  "whisper": "По моей памяти Первая мировая война началась в 1914 году.",
+  "difference": 0.0,
+  "item": "03a8e78bf123df",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_c060a186a95f84c9c705",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/a-pogovorit",
+  "video_id": "RwxtCWpK2gU",
+  "word": "жениться",
+  "match": [
+   165,
+   173
+  ],
+  "start": 847.74,
+  "end": 858.91,
+  "boundary": "forced",
+  "uploaded": "20171221",
+  "caption": "такого выливаешь есть какие-то гормоны есть какие-то моменты которые просто происходят и как бы если ты мне скажешь сейчас 24 года что ты сознательно честно готов и жениться на полине",
+  "whisper": "А какая была твоя выборка? У меня есть какие-то гормоны, есть какие-то моменты, которые просто происходят у всех. И как бы если ты мне скажешь сейчас 24 года, что ты сознательно, честно готов жениться на Полине",
+  "difference": 0.2632,
+  "item": "4bf39b5949d103",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_c42066b8739a7b6514ae",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/redaktsiya",
+  "video_id": "T8KIMEClJUk",
+  "word": "помощник",
+  "match": [
+   27,
+   35
+  ],
+  "start": 884.24,
+  "end": 890.72,
+  "boundary": "punctuation",
+  "uploaded": "20260317",
+  "caption": "По данным Financial Times, помощник Путина Юрий Ушаков ответил эмиссарам Макрона очень жёстко: \"Такого не будет\".",
+  "whisper": "По данным Financial Times, помощник Путина Юрий Ушаков ответил эмиссарам Макрона очень жестко. Такого не будет.",
+  "difference": 0.0625,
+  "item": "e372159fab411b",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_c80fabbf6c70dabd2532",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/etv-plus",
+  "video_id": "62ULZ-Tn5cE",
+  "word": "купать",
+  "match": [
+   61,
+   67
+  ],
+  "start": 210.012,
+  "end": 221.252,
+  "boundary": "punctuation",
+  "uploaded": "20261212",
+  "caption": "Но точно так же происходит э и линька, и нужен уход, и нужно купать, но в том смысле, что не нужно э частого э мытья, не нужно тримминга.",
+  "whisper": "Точно так же происходит и линька, и нужен уход, и нужно купать. Но в том смысле, что не нужно частого мытья, не нужно тримминга,",
+  "difference": 0.1667,
+  "item": "ad1d6092898c03",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_db9f2296a9c7f89fd996",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/nastoyashchee-vremya-dok",
+  "video_id": "mOxVOjqPAgU",
+  "word": "вернуться",
+  "match": [
+   27,
+   36
+  ],
+  "start": 1328.0,
+  "end": 1342.48,
+  "boundary": "pause",
+  "uploaded": "20240929",
+  "caption": "вернутся не хотели никогда вернуться никогда даже если Советская власть [музыка] пала Да серьёзно да то есть у родителей не было никакой ностальгии было ничего выросший Владимир",
+  "whisper": "и жили. Нет, мы не хотели никогда вернуться. Никогда. Даже если бы советская власть пала? мне они до родителей не было никакой ностальгии нет я был ничего выросший владимир",
+  "difference": 0.5172,
+  "item": "ebb80de3d7e446",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "effort"
+  },
+  "closer": "neither",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_efc9cae9d3f9a2a69fed",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/etv-plus",
+  "video_id": "62ULZ-Tn5cE",
+  "word": "прививка",
+  "match": [
+   5,
+   13
+  ],
+  "start": 717.898,
+  "end": 718.658,
+  "boundary": "punctuation",
+  "uploaded": "20261212",
+  "caption": ">> Э прививки, да.",
+  "whisper": "Прививки.",
+  "difference": 2.0,
+  "item": "d0e085a99111fb",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "closer": "neither",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null,
+  "repeat": {
+   "item": "8ade95f2ef1c4e",
+   "first": {
+    "said": "yes",
+    "text": "small",
+    "easy": "effort"
+   },
+   "final": {
+    "said": "yes",
+    "text": "small",
+    "easy": "effort"
+   },
+   "closer": "neither",
+   "closer_filled_in": false,
+   "cannot_judge": false,
+   "note": null
+  }
+ },
+ {
+  "id": "automatic/ru/seg_f24e7b5fc1beb5a5a879",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/arzamas",
+  "video_id": "C-L9CvMKI6w",
+  "word": "посланец",
+  "match": [
+   147,
+   155
+  ],
+  "start": 424.8,
+  "end": 439.12,
+  "boundary": "pause",
+  "uploaded": "20160614",
+  "caption": "возвращаться но Голицин взял всё на себя и приказал отпи нуть лодки сказав Мы отсюда не уйдём либо погибнем либо возьмём эту крепость когда прибыл посланец государя",
+  "whisper": "возвращаться. Но Голицын взял все на себя и приказал отпихнуть лодки. сказав, мы отсюда не уйдем, либо погибнем, либо возьмем эту крепость, когда прибыл посланец государя,",
+  "difference": 0.2308,
+  "item": "037e67705f366a",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null,
+  "repeat": {
+   "item": "7a4264aa72e019",
+   "first": {
+    "said": "yes",
+    "text": "small",
+    "easy": "yes"
+   },
+   "final": {
+    "said": "yes",
+    "text": "small",
+    "easy": "yes"
+   },
+   "closer": "whisper",
+   "closer_filled_in": false,
+   "cannot_judge": false,
+   "note": null
+  }
+ },
+ {
+  "id": "automatic/ru/seg_f36f7fd975dfb1abda58",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/varlamov",
+  "video_id": "j701Wi_u2kI",
+  "word": "евреи",
+  "match": [
+   24,
+   30
+  ],
+  "start": 840.32,
+  "end": 845.159,
+  "boundary": "punctuation",
+  "uploaded": "20250614",
+  "caption": "Причём среди этнических евреев, сторонников военного решения ещё больше, 52%.",
+  "whisper": "Причем среди этнических евреев сторонников военного решения еще больше – 52%.",
+  "difference": 0.2,
+  "item": "e52bc4d3371864",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "automatic/ru/seg_fa5b47c5ebe9ae6a0dfc",
+  "kind": "automatic",
+  "language": "ru",
+  "channel_id": "ru/chicken-curry",
+  "video_id": "HdOPRSEcZDQ",
+  "word": "ускорять",
+  "match": [
+   0,
+   8
+  ],
+  "start": 1363.0,
+  "end": 1377.84,
+  "boundary": "pause",
+  "uploaded": "20231230",
+  "caption": "ускоряем так Анна Ларина передаю привет главному врачу клиники фамина города Сочи чепрасова Владимиру Дмитриевичу Желаю нам всем денег мира и гладкого как попа Эрика песо",
+  "whisper": "Музыка Чепрасову Владимиру Дмитриевичу Желаю нам всем денег мира И гладкого, как попа Эрика Пенисова Ха",
+  "difference": 0.9375,
+  "item": "2e22b4f9ef2d77",
+  "first": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "small",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_017c52841d2db647db0b",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/foil-arms-and-hog",
+  "video_id": "e3iH-Ue0E1c",
+  "word": "terror",
+  "match": [
+   58,
+   64
+  ],
+  "start": 204.12,
+  "end": 205.54,
+  "boundary": "end",
+  "uploaded": "20200910",
+  "caption": "(On point impression of a Nazgul from Arms freezes you in terror)",
+  "whisper": "I don't know.",
+  "difference": 4.0,
+  "item": "512757bcc59323",
+  "first": {
+   "said": "not_said",
+   "text": "no",
+   "easy": "no"
+  },
+  "final": {
+   "said": "not_said",
+   "text": "no",
+   "easy": "no"
+  },
+  "closer": "neither",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_049f0782196dbaa457fb",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/frontline-pbs",
+  "video_id": "fHLyf1ErTHM",
+  "word": "deport",
+  "match": [
+   39,
+   47
+  ],
+  "start": 10.605,
+  "end": 16.243,
+  "boundary": "punctuation",
+  "uploaded": "20261222",
+  "caption": "What was happening to the people being deported, and what were their life conditions in the third countries?",
+  "whisper": "What was happening to the people being deported and what were the life conditions in the third countries?",
+  "difference": 0.0556,
+  "item": "a2e2927aaeb9e5",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_1d8ba125ec5d736eef63",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/smarter-every-day",
+  "video_id": "V-1RhQ1uuQ4",
+  "word": "surprise",
+  "match": [
+   44,
+   52
+  ],
+  "start": 1261.399,
+  "end": 1265.599,
+  "boundary": "punctuation",
+  "uploaded": "20190408",
+  "caption": "We got @destinsandlin and a couple of other surprise ones I don't normally talk about.",
+  "whisper": "got at Destin Sandlin and a couple of other surprise ones I don't normally talk about.",
+  "difference": 0.25,
+  "item": "51efb01d304808",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_225390db81d41ff62734",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/good-mythical-morning",
+  "video_id": "UBSzoTpZ0zc",
+  "word": "type",
+  "match": [
+   35,
+   39
+  ],
+  "start": 795.575,
+  "end": 800.425,
+  "boundary": "punctuation",
+  "uploaded": "20250117",
+  "caption": "But it's a very comforting grandma type thing that Cantor's is giving me.",
+  "whisper": "But it's a very comforting grandma type thing that Cantor's is giving me.",
+  "difference": 0.0,
+  "item": "2ccd961ebad7ec",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_5f393608b51b3a5c931e",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/veritasium",
+  "video_id": "_dDqFB-PjWg",
+  "word": "discovery",
+  "match": [
+   7,
+   16
+  ],
+  "start": 113.48,
+  "end": 125.08,
+  "boundary": "forced",
+  "uploaded": "20151125",
+  "caption": "—A key discovery was made by a biologist named Hayflick. He was studying normal human cells and what he found was that they can only divide a finite number of times. On",
+  "whisper": "A key discovery was made by a biologist named Hayflick. He was studying normal human cells and what he found was they can only divide a finite number of times. On",
+  "difference": 0.0323,
+  "item": "00e9f227f108a3",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_7698f56002c2909672c0",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/veritasium",
+  "video_id": "WbM7GP7QoEM",
+  "word": "medium",
+  "match": [
+   64,
+   70
+  ],
+  "start": 851.069,
+  "end": 856.17,
+  "boundary": "punctuation",
+  "uploaded": "20261125",
+  "caption": "That's why when waves of different wavelengths travel through a medium at different speeds, we call it dispersion.",
+  "whisper": "That's why when waves of different wavelengths travel through a medium at different speeds, we call it dispersion.",
+  "difference": 0.0,
+  "item": "cccdbc1828f49a",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_78fe568be2499ba61a02",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/taskmaster",
+  "video_id": "MvtyPQFxXpA",
+  "word": "upbeat",
+  "match": [
+   56,
+   62
+  ],
+  "start": 800.48,
+  "end": 805.28,
+  "boundary": "punctuation",
+  "uploaded": "20250704",
+  "caption": "-[crow cawing] -[audience chuckling] -[wood knocking] -[upbeat techno music] [Jason] Ah, I see.",
+  "whisper": "Ah, I see. This",
+  "difference": 2.75,
+  "item": "5a14597ad4ad7e",
+  "first": {
+   "said": "not_said",
+   "text": "no",
+   "easy": "no"
+  },
+  "final": {
+   "said": "not_said",
+   "text": "small",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_84a73b68366cf5156374",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/smarter-every-day",
+  "video_id": "V-1RhQ1uuQ4",
+  "word": "manipulate",
+  "match": [
+   28,
+   38
+  ],
+  "start": 422.008,
+  "end": 427.158,
+  "boundary": "punctuation",
+  "uploaded": "20190408",
+  "caption": "and attackers are trying to manipulate Twitter by using computers to automate the sign up process.",
+  "whisper": "and attackers are trying to manipulate Twitter by using computers to automate the sign-up process.",
+  "difference": 0.0,
+  "item": "a7fab88bbb721b",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_8716cf7f916681a45933",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/taskmaster",
+  "video_id": "JPPr6iBaQOY",
+  "word": "score",
+  "match": [
+   20,
+   26
+  ],
+  "start": 2007.538,
+  "end": 2009.573,
+  "boundary": "punctuation",
+  "uploaded": "20230708",
+  "caption": "So they've both got scores on the board.",
+  "whisper": "Fern, I'm going to ask you what your",
+  "difference": 1.0,
+  "item": "38232924af9431",
+  "first": {
+   "said": "not_said",
+   "text": "no",
+   "easy": "no"
+  },
+  "final": {
+   "said": "not_said",
+   "text": "no",
+   "easy": "no"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": "First line is missynchronized"
+ },
+ {
+  "id": "manual/en/seg_c697f0f90a0cdc798ed3",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/foil-arms-and-hog",
+  "video_id": "GtLMyJjneII",
+  "word": "partner",
+  "match": [
+   7,
+   14
+  ],
+  "start": 75.915,
+  "end": 76.918,
+  "boundary": "punctuation",
+  "uploaded": "20261126",
+  "caption": "Howdy, partner.",
+  "whisper": "Howdy, partner. I was tracing",
+  "difference": 0.6,
+  "item": "6a2f328c5098ee",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_d7fdab9e4729c709e1ba",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/good-mythical-morning",
+  "video_id": "3io0HHIF6KA",
+  "word": "confident",
+  "match": [
+   39,
+   48
+  ],
+  "start": 1793.07,
+  "end": 1797.9,
+  "boundary": "punctuation",
+  "uploaded": "20261221",
+  "caption": "- I was making the point that I was so confident that there wasn't chicken in it.",
+  "whisper": "I was making the point that I was so confident that there wasn't chicken in it. Right?",
+  "difference": 0.0588,
+  "item": "699cfa6893613d",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_ddfa1409ea96f93abb2d",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/taskmaster",
+  "video_id": "JPPr6iBaQOY",
+  "word": "seven",
+  "match": [
+   59,
+   64
+  ],
+  "start": 1044.609,
+  "end": 1048.781,
+  "boundary": "punctuation",
+  "uploaded": "20230708",
+  "caption": "-Can I see a scoreboard, please? -We have joint leaders on seven points, it's Dara and John.",
+  "whisper": "I see a scoreboard, please? We have joined leaders on seven points. It's Dara and Jon. APPLAUSE",
+  "difference": 0.2353,
+  "item": "cd91df4b0ea1e7",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_e5341b0b2360d420a5d9",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/taskmaster",
+  "video_id": "MvtyPQFxXpA",
+  "word": "fifty",
+  "match": [
+   8,
+   13
+  ],
+  "start": 1447.8,
+  "end": 1449.64,
+  "boundary": "punctuation",
+  "uploaded": "20250704",
+  "caption": "-[Alex] Fifty seconds. -[Stevie] Hmm.",
+  "whisper": "seconds",
+  "difference": 4.0,
+  "item": "c0694c92eb112f",
+  "first": {
+   "said": "not_said",
+   "text": "no",
+   "easy": "no"
+  },
+  "final": {
+   "said": "not_said",
+   "text": "no",
+   "easy": "no"
+  },
+  "closer": "neither",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": "Probably poorly cut"
+ },
+ {
+  "id": "manual/en/seg_eebd5edb5ce5ee0d31cc",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/frontline-pbs",
+  "video_id": "fHLyf1ErTHM",
+  "word": "nurse",
+  "match": [
+   33,
+   38
+  ],
+  "start": 77.105,
+  "end": 83.343,
+  "boundary": "punctuation",
+  "uploaded": "20261222",
+  "caption": ">> NARRATOR: Kuyateh worked as a nurse in Maryland, raising her U.S.-born son, Mohamed.",
+  "whisper": "Kouyate worked as a nurse in Maryland, raising her U.S.-born son, Mohamed. I see how, I see how. Thank",
+  "difference": 0.4286,
+  "item": "1ab8944555241f",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/en/seg_f7d1fb5fe4107583ceac",
+  "kind": "manual",
+  "language": "en",
+  "channel_id": "en/good-mythical-morning",
+  "video_id": "JDFkGPZeWJ8",
+  "word": "text",
+  "match": [
+   16,
+   20
+  ],
+  "start": 109.309,
+  "end": 113.46,
+  "boundary": "punctuation",
+  "uploaded": "20261218",
+  "caption": "(upbeat music) (text whooshing) (screen whooshing) - Good mornting, fellas.",
+  "whisper": "Good morning, fellas. Good",
+  "difference": 2.0,
+  "item": "172e0825514357",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_002687382b7c23003525",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/luisito-comunica",
+  "video_id": "yyoQ6ZT0RvE",
+  "word": "cuerda",
+  "match": [
+   173,
+   179
+  ],
+  "start": 651.22,
+  "end": 662.05,
+  "boundary": "forced",
+  "uploaded": "20220516",
+  "caption": "mi existencia asegura el mosquito automático yo suelto como una seguridad auxiliar del trole y comienzo el paso de la pasarela de esta forma nunca despegando los pies de la cuerda siempre",
+  "whisper": "mi asistencia asegura el mosquetón automático yo suelto como una seguridad auxiliar del tróne y comienzo el paso de la pasarela de esta forma nunca despegando los pies de la cuerda siempre",
+  "difference": 0.0938,
+  "item": "c1182e98fa3c90",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_08213a52420ad6ff6045",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/linguriosa",
+  "video_id": "xWE0nryWTSw",
+  "word": "saber",
+  "match": [
+   27,
+   32
+  ],
+  "start": 344.38,
+  "end": 348.64,
+  "boundary": "punctuation",
+  "uploaded": "20230827",
+  "caption": "No, porque no es necesario saber irlandés para tener un puesto de funcionario, por ejemplo.",
+  "whisper": "No, porque no es necesario saber irlandés para tener un puesto de funcionario, por ejemplo.",
+  "difference": 0.0,
+  "item": "6e59de384f7c4f",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_0c066bab48d5ec1fa64e",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/dw-espanol",
+  "video_id": "wmpXt2eNmhE",
+  "word": "fascinar",
+  "match": [
+   14,
+   22
+  ],
+  "start": 175.88,
+  "end": 179.24,
+  "boundary": "punctuation",
+  "uploaded": "20261224",
+  "caption": "Pero ¿por qué fascinan estos cuentos a los niños de todo el mundo?",
+  "whisper": "¿Pero por qué fascinan estos cuentos a los niños de todo el mundo?",
+  "difference": 0.0,
+  "item": "6ef9474a0dcea7",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_1e30fe968165241d202b",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/linguriosa",
+  "video_id": "JzvtwaTHLh0",
+  "word": "alta",
+  "match": [
+   60,
+   64
+  ],
+  "start": 74.25,
+  "end": 92.29,
+  "boundary": "forced",
+  "uploaded": "20191117",
+  "caption": "permanente, pero un día tengo unos zapatos de tacón y estoy alta. Estos adjetivos pueden cambiar si son algo puntual. Normalmente soy simpática, pero",
+  "whisper": "permanente, pero un día tengo unos zapatos de de tacón y estoy alta. Estos adjetivos pueden cambiar si son algo puntual. Normalmente soy simpática pero",
+  "difference": 0.04,
+  "item": "047706e899e411",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_2294846dd8813e40e57a",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/linguriosa",
+  "video_id": "2RiadhCBhiY",
+  "word": "seguro",
+  "match": [
+   86,
+   92
+  ],
+  "start": 21.59,
+  "end": 30.81,
+  "boundary": "punctuation",
+  "uploaded": "20210905",
+  "caption": "[Sergi] Bueno, he estado investigando y ¡el español tiene algunas cosas rarísimas que seguro que no vas a poder explicar!",
+  "whisper": "Bueno, he estado investigando y he descubierto que el español tiene algunas cosas rarísimas más que seguro que no vas a poder explicar. A",
+  "difference": 0.25,
+  "item": "8c39a75eca55bc",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_5205f15ced8820a3fa37",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/luisito-comunica",
+  "video_id": "yyoQ6ZT0RvE",
+  "word": "soler",
+  "match": [
+   122,
+   127
+  ],
+  "start": 540.06,
+  "end": 551.4,
+  "boundary": "forced",
+  "uploaded": "20220516",
+  "caption": "vaya que en esta zona patagónica hay muchísimo hielo el hielo negro son otro tipo de piedras de climas con los que uno se suele encontrar esto aquí me ha llamado mucho la atención se",
+  "whisper": "vaya que en esta zona patagónica hay muchísimo hielo, el hielo negro son otro tipo de de piedras, de climas con los que uno se suele encontrar. Esto de aquí me ha llamado mucho la atención. Se",
+  "difference": 0.0541,
+  "item": "358ade0db20faa",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_5e3e0fba017263bac375",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/quantumfracture",
+  "video_id": "3ZbRHzimXOA",
+  "word": "pensar",
+  "match": [
+   14,
+   20
+  ],
+  "start": 240.68,
+  "end": 247.69,
+  "boundary": "punctuation",
+  "uploaded": "20190803",
+  "caption": "Alguno podría pensar que tal vez los cientos de científicos del IPCC están manipulados en una cierta dirección.",
+  "whisper": "Alguno podría pensar que, tal Tal vez, los cientos de científicos del IPCC están manipulados en una cierta dirección.",
+  "difference": 0.0526,
+  "item": "f2864bdf4cd3dc",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_6048caaabdb10cf0e8a0",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/enchufetv",
+  "video_id": "yrfTWhuDp9A",
+  "word": "enamorado",
+  "match": [
+   46,
+   55
+  ],
+  "start": 163.913,
+  "end": 168.293,
+  "boundary": "punctuation",
+  "uploaded": "20240128",
+  "caption": "Quiero decirte que estoy profunda y locamente enamorado de ti.",
+  "whisper": "Quiero decirte que estoy profunda Y locamente enamorado de ti",
+  "difference": 0.0,
+  "item": "6e58a681a120c4",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_89bb34bf145d06c1886a",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/luisito-comunica",
+  "video_id": "XQM0MZYUweI",
+  "word": "arma",
+  "match": [
+   179,
+   183
+  ],
+  "start": 589.48,
+  "end": 600.19,
+  "boundary": "forced",
+  "uploaded": "20210305",
+  "caption": "me ven tienen acá como suzuka sus chips eso lo hemos visto en varios en algunos igual he visto que tienen su gotita de alcohol y por supuesto también tienen su metro ya tienen su arma claro",
+  "whisper": "miren, tienen acá como su juca, su shisha. Eso lo hemos visto en varios. En algunos igual he visto que tienen su botita de alcohol y por supuesto también tienen su metralleta, tienen su arma, claro que",
+  "difference": 0.2703,
+  "item": "cdf3593233f101",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "neither",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_b1f0fd40ed8b71f3cd96",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/quantumfracture",
+  "video_id": "iAF37vVeV-Y",
+  "word": "semana",
+  "match": [
+   14,
+   20
+  ],
+  "start": 266.39,
+  "end": 275.13,
+  "boundary": "punctuation",
+  "uploaded": "20130312",
+  "caption": "A lo mejor la semana que viene vienen infinitos aviones con infinitos autobuses con infinitos turistas dentro, o infinitas naves espaciales con infinitos aviones...",
+  "whisper": "a lo mejor la semana que viene vienen infinitos aviones, con infinitos autobuses, con infinitos turistas dentro. O infinitas naves espaciales, con infinitos aviones... Bueno,",
+  "difference": 0.04,
+  "item": "e879d98341c6b4",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "same",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_cff8e2f656da0e3afd4e",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/dw-espanol",
+  "video_id": "wmpXt2eNmhE",
+  "word": "desafiar",
+  "match": [
+   43,
+   51
+  ],
+  "start": 229.0,
+  "end": 233.72,
+  "boundary": "punctuation",
+  "uploaded": "20261224",
+  "caption": "Sienten que pueden actuar, vencer al mal y desafiar a la autoridad.",
+  "whisper": "Sienten que pueden actuar, vencer al mal y desafiar a la autoridad. Y pienso",
+  "difference": 0.1429,
+  "item": "082782fb90e4fe",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_ec04f7fa39008b64bbcf",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/luisito-comunica",
+  "video_id": "wIQN7zhXmR4",
+  "word": "derrumbe",
+  "match": [
+   167,
+   176
+  ],
+  "start": 376.08,
+  "end": 387.688,
+  "boundary": "forced",
+  "uploaded": "20230925",
+  "caption": "no los muertos son mi menor preocupación ahorita. Hasta aquí llega la parte segura llamémosle del trayecto, ya hacia allá se pone mucho más estrecho y ya pueden haber derrumbes y está muy resbaloso",
+  "whisper": "No, no, los muertos son mi menor preocupación ahorita. Hasta aquí llega la parte segura, llamémosle del trayecto. Ya hacia allá se pone mucho más estrecho y ya pueden haber derrumbes y está muy resbaloso",
+  "difference": 0.0286,
+  "item": "c4819d311ceaec",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "whisper",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_ed4ba8fee03c6aa904f9",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/linguriosa",
+  "video_id": "xWE0nryWTSw",
+  "word": "gracia",
+  "match": [
+   16,
+   23
+  ],
+  "start": 64.09,
+  "end": 66.33,
+  "boundary": "punctuation",
+  "uploaded": "20230827",
+  "caption": "[Dorotea] Vale, gracias, hasta ahí llegaba…",
+  "whisper": "Vale, gracias. ¡Hasta ahí llega, va!",
+  "difference": 0.5,
+  "item": "8f795da3640537",
+  "first": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "yes",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_fbe8dc1fe1dcf791b2dd",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/quantumfracture",
+  "video_id": "iAF37vVeV-Y",
+  "word": "modo",
+  "match": [
+   21,
+   25
+  ],
+  "start": 156.579,
+  "end": 158.22,
+  "boundary": "punctuation",
+  "uploaded": "20130312",
+  "caption": "tiene que haber otro modo...\".",
+  "whisper": "Tiene que haber otro modo.",
+  "difference": 0.0,
+  "item": "918f82d5253731",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "effort"
+  },
+  "closer": "same",
+  "closer_filled_in": true,
+  "cannot_judge": false,
+  "note": null
+ },
+ {
+  "id": "manual/es/seg_ff7599d0d3b2c951efd5",
+  "kind": "manual",
+  "language": "es",
+  "channel_id": "es/luisito-comunica",
+  "video_id": "wIQN7zhXmR4",
+  "word": "consejo",
+  "match": [
+   140,
+   148
+  ],
+  "start": 461.334,
+  "end": 472.74,
+  "boundary": "forced",
+  "uploaded": "20230925",
+  "caption": "lo que hacen es representar a las personas que murieron para que podamos verlos, para que podamos venir a platicar con su esencia, pedirles consejos etcétera, etcétera pero hay una creencia que nos",
+  "whisper": "Lo que hacen es representar a las personas que murieron Para que podamos verlos, para que podamos venir a platicar con su esencia, pedirles consejos, etcétera, etcétera. Pero hay una creencia que nos dice que",
+  "difference": 0.0571,
+  "item": "e8b69347e86697",
+  "first": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "final": {
+   "said": "another_time",
+   "text": "yes",
+   "easy": "yes"
+  },
+  "closer": "captions",
+  "closer_filled_in": false,
+  "cannot_judge": false,
+  "note": null
+ }
+]

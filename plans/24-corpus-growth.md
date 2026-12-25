@@ -2,8 +2,8 @@
 
 **Status:** Planned.
 
-**Depends on:** [Plan 28](28-which-captions-to-trust.md), which decides which captions to download. Otherwise thousands of videos could be
-fetched with the wrong kind. Best after [Plan 23](23-passage-fixes.md) too, so that they are indexed once, by the fixed rules.
+**Depends on:** [Plan 23](23-passage-fixes.md), which makes the app choose automatic captions. Otherwise thousands of videos could be fetched
+with the wrong kind.
 
 ## Outcome
 
@@ -32,6 +32,9 @@ correctly. The gap is that updates stop downloading.
   proposed default, not the owner's number. At that rate, filling all 19 languages takes about seven weeks. YouTube
   has answered with HTTP 429 before, so start low and raise it if there are no refusals.
 - Both numbers are settings.
+- **Prefer videos from 2026.** 2 of 93 automatic tracks from 2026 had no punctuation, against 48 of 61 older ones, and clips
+  without punctuation had text errors five times as often ([evidence](../experiments/caption-sources/README.md)). Take older videos only when a
+  channel's recent ones are used up.
 - Spread new videos evenly over a language's channels, so that no channel dominates it.
 - The owner decides which languages are on. Enabling channels in the packaged catalogues does not change a server that
   already has its own copy; there it is done in Acervo, Settings ▸ Clips.

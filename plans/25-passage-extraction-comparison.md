@@ -2,8 +2,7 @@
 
 **Status:** Planned, in two stages.
 
-**Depends on:** [Plan 23](23-passage-fixes.md), whose rules are the baseline here, and [Plan 28](28-which-captions-to-trust.md),
-which decides whose text is cut. If we recognize the speech ourselves, reconsider this plan. Uses the existing audio cache. Its measured costs are an input to Plan 30's resource caps. Videos with no target-language
+**Depends on:** [Plan 23](23-passage-fixes.md), whose rules are the baseline here. The text is YouTube's automatic captions, except in Chinese. Uses the existing audio cache. Its measured costs are an input to Plan 30's resource caps. Videos with no target-language
 captions, or that mix two languages, are out of scope until [Plan 34](34-target-language-speech-spans.md).
 
 ## Stages
@@ -149,7 +148,7 @@ for the cost table and the Pi target instead of consuming a card.
 **A6 changes the displayed text, which is a product decision beyond this plan.** Whisper re-derives
 the transcript rather than segmenting captions, so it cannot be scored on the same character
 offsets, and adopting it would mean showing ASR output instead of caption text — exactly the trust
-question Plan 28 exists to answer, and mapping it back onto caption text needs Plan 29's alignment.
+question [the caption experiment](../experiments/caption-sources/README.md) answered, and mapping it back onto caption text needs Plan 29's alignment.
 Judge it blind like any other card; if it wins, the report states what adopting it would require
 rather than treating it as a drop-in.
 

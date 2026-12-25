@@ -1,20 +1,37 @@
 # Which captions can we trust?
 
-**Status:** step 1 of 3 complete; the listening task of step 3 waits for the owner's labels. No decision about caption
-quality yet, and **the numbers of step 2 are held back** until the labels are in, so that they cannot influence them.
+**Status:** complete, 25 December 2026.
 
-Carries out [Plan 28](../../plans/28-which-captions-to-trust.md): for each language, use YouTube's automatic captions
-(path 1) or recognize the speech ourselves (path 2). The decision limits and sample sizes were fixed in
-[`config-v1.json`](config-v1.json) before any result was seen.
+**Decision: use YouTube's automatic captions in 18 languages, and recognize the speech ourselves only for Chinese.** The
+question, for each language, was whether to use those captions (path 1) or to download the audio and recognize it (path 2). The limits and
+sample sizes were fixed in [`config-v1.json`](config-v1.json) before any result was seen.
 
-| Step | Question | State |
+| Step | Question | Answer |
 | --- | --- | --- |
-| 1 | Which captions exist? | Complete, below |
-| 2 | Do they agree with Whisper? | Complete; numbers held back until the labels are in |
-| 3 | Does the owner hear the highlighted word? | Task `caption-listening` published in Goldset on 24 December 2026; labels pending |
+| 1 | Which captions exist? | Automatic ones on 83–99% of videos in 18 languages, on almost none in Chinese. |
+| 2 | Do they agree with Whisper? | Mostly. Creator captions agree slightly better than automatic ones, which was not expected. |
+| 3 | Does the owner hear the marked word when it lights up? | In 118 of 118 automatic clips. |
 
 **Excluded channel.** On 25 December 2026 the owner blocked one Russian channel because of its content, and its data was deleted. The
-counts of step 1 were made again without it. In steps 2 and 3 it had one stretch of the main comparison and two listening clips.
+counts of step 1 were made again without it. In steps 2 and 3 it had one stretch of the main comparison and two listening clips, both answered "yes, said at the right time".
+Leaving them out changes no conclusion.
+
+## Decision
+
+The limits, set in advance, and what was measured on automatic captions:
+
+| Rule | Result |
+| --- | --- |
+| Path 1 if the marked word is said at the right time in at least 95% of clips | **100%**: 118 of 118, 95% interval 97–100% |
+| Not if the owner prefers Whisper's text in at least 10 points more clips | Whisper is **15 points behind**: 22 clips against 40 |
+| Path 2 where step 1 finds too few automatic captions | Chinese only |
+
+- Spanish, English and Russian were judged by ear. The other 15 languages follow them, as planned, on the evidence of steps 1 and 2.
+- **Arabic and Hindi are provisional.** They agree with Whisper much less than the rest. The texts suggest that Whisper is the weaker side, but nobody who
+  speaks them has listened.
+- **Automatic captions win on word times, not on better text.** All 248 automatic tracks that were downloaded have a time for each word (13 of them lack it
+  in more than a tenth of their lines). None of the 74 creator tracks has one.
+- **For Chinese, creator captions are usable now** where they exist, on 29% of videos. The rest needs our own recognition.
 
 ## Step 1: which captions exist
 
@@ -197,12 +214,12 @@ items back to clips, is `684bcb9d56f0a81b074f5d689b2d87ef28c25244fc458a4a9eb9d52
 
 ### What was completed
 
-350 stretches were recognized and 339 scored, which gives 379 comparisons, because the 40 main stretches have two kinds of captions. The 11 failures are recorded and were not replaced:
+347 stretches were recognized and 336 scored, which gives 375 comparisons, because the 39 main stretches have two kinds of captions. The 11 failures are recorded and were not replaced:
 
 - **Heard as another language (4):** en as Maori (a listening clip), id as Japanese, ja as Korean, nl as French.
 - **No reliable text from Whisper (7):** ru 2 (listening clips), hi 2, ja 2, it 1.
 
-All 40 main stretches were scored. Japanese has 7 of its 10 left and Hindi 8, so their numbers are the least certain.
+All 39 main stretches were scored. Japanese has 7 of its 10 left and Hindi 8, so their numbers are the least certain.
 
 ### Limitations known in advance
 
@@ -211,7 +228,134 @@ All 40 main stretches were scored. Japanese has 7 of its 10 left and Hindi 8, so
 - Numbers written as digits by one side and as words by the other count as different.
 - For languages compared by character, a common character is easily found nearby, so "another time" is overstated and "not said" understated.
 
-### Reproduce
+## Step 2: results
+
+"Word error" is the share of Whisper's words that the captions have differently (characters for Chinese, Japanese and Thai). Whisper is not the truth, so
+this measures agreement and not correctness.
+
+### The same speech with both kinds of captions
+
+| 39 stretches, 7 languages | Automatic | Creator |
+| --- | ---: | ---: |
+| Word error | 22.6% | **16.9%** |
+| Closer to Whisper, in stretches (6 equal) | 10 | **23** |
+| Caption words on time | 84.0% | 84.4% |
+| Said at another time nearby | 1.8% | 3.6% |
+| Not said | 14.2% | 12.0% |
+
+**The hypothesis was that automatic captions agree with the speech more. It is not confirmed.** Creator captions agree a little better in the text. The share on
+time is the same, although a creator line only has to be right as a whole and an automatic word by itself. Creator lines usually appear slightly *after* the speech
+starts (median 0.12 s), not well before it as expected.
+
+Whisper also tidies up speech: it drops repetitions, as creators do. That favours creator captions here. In step 3 the owner, who heard the audio, preferred
+the automatic text to Whisper's.
+
+Polish has the largest gap between the two kinds. Its three worst stretches were read:
+
+- `3dQPhJdSHSs` and `HwG1z457yao`: scripted scenes, where YouTube really misheard ("nazywam się wam się" for "bałam się, bałam się") and the creator had the exact words.
+- `S5mZ7EWwd_s`: a failure of Whisper, which skipped most of the stretch, so 110 correct caption words count as errors. The creator text there is an edited version:
+  "latem 2023 roku" for the spoken "w wakacje w 2023". Without this stretch the errors are 19.9% and 16.3%.
+
+### Other languages
+
+| Language | Stretches | Word error | without spelling | Language | Stretches | Word error | without spelling |
+| --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| zh (creator) | 10 | 13% | 11% | nl | 9 | 24% | 24% |
+| vi | 10 | 14% | 12% | pt | 10 | 25% | 25% |
+| pl | 10 | 15% | 15% | th | 10 | 27% | 27% |
+| ja | 7 | 16% | 16% | id | 9 | 27% | 27% |
+| de | 10 | 18% | 18% | el | 10 | 28% | 27% |
+| tr | 10 | 21% | 20% | fr | 10 | 28% | 28% |
+| it | 9 | 23% | 23% | ko | 10 | 30% | 30% |
+| | | | | **ar** | 10 | **43%** | **33%** |
+| | | | | **hi** | 8 | **57%** | **56%** |
+
+For comparison, the stretches around the listening clips: en 8%, es 15%, ru 19%. "Without spelling" leaves out differences that search already treats as one word.
+It was added after the results were read.
+
+**Arabic and Hindi, six stretches read in each:**
+
+- *Arabic:* a quarter of the difference is spelling, `الى` for `إلى`. In dialect, Whisper also moves towards the standard language: `هذا النوع` where YouTube has the Lebanese `هيدا النوع`.
+- *Hindi:* Whisper misspells common words (`राजनीती`, `सिच्छा`, where YouTube has the correct `राजनीति`, `शिक्षा`), writes English words in Latin letters, and once returned almost nothing.
+- YouTube makes errors too: `लेकर के लाइसेंस` for Whisper's "liquor के license".
+
+## Step 3: results
+
+One listener, the owner, answered all 160 items on 25 December 2026; none was "cannot judge". 148 clips are scored: 118 automatic (64 videos, 62 channels) and
+30 creator (21 videos, 11 channels). Ten more items were repeats. Answers count as given before Whisper's text appeared; 11 were changed afterwards.
+
+### Automatic captions
+
+| | es | en | ru | Together |
+| --- | ---: | ---: | ---: | ---: |
+| Clips | 40 | 40 | 38 | 118 |
+| **Marked word said when it lights up** | **40** | **40** | **38** | **118 (100%)** |
+| Text matches: yes / small differences / no | 39 / 1 / 0 | 36 / 4 / 0 | 24 / 11 / 3 | 99 / 16 / 3 |
+| Easy to understand: yes / with effort / no | 28 / 11 / 1 | 37 / 3 / 0 | 32 / 5 / 1 | 97 / 19 / 2 |
+| Closer text: captions / Whisper / same / neither | 18 / 4 / 18 / 0 | 11 / 4 / 24 / 1 | 11 / 14 / 9 / 4 | 40 / 22 / 51 / 5 |
+
+"Same" was filled in by the page for 40 clips, where both texts have the same words. **Russian is the weakest:** 14 of the 19 clips with text errors, and the only language
+where Whisper leads, by 8 points, still under the limit of 10.
+
+### Creator captions
+
+- **The answer "at another time" cannot be used for them** (16 of 30 clips). The owner used it for lines that do not light up word by word, which is every creator line. In 15 of
+  the 16, Whisper heard the marked word inside the clip; the last one is a word from a sound label. So "10 of 30 said at the right time" is no measurement of timing; step 2 has one.
+- **4 of 30 were really wrong**, all in English: a sound label, a description of the scene, and two lines from another moment.
+- In the other 26 the owner found the text right.
+
+### Is disagreement with Whisper a ranking signal?
+
+The planned test: among the quarter of automatic clips with the most disagreement, flawed clips should be at least twice as common as among the rest.
+
+| Flaw | Worst quarter (29) | Rest (89) | Ratio |
+| --- | ---: | ---: | ---: |
+| Text not fully right | 11 (38%) | 8 (9%) | 4.2 |
+| Text wrong, or not easy to understand | 9 (31%) | 13 (15%) | 2.1 |
+| Text wrong, or cannot be understood | 3 | 2 | 4.6, too few to count |
+
+**It passes, but it needs audio for every video.** So signals that cost nothing were tried afterwards. They were chosen after seeing the labels and need a new test:
+
+| Sign in the caption alone | Text not fully right, with the sign | without | Ratio |
+| --- | ---: | ---: | ---: |
+| **No sentence mark in the clip** | 14 of 42 (33%) | 5 of 76 (7%) | 5.1 |
+| Uploaded before 2026 | 13 of 54 (24%) | 6 of 64 (9%) | 2.6 |
+| Sound label or bracket | 2 of 5 | 17 of 113 (15%) | too few |
+
+Missing punctuation finds about as much as Whisper does. It is not only age: old clips *with* punctuation had no text errors (0 of 21), old clips without it had 13 of 33.
+Most of the effect is Russian (11 of the 14); in Spanish there is none (0 of 13).
+
+### Consistency
+
+On the ten repeated clips the owner gave the same answer to "said", "text" and "closer" every time, and to "easy" in 8.
+
+### Examples
+
+| Kind | Clip | Shown | What happened |
+| --- | --- | --- | --- |
+| Good | es, `2Gsq26JKZZg` | "Hoy acá, antes de la largada, estaban todos entrando en calor con el buzo puesto…" | The text is right and in time. The owner still could not follow the speech. |
+| Good, creator | es, `wmpXt2eNmhE` | "Pero ¿por qué fascinan estos cuentos a los niños de todo el mundo?" | The text is right, but no word lights up. |
+| Borderline | ru, `C-L9CvMKI6w` | "…и приказал отпи нуть лодки" | One word is broken ("отпихнуть"). Whisper has it right. |
+| Borderline | es, `pNxBfefGe4c` | "Aparte la palabra confitura Confitura me hace el de la prehistoria." | YouTube keeps the repetition; Whisper stops after "me hace". |
+| Failed text | ru, `6a8-E0PV1Aw` | "все а то ли считаются взрослыми гладя для вас напали вечер…" | Whisper: "Все остальные считаются взрослыми. Клаудия, для вас это нормальный вечер?" |
+| Failed, music | ru, `m5nuau0ZH4s` | "полуду [музыка] слоём ма" | A song. Neither text is right. |
+| Failed, creator | en, `MvtyPQFxXpA` | "-[upbeat techno music] [Jason] Ah, I see." | The learner looked up *upbeat*, which stands only in a sound label. |
+
+### What follows from it
+
+- Prefer automatic captions of the original speech. The gain is word times.
+- Never offer a word that stands only inside a sound label.
+- Rank clips without punctuation, and clips with music, lower. They stay findable.
+- Forced alignment is not needed for path 1.
+
+### Limitations
+
+- One listener, three languages, one clip per looked-up word. "118 of 118" leaves room for up to 3% failures.
+- The owner could tell the kind of captions from the way they light up.
+- The clips come from catalogue channels and from the first search result, so they are better than a random passage.
+- A smaller Whisper model, which the NAS would need, was not tested.
+
+## Reproduce steps 2 and 3
 
 ```bash
 R="uv run python experiments/caption-sources/run_step2.py"
@@ -219,8 +363,18 @@ $R sample                     # no network
 $R download                   # exit code 3 when YouTube refuses; run again later
 $R clips
 nice -n 15 $R recognize       # resumes after a stop; --limit 10 for a trial
-$R score                      # writes the held-back results to data/
+$R score                      # full results to data/, scores without the words to this directory
 uv run python experiments/caption-sources/goldset_task.py
+# label the task in Goldset, then `goldset pull caption-listening --to <folder>`
+uv run python experiments/caption-sources/run_step3.py collect <folder with the pulled labels>
+uv run python experiments/caption-sources/run_step3.py score   # needs only the committed answers
 ```
 
-Everything is in `data/experiments/caption-sources/step2/`, which is not committed. The clip list, the key and the scores are committed with the labels.
+| File | Content |
+| --- | --- |
+| [`results-step1.json`](results-step1.json) | Counts, and the facts for each video |
+| [`results-step2.json`](results-step2.json) | Scores for each stretch, without the words |
+| [`listening-answers.json`](listening-answers.json) | Every clip with both texts, the owner's answers and the repeats |
+| [`results-step3.json`](results-step3.json) | The scores of step 3 |
+
+Audio, whole transcripts and caption files are in `data/experiments/caption-sources/` and are not committed.

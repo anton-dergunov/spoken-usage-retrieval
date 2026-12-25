@@ -78,7 +78,8 @@ A multilingual subtitle-only architecture, verified end to end with the initial 
 
 - channel discovery and caption acquisition through `yt-dlp`, with no video download and no audio
   download unless audio is explicitly enabled;
-- creator-authored captions preferred, original-language automatic captions as a visible fallback;
+- creator-authored captions preferred, original-language automatic captions as a visible fallback (to be reversed by
+  [Plan 23](../plans/23-passage-fixes.md), see below);
 - timestamp-aware reconstruction of complete utterances from caption events;
 - accent-tolerant surface and lemma retrieval of words and contiguous 1–5-word phrases;
 - deterministic ranking, cross-video diversification, and range-limited YouTube playback with
@@ -325,6 +326,10 @@ horizontal overflow.
 
 ## Known constraints
 
+- **YouTube's automatic captions are the source to trust, except in Chinese.** They exist on 83–99% of videos in 18 languages, they
+  time every word, and in 118 of 118 clips the word was said when it lit up. Creator captions read slightly better but have no
+  word times, and contain sound labels and descriptions that nobody says. YouTube does not recognize Mandarin.
+  See the [caption experiment](../experiments/caption-sources/README.md).
 - Automatic captions often arrive as rolling word events with limited punctuation. Pause and hard
   boundaries are useful baselines, not reliable linguistic sentence boundaries.
 - Subtitle timestamps identify caption events, not acoustic word onsets. YouTube also seeks to nearby
@@ -341,10 +346,7 @@ horizontal overflow.
 
 What the baseline cannot yet answer. Each linked plan carries the method:
 
-- How far do caption cue boundaries and caption text diverge from real speech
-  ([Plan 28](../plans/28-which-captions-to-trust.md))?
-- Does forced alignment beat cue timing enough to justify its cost, and for which source classes
-  ([Plan 29](../plans/29-forced-alignment.md))?
+- Is speech recognition on a small server good enough for Chinese ([Plan 35](../plans/35-chinese-speech-recognition.md))?
 - Do retrieved clips actually help a learner, and can any ranker beat the deterministic baseline
   ([Plan 26](../plans/26-evaluation-labeling-and-llm-judge.md),
   [Plan 27](../plans/27-ranking-features-and-diversification.md),

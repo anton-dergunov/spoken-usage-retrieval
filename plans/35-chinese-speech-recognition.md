@@ -1,0 +1,33 @@
+# Plan 35: Recognize Chinese speech ourselves
+
+**Status:** Waiting for the owner to want more Chinese. Until then Chinese uses creator captions.
+
+**Depends on:** [Plan 34](34-target-language-speech-spans.md) and [Plan 32](32-incremental-background-indexing.md).
+
+## Outcome
+
+Chinese videos without captions can be searched and played like any other.
+
+## Why only Chinese
+
+YouTube does not recognize Mandarin: 2 of 47 sampled videos had automatic captions. 29% had creator captions, which agree well with Whisper (13% of
+characters differ), and 67% had nothing. In the other 18 languages 83–99% of the videos have automatic captions
+([evidence](../experiments/caption-sources/README.md)).
+
+A cheaper first step is to add Chinese channels that upload their own captions.
+
+## Work, in this order
+
+1. **Measure a small model on the Synology NAS**: its speed, and how far its text is from `large-v3` and from good creator captions. Only
+   `large-v3` on the laptop has been measured. 250 videos are roughly 90–140 hours of audio. If the NAS is too slow, stop, or run it on the
+   laptop at night.
+2. **Download** the original audio and any creator captions.
+3. **Find the Chinese speech** with Plan 34. This comes before recognition, because Whisper turned English speech into fluent Chinese. Drop a video
+   with little of it.
+4. **Recognize it.** Whisper gives word times. Take up [Plan 29](29-forced-alignment.md) only if they are not good enough.
+5. **Delete the audio.** Keep the text, the times and the model's version.
+6. The owner listens to about 40 clips. The limit is the one of the caption experiment: the marked word is said at the right time in at least 95%.
+
+## Non-goals
+
+- Recognizing the other languages. Arabic and Hindi are the first to reconsider, if a listener finds YouTube's captions poor there.

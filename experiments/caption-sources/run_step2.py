@@ -77,6 +77,7 @@ from speech_retrieval.catalogue import load_catalogue  # noqa: E402
 from speech_retrieval.identity import video_key  # noqa: E402
 from speech_retrieval.indexing import build_index  # noqa: E402
 from speech_retrieval.search import Corpus  # noqa: E402
+from speech_retrieval.text import normalize_token  # noqa: E402
 
 EXPERIMENT = ROOT / "data/experiments/caption-sources"
 DEFAULT_OUTPUT = EXPERIMENT / "step2"
@@ -585,6 +586,18 @@ def recognize(
             return
 
 
+def spelling_only(alignment: Sequence[Sequence[Any]], language: str) -> int:
+    """Substitutions between two spellings that search treats as one word, such as Arabic الى and إلى.
+
+    Added after the results were read, so the main error rate does not use it.
+    """
+    return sum(
+        operation == "substitute"
+        and normalize_token(said, language) == normalize_token(shown, language)
+        for operation, said, shown, _ in alignment
+    )
+
+
 # ---------- score ----------------------------------------------------------------------------
 
 
@@ -616,6 +629,13 @@ def score(
                 track_payload(output, kind, language, stretch["video_id"]), kind, language
             )
             shown = [word for word in words if start - nearby <= word.start < end + nearby]
+            compared = compare(
+                shown,
+                spoken,
+                window=(start + edge, end - edge),
+                tolerance=step2["on_time_tolerance_seconds"],
+                nearby=nearby,
+            )
             rows.append(
                 {
                     **{key: stretch[key] for key in ("id", "use", "language", "video_id")},
@@ -625,13 +645,8 @@ def score(
                     "repetition": max(
                         (item["compression_ratio"] for item in heard["segments"]), default=0
                     ),
-                    **compare(
-                        shown,
-                        spoken,
-                        window=(start + edge, end - edge),
-                        tolerance=step2["on_time_tolerance_seconds"],
-                        nearby=nearby,
-                    ),
+                    **compared,
+                    "spelling_only": spelling_only(compared["alignment"], language),
                 }
             )
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -718,6 +733,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     results = score(frozen["stretches"], frozen["missing"], output, journal, config)
     path = output / "results-step2.json"
     path.write_text(json.dumps(results, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # The committed copy leaves out the words themselves: together they are whole transcripts.
+    words = {"alignment", "words", "line_leads"}
+    brief = {
+        **results,
+        "stretches": [
+            {name: value for name, value in row.items() if name not in words}
+            for row in results["stretches"]
+        ],
+    }
+    (HERE / "results-step2.json").write_text(
+        json.dumps(brief, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
     reasons = Counter(
         re.sub(r" as \w+$", " as another language", f["reason"]) for f in results["failures"]
     )
