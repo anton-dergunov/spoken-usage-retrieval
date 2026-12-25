@@ -38,6 +38,7 @@ from speech_retrieval.acquisition import (
     _run_ytdlp,
 )
 from speech_retrieval.audio_acquisition import yt_dlp_version
+from speech_retrieval.blocking import is_blocked_channel
 from speech_retrieval.catalogue import canonical_language, load_catalogue
 
 CHECK_SCHEMA_VERSION = 1
@@ -54,6 +55,7 @@ SHORTS_SHARE = 0.6
 TITLE_LANGUAGE_MIN = 0.4
 
 FLAGS = (
+    "blocked",
     "unreachable",
     "empty",
     "inactive",
@@ -400,6 +402,11 @@ def check_channel(
         )
     except AcquisitionError as error:
         record.update({"error": str(error), "flags": ["unreachable"]})
+        return record
+
+    if is_blocked_channel(listing.get("channel_id")):
+        # These records are committed, so nothing is kept beyond the address that was asked for.
+        record["flags"] = ["blocked"]
         return record
 
     entries = [

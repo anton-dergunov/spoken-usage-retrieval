@@ -139,6 +139,11 @@ stay cached, so enabling it again brings them back without a download. A channel
 catalogue altogether keeps its clips. The build report lists what it left out under
 `excluded_disabled_channels`.
 
+**A blocked channel never appears.** The package carries a short list of blocked channels. Their videos are not
+downloaded and are left out of every index build, even when a catalogue enables the channel or its captions are already
+cached. After an upgrade that extends the list, run `reindex`. The build report counts these videos under
+`excluded_blocked_videos`.
+
 ### Upgrading a host from 0.4.0 or earlier
 
 - **Rebuild the index at once.** The index has a new column, so search answers 503 until

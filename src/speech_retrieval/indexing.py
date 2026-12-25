@@ -13,6 +13,7 @@ from typing import Any, TextIO
 
 from ._version import __version__
 from .analysis import Analysis, AnalyzedToken, get_analyzer
+from .blocking import is_blocked_channel
 from .captions import segments_from_files
 from .catalogue import Channel, load_catalogue_directory
 from .identity import (
@@ -371,13 +372,18 @@ def build_index(
     explicit `enabled: false` excludes: a channel a catalogue no longer lists at all keeps its
     cached videos, because removing a line from a file is not a decision about what was already
     fetched. A listed channel's varieties and regions are also read from its catalogue.
+
+    A blocked channel (`blocking.py`) is always left out, listed or not.
     """
     if not 1 <= max_ngram <= 8:
         raise ValueError("max_ngram must be between 1 and 8")
-    cached_rows = _metadata_rows(data_dir / "raw" / "corpora")
-    if not cached_rows:
+    all_rows = _metadata_rows(data_dir / "raw" / "corpora")
+    if not all_rows:
         location = data_dir / "raw" / "corpora"
         raise ValueError(f"no versioned cached transcripts found under {location}")
+    cached_rows = [row for row in all_rows if not is_blocked_channel(row[2].get("channel_id"))]
+    if not cached_rows:
+        raise ValueError("every cached transcript belongs to a blocked channel")
     channels = _catalogue_channels(catalogue_dir)
     disabled = {key for key, channel in channels.items() if not channel.enabled}
     raw_rows = [
@@ -604,6 +610,7 @@ def build_index(
         "occurrence_count": occurrence_count,
         "caption_kinds": dict(sorted(caption_counts.items())),
         "excluded_disabled_channels": dict(sorted(excluded.items())),
+        "excluded_blocked_videos": len(all_rows) - len(cached_rows),
         "boundaries": dict(sorted(boundary_counts.items())),
         "languages": languages,
         "database": str(index_dir / "corpus.sqlite3"),

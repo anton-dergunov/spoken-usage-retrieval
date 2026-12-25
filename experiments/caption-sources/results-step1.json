@@ -1,7 +1,7 @@
 {
  "experiment_id": "caption-sources",
  "config_version": 1,
- "generated_at": "2026-12-24T21:05:55+00:00",
+ "generated_at": "2026-12-25T18:37:08+00:00",
  "yt_dlp_version": "2026.8.19",
  "languages": {
   "ar": {
@@ -1629,11 +1629,11 @@
   },
   "ru": {
    "all": {
-    "channels": 30,
-    "videos": 137,
+    "channels": 29,
+    "videos": 132,
     "counts": {
-     "both": 6,
-     "automatic_only": 128,
+     "both": 5,
+     "automatic_only": 124,
      "creator_only": 0,
      "neither": 3,
      "unclear": 0,
@@ -1641,19 +1641,19 @@
      "unavailable": 9
     },
     "share": {
-     "both": 0.042,
-     "automatic_only": 0.937,
+     "both": 0.036,
+     "automatic_only": 0.941,
      "creator_only": 0.0,
      "neither": 0.022,
      "unclear": 0.0
     }
    },
    "recent": {
-    "channels": 29,
-    "videos": 62,
+    "channels": 28,
+    "videos": 57,
     "counts": {
-     "both": 3,
-     "automatic_only": 59,
+     "both": 2,
+     "automatic_only": 55,
      "creator_only": 0,
      "neither": 0,
      "unclear": 0,
@@ -1661,8 +1661,8 @@
      "unavailable": 0
     },
     "share": {
-     "both": 0.048,
-     "automatic_only": 0.952,
+     "both": 0.043,
+     "automatic_only": 0.957,
      "creator_only": 0.0,
      "neither": 0.0,
      "unclear": 0.0
@@ -1689,17 +1689,17 @@
     }
    },
    "creator_captions": {
-    "videos": 6,
-    "also_automatic": 6,
+    "videos": 5,
+    "also_automatic": 5,
     "channels_lost_without_them": []
    },
    "supply": {
-    "estimated_videos": 9608,
-    "channels_with_automatic": 30,
+    "estimated_videos": 9108,
+    "channels_with_automatic": 29,
     "enough": true
    },
    "without_punctuation": {
-    "tracks": 9,
+    "tracks": 8,
     "without": 4,
     "by_year": {
      "2016": [
@@ -1724,7 +1724,7 @@
      ],
      "2026": [
       0,
-      4
+      3
      ]
     }
    },
@@ -1748,7 +1748,7 @@
      "unclear": 0.0
     }
    },
-   "listing_capped_channels": 14,
+   "listing_capped_channels": 13,
    "channels_without_videos": []
   },
   "th": {

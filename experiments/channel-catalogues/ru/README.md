@@ -14,8 +14,8 @@ starter set is enabled.
 ## Method
 
 - **Date:** 22 December 2026. yt-dlp 2026.8.19 (recorded in `check.json`).
-- **Candidates:** 56 channel URLs in `data/channel-checks/ru/candidates.txt` (47 in the first pass,
-  9 added after it to fill gaps and correct one handle). They came from web searches for Russian
+- **Candidates:** 55 channel URLs in `data/channel-checks/ru/candidates.txt`, collected in two passes; the
+  second filled gaps and corrected one handle. One more channel was blocked by the owner later and is left out of all counts. They came from web searches for Russian
   YouTube recommendation lists, learner resource lists, podcast rankings and Kazakhstani media
   round-ups, from YouTube's own channel and video search (for street interviews, which the lists did
   not cover), and from known broadcasters, talk shows and documentary outlets. Media of different
@@ -36,7 +36,7 @@ starter set is enabled.
 
 | Measure | Count |
 | --- | --- |
-| Candidates checked | 56 |
+| Candidates checked | 55 |
 | `titles-other-language` (informational) | 23 |
 | `no-source-captions` | 4 |
 | `wrong-language` | 3 |
@@ -44,13 +44,13 @@ starter set is enabled.
 | `inactive` | 1 |
 | `unreachable` | 1 |
 | `empty` | 0 |
-| Clean (no flag at all) | 26 |
-| Channels kept | 30 |
+| Clean (no flag at all) | 25 |
+| Channels kept | 29 |
 | Channels enabled | 4 |
 
 Kept per section: street interviews 3, long-form interviews and podcasts 5, comedy and talk shows 5,
 scripted comedy and series 3, travel and vlogs 3, documentary and journalism 4, science and
-education 3, communities outside Russia 4.
+education 3, communities outside Russia 3.
 
 YouTube now shows many Russian channels' titles in English to an English-locale client, so the
 title heuristic undercounts Russian titles; `titles-other-language` mostly reflects that, and in

@@ -274,5 +274,5 @@ that the task `caption-listening` in Goldset is labelled.
 
 Do not change the scoring rules after reading the labels without saying so.
 
-**For the plans that follow:** automatic captions from before 2026 usually have no punctuation (48 of 61 tracks, against 2 of 94 from 2026), which matters
+**For the plans that follow:** automatic captions from before 2026 usually have no punctuation (48 of 61 tracks, against 2 of 93 from 2026), which matters
 for Plans 24 and 25. Three Chinese catalogue channels (`lazy-chinese`, `xiaolin-shuo-finance`, `zaobao`) answer 404, and `radio-canada-info` does not resolve.

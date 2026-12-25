@@ -72,7 +72,7 @@ saved probes, so few flags could change.
 | Language | Tag | Records | Distinct reachable | Usable in check¹ | Kept | Sections | Enabled | Variety labels |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | [English](en/README.md) | `en` | 66 | 60 | 57 | 30 | 10 | 4 | Australia, Canada, Ireland, New Zealand, United Kingdom, United States, international |
-| [Russian](ru/README.md) | `ru` | 56 | 55 | 49 | 30 | 8 | 4 | Belarus, Estonia, Kazakhstan, Russia, international |
+| [Russian](ru/README.md) | `ru` | 55 | 54 | 48 | 29 | 8 | 4 | Belarus, Estonia, Kazakhstan, Russia, international |
 | [German](de/README.md) | `de` | 58 | 58 | 56 | 30 | 7 | — | Austria, Germany, Switzerland |
 | [French](fr/README.md) | `fr` | 111 | 81 | 71 | 30 | 10 | — | Belgium, Burkina Faso, Cameroon, Côte d'Ivoire, France, Québec, Switzerland |
 | [Italian](it/README.md) | `it` | 62 | 62 | 56 | 30 | 6 | — | Apulia, Italy, Milan, Naples, Rome, Sicily, Southern Italy, Switzerland |
@@ -88,11 +88,15 @@ saved probes, so few flags could change.
 | [Dutch](nl/README.md) | `nl` | 78 | 73 | 60 | 30 | 9 | — | Brabant, Flanders, Groningen, Limburg, Netherlands, Suriname |
 | [Greek](el/README.md) | `el` | 55 | 55 | 49 | 29 | 7 | — | Athens, Crete, Cyprus, Greece |
 | [Thai](th/README.md) | `th` | 66 | 66 | 57 | 30 | 9 | — | Isan, Northern Thailand, Southern Thailand, Thailand |
-| **Total** | | **1,147** | **1,097** | | **508** | | **8** | |
+| **Total** | | **1,146** | **1,096** | | **507** | | **8** | |
 
 ¹ Records with no flag other than the informational `titles-other-language`. "Records" counts every
 checked URL, including wrong handles that were corrected and checked again; "Distinct reachable"
 counts the channels behind the reachable records.
+
+**Changed afterwards.** On 25 December 2026 one Russian channel that the owner blocked was removed from the records and all
+counts, and some video titles were removed from the `title_sample` lists and probes. `title_language_share` was measured on the
+complete lists.
 
 **Cross-check across all 17 files (main session):** every channel has a check record (matched by
 handle, or by channel ID for the two channels without a working handle). Every flag a kept channel
@@ -103,12 +107,12 @@ present.
 
 ## Regions
 
-On 24 December 2026 every channel in all 19 catalogues (these 17 plus the earlier `es` and `zh`; 549
+On 24 December 2026 every channel in all 19 catalogues (these 17 plus the earlier `es` and `zh`; 548
 channels) got a `regions` list: the ISO 3166 codes of the countries its main speakers come from, which
 regional search matches on. The values are **derived from the `varieties` labels above by a lookup
 table, without a model and without a new check of the channels**, so a wrong label gives a wrong region.
 
-- **Table:** all 124 (language, label) pairs were mapped by hand. A country label gives its code; a
+- **Table:** all 123 (language, label) pairs were mapped by hand. A country label gives its code; a
   place inside a country gives that country (Kansai → `JP`, Québec → `CA`, Flanders → `BE`, Rioplatense →
   `AR`, Isan → `TH`, Northern Cyprus → `CY`). Labels that name no single country give nothing: Latin
   America, Levant, Gulf, Maghreb, Modern Standard Arabic, Mandarin, Greater China, international,

@@ -13,6 +13,9 @@ Carries out [Plan 28](../../plans/28-which-captions-to-trust.md): for each langu
 | 2 | Do they agree with Whisper? | Complete; numbers held back until the labels are in |
 | 3 | Does the owner hear the highlighted word? | Task `caption-listening` published in Goldset on 24 December 2026; labels pending |
 
+**Excluded channel.** On 25 December 2026 the owner blocked one Russian channel because of its content, and its data was deleted. The
+counts of step 1 were made again without it. In steps 2 and 3 it had one stretch of the main comparison and two listening clips.
+
 ## Step 1: which captions exist
 
 ### Result
@@ -20,9 +23,9 @@ Carries out [Plan 28](../../plans/28-which-captions-to-trust.md): for each langu
 - **18 of 19 languages have enough automatic captions for path 1**, by a wide margin. 83–99% of their videos have them.
 - **Chinese does not, and needs path 2** (or creator captions, if step 2 shows that they match the speech). Only 2 of 47
   videos had automatic captions of the Chinese speech.
-- **Ignoring creator captions costs little outside Chinese.** 229 of the 296 videos with creator captions (77%) also have
+- **Ignoring creator captions costs little outside Chinese.** 228 of the 295 videos with creator captions (77%) also have
   automatic ones.
-- **Automatic captions from before 2026 usually have no punctuation**: 48 of 61 tracks, against 2 of 94 from 2026.
+- **Automatic captions from before 2026 usually have no punctuation**: 48 of 61 tracks, against 2 of 93 from 2026.
 
 This says only that the captions exist. Whether they match the speech is for steps 2 and 3.
 
@@ -34,7 +37,7 @@ old. "Enough" means an estimated 250 videos with automatic captions, with no cha
 | Language | Channels | Videos | Automatic | of which also creator | Creator only | None | Automatic, recent | Automatic, old | Creator videos that also have automatic | Enough for path 1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | pt | 29 | 142 | **99%** | 2% | 0% | 1% | 99% | 100% | 3 of 3 | yes |
-| ru | 30 | 137 | **98%** | 4% | 0% | 2% | 100% | 96% | 6 of 6 | yes |
+| ru | 29 | 132 | **98%** | 4% | 0% | 2% | 100% | 96% | 5 of 5 | yes |
 | hi | 30 | 143 | **97%** | 8% | 0% | 3% | 100% | 92% | 12 of 12 | yes |
 | fr | 29 | 141 | **96%** | 10% | 1% | 2% | 99% | 94% | 15 of 17 | yes |
 | ja | 30 | 149 | **96%** | 3% | 1% | 3% | 97% | 94% | 4 of 6 | yes |
@@ -53,7 +56,7 @@ old. "Enough" means an estimated 250 videos with automatic captions, with no cha
 | el | 29 | 140 | **83%** | 5% | 2% | 15% | 96% | 67% | 7 of 10 | yes |
 | zh | 12 | 47 | **4%** | 0% | 29% | 67% | 10% | 0% | 0 of 14 | **no** |
 
-All 2,725 sampled videos of the catalogue channels: 2,175 automatic only, 229 both, 81 creator only, 134 none, 61 in another
+All 2,720 sampled videos of the catalogue channels: 2,171 automatic only, 228 both, 81 creator only, 134 none, 61 in another
 language, 45 unreadable (34 for channel members only, 7 age-restricted, 4 other). None stayed unclear.
 
 **Channels that would be lost** without creator captions, because no sampled video had automatic ones:
@@ -80,7 +83,7 @@ channel. Thai (8 of 8 unpunctuated; Thai does not normally use full stops) and C
 | 2023 | 9 | 8 |
 | 2024 | 17 | 14 |
 | 2025 | 15 | 8 |
-| 2026 | 94 | 2 |
+| 2026 | 93 | 2 |
 
 The change falls during 2025. The sample is mostly recent, so the early years are thin. It agrees with the local Spanish
 index, where all 32 unpunctuated videos are from 2024 or 2025. Reaching 250 videos per language with punctuated captions
@@ -104,10 +107,10 @@ on others.
 
 ### Method
 
-- **Sample:** 549 catalogue channels and the 63 rejected ones. Up to 500 uploads were listed for each, Shorts and videos under
+- **Sample:** 548 catalogue channels and the 63 rejected ones. Up to 500 uploads were listed for each, Shorts and videos under
   3 minutes left out. Taken: the two videos already read by the channel research (or the newest two), then three at even
   steps to the oldest listed one.
-- **Reuse:** 924 of the 3,037 videos come from the saved channel checks, only where these were conclusive.
+- **Reuse:** 922 of the 3,032 videos come from the saved channel checks, only where these were conclusive.
 - **Origin:** a track counts as automatic only if YouTube recognized it. Translations carry `tlang` in their URL.
 - **Audio:** the audio track that YouTube marks as original decides. Captions of a dub never count.
 - **Text:** the language of 268 tracks was detected with `lingua`, from 3,000 characters in the middle: every unclear video, the
@@ -162,7 +165,7 @@ value was changed.
 4. Result: 40 automatic clips each in es (22 videos, 20 channels), en (21, 21) and ru (22, 22); 15 creator clips each in es
    (10, 5) and en (11, 6). Ten of the 150 are heard twice, late in the order.
 
-All clips and stretches were fixed before Whisper ran. SHA-256 of the frozen files: `sample.json`
+All clips and stretches were fixed before Whisper ran. SHA-256 of the frozen files, checked again before the blocked channel was taken out of them: `sample.json`
 `db0658142ff0c57293a63beecd215c56aae694663989373aa3f65ad139287d22`, `clips.json` `edf3b1d4a84ad167e97985ef15cdce1c60767c2ef9b9c57b3359640c47e2f476`.
 
 ### Recognition

@@ -19,6 +19,7 @@ from .audio_acquisition import (
     record_audio_failure,
     yt_dlp_version,
 )
+from .blocking import is_blocked_channel
 from .catalogue import Catalogue, Channel, canonical_language, load_catalogue
 from .identity import (
     ANALYZER_ID,
@@ -428,6 +429,11 @@ def _acquire_video_audio(
     }
 
 
+def _refuse_blocked(video: dict[str, Any]) -> None:
+    if is_blocked_channel(video.get("channel_id")):
+        raise AcquisitionError("channel is blocked")
+
+
 def _download_one(
     candidate: dict[str, Any],
     channel: Channel,
@@ -455,6 +461,7 @@ def _download_one(
         metadata = json.loads(
             (video_dir / source["track_id"] / "metadata.json").read_text(encoding="utf-8")
         )
+        _refuse_blocked(metadata)
         audio = _no_audio()
         if with_audio:
             audio = _acquire_video_audio(
@@ -487,6 +494,7 @@ def _download_one(
     except Exception as error:
         if legacy_cached is None:
             raise
+        _refuse_blocked(legacy_cached)
         legacy_manifest = {
             "manifest_schema_version": 1,
             "provider": provider,
@@ -565,6 +573,7 @@ def _download_one(
             "secondary_failures": [{"track_id": "enumeration", "error": str(error)}],
             "audio": audio,
         }
+    _refuse_blocked(info)
     if info.get("is_live") or info.get("live_status") in {"is_live", "is_upcoming"}:
         raise AcquisitionError("video is live or upcoming")
     duration = info.get("duration")

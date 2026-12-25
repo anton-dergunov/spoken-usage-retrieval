@@ -166,7 +166,7 @@ manual chat-assistant prompt used for the Chinese draft is kept in
 | Spanish | es-MX, es-ES | `es.json` | Reviewed | 4 starter channels |
 | Chinese (Mandarin) | zh-CN | `zh.json` | Drafted with a chat assistant, hand-edited | 5 |
 | English | en-US | `en.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
-| Russian | ru | `ru.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| Russian | ru | `ru.json` | Reviewed (generated December 2026), 29 channels | 4 starter channels |
 | German | de-DE | `de.json` | Reviewed (generated December 2026), 30 channels | none |
 | French | fr-FR | `fr.json` | Reviewed (generated December 2026), 30 channels | none |
 | Italian | it-IT | `it.json` | Reviewed (generated December 2026), 30 channels | none |
