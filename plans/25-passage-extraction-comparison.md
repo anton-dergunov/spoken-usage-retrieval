@@ -2,7 +2,7 @@
 
 **Status:** Planned, in two stages.
 
-**Depends on:** [Plan 23](23-passage-fixes.md), whose rules are the baseline here. The text is YouTube's automatic captions, except in Chinese. Uses the existing audio cache. Its measured costs are an input to Plan 30's resource caps. Videos with no target-language
+**Depends on:** nothing. The rules of version 0.7.0 are the baseline here ([what they do](../docs/design.md#segmentation)). The text is YouTube's automatic captions, except in Chinese. Uses the existing audio cache. Its measured costs are an input to Plan 30's resource caps. Videos with no target-language
 captions, or that mix two languages, are out of scope until [Plan 34](34-target-language-speech-spans.md).
 
 ## Stages
@@ -28,10 +28,10 @@ margin" — is a valid and useful outcome.
 
 The passage a learner reads is produced by exactly one un-tuned heuristic, never compared against an
 alternative. `segment_payload` in `captions.py` accumulates caption units and closes a group at the first
-of: terminal punctuation, end of track, a gap of `0.9 s` or more, or `>= 15 s` / `>= 32` words.
+of: the end of a sentence, an ellipsis, a change of speaker, end of track, a gap of `0.9 s` or more, or `>= 15 s` / `>= 32` words.
 `_merge_short_segments` then merges groups under four words forward, then backward.
 
-[Plan 23](23-passage-fixes.md) fixes the defects that need no comparison. What is left for this plan, as
+Version 0.7.0 fixed the defects that need no comparison ([evidence](../experiments/passage-fixes/README.md)). What is left for this plan, as
 measured on 2026-12-24:
 
 - **Chinese is poor**: 70% of passages are cut by the length limit, because its captions have almost no
@@ -134,7 +134,7 @@ for the cost table and the Pi target instead of consuming a card.
 
 | # | Arm | Model | Cost on DS923+ | Why it is not redundant |
 | --- | --- | --- | --- | --- |
-| A0 | `heuristic-v1` — production after Plan 23, unchanged | none | 0 | **The control.** Without it no improvement is attributable. |
+| A0 | `heuristic-v1` — production since 0.7.0, unchanged | none | 0 | **The control.** Without it no improvement is attributable. |
 | A1 | `heuristic-v2` — A0 with the pause rule below | none | 0 | The best that rules alone can do, at no deployment cost. |
 | A2 | `stanza-ssplit` — Stanza's own sentence boundaries | ~0.7 MB/lang plus torch; optional, not in production | negligible | Represents the whole punctuation-driven family. Its predicted degeneracy on unpunctuated tracks is a result worth recording. |
 | A3 | `sat-text` — SaT `sat-12l-sm`, text only, timing ignored | 559 MB ONNX | ~2–4 min/hour | Pure-text state of the art. `sat-3l-sm` (428 MB, ~30 s/hour) is measured as the Pi-viable fallback, not carded. |

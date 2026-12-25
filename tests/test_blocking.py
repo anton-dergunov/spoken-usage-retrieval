@@ -77,9 +77,9 @@ def test_a_blocked_channel_is_not_downloaded_even_when_enabled(
             video = {"id": "v2", "url": "https://youtube.test/v2", "title": "T", "duration": 120}
             return json.dumps({"entries": [video]})
         if "--dump-single-json" in arguments:
-            captions = {"es": [{"ext": "json3"}]}
+            captions = {"es-orig": [{"ext": "json3"}]}
             return json.dumps(
-                {"id": "v2", "channel_id": BLOCKED, "duration": 120, "subtitles": captions}
+                {"id": "v2", "channel_id": BLOCKED, "duration": 120, "automatic_captions": captions}
             )
         output = Path(arguments[arguments.index("-o") + 1].replace("%(ext)s", "es.json3"))
         event = {"tStartMs": 0, "dDurationMs": 1000, "segs": [{"utf8": "Una frase completa."}]}

@@ -1468,6 +1468,20 @@
             "title": "Cached",
             "type": "integer"
           },
+          "captions_refused": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Videos left out because none of their captions can be used, by reason.",
+            "title": "Captions Refused",
+            "type": "object"
+          },
+          "captions_switched": {
+            "default": 0,
+            "description": "Cached videos whose creator captions were replaced by automatic ones.",
+            "title": "Captions Switched",
+            "type": "integer"
+          },
           "complete": {
             "title": "Complete",
             "type": "boolean"
@@ -2803,6 +2817,20 @@
             "title": "Cached",
             "type": "integer"
           },
+          "captions_refused": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Videos left out because none of their captions can be used, by reason.",
+            "title": "Captions Refused",
+            "type": "object"
+          },
+          "captions_switched": {
+            "default": 0,
+            "description": "Cached videos whose creator captions were replaced by automatic ones.",
+            "title": "Captions Switched",
+            "type": "integer"
+          },
           "completed_at": {
             "title": "Completed At",
             "type": "string"
@@ -3087,7 +3115,7 @@
   },
   "info": {
     "title": "Spoken Usage Retrieval API",
-    "version": "0.6.1"
+    "version": "0.7.0"
   },
   "openapi": "3.1.0",
   "paths": {

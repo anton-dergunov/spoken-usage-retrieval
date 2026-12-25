@@ -36,6 +36,7 @@ class Segment:
     boundary_confidence: float
     quality_score: float
     token_count: int
+    has_sound_label: bool
     segments: tuple[TimedTextSegment, ...]
 
     def as_dict(self) -> dict[str, Any]:

@@ -2,8 +2,7 @@
 
 **Status:** Planned.
 
-**Depends on:** [Plan 23](23-passage-fixes.md), which makes the app choose automatic captions. Otherwise thousands of videos could be fetched
-with the wrong kind.
+**Depends on:** nothing. Since 0.7.0 the app chooses automatic captions.
 
 ## Outcome
 

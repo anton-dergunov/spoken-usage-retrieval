@@ -20,9 +20,9 @@ example-quality ranking.
 A working multilingual subtitle-only architecture with an initial Spanish catalogue. No video is
 downloaded, and no audio is downloaded unless it is explicitly enabled.
 
-- versioned per-language channel catalogues and caption acquisition via `yt-dlp`, with
-  creator-authored source-language captions preferred and original-language automatic captions as a
-  visible fallback;
+- versioned per-language channel catalogues and caption acquisition via `yt-dlp`. Clips come from the
+  captions YouTube recognized from the original speech, which time every word; only Chinese uses
+  captions written by the creator;
 - timestamp-aware reconstruction of complete utterances from caption events;
 - accent-tolerant surface and morphological retrieval of words and contiguous 1–5-word phrases,
   with related word forms enabled by default and exact matches ranked first;
@@ -256,7 +256,7 @@ return a rebuild requirement (HTTP 503). This exact-only fallback applies when i
 recorded Unicode. If an existing index records another analyzer but that package or model is no
 longer available to the server, every search returns HTTP 503 rather than silently analyzing the
 query differently. Restore the recorded analyzer or rebuild explicitly with a lighter choice.
-Indexes built before schema 6 must be rebuilt from versioned caption caches.
+Indexes built before schema 7 must be rebuilt from versioned caption caches.
 Raw acquisition files remain unchanged.
 
 ### Lazy translation and cache warming
@@ -331,8 +331,9 @@ Acquisition, corpus representation, retrieval, ranking, and presentation stay se
 pipeline is usable as a library and service without the demo.
 
 Segments are complete utterances rather than caption cues: caption events are accumulated and closed
-at terminal punctuation, a pause, or a hard duration/token limit, and the reason is kept because a
-segment that ended at punctuation is better evidence than one that hit the limit.
+at the end of a sentence, a change of speaker, a pause, or a hard duration/token limit, and the reason
+is kept because a segment that ended at punctuation is better evidence than one that hit the limit.
+Sound labels such as `[music]` stay visible, but words inside them are never found.
 
 The reasoning behind these choices, the measured baseline from the first real corpus run, the known
 constraints, and the open research questions are in [`docs/design.md`](docs/design.md).

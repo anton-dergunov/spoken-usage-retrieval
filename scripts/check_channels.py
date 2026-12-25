@@ -27,7 +27,6 @@ from collections.abc import Callable, Sequence
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlparse
 
 from speech_retrieval.acquisition import (
     AcquisitionError,
@@ -36,10 +35,13 @@ from speech_retrieval.acquisition import (
     _matching_track_keys,
     _provider_language,
     _run_ytdlp,
+    original_audio_language,
+    recognized_tracks,
 )
 from speech_retrieval.audio_acquisition import yt_dlp_version
 from speech_retrieval.blocking import is_blocked_channel
 from speech_retrieval.catalogue import canonical_language, load_catalogue
+from speech_retrieval.language_check import SCRIPTS
 
 CHECK_SCHEMA_VERSION = 1
 LISTING_LIMIT = 60
@@ -66,21 +68,6 @@ FLAGS = (
     # English-titled learner channel whose speech is German).
     "titles-other-language",
 )
-
-# Script ranges for languages with their own writing system.
-_SCRIPTS: dict[str, Callable[[str], bool]] = {
-    "ru": lambda c: "\u0400" <= c <= "\u04ff",
-    "uk": lambda c: "\u0400" <= c <= "\u04ff",
-    "el": lambda c: "\u0370" <= c <= "\u03ff" or "\u1f00" <= c <= "\u1fff",
-    "ar": lambda c: "\u0600" <= c <= "\u06ff" or "\u0750" <= c <= "\u077f",
-    "hi": lambda c: "\u0900" <= c <= "\u097f",
-    "th": lambda c: "\u0e00" <= c <= "\u0e7f",
-    "ko": lambda c: (
-        "\uac00" <= c <= "\ud7af" or "\u1100" <= c <= "\u11ff" or "\u3130" <= c <= "\u318f"
-    ),
-    "ja": lambda c: "\u3040" <= c <= "\u30ff" or "\u4e00" <= c <= "\u9fff",
-    "zh": lambda c: "\u4e00" <= c <= "\u9fff" or "\u3400" <= c <= "\u4dbf",
-}
 
 # Latin-script languages: a title matches when it contains a common function word or a letter
 # that is distinctive for the language. A heuristic only; related languages overlap.
@@ -162,8 +149,8 @@ def title_matches(title: str, language: str) -> bool | None:
     letters = [c for c in title if c.isalpha()]
     if len(letters) < 3:
         return None
-    if primary in _SCRIPTS:
-        in_script = _SCRIPTS[primary]
+    if primary in SCRIPTS:
+        in_script = SCRIPTS[primary]
         share = sum(1 for c in letters if in_script(c)) / len(letters)
         if primary == "ja":
             # Han alone could be Chinese; Japanese titles nearly always carry kana somewhere.
@@ -256,40 +243,6 @@ def _parse_date(value: Any) -> date | None:
         return datetime.strptime(value, "%Y%m%d").date()
     except ValueError:
         return None
-
-
-def recognized_tracks(info: dict[str, Any]) -> list[str]:
-    """Keys of the automatic captions that YouTube made by speech recognition.
-
-    The other automatic tracks are machine translations of one of these; their URL carries `tlang`.
-    yt-dlp marks a recognized track with `-orig` and usually repeats it under the plain key.
-    """
-    keys: list[str] = []
-    for key, entries in (info.get("automatic_captions") or {}).items():
-        urls = [item["url"] for item in entries or [] if isinstance(item, dict) and item.get("url")]
-        query = parse_qs(urlparse(urls[0]).query) if urls else {}
-        if "tlang" in query:
-            continue
-        if key.endswith("-orig") or query.get("kind") == ["asr"]:
-            keys.append(key)
-    return keys
-
-
-def original_audio_language(info: dict[str, Any]) -> str | None:
-    """The language of the audio track marked as the original; None when nothing is marked.
-
-    Only videos with several audio tracks carry the mark (a positive `language_preference`).
-    """
-    for item in info.get("formats") or []:
-        preference = item.get("language_preference")
-        if (
-            isinstance(preference, int)
-            and preference > 0
-            and item.get("acodec") != "none"
-            and isinstance(item.get("language"), str)
-        ):
-            return _provider_language(item["language"])
-    return None
 
 
 def _audio_language(info: dict[str, Any]) -> str | None:

@@ -1,0 +1,104 @@
+{
+ "ar": {
+  "tracks": 10,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ },
+ "de": {
+  "tracks": 14,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ },
+ "el": {
+  "tracks": 10,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ },
+ "en": {
+  "tracks": 28,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ },
+ "es": {
+  "tracks": 306,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {
+   "pl": 1,
+   "pt": 10
+  }
+ },
+ "fr": {
+  "tracks": 15,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {
+   "de": 3
+  }
+ },
+ "hi": {
+  "tracks": 10,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ },
+ "id": {
+  "tracks": 10,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ },
+ "it": {
+  "tracks": 10,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {
+   "pt": 3
+  }
+ },
+ "ja": {
+  "tracks": 10,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ },
+ "ko": {
+  "tracks": 10,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ },
+ "nl": {
+  "tracks": 15,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {
+   "de": 5,
+   "pl": 1
+  }
+ },
+ "pl": {
+  "tracks": 15,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ },
+ "pt": {
+  "tracks": 10,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {
+   "es": 9
+  }
+ },
+ "ru": {
+  "tracks": 34,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ },
+ "th": {
+  "tracks": 10,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ },
+ "tr": {
+  "tracks": 10,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ },
+ "vi": {
+  "tracks": 10,
+  "refused_as_own": [],
+  "accepted_as_other_of_10": {}
+ }
+}

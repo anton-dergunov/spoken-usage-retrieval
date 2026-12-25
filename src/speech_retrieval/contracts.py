@@ -586,6 +586,14 @@ class LanguageUpdate(ContractModel):
     audio_cached: int = 0
     audio_failed: int = 0
     audio_complete: bool = True
+    captions_switched: int = Field(
+        default=0,
+        description="Cached videos whose creator captions were replaced by automatic ones.",
+    )
+    captions_refused: dict[str, int] = Field(
+        default_factory=dict,
+        description="Videos left out because none of their captions can be used, by reason.",
+    )
 
 
 class UpdateSummary(ContractModel):
@@ -603,6 +611,14 @@ class UpdateSummary(ContractModel):
     audio_cached: int = 0
     audio_failed: int = 0
     audio_complete: bool = True
+    captions_switched: int = Field(
+        default=0,
+        description="Cached videos whose creator captions were replaced by automatic ones.",
+    )
+    captions_refused: dict[str, int] = Field(
+        default_factory=dict,
+        description="Videos left out because none of their captions can be used, by reason.",
+    )
 
 
 CorpusOperationKind = Literal["update", "reindex"]

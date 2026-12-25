@@ -14,14 +14,14 @@ from typing import Any, TextIO
 from ._version import __version__
 from .analysis import Analysis, AnalyzedToken, get_analyzer
 from .blocking import is_blocked_channel
-from .captions import segments_from_files
+from .captions import captions_are_used, segments_from_files
 from .catalogue import Channel, load_catalogue_directory
 from .identity import (
     CACHE_SCHEMA_VERSION,
     DATABASE_SCHEMA_VERSION,
     REPORT_SCHEMA_VERSION,
 )
-from .text import has_unspaced_script, tokens_with_spans, without_gaps
+from .text import has_unspaced_script, label_spans, tokens_with_spans, without_gaps
 
 SCHEMA = """
 PRAGMA foreign_keys = ON;
@@ -77,6 +77,8 @@ CREATE TABLE segments (
     boundary_confidence REAL NOT NULL,
     quality_score REAL NOT NULL,
     token_count INTEGER NOT NULL,
+    -- The text names a sound or marks music. For ranking; not part of the API.
+    has_sound_label INTEGER NOT NULL,
     segments_json TEXT NOT NULL,
     analysis_json TEXT NOT NULL,
     analyzed_token_count INTEGER NOT NULL
@@ -141,6 +143,7 @@ def _metadata_rows(raw_root: Path) -> list[tuple[Path, Path, dict[str, Any]]]:
     if not raw_root.exists():
         return rows
     metadata_paths: list[Path] = []
+    refused: set[Path] = set()
     for video_dir in sorted(path for path in raw_root.glob("*/*") if path.is_dir()):
         manifest_path = video_dir / "manifest.json"
         if manifest_path.exists():
@@ -150,6 +153,8 @@ def _metadata_rows(raw_root: Path) -> list[tuple[Path, Path, dict[str, Any]]]:
             except (OSError, json.JSONDecodeError, KeyError, TypeError) as error:
                 raise ValueError(f"invalid caption manifest: {manifest_path}") from error
             metadata_paths.append(video_dir / str(canonical) / "metadata.json")
+            if manifest.get("refused_captions"):
+                refused.add(metadata_paths[-1])
         else:
             metadata_paths.extend(sorted(video_dir.glob("*/metadata.json")))
     for metadata_path in metadata_paths:
@@ -177,6 +182,9 @@ def _metadata_rows(raw_root: Path) -> list[tuple[Path, Path, dict[str, Any]]]:
         caption_checksum = hashlib.sha256(captions_path.read_bytes()).hexdigest()
         if metadata.get("content_sha256") != caption_checksum:
             raise ValueError(f"{captions_path}: content checksum does not match metadata")
+        metadata["usable"] = metadata_path not in refused and captions_are_used(
+            metadata["caption_kind"], metadata["source_language"]
+        )
         rows.append((metadata_path, captions_path, metadata))
     return rows
 
@@ -254,6 +262,12 @@ def _insert_token_streams(
     max_ngram: int,
 ) -> int:
     spans: set[tuple[int, int]] = set()
+    # What stands in square brackets is not said, so it is never found. The other words keep their
+    # positions, so no phrase is found across a label either.
+    labels = label_spans(text)
+
+    def said(start: int, end: int) -> bool:
+        return not any(first < end and start < last for first, last in labels)
 
     def insert_stream(
         name: str,
@@ -293,6 +307,7 @@ def _insert_token_streams(
     unicode_rows = [
         (position, token.normalized, token.start, token.end)
         for position, token in enumerate(legacy)
+        if said(token.start, token.end)
     ]
     insert_stream(
         "unicode", "exact", unicode_rows, len(legacy), counted=not has_unspaced_script(text)
@@ -303,7 +318,7 @@ def _insert_token_streams(
     for token in analysis.tokens:
         if not surfaces or (surfaces[-1].start, surfaces[-1].end) != (token.start, token.end):
             surfaces.append(token)
-        if token.lemma:
+        if token.lemma and said(token.start, token.end):
             connection.execute(
                 """INSERT INTO form_lexicon VALUES (?, ?, ?, ?, 1)
                 ON CONFLICT DO UPDATE SET frequency = frequency + 1""",
@@ -312,6 +327,7 @@ def _insert_token_streams(
     surface_rows = [
         (position, token.normalized, token.start, token.end)
         for position, token in enumerate(surfaces)
+        if said(token.start, token.end)
     ]
     if surface_rows != unicode_rows:
         insert_stream("analyzed-surface", "exact", surface_rows, len(surfaces))
@@ -319,12 +335,16 @@ def _insert_token_streams(
         for first_index, first in enumerate(surface_rows):
             for last_index in range(first_index, min(len(surface_rows), first_index + max_ngram)):
                 last = surface_rows[last_index]
+                if last[0] != first[0] + last_index - first_index:
+                    break
                 spans.add((first[2], last[3]))
 
     for start in range(len(surfaces)):
         for size in range(1, min(3, max_ngram, len(surfaces) - start) + 1):
             selected = surfaces[start : start + size]
             bounds = (selected[0].start, selected[-1].end)
+            if not said(*bounds):
+                break
             connection.execute(
                 "INSERT INTO suggestion_observations VALUES (?, ?, ?, ?, ?)",
                 (
@@ -339,7 +359,7 @@ def _insert_token_streams(
     lemma_rows = [
         (position, str(token.lemma), token.start, token.end)
         for position, token in enumerate(analysis.tokens)
-        if token.lemma
+        if token.lemma and said(token.start, token.end)
     ]
     insert_stream("lemma", "lemma", lemma_rows, len(analysis.tokens))
     return len(spans)
@@ -373,7 +393,9 @@ def build_index(
     cached videos, because removing a line from a file is not a decision about what was already
     fetched. A listed channel's varieties and regions are also read from its catalogue.
 
-    A blocked channel (`blocking.py`) is always left out, listed or not.
+    A blocked channel (`blocking.py`) is always left out, listed or not. So is a video that still
+    has creator captions in a language whose clips come from automatic ones, which an update switches,
+    and a video whose captions an update refused.
     """
     if not 1 <= max_ngram <= 8:
         raise ValueError("max_ngram must be between 1 and 8")
@@ -382,8 +404,15 @@ def build_index(
         location = data_dir / "raw" / "corpora"
         raise ValueError(f"no versioned cached transcripts found under {location}")
     cached_rows = [row for row in all_rows if not is_blocked_channel(row[2].get("channel_id"))]
+    blocked_videos = len(all_rows) - len(cached_rows)
     if not cached_rows:
         raise ValueError("every cached transcript belongs to a blocked channel")
+    unusable: Counter[str] = Counter(
+        row[2]["source_language"] for row in cached_rows if not row[2]["usable"]
+    )
+    cached_rows = [row for row in cached_rows if row[2]["usable"]]
+    if not cached_rows:
+        raise ValueError("no cached video has usable captions; run an update to download them")
     channels = _catalogue_channels(catalogue_dir)
     disabled = {key for key, channel in channels.items() if not channel.enabled}
     raw_rows = [
@@ -503,8 +532,9 @@ def build_index(
                     INSERT INTO segments(
                         segment_id, source_language, track_id, video_key, text, start, end,
                         clip_start, clip_end, boundary_reason, boundary_confidence, quality_score,
-                        token_count, segments_json, analysis_json, analyzed_token_count
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        token_count, has_sound_label, segments_json, analysis_json,
+                        analyzed_token_count
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         segment.id,
@@ -520,6 +550,7 @@ def build_index(
                         segment.boundary_confidence,
                         segment.quality_score,
                         segment.token_count,
+                        segment.has_sound_label,
                         json.dumps(
                             [asdict(item) for item in segment.segments],
                             ensure_ascii=False,
@@ -610,7 +641,8 @@ def build_index(
         "occurrence_count": occurrence_count,
         "caption_kinds": dict(sorted(caption_counts.items())),
         "excluded_disabled_channels": dict(sorted(excluded.items())),
-        "excluded_blocked_videos": len(all_rows) - len(cached_rows),
+        "excluded_blocked_videos": blocked_videos,
+        "excluded_unusable_captions": dict(sorted(unusable.items())),
         "boundaries": dict(sorted(boundary_counts.items())),
         "languages": languages,
         "database": str(index_dir / "corpus.sqlite3"),

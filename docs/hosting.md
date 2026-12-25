@@ -144,6 +144,20 @@ downloaded and are left out of every index build, even when a catalogue enables 
 cached. After an upgrade that extends the list, run `reindex`. The build report counts these videos under
 `excluded_blocked_videos`.
 
+**Clips come from automatic captions, except in Chinese.** A cached video that has only creator captions is left
+out of the index until an update has fetched its automatic ones. Every update looks through the cache for such videos,
+beyond the acquisition limit, and asks YouTube about each only once. It also checks older videos whose automatic
+captions may be a machine translation. `captions_switched` and `captions_refused`
+in the update's summary count them, and the build report lists the ones left out under `excluded_unusable_captions`.
+
+### Upgrading a host to 0.7.0
+
+- **Run `reindex` at once, then `update`.** The index has a new column, so search answers 503 until `reindex`
+  finishes. `reindex` leaves out the videos that still have creator captions, and `update` brings them back with
+  automatic ones. If YouTube refuses (HTTP 429), the next update goes on from there.
+- **Many `segment_id`s change**: all of the switched videos, and the passages that the new rules cut differently. A host that
+  stored one should fall back to the video and the time that it saved with it.
+
 ### Upgrading a host from 0.4.0 or earlier
 
 - **Rebuild the index at once.** The index has a new column, so search answers 503 until

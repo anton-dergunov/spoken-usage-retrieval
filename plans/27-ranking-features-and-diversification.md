@@ -46,7 +46,7 @@ useful ranker.
 - **Start with signals that cost nothing** and lower a clip's rank without removing it, because natural, untidy speech is wanted too:
   - no sentence mark in the passage: text errors in 33% of such clips against 7% of the others. Found after the labels were
     seen, and mostly in Russian, so test it on new labels ([evidence](../experiments/caption-sources/README.md));
-  - a sound label such as `[music]` in the passage or close to it, since songs make poor examples. Only five labelled clips had
+  - a sound label such as `[music]` in the passage (`segments.has_sound_label`) or close to it, since songs make poor examples. Only five labelled clips had
     one, so this is the owner's judgment and not yet a measurement;
   - how common the other words are, and how long the passage is.
 - **Do not use disagreement with our own recognition.** It does mark flawed clips (38% against 9%), but it needs the audio of every

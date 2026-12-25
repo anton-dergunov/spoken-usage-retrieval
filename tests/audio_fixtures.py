@@ -48,7 +48,7 @@ def install_caption_video(
     provider_video_id: str = "video-1",
     language: str = "es",
     channel: str = "channel-a",
-    caption_kind: str = "manual",
+    caption_kind: str = "automatic",
     duration: float = 120.0,
 ) -> str:
     """Create the minimal valid caption cache the audio cache is co-located with."""

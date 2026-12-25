@@ -78,8 +78,7 @@ A multilingual subtitle-only architecture, verified end to end with the initial 
 
 - channel discovery and caption acquisition through `yt-dlp`, with no video download and no audio
   download unless audio is explicitly enabled;
-- creator-authored captions preferred, original-language automatic captions as a visible fallback (to be reversed by
-  [Plan 23](../plans/23-passage-fixes.md), see below);
+- clips from the automatic captions of the original speech, and from creator captions only in Chinese;
 - timestamp-aware reconstruction of complete utterances from caption events;
 - accent-tolerant surface and lemma retrieval of words and contiguous 1–5-word phrases;
 - deterministic ranking, cross-video diversification, and range-limited YouTube playback with
@@ -136,11 +135,29 @@ purpose alongside it.
 
 ### Segmentation
 
+**Which captions.** Clips come from the captions that YouTube recognized from the original speech. A machine
+translation (its address has `tlang`), the captions of a dub, and a text that is not in the expected
+language are refused. A video without usable captions is skipped and counted. Chinese uses creator
+captions, because YouTube does not recognize Mandarin. A creator track that was cached earlier stays as
+a secondary track.
+
 Subtitle cues are poor linguistic units, so segments are built by accumulating caption events and
-closing a group at the first of: terminal punctuation, a pause above a threshold, a hard duration or
-token limit, or end of track. Very short groups are merged forward. The boundary reason is retained,
+closing a group at the first of: the end of a sentence, an ellipsis, a change of speaker, a pause above
+a threshold, a hard duration or token limit, or end of track. The boundary reason is retained,
 because a segment that ended at punctuation is better evidence than one that hit the hard limit, and
-ranking should be able to tell the difference.
+ranking should be able to tell the difference. The rules were checked by reading real captions
+([passage fixes](../experiments/passage-fixes/README.md)):
+
+- **Periods.** One after a title, an abbreviation, an initial inside a name, or a German date does not
+  end a sentence. Where the case is open, the next word decides.
+- **Speakers.** YouTube writes `>>` before a new speaker. The sign is dropped at the start of a passage and
+  kept between two speakers. Before a lower-case word it is often misplaced, so it does not cut there. A dash
+  means a speaker only in creator captions; in automatic ones it is a minus or stands inside a sentence.
+- **Short groups.** Under four words, a group joins its neighbour unless a sentence ended there. A question
+  also takes its marked answer when one of the two is that short.
+- **Labels.** `[music]`, `♪` and the like stay in the text, as YouTube shows them. Words inside square
+  brackets are not counted, indexed or suggested, and no phrase is found across a label. A label never
+  extends a passage over a pause. `has_sound_label` marks the passage for ranking.
 
 The intended output is a clip that starts shortly before the relevant utterance and ends when the
 sentence or conversational turn is complete, which is why clips carry a small amount of padding on

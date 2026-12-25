@@ -49,6 +49,10 @@ UNSPACED_RE = re.compile(f"[{_UNSPACED}]")
 TERMINAL_RE = re.compile(r"[.!?…。！？｡．।॥؟۔][\]\)\"'»”’」』）】]*\s*$")
 # In Greek a semicolon is the question mark.
 GREEK_TERMINAL_RE = re.compile(r"[.!?…;\u037e][\]\)\"'»”’]*\s*$")
+ELLIPSIS_RE = re.compile(r"(?:…|\.{3})[\]\)\"'»”’」』）】]*\s*$")
+# What a caption writes in square brackets is a sound, a speaker's name or a censored word. Nobody
+# says it.
+LABEL_RE = re.compile(r"\[[^\]]*\]|【[^】]*】")
 SPACE_BEFORE_PUNCTUATION_RE = re.compile(r"\s+([,.;:!?…%\]\)、。，！？；：」』）】])")
 SPACE_AFTER_OPEN_RE = re.compile(r"([¿¡\[\(「『（【])\s+")
 UNSPACED_EDGE = f"{_UNSPACED}{_MARKS}、。，！？；：」』）】「『（【"
@@ -167,9 +171,94 @@ def word_count(value: str) -> int:
     return len(tokens) - len(unspaced) + max(1, round(words))
 
 
-def ends_sentence(value: str, language: str = "") -> bool:
+def spoken_word_count(value: str) -> int:
+    """How many words are said, without what stands in square brackets."""
+    return word_count(LABEL_RE.sub(" ", value))
+
+
+def label_spans(value: str) -> list[tuple[int, int]]:
+    """Where the text is a label in square brackets."""
+    return [match.span() for match in LABEL_RE.finditer(value)]
+
+
+def has_sound_label(value: str) -> bool:
+    """Whether a caption names a sound or marks music. `[ __ ]` is a censored word, not a sound."""
+    return (
+        "♪" in value
+        or "♫" in value
+        or any(TOKEN_RE.search(label) for label in LABEL_RE.findall(value))
+    )
+
+
+# A name follows these, so their period never ends a sentence.
+_TITLES = frozenset(
+    "sr sra srta dr dra dres mr mrs ms prof st mme mlle hr dhr mevr mgr inż sig dott κ κα".split()
+)
+# These can end a sentence. They do not when it visibly goes on.
+_ABBREVIATIONS = frozenset(
+    # Spanish, Portuguese, Italian, French
+    "ej núm pág aprox máx mín ud uds vd vds etc vs ecc env"
+    # English, German, Dutch
+    " approx ca bzw usw evtl inkl ggf bspw nr bijv bv enz"
+    # Polish, Turkish, Indonesian, Greek
+    " np ul tys mln mld zł godz ok tzw itd itp vb örn dll dsb κλπ"
+    # Russian
+    " гг вв руб коп тыс млн млрд км см мм ул им стр др пр кв".split()
+)
+_BEFORE_A_GERMAN_DATE = frozenset("am ab bis dem den der im vom zum".split())
+_DOTTED_RE = re.compile(r"(?:[^\W\d_]{1,3}\.){2,}")
+_INITIAL_RE = re.compile(r"[^\W\d_]\.")
+_OPENING = "¿¡\"'«“‘([{-–—"
+
+
+def _period_continues(value: str, following: str, language: str) -> bool:
+    """Whether the period at the end of `value` belongs to its last word, given what follows it."""
+    primary = language.split("-")[0]
+    words = value.split()
+    last = words[-1].lstrip(_OPENING)
+    following = LABEL_RE.sub(" ", following).strip().lstrip(_OPENING)
+    if not last.endswith(".") or not following:
+        return False
+    if primary == "th":
+        return True  # Thai has no full stop. It writes a period only in abbreviations.
+    word = last[:-1].casefold()
+    if word in _TITLES or (last == "M." and primary == "fr"):
+        return True
+    goes_on = following[0].islower()
+    if word.isdigit():
+        # Only these languages write "3rd" as "3.": "am 3. Oktober", "23. gün".
+        dated = len(words) > 1 and words[-2].casefold() in _BEFORE_A_GERMAN_DATE
+        return (primary in {"de", "pl", "tr"} and goes_on) or (primary == "de" and dated)
+    if word in _ABBREVIATIONS or _DOTTED_RE.fullmatch(last):
+        return goes_on or following[0].isdigit()
+    if not _INITIAL_RE.fullmatch(last):
+        return False
+    if goes_on or not last[0].isupper():
+        return goes_on
+    # An initial inside a name: "J. K. Rowling", "John F. Kennedy", but not "vitamina C. Luego".
+    # Elsewhere a capital before the letter is no sign of one: "Primera Federal A. El ganador".
+    before = words[-2] if len(words) > 1 else ""
+    inside_name = (
+        primary in {"en", "de", "nl", "pl"}
+        and before[:1].isupper()
+        and not TERMINAL_RE.search(before)
+    )
+    return bool(
+        inside_name or _INITIAL_RE.fullmatch(before) or _INITIAL_RE.fullmatch(following.split()[0])
+    )
+
+
+def ends_sentence(value: str, language: str = "", following: str = "") -> bool:
+    """Whether the text ends a sentence. `following` is the text after it, where it is known."""
     pattern = GREEK_TERMINAL_RE if language.split("-")[0] == "el" else TERMINAL_RE
-    return pattern.search(value) is not None
+    if pattern.search(value) is None:
+        return False
+    return not _period_continues(value, following, language)
+
+
+def trails_off(value: str) -> bool:
+    """Whether the text ends in an ellipsis, which often means that the sentence goes on."""
+    return ELLIPSIS_RE.search(value) is not None
 
 
 def normalized_query(value: str, language: str = "") -> tuple[str, list[TextToken]]:
@@ -215,7 +304,9 @@ def join_text(left: str, right: str, *, pieces: bool = False) -> str:
         return right
     if not right:
         return left
-    if right[0] in ",.;:!?…%])}»”’" or left[-1] in "¿¡[({—-/":
+    # A dash that stands alone is punctuation between two words; one that ends a word joins them.
+    joined = left[-1] in "¿¡[({/" or (left[-1] in "—-" and len(left) > 1 and left[-2] != " ")
+    if right[0] in ",.;:!?…%])}»”’" or joined:
         return clean_spacing(left + right)
     if pieces and UNSPACED_START_RE.match(right) and UNSPACED_END_RE.search(left):
         return clean_spacing(left + right)

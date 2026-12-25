@@ -45,10 +45,11 @@ def add_video(
     *,
     language: str = "es",
     payload_name: str = "manual.json3",
+    caption_kind: str = "automatic",
 ) -> None:
     provider = "youtube"
     stable_video_key = video_key(provider, language, video_id)
-    stable_track_id = track_id(stable_video_key, "manual", language)
+    stable_track_id = track_id(stable_video_key, caption_kind, language)
     video_dir = data_dir / "raw" / "corpora" / language / stable_video_key / stable_track_id
     video_dir.mkdir(parents=True)
     caption_bytes = (FIXTURES / payload_name).read_bytes()
@@ -71,7 +72,7 @@ def add_video(
         "thumbnail": None,
         "varieties": ["Fixture"],
         "speech_style": ["conversation"],
-        "caption_kind": "manual",
+        "caption_kind": caption_kind,
         "caption_language": language,
         "content_sha256": hashlib.sha256(caption_bytes).hexdigest(),
     }
@@ -113,15 +114,42 @@ def test_index_supports_accent_tolerant_words_phrases_and_highlights(tmp_path):
         result["sentence"][result["match"]["char_start"] : result["match"]["char_end"]].casefold()
         == "la verdad"
     )
-    assert result["segments"] == [
-        {
-            "text": result["sentence"],
-            "start": result["sentence_start"],
-            "end": result["sentence_end"],
-            "char_start": 0,
-            "char_end": len(result["sentence"]),
-        }
+    pieces = [
+        result["sentence"][item["char_start"] : item["char_end"]] for item in result["segments"]
     ]
+    assert pieces == [item["text"] for item in result["segments"]]
+    assert " ".join(pieces) == result["sentence"]
+
+
+def test_a_word_inside_a_label_is_not_found(tmp_path):
+    data_dir = tmp_path / "data"
+    add_video(data_dir, "video", "Channel", language="en")
+    raw = next(data_dir.glob("raw/corpora/en/*/*/subtitles.raw.json3"))
+    texts = ["[upbeat techno music]", "Ah, I [soft laughter] see.", "She was very upbeat today."]
+    events = [
+        {"tStartMs": index * 1000, "dDurationMs": 900, "segs": [{"utf8": text}]}
+        for index, text in enumerate(texts)
+    ]
+    raw.write_text(json.dumps({"events": events}))
+    metadata = json.loads(raw.with_name("metadata.json").read_text())
+    metadata["content_sha256"] = hashlib.sha256(raw.read_bytes()).hexdigest()
+    raw.with_name("metadata.json").write_text(json.dumps(metadata))
+    build_index(data_dir=data_dir)
+
+    corpus = Corpus(data_dir)
+    found = corpus.search("upbeat", source_language="en")["results"]
+    assert [item["sentence"] for item in found] == ["She was very upbeat today."]
+    assert corpus.search("laughter", source_language="en")["total_occurrences"] == 0
+    # Nor is a phrase found across the label, which was not said in one breath.
+    assert corpus.search("I see", source_language="en")["total_occurrences"] == 0
+    suggested = {item["normalized"] for item in corpus.suggestions(source_language="en")}
+    assert not any("laughter" in text or "techno" in text for text in suggested)
+    with sqlite3.connect(data_dir / "index" / "corpus.sqlite3") as connection:
+        marks = dict(connection.execute("SELECT text, has_sound_label FROM segments"))
+    assert marks == {
+        "[upbeat techno music] Ah, I [soft laughter] see.": 1,
+        "She was very upbeat today.": 0,
+    }
 
 
 def test_search_suggestions_counts_and_status_are_language_scoped(tmp_path):
@@ -204,7 +232,7 @@ def test_api_contract_requires_and_preserves_language(tmp_path):
     assert status["videos"] == 2
     assert status["max_ngram"] == 5
     assert status["analyzer_selection"] == "auto"
-    assert status["database_schema_version"] == 6
+    assert status["database_schema_version"] == 7
 
 
 def test_pre_version_index_requires_a_rebuild(tmp_path):

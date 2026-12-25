@@ -744,7 +744,7 @@ def serve_main(argv: Sequence[str] | None = None) -> int:
 
 def _synthetic_metadata(caption_bytes: bytes) -> dict[str, Any]:
     stable_video_key = video_key("youtube", "en", "synthetic-video")
-    stable_track_id = track_id(stable_video_key, "manual", "en")
+    stable_track_id = track_id(stable_video_key, "automatic", "en")
     return {
         "cache_schema_version": CACHE_SCHEMA_VERSION,
         "catalogue_schema_version": 1,
@@ -764,7 +764,7 @@ def _synthetic_metadata(caption_bytes: bytes) -> dict[str, Any]:
         "thumbnail": None,
         "varieties": ["Synthetic"],
         "speech_style": ["conversation"],
-        "caption_kind": "manual",
+        "caption_kind": "automatic",
         "caption_language": "en",
         "content_sha256": hashlib.sha256(caption_bytes).hexdigest(),
     }

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -236,6 +237,8 @@ class Indexer:
                         audio_cached=int(report.get("audio_cached", 0)),
                         audio_failed=int(report.get("audio_failed", 0)),
                         audio_complete=bool(report.get("audio_complete", True)),
+                        captions_switched=int(report.get("captions_switched", 0)),
+                        captions_refused=dict(report.get("captions_refused", {})),
                     )
                 )
             except Exception as error:
@@ -298,6 +301,10 @@ class Indexer:
             audio_cached=sum(item.audio_cached for item in languages),
             audio_failed=sum(item.audio_failed for item in languages),
             audio_complete=audio_complete,
+            captions_switched=sum(item.captions_switched for item in languages),
+            captions_refused=dict(
+                sum((Counter(item.captions_refused) for item in languages), Counter())
+            ),
         )
 
 

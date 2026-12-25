@@ -5,7 +5,7 @@ import hashlib
 from .text import TOKENIZER_ID
 
 CACHE_SCHEMA_VERSION = 1
-DATABASE_SCHEMA_VERSION = 6  # tokens split and normalized by script
+DATABASE_SCHEMA_VERSION = 7  # words inside labels are not indexed; passages mark sound labels
 REPORT_SCHEMA_VERSION = 1
 ANALYZER_ID = TOKENIZER_ID
 

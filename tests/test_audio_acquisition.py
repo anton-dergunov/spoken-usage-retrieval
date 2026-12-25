@@ -403,8 +403,7 @@ def caption_runner(tmp_path, *, audio_calls, audio_error=None):
                     "channel": "One",
                     "duration": 120,
                     "license": "Standard YouTube License",
-                    "subtitles": {"es": [{"ext": "json3"}]},
-                    "automatic_captions": {},
+                    "automatic_captions": {"es-orig": [{"ext": "json3"}]},
                     "formats": [audio_format("251", filesize=1_000)],
                 }
             )

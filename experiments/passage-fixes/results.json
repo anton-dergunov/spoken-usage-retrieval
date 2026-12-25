@@ -1,0 +1,714 @@
+{
+ "release": "v0.6.1",
+ "seed": 23,
+ "languages": {
+  "ar": {
+   "videos": 10,
+   "old_passages_that_changed": 0.217,
+   "changed_passages_by_kind": {
+    "cut or label": 142,
+    "joined": 52,
+    "sign": 148
+   },
+   "before": {
+    "passages": 1311,
+    "reasons": {
+     "end": 6,
+     "forced": 234,
+     "pause": 275,
+     "punctuation": 796
+    },
+    "median_words": 10,
+    "median_seconds": 4.04,
+    "under_4_words": 0.127,
+    "over_10_seconds": 0.253,
+    "two_speakers": 0.068
+   },
+   "after": {
+    "passages": 1369,
+    "reasons": {
+     "end": 3,
+     "forced": 209,
+     "pause": 261,
+     "punctuation": 784,
+     "speaker": 112
+    },
+    "median_words": 9,
+    "median_seconds": 3.84,
+    "under_4_words": 0.12,
+    "over_10_seconds": 0.229,
+    "two_speakers": 0.057
+   }
+  },
+  "de": {
+   "videos": 14,
+   "old_passages_that_changed": 0.041,
+   "changed_passages_by_kind": {
+    "cut or label": 32,
+    "joined": 38
+   },
+   "before": {
+    "passages": 2675,
+    "reasons": {
+     "end": 6,
+     "forced": 327,
+     "pause": 389,
+     "punctuation": 1953
+    },
+    "median_words": 11,
+    "median_seconds": 3.56,
+    "under_4_words": 0.114,
+    "over_10_seconds": 0.142,
+    "two_speakers": 0.0
+   },
+   "after": {
+    "passages": 2636,
+    "reasons": {
+     "end": 4,
+     "forced": 326,
+     "pause": 386,
+     "punctuation": 1920
+    },
+    "median_words": 11.0,
+    "median_seconds": 3.6,
+    "under_4_words": 0.111,
+    "over_10_seconds": 0.142,
+    "two_speakers": 0.0
+   }
+  },
+  "el": {
+   "videos": 10,
+   "old_passages_that_changed": 0.25,
+   "changed_passages_by_kind": {
+    "cut or label": 144,
+    "joined": 82,
+    "sign": 495
+   },
+   "before": {
+    "passages": 2899,
+    "reasons": {
+     "end": 4,
+     "forced": 244,
+     "pause": 246,
+     "punctuation": 2405
+    },
+    "median_words": 8,
+    "median_seconds": 2.76,
+    "under_4_words": 0.199,
+    "over_10_seconds": 0.082,
+    "two_speakers": 0.057
+   },
+   "after": {
+    "passages": 2896,
+    "reasons": {
+     "end": 3,
+     "forced": 235,
+     "pause": 232,
+     "punctuation": 2361,
+     "speaker": 65
+    },
+    "median_words": 8.0,
+    "median_seconds": 2.71,
+    "under_4_words": 0.183,
+    "over_10_seconds": 0.079,
+    "two_speakers": 0.045
+   }
+  },
+  "en": {
+   "videos": 28,
+   "old_passages_that_changed": 0.258,
+   "changed_passages_by_kind": {
+    "cut or label": 285,
+    "joined": 255,
+    "sign": 2014
+   },
+   "before": {
+    "passages": 10396,
+    "reasons": {
+     "end": 10,
+     "forced": 526,
+     "pause": 362,
+     "punctuation": 9498
+    },
+    "median_words": 8.0,
+    "median_seconds": 2.0,
+    "under_4_words": 0.218,
+    "over_10_seconds": 0.025,
+    "two_speakers": 0.035
+   },
+   "after": {
+    "passages": 10263,
+    "reasons": {
+     "end": 6,
+     "forced": 516,
+     "pause": 341,
+     "punctuation": 9328,
+     "speaker": 72
+    },
+    "median_words": 8,
+    "median_seconds": 2.04,
+    "under_4_words": 0.205,
+    "over_10_seconds": 0.024,
+    "two_speakers": 0.032
+   }
+  },
+  "es": {
+   "videos": 306,
+   "old_passages_that_changed": 0.052,
+   "changed_passages_by_kind": {
+    "cut or label": 3296,
+    "joined": 546,
+    "sign": 382
+   },
+   "before": {
+    "passages": 83770,
+    "reasons": {
+     "end": 78,
+     "forced": 4171,
+     "pause": 6021,
+     "punctuation": 73500
+    },
+    "median_words": 6.0,
+    "median_seconds": 1.84,
+    "under_4_words": 0.274,
+    "over_10_seconds": 0.043,
+    "two_speakers": 0.0
+   },
+   "after": {
+    "passages": 83616,
+    "reasons": {
+     "ellipsis": 2,
+     "end": 50,
+     "forced": 4187,
+     "pause": 5902,
+     "punctuation": 73475
+    },
+    "median_words": 6.0,
+    "median_seconds": 1.88,
+    "under_4_words": 0.275,
+    "over_10_seconds": 0.043,
+    "two_speakers": 0.0
+   }
+  },
+  "fr": {
+   "videos": 15,
+   "old_passages_that_changed": 0.028,
+   "changed_passages_by_kind": {
+    "cut or label": 54,
+    "joined": 21
+   },
+   "before": {
+    "passages": 2959,
+    "reasons": {
+     "end": 8,
+     "forced": 488,
+     "pause": 301,
+     "punctuation": 2162
+    },
+    "median_words": 13,
+    "median_seconds": 3.8,
+    "under_4_words": 0.108,
+    "over_10_seconds": 0.068,
+    "two_speakers": 0.0
+   },
+   "after": {
+    "passages": 2951,
+    "reasons": {
+     "ellipsis": 2,
+     "end": 7,
+     "forced": 488,
+     "pause": 296,
+     "punctuation": 2158
+    },
+    "median_words": 13,
+    "median_seconds": 3.72,
+    "under_4_words": 0.107,
+    "over_10_seconds": 0.066,
+    "two_speakers": 0.0
+   }
+  },
+  "hi": {
+   "videos": 10,
+   "old_passages_that_changed": 0.063,
+   "changed_passages_by_kind": {
+    "cut or label": 112,
+    "joined": 26,
+    "sign": 4
+   },
+   "before": {
+    "passages": 2582,
+    "reasons": {
+     "end": 5,
+     "forced": 227,
+     "pause": 571,
+     "punctuation": 1779
+    },
+    "median_words": 9.0,
+    "median_seconds": 3.03,
+    "under_4_words": 0.144,
+    "over_10_seconds": 0.057,
+    "two_speakers": 0.0
+   },
+   "after": {
+    "passages": 2561,
+    "reasons": {
+     "end": 2,
+     "forced": 225,
+     "pause": 555,
+     "punctuation": 1779
+    },
+    "median_words": 9,
+    "median_seconds": 3.04,
+    "under_4_words": 0.147,
+    "over_10_seconds": 0.059,
+    "two_speakers": 0.0
+   }
+  },
+  "id": {
+   "videos": 10,
+   "old_passages_that_changed": 0.063,
+   "changed_passages_by_kind": {
+    "cut or label": 68,
+    "joined": 10
+   },
+   "before": {
+    "passages": 1714,
+    "reasons": {
+     "end": 8,
+     "forced": 166,
+     "pause": 162,
+     "punctuation": 1378
+    },
+    "median_words": 6.0,
+    "median_seconds": 2.3,
+    "under_4_words": 0.3,
+    "over_10_seconds": 0.122,
+    "two_speakers": 0.0
+   },
+   "after": {
+    "passages": 1684,
+    "reasons": {
+     "end": 2,
+     "forced": 166,
+     "pause": 138,
+     "punctuation": 1378
+    },
+    "median_words": 6.0,
+    "median_seconds": 2.09,
+    "under_4_words": 0.305,
+    "over_10_seconds": 0.118,
+    "two_speakers": 0.0
+   }
+  },
+  "it": {
+   "videos": 10,
+   "old_passages_that_changed": 0.151,
+   "changed_passages_by_kind": {
+    "cut or label": 52,
+    "joined": 12,
+    "sign": 90
+   },
+   "before": {
+    "passages": 1028,
+    "reasons": {
+     "end": 3,
+     "forced": 171,
+     "pause": 117,
+     "punctuation": 737
+    },
+    "median_words": 11.0,
+    "median_seconds": 3.74,
+    "under_4_words": 0.161,
+    "over_10_seconds": 0.149,
+    "two_speakers": 0.018
+   },
+   "after": {
+    "passages": 1027,
+    "reasons": {
+     "end": 2,
+     "forced": 173,
+     "pause": 118,
+     "punctuation": 726,
+     "speaker": 8
+    },
+    "median_words": 11,
+    "median_seconds": 3.72,
+    "under_4_words": 0.151,
+    "over_10_seconds": 0.15,
+    "two_speakers": 0.019
+   }
+  },
+  "ja": {
+   "videos": 10,
+   "old_passages_that_changed": 0.049,
+   "changed_passages_by_kind": {
+    "cut or label": 116,
+    "joined": 22,
+    "sign": 14
+   },
+   "before": {
+    "passages": 3138,
+    "reasons": {
+     "end": 4,
+     "forced": 405,
+     "pause": 394,
+     "punctuation": 2335
+    },
+    "median_words": 9.0,
+    "median_seconds": 1.2,
+    "under_4_words": 0.235,
+    "over_10_seconds": 0.03,
+    "two_speakers": 0.0
+   },
+   "after": {
+    "passages": 3136,
+    "reasons": {
+     "end": 2,
+     "forced": 415,
+     "pause": 391,
+     "punctuation": 2328
+    },
+    "median_words": 9.0,
+    "median_seconds": 1.2,
+    "under_4_words": 0.237,
+    "over_10_seconds": 0.03,
+    "two_speakers": 0.0
+   }
+  },
+  "ko": {
+   "videos": 10,
+   "old_passages_that_changed": 0.242,
+   "changed_passages_by_kind": {
+    "cut or label": 70,
+    "joined": 77,
+    "sign": 455
+   },
+   "before": {
+    "passages": 2703,
+    "reasons": {
+     "end": 4,
+     "forced": 166,
+     "pause": 337,
+     "punctuation": 2196
+    },
+    "median_words": 6,
+    "median_seconds": 2.46,
+    "under_4_words": 0.301,
+    "over_10_seconds": 0.102,
+    "two_speakers": 0.031
+   },
+   "after": {
+    "passages": 2652,
+    "reasons": {
+     "ellipsis": 1,
+     "end": 4,
+     "forced": 166,
+     "pause": 318,
+     "punctuation": 2127,
+     "speaker": 36
+    },
+    "median_words": 6.0,
+    "median_seconds": 2.56,
+    "under_4_words": 0.278,
+    "over_10_seconds": 0.103,
+    "two_speakers": 0.054
+   }
+  },
+  "nl": {
+   "videos": 15,
+   "old_passages_that_changed": 0.007,
+   "changed_passages_by_kind": {
+    "cut or label": 20,
+    "joined": 5
+   },
+   "before": {
+    "passages": 3414,
+    "reasons": {
+     "end": 6,
+     "forced": 538,
+     "pause": 218,
+     "punctuation": 2652
+    },
+    "median_words": 8.0,
+    "median_seconds": 2.24,
+    "under_4_words": 0.223,
+    "over_10_seconds": 0.068,
+    "two_speakers": 0.0
+   },
+   "after": {
+    "passages": 3414,
+    "reasons": {
+     "end": 6,
+     "forced": 538,
+     "pause": 218,
+     "punctuation": 2652
+    },
+    "median_words": 8.0,
+    "median_seconds": 2.2,
+    "under_4_words": 0.225,
+    "over_10_seconds": 0.067,
+    "two_speakers": 0.0
+   }
+  },
+  "pl": {
+   "videos": 15,
+   "old_passages_that_changed": 0.335,
+   "changed_passages_by_kind": {
+    "cut or label": 86,
+    "joined": 211,
+    "sign": 615
+   },
+   "before": {
+    "passages": 3261,
+    "reasons": {
+     "end": 8,
+     "forced": 458,
+     "pause": 713,
+     "punctuation": 2082
+    },
+    "median_words": 8,
+    "median_seconds": 3.26,
+    "under_4_words": 0.194,
+    "over_10_seconds": 0.175,
+    "two_speakers": 0.025
+   },
+   "after": {
+    "passages": 3081,
+    "reasons": {
+     "end": 3,
+     "forced": 455,
+     "pause": 656,
+     "punctuation": 1943,
+     "speaker": 24
+    },
+    "median_words": 9,
+    "median_seconds": 3.52,
+    "under_4_words": 0.147,
+    "over_10_seconds": 0.183,
+    "two_speakers": 0.058
+   }
+  },
+  "pt": {
+   "videos": 10,
+   "old_passages_that_changed": 0.283,
+   "changed_passages_by_kind": {
+    "cut or label": 71,
+    "joined": 45,
+    "sign": 291
+   },
+   "before": {
+    "passages": 1556,
+    "reasons": {
+     "end": 4,
+     "forced": 297,
+     "pause": 108,
+     "punctuation": 1147
+    },
+    "median_words": 9.0,
+    "median_seconds": 2.75,
+    "under_4_words": 0.186,
+    "over_10_seconds": 0.059,
+    "two_speakers": 0.042
+   },
+   "after": {
+    "passages": 1522,
+    "reasons": {
+     "end": 4,
+     "forced": 294,
+     "pause": 105,
+     "punctuation": 1109,
+     "speaker": 10
+    },
+    "median_words": 9.0,
+    "median_seconds": 2.84,
+    "under_4_words": 0.161,
+    "over_10_seconds": 0.059,
+    "two_speakers": 0.056
+   }
+  },
+  "ru": {
+   "videos": 34,
+   "old_passages_that_changed": 0.18,
+   "changed_passages_by_kind": {
+    "cut or label": 558,
+    "joined": 271,
+    "sign": 1144
+   },
+   "before": {
+    "passages": 12590,
+    "reasons": {
+     "end": 19,
+     "forced": 759,
+     "pause": 1716,
+     "punctuation": 10096
+    },
+    "median_words": 8.0,
+    "median_seconds": 3.16,
+    "under_4_words": 0.161,
+    "over_10_seconds": 0.092,
+    "two_speakers": 0.029
+   },
+   "after": {
+    "passages": 12294,
+    "reasons": {
+     "end": 10,
+     "forced": 757,
+     "pause": 1541,
+     "punctuation": 9933,
+     "speaker": 53
+    },
+    "median_words": 9.0,
+    "median_seconds": 3.2,
+    "under_4_words": 0.142,
+    "over_10_seconds": 0.091,
+    "two_speakers": 0.031
+   }
+  },
+  "th": {
+   "videos": 10,
+   "old_passages_that_changed": 0.637,
+   "changed_passages_by_kind": {
+    "cut or label": 1046,
+    "joined": 741,
+    "sign": 51
+   },
+   "before": {
+    "passages": 1668,
+    "reasons": {
+     "end": 9,
+     "forced": 1096,
+     "pause": 528,
+     "punctuation": 35
+    },
+    "median_words": 32.0,
+    "median_seconds": 8.8,
+    "under_4_words": 0.026,
+    "over_10_seconds": 0.288,
+    "two_speakers": 0.401
+   },
+   "after": {
+    "passages": 2444,
+    "reasons": {
+     "end": 5,
+     "forced": 711,
+     "pause": 363,
+     "speaker": 1365
+    },
+    "median_words": 14.0,
+    "median_seconds": 4.86,
+    "under_4_words": 0.047,
+    "over_10_seconds": 0.135,
+    "two_speakers": 0.237
+   }
+  },
+  "tr": {
+   "videos": 10,
+   "old_passages_that_changed": 0.129,
+   "changed_passages_by_kind": {
+    "cut or label": 41,
+    "joined": 45,
+    "sign": 270
+   },
+   "before": {
+    "passages": 3386,
+    "reasons": {
+     "end": 3,
+     "forced": 29,
+     "pause": 186,
+     "punctuation": 3168
+    },
+    "median_words": 6.0,
+    "median_seconds": 2.04,
+    "under_4_words": 0.239,
+    "over_10_seconds": 0.031,
+    "two_speakers": 0.018
+   },
+   "after": {
+    "passages": 3304,
+    "reasons": {
+     "forced": 29,
+     "pause": 135,
+     "punctuation": 3136,
+     "speaker": 4
+    },
+    "median_words": 6.0,
+    "median_seconds": 2.04,
+    "under_4_words": 0.221,
+    "over_10_seconds": 0.029,
+    "two_speakers": 0.021
+   }
+  },
+  "vi": {
+   "videos": 10,
+   "old_passages_that_changed": 0.217,
+   "changed_passages_by_kind": {
+    "cut or label": 201,
+    "joined": 66,
+    "sign": 439
+   },
+   "before": {
+    "passages": 3385,
+    "reasons": {
+     "end": 2,
+     "forced": 351,
+     "pause": 86,
+     "punctuation": 2946
+    },
+    "median_words": 11,
+    "median_seconds": 2.56,
+    "under_4_words": 0.165,
+    "over_10_seconds": 0.003,
+    "two_speakers": 0.039
+   },
+   "after": {
+    "passages": 3355,
+    "reasons": {
+     "end": 1,
+     "forced": 350,
+     "pause": 80,
+     "punctuation": 2915,
+     "speaker": 9
+    },
+    "median_words": 11,
+    "median_seconds": 2.6,
+    "under_4_words": 0.155,
+    "over_10_seconds": 0.004,
+    "two_speakers": 0.046
+   }
+  },
+  "zh": {
+   "videos": 17,
+   "old_passages_that_changed": 0.0,
+   "changed_passages_by_kind": {},
+   "before": {
+    "passages": 1529,
+    "reasons": {
+     "end": 15,
+     "forced": 1095,
+     "pause": 345,
+     "punctuation": 74
+    },
+    "median_words": 33,
+    "median_seconds": 10.97,
+    "under_4_words": 0.008,
+    "over_10_seconds": 0.605,
+    "two_speakers": 0.0
+   },
+   "after": {
+    "passages": 1529,
+    "reasons": {
+     "ellipsis": 2,
+     "end": 15,
+     "forced": 1095,
+     "pause": 345,
+     "punctuation": 72
+    },
+    "median_words": 33,
+    "median_seconds": 10.97,
+    "under_4_words": 0.008,
+    "over_10_seconds": 0.605,
+    "two_speakers": 0.0
+   }
+  }
+ }
+}

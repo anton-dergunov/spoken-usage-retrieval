@@ -2,7 +2,7 @@
 
 **Status:** Planned
 
-**Depends on:** [Plan 23](23-passage-fixes.md), and best after the pilot of
+**Depends on:** nothing, but best after the pilot of
 [Plan 25](25-passage-extraction-comparison.md). A label belongs to one passage, and changing where passages start and end gives every changed passage a new ID. Labels
 collected before that would be lost. The rubric and the pilot can be prepared earlier.
 

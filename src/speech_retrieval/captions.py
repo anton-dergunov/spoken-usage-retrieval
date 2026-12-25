@@ -9,22 +9,42 @@ from typing import Any
 
 from .identity import segment_id
 from .models import Segment, TimedTextSegment, TimedUnit
-from .text import clean_spacing, ends_sentence, join_text, normalize_token, word_count
-
-ANNOTATION_RE = re.compile(
-    r"\[(?:m[uú]sica|aplausos?|risas?|silencio|inaudible"
-    # What automatic captions write for music, applause and laughter in the languages below.
-    r"|음악|박수|웃음|音乐|音樂|掌声|掌聲|笑声|笑聲|音楽|拍手|笑い"
-    r"|เพลง|ดนตรี|เสียงปรบมือ|เสียงหัวเราะ|संगीत|तालियाँ|तालियां|प्रशंसा|हँसी|हंसी"
-    r"|موسيقى|تصفيق|ضحك|âm nhạc|vỗ tay|tiếng cười)[^]]*\]",
-    re.IGNORECASE,
+from .text import (
+    clean_spacing,
+    ends_sentence,
+    has_sound_label,
+    join_text,
+    normalize_token,
+    spoken_word_count,
+    trails_off,
 )
+
 TAG_RE = re.compile(r"<[^>]+>")
+# YouTube writes `>>` before the words of a new speaker.
+SPEAKER_RE = re.compile(r"^(?:>>+\s*)+")
+# Creators write a dash there. In automatic captions a dash is a minus or stands inside a sentence.
+CREATOR_SPEAKER_RE = re.compile(r"^(?:>>|[-–—](?!\d))")
+# YouTube recognizes no Mandarin, so only there clips come from creator captions. Everywhere else
+# they come from automatic ones, which time every word (`experiments/caption-sources`).
+CREATOR_CAPTION_LANGUAGES = frozenset({"zh"})
+SHORT_WORDS = 4
+CONFIDENCE = {
+    "punctuation": 1.0,
+    "speaker": 0.9,
+    "pause": 0.78,
+    "end": 0.68,
+    "ellipsis": 0.5,
+    "forced": 0.38,
+}
+
+
+def captions_are_used(caption_kind: str, language: str) -> bool:
+    """Whether clips in this language may come from captions of this kind."""
+    return caption_kind != "manual" or language.split("-")[0] in CREATOR_CAPTION_LANGUAGES
 
 
 def _clean_caption(value: str) -> str:
     value = TAG_RE.sub("", value).replace("\n", " ")
-    value = ANNOTATION_RE.sub("", value)
     return clean_spacing(value)
 
 
@@ -96,7 +116,7 @@ def _segment_from_units(
 ) -> Segment:
     text = ""
     timed_segments: list[TimedTextSegment] = []
-    for unit in units:
+    for unit in _without_leading_speaker(units):
         next_text = join_text(text, unit.text, pieces=caption_kind != "manual")
         unit_start = len(text)
         while unit_start < len(next_text) and next_text[unit_start].isspace():
@@ -114,17 +134,12 @@ def _segment_from_units(
     text = clean_spacing(text)
     start = units[0].start
     end = max(units[-1].end, start + 0.08)
-    token_count = word_count(text)
-    confidence = {"punctuation": 1.0, "pause": 0.78, "end": 0.68, "forced": 0.38}.get(
-        boundary_reason, 0.5
-    )
+    token_count = spoken_word_count(text)
+    confidence = CONFIDENCE[boundary_reason]
     duration = end - start
     duration_score = 1.0 if 2 <= duration <= 12 else max(0.0, 1 - abs(duration - 7) / 12)
     length_score = 1.0 if 5 <= token_count <= 25 else max(0.0, 1 - abs(token_count - 15) / 24)
-    source_score = 1.0 if caption_kind == "manual" else 0.65
-    quality = round(
-        0.4 * confidence + 0.25 * duration_score + 0.2 * length_score + 0.15 * source_score, 4
-    )
+    quality = round(0.47 * confidence + 0.29 * duration_score + 0.24 * length_score, 4)
     clip_start = max(0.0, start - 0.35)
     clip_end = end + 0.65
     if video_duration and video_duration > 0:
@@ -161,52 +176,90 @@ def _segment_from_units(
         boundary_confidence=confidence,
         quality_score=quality,
         token_count=token_count,
+        has_sound_label=has_sound_label(text),
         segments=tuple(timed_segments),
     )
 
 
+def _without_leading_speaker(units: list[TimedUnit]) -> list[TimedUnit]:
+    """The units without a speaker sign before the first word, where it separates nobody."""
+    result = list(units)
+    for index, unit in enumerate(result):
+        result[index] = replace(unit, text=SPEAKER_RE.sub("", unit.text))
+        if spoken_word_count(unit.text):
+            break
+    return [unit for unit in result if unit.text]
+
+
+def _starts_turn(unit: TimedUnit, caption_kind: str) -> bool:
+    pattern = CREATOR_SPEAKER_RE if caption_kind == "manual" else SPEAKER_RE
+    return pattern.match(unit.text) is not None
+
+
+def _goes_on(unit: TimedUnit) -> bool:
+    """Whether a speaker sign stands inside a sentence, where YouTube often puts it too early."""
+    return SPEAKER_RE.sub("", unit.text)[:1].islower()
+
+
 def _words(units: list[TimedUnit]) -> int:
-    return word_count(" ".join(unit.text for unit in units))
+    return spoken_word_count(" ".join(unit.text for unit in units))
 
 
 def _merge_short_segments(
-    video_id: str,
     groups: list[tuple[list[TimedUnit], str]],
-    video_duration: float | None,
     caption_kind: str,
+    pause_seconds: float,
     hard_seconds: float,
     hard_tokens: int,
 ) -> list[tuple[list[TimedUnit], str]]:
+    def fits(units: list[TimedUnit]) -> bool:
+        return units[-1].end - units[0].start <= hard_seconds and _words(units) <= hard_tokens
+
     merged: list[tuple[list[TimedUnit], str]] = []
     index = 0
     while index < len(groups):
         units, reason = groups[index]
         count = _words(units)
-        if count < 4 and reason != "punctuation" and index + 1 < len(groups):
-            following, following_reason = groups[index + 1]
-            combined = units + following
-            combined_count = _words(combined)
-            if (
-                combined[-1].end - combined[0].start <= hard_seconds
-                and combined_count <= hard_tokens
-            ):
-                merged.append((combined, following_reason))
-                index += 2
-                continue
-        if count < 4 and merged and merged[-1][1] != "punctuation":
+        following, following_reason = groups[index + 1] if index + 1 < len(groups) else ([], "")
+        close = bool(following) and following[0].start - units[-1].end < pause_seconds
+        if count == 0:
+            # Only labels. They lead the speech right after them, but never stretch a passage over
+            # a pause: a clip must not begin with seconds of music.
+            if close and fits(units + following):
+                groups[index + 1] = (units + following, following_reason)
+            index += 1
+            continue
+        next_count = _words(following)
+        # A question and its answer are worth more together than as two tiny passages.
+        answered = (
+            close
+            and units[-1].text.rstrip("\"'»”’)").endswith(("?", "？", "؟"))
+            and _starts_turn(following[0], caption_kind)
+            and min(count, next_count) < SHORT_WORDS
+        )
+        if (
+            (answered or (count < SHORT_WORDS and reason != "punctuation"))
+            and next_count
+            and fits(units + following)
+        ):
+            merged.append((units + following, following_reason))
+            index += 2
+            continue
+        if count < SHORT_WORDS and merged and merged[-1][1] != "punctuation":
             previous, previous_reason = merged[-1]
-            combined = previous + units
-            combined_count = _words(combined)
-            if (
-                combined[-1].end - combined[0].start <= hard_seconds
-                and combined_count <= hard_tokens
-            ):
-                merged[-1] = (combined, reason if reason != "end" else previous_reason)
+            if fits(previous + units):
+                merged[-1] = (previous + units, reason if reason != "end" else previous_reason)
                 index += 1
                 continue
         merged.append((units, reason))
         index += 1
     return merged
+
+
+def _sentence_end(text: str, language: str, following: str) -> str | None:
+    if trails_off(text):
+        return None if following[:1].islower() else "ellipsis"
+    return "punctuation" if ends_sentence(text, language, following) else None
 
 
 def segment_payload(
@@ -228,30 +281,32 @@ def segment_payload(
 
     groups: list[tuple[list[TimedUnit], str]] = []
     current: list[TimedUnit] = []
+    text = ""
     for index, unit in enumerate(units):
+        if current and not spoken_word_count(text) and not spoken_word_count(unit.text):
+            # Of several labels in a row only the last one leads the speech. The others would
+            # start the clip long before it.
+            current, text = [], ""
         current.append(unit)
-        text = ""
-        for item in current:
-            text = join_text(text, item.text, pieces=caption_kind != "manual")
-        token_count = word_count(text)
-        duration = current[-1].end - current[0].start
+        text = join_text(text, unit.text, pieces=caption_kind != "manual")
         next_unit = units[index + 1] if index + 1 < len(units) else None
-        reason: str | None = None
-        if ends_sentence(text, source_language):
-            reason = "punctuation"
+        reason = _sentence_end(text, source_language, next_unit.text if next_unit else "")
+        if reason:
+            pass
         elif next_unit is None:
             reason = "end"
-        elif next_unit.start - current[-1].end >= pause_seconds:
+        elif _starts_turn(next_unit, caption_kind) and not _goes_on(next_unit):
+            reason = "speaker"
+        elif next_unit.start - unit.end >= pause_seconds:
             reason = "pause"
-        elif duration >= hard_seconds or token_count >= hard_tokens:
+        elif unit.end - current[0].start >= hard_seconds or spoken_word_count(text) >= hard_tokens:
             reason = "forced"
         if reason:
             groups.append((current, reason))
             current = []
+            text = ""
 
-    groups = _merge_short_segments(
-        video_id, groups, video_duration, caption_kind, hard_seconds, hard_tokens
-    )
+    groups = _merge_short_segments(groups, caption_kind, pause_seconds, hard_seconds, hard_tokens)
     segments = [
         _segment_from_units(
             video_id,

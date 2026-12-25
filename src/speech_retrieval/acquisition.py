@@ -6,11 +6,14 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, urlparse
 
 from .audio import audio_availability
 from .audio_acquisition import (
@@ -20,6 +23,7 @@ from .audio_acquisition import (
     yt_dlp_version,
 )
 from .blocking import is_blocked_channel
+from .captions import automatic_units, captions_are_used
 from .catalogue import Catalogue, Channel, canonical_language, load_catalogue
 from .identity import (
     ANALYZER_ID,
@@ -28,10 +32,29 @@ from .identity import (
     track_id,
     video_key,
 )
+from .language_check import text_is_in
+from .text import LABEL_RE
+
+# Between two videos whose captions are switched, so that a long list does not look like an attack.
+SWITCH_DELAY = 1.5
 
 
 class AcquisitionError(RuntimeError):
     pass
+
+
+class NoUsableCaptions(AcquisitionError):
+    """The video has no captions that clips may come from. `reason` is counted in the report."""
+
+    MESSAGES = {
+        "no_automatic_captions": "no captions recognized from the speech in {language}",
+        "other_original_audio": "the original audio is not in {language}",
+        "text_in_other_language": "the text of the captions is not in {language}",
+    }
+
+    def __init__(self, reason: str, language: str) -> None:
+        super().__init__(self.MESSAGES[reason].format(language=language))
+        self.reason = reason
 
 
 @dataclass(frozen=True)
@@ -88,29 +111,76 @@ def _matching_track_keys(tracks: dict[str, Any], source_language: str) -> list[s
     return [key for _, key in sorted(matches)]
 
 
-def select_caption_track(info: dict[str, Any], source_language: str) -> CaptionTrack | None:
-    source_language = canonical_language(source_language)
-    manual_keys = _matching_track_keys(info.get("subtitles") or {}, source_language)
-    if manual_keys:
-        entry = (info.get("subtitles") or {}).get(manual_keys[0]) or [{}]
-        metadata = entry[0] if isinstance(entry, list) and entry else {}
-        return CaptionTrack(
-            "manual",
-            manual_keys[0],
-            metadata.get("name") if isinstance(metadata, dict) else None,
-            bool(metadata.get("is_translatable")) if isinstance(metadata, dict) else False,
-        )
-    automatic_keys = _matching_track_keys(info.get("automatic_captions") or {}, source_language)
-    if automatic_keys:
-        entry = (info.get("automatic_captions") or {}).get(automatic_keys[0]) or [{}]
-        metadata = entry[0] if isinstance(entry, list) and entry else {}
-        return CaptionTrack(
-            "automatic",
-            automatic_keys[0],
-            metadata.get("name") if isinstance(metadata, dict) else None,
-            bool(metadata.get("is_translatable")) if isinstance(metadata, dict) else False,
-        )
+def recognized_tracks(info: dict[str, Any]) -> list[str]:
+    """Keys of the automatic captions that YouTube made by speech recognition.
+
+    The other automatic tracks are machine translations of one of these; their URL carries `tlang`.
+    yt-dlp marks a recognized track with `-orig` and usually repeats it under the plain key.
+    """
+    keys: list[str] = []
+    for key, entries in (info.get("automatic_captions") or {}).items():
+        urls = [item["url"] for item in entries or [] if isinstance(item, dict) and item.get("url")]
+        query = parse_qs(urlparse(urls[0]).query) if urls else {}
+        if "tlang" in query:
+            continue
+        if key.endswith("-orig") or query.get("kind") == ["asr"]:
+            keys.append(key)
+    return keys
+
+
+def original_audio_language(info: dict[str, Any]) -> str | None:
+    """The language of the audio track marked as the original; None when nothing is marked.
+
+    Only videos with several audio tracks carry the mark (a positive `language_preference`).
+    """
+    for item in info.get("formats") or []:
+        preference = item.get("language_preference")
+        if (
+            isinstance(preference, int)
+            and preference > 0
+            and item.get("acodec") != "none"
+            and isinstance(item.get("language"), str)
+        ):
+            return _provider_language(item["language"])
     return None
+
+
+def _track(kind: str, key: str, tracks: dict[str, Any]) -> CaptionTrack:
+    entry = tracks.get(key) or [{}]
+    metadata = entry[0] if isinstance(entry, list) and entry else {}
+    if not isinstance(metadata, dict):
+        metadata = {}
+    return CaptionTrack(kind, key, metadata.get("name"), bool(metadata.get("is_translatable")))
+
+
+def select_caption_track(info: dict[str, Any], source_language: str) -> CaptionTrack:
+    """The captions clips are made from: automatic ones of the original speech.
+
+    A machine translation and the captions of a dub are refused. Chinese prefers creator captions,
+    because YouTube does not recognize Mandarin. Raises `NoUsableCaptions` with the reason.
+    """
+    source_language = canonical_language(source_language)
+    primary = source_language.split("-", 1)[0]
+    if captions_are_used("manual", source_language):
+        creator = info.get("subtitles") or {}
+        if keys := _matching_track_keys(creator, source_language):
+            return _track("manual", keys[0], creator)
+    original = original_audio_language(info)
+    if original and original.split("-", 1)[0] != primary:
+        raise NoUsableCaptions("other_original_audio", source_language)
+    automatic = info.get("automatic_captions") or {}
+    recognized = recognized_tracks(info)
+    keys = [key for key in _matching_track_keys(automatic, source_language) if key in recognized]
+    if not keys:
+        raise NoUsableCaptions("no_automatic_captions", source_language)
+    if original is None:
+        # Without a marked original, captions in two languages mean a dub. The declared language
+        # says which one is the original.
+        heard = {(_provider_language(key) or key).split("-", 1)[0] for key in recognized}
+        declared = _provider_language(str(info.get("language") or ""))
+        if len(heard) > 1 and (declared or "").split("-", 1)[0] != primary:
+            raise NoUsableCaptions("other_original_audio", source_language)
+    return _track("automatic", keys[0], automatic)
 
 
 def authored_tracks(info: dict[str, Any]) -> list[CaptionTrack]:
@@ -159,8 +229,36 @@ def _cached_transcript(
             source_language=source_language,
             expected_video_key=expected_video_key,
         ):
-            return json.loads((candidate / "metadata.json").read_text(encoding="utf-8"))
+            metadata = json.loads((candidate / "metadata.json").read_text(encoding="utf-8"))
+            if captions_are_used(metadata["caption_kind"], source_language):
+                return metadata
     return None
+
+
+def _read_manifest(video_dir: Path) -> dict[str, Any]:
+    try:
+        manifest = json.loads((video_dir / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return manifest if isinstance(manifest, dict) else {}
+
+
+def _needs_check(manifest: dict[str, Any], language: str) -> bool:
+    """Whether the captions of a cached video were chosen by the rules from before 0.7.0.
+
+    Those took creator captions first, and any automatic track with the right name, even a machine
+    translation. A track marked `-orig` is known to be recognized from the speech.
+    """
+    if manifest.get("source_selection") == "authored_source":
+        return not captions_are_used("manual", language)
+    if manifest.get("captions_checked"):
+        return False
+    keys = [
+        track.get("provider_track_id")
+        for track in manifest.get("tracks", [])
+        if track.get("is_source")
+    ]
+    return any(isinstance(key, str) and not key.endswith("-orig") for key in keys)
 
 
 def _cached_manifest(
@@ -288,6 +386,10 @@ def _download_track(
         caption_payload = json.loads(caption_files[0].read_text(encoding="utf-8"))
         if not caption_payload.get("events"):
             raise AcquisitionError("caption file contains no events")
+        if is_source and track.kind == "automatic":
+            text = " ".join(unit.text for unit in automatic_units(caption_payload))
+            if not text_is_in(LABEL_RE.sub(" ", text), catalogue.language):
+                raise NoUsableCaptions("text_in_other_language", catalogue.language)
         caption_bytes = json.dumps(
             caption_payload, ensure_ascii=False, separators=(",", ":")
         ).encode("utf-8")
@@ -456,7 +558,10 @@ def _download_one(
     manifest = _cached_manifest(
         video_dir, source_language=catalogue.language, expected_video_key=stable_video_key
     )
-    if manifest is not None:
+    recorded = _read_manifest(video_dir)
+    if refused := recorded.get("refused_captions"):
+        raise NoUsableCaptions(refused, catalogue.language)
+    if manifest is not None and not _needs_check(manifest, catalogue.language):
         source = next(track for track in manifest["tracks"] if track.get("is_source"))
         metadata = json.loads(
             (video_dir / source["track_id"] / "metadata.json").read_text(encoding="utf-8")
@@ -579,22 +684,27 @@ def _download_one(
     duration = info.get("duration")
     if duration is not None and float(duration) < 60:
         raise AcquisitionError("video is shorter than 60 seconds")
-    track = select_caption_track(info, catalogue.language)
-    if not track:
-        raise AcquisitionError(f"no captions matching source language {catalogue.language}")
-
-    source_status, metadata = _download_track(
-        track=track,
-        is_source=True,
-        info=info,
-        candidate=candidate,
-        channel=channel,
-        catalogue=catalogue,
-        video_dir=video_dir,
-        stable_video_key=stable_video_key,
-        raw_root=raw_root,
-        runner=runner,
-    )
+    try:
+        track = select_caption_track(info, catalogue.language)
+        source_status, metadata = _download_track(
+            track=track,
+            is_source=True,
+            info=info,
+            candidate=candidate,
+            channel=channel,
+            catalogue=catalogue,
+            video_dir=video_dir,
+            stable_video_key=stable_video_key,
+            raw_root=raw_root,
+            runner=runner,
+        )
+    except NoUsableCaptions as refusal:
+        if _needs_check(recorded, catalogue.language):
+            # Remembered, so that later updates do not ask YouTube about this video again.
+            _write_json(
+                video_dir / "manifest.json", {**recorded, "refused_captions": refusal.reason}
+            )
+        raise
     source_track_id = metadata["track_id"]
     records: list[dict[str, Any]] = [
         {
@@ -663,6 +773,7 @@ def _download_one(
         "source_language": catalogue.language,
         "canonical_source_track_id": source_track_id,
         "source_selection": "authored_source" if track.kind == "manual" else "automatic_source",
+        "captions_checked": True,
         "provenance": {"provider": "youtube", "acquisition": "yt-dlp"},
         "tracks": records,
         "complete": not failures,
@@ -692,6 +803,61 @@ def _download_one(
         "secondary_failures": failures,
         "audio": audio,
     }
+
+
+def _switch_captions(
+    catalogue: Catalogue, raw_root: Path, runner: Runner, *, data_dir: Path, report: dict[str, Any]
+) -> None:
+    """Give every cached video whose captions were chosen by older rules the right ones.
+
+    A channel scan sees only the newest videos, so this goes through the cache. The creator track
+    stays there as a secondary one. A video without usable captions is left out of the index and
+    is not asked about again.
+    """
+    channels = {channel.id: channel for channel in catalogue.channels}
+    waiting = False
+    for path in sorted(raw_root.glob("*/manifest.json")):
+        manifest = _read_manifest(path.parent)
+        if not _needs_check(manifest, catalogue.language):
+            continue
+        if refused := manifest.get("refused_captions"):
+            report["captions_refused"][refused] += 1
+            continue
+        source = path.parent / str(manifest.get("canonical_source_track_id")) / "metadata.json"
+        try:
+            metadata = json.loads(source.read_text(encoding="utf-8"))
+            channel = channels.get(metadata["channel_config_id"]) or Channel(
+                # No longer listed, which keeps a channel's videos. Its labels stay as cached.
+                id=metadata["channel_config_id"],
+                name=metadata["channel"],
+                url="",
+                enabled=True,
+                varieties=tuple(metadata.get("varieties") or ()),
+                regions=tuple(metadata.get("regions") or ()),
+                speech_style=tuple(metadata.get("speech_style") or ()),
+            )
+            if not channel.enabled or is_blocked_channel(metadata.get("channel_id")):
+                continue
+            if waiting and runner is _run_ytdlp:
+                time.sleep(SWITCH_DELAY)
+            waiting = True
+            _download_one(
+                {"id": metadata["video_id"], "url": metadata["url"], "title": metadata["title"]},
+                channel,
+                catalogue,
+                raw_root,
+                runner,
+                data_dir=data_dir,
+            )
+            report["captions_switched"] += manifest["source_selection"] == "authored_source"
+        except NoUsableCaptions as refusal:
+            report["captions_refused"][refusal.reason] += 1
+        except Exception as error:
+            report["failures"].append(
+                {"video_id": manifest.get("video_id"), "stage": "captions", "error": str(error)}
+            )
+            if "429" in str(error):
+                return  # YouTube asks to slow down. The next update goes on from here.
 
 
 def acquire(
@@ -730,6 +896,8 @@ def acquire(
         "channels": [channel.id for channel in channels],
         "videos": [],
         "failures": [],
+        "captions_switched": 0,
+        "captions_refused": Counter(),
         "authored_secondary_downloaded": 0,
         "authored_secondary_cached": 0,
         "authored_secondary_failed": 0,
@@ -754,6 +922,7 @@ def acquire(
 
     positions = [0] * len(channels)
     raw_root = data_dir / "raw" / "corpora" / catalogue.language
+    _switch_captions(catalogue, raw_root, runner, data_dir=data_dir, report=report)
     while len(report["videos"]) < limit:
         attempted = False
         for channel_index, channel in enumerate(channels):
@@ -842,6 +1011,11 @@ def acquire(
                     }
                 )
             except Exception as error:
+                if isinstance(error, NoUsableCaptions):
+                    key = video_key("youtube", catalogue.language, candidate["id"])
+                    if _read_manifest(raw_root / key).get("refused_captions"):
+                        continue  # Counted among the cached videos already.
+                    report["captions_refused"][error.reason] += 1
                 report["failures"].append(
                     {"video_id": candidate["id"], "channel": channel.id, "error": str(error)}
                 )

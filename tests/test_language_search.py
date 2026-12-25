@@ -44,7 +44,9 @@ def corpus_of(tmp_path, language, *sentences):
 
     add_video(tmp_path, "video", "Channel", language=language)
     stable = video_key("youtube", language, "video")
-    folder = tmp_path / "raw" / "corpora" / language / stable / track_id(stable, "manual", language)
+    folder = (
+        tmp_path / "raw" / "corpora" / language / stable / track_id(stable, "automatic", language)
+    )
     events = [
         {"tStartMs": index * 60_000, "dDurationMs": 3_000, "segs": [{"utf8": text}]}
         for index, text in enumerate(sentences)
