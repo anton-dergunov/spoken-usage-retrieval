@@ -1,7 +1,7 @@
 # Plan 28: Which captions can we trust?
 
 **Status:** In progress. **This is the next task.** It decides how the rest of the indexing work is done.
-Step 1 is complete; steps 2 and 3 are next. See "Hand-off" at the end.
+Step 1 is complete. Step 2 is complete, but its numbers are held back. Step 3 waits for the owner's labels in Goldset (`caption-listening`). See "Hand-off" at the end.
 
 **Depends on:** nothing. Audio is downloaded only for this experiment's own sample, with the tools that already
 exist. No separate audio task comes first.
@@ -257,28 +257,22 @@ languages that need it.
 - Judging which captions look better. Only what matches the speech counts.
 - Acoustic quality scores and speaking rate, which the earlier version of this plan included. Their code stays, unused, until ranking needs it.
 
-## Hand-off: what the next session needs
+## Hand-off: what the third session needs
 
-Read this plan and the [step 1 report](../experiments/caption-sources/README.md). Do steps 2 and 3 up to pushing the Goldset task, then stop for the
-owner's labels. A third session scores and decides.
+Read this plan and the [experiment report](../experiments/caption-sources/README.md), which holds the method of steps 2 and 3. Start when the owner says
+that the task `caption-listening` in Goldset is labelled.
 
-**Already there:** `experiments/caption-sources/` with the frozen `config-v1.json` (also for steps 2 and 3), `caption_sources.py`, `run_step1.py`
-(its `Journal` and `Paced` can be reused) and `results-step1.json`, whose `both` group is the pool for step 2. Videos of 3–60 minutes with both kinds:
-German 40 on 14 channels, English 29 on 9, Dutch 20 on 11, Polish 15 on 5, Spanish 13 on 6, French 13 on 5, Russian 5 on 5.
+1. **Check that nothing changed:** the SHA-256 of `clips.json` in `data/experiments/caption-sources/step2/` must match the report.
+2. **Pull the labels** with `goldset pull caption-listening --to experiments/caption-sources/labels`. `data/experiments/caption-sources/labelling/key.json` maps every item to its clip,
+   caption kind and repeat. An answer holds `said`, `text`, `easy`, `closer` (`captions` is the first text, `whisper` the second), or `cannot`. **Score `first`**, the three answers given before Whisper's text
+   appeared; `closer_auto` marks an answer that the page filled in.
+3. **Score step 3:** the share of automatic clips with `said = yes`, with an interval, per language and together; the same for creator clips; the preference for Whisper; the agreement on the ten repeats.
+   Leave the repeats and "cannot judge" out of the denominators, and say how many there were.
+4. **Open step 2:** `results-step2.json` in the same directory as `clips.json` is already written (`run_step2.py score` writes it again). Its `summary` is grouped by use, caption kind and language. Compare the kinds on `main`, the languages
+   on `language`, and Whisper with the owner on `listen_*`.
+5. **Test the ranking idea** and apply the decision table above, then follow "What happens next". Commit the labels, the key, the clip list and the scores.
 
-**Decisions made while planning:**
-
-- Whisper must run on the listening clips *before* the task is pushed, because question 4 shows its text. Put that text in one data file per clip,
-  loaded only after questions 1–3 are saved. Do not show the owner any result of step 2 before the labels are in.
-- The product highlights automatic captions word by word, but a creator passage as one block. Keep that on the page. The owner may therefore guess the
-  kind; the path limits use automatic clips only, so this affects just the creator comparison. Say so in the report.
-- Recognize about 60 s and score only the middle 40 s. A matching word can also be badly timed: *on time* is within 0.5 s of its word (automatic) or
-  line (creator), *another time* is up to 10 s away, otherwise *not said*.
-- Choose clips as the product would: one small index per caption kind with `build_index`, content words drawn with the seed, the top passage from
-  `Corpus.search`. `_download_track` in `acquisition.py` accepts an explicitly chosen track.
-- Take captions from the Acervo server first where it has them.
-- `large-v3` must be downloaded again (about 3 GB). Use `int8`, `nice -n 15`, one model at a time, and time ten stretches first. The pilot's
-  speed suggests about four hours in total.
+Do not change the scoring rules after reading the labels without saying so.
 
 **For the plans that follow:** automatic captions from before 2026 usually have no punctuation (48 of 61 tracks, against 2 of 94 from 2026), which matters
 for Plans 24 and 25. Three Chinese catalogue channels (`lazy-chinese`, `xiaolin-shuo-finance`, `zaobao`) answer 404, and `radio-canada-info` does not resolve.

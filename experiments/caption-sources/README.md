@@ -1,6 +1,7 @@
 # Which captions can we trust?
 
-**Status:** step 1 of 3 complete (24 December 2026). No decision about caption quality yet.
+**Status:** step 1 of 3 complete; the listening task of step 3 waits for the owner's labels. No decision about caption
+quality yet, and **the numbers of step 2 are held back** until the labels are in, so that they cannot influence them.
 
 Carries out [Plan 28](../../plans/28-which-captions-to-trust.md): for each language, use YouTube's automatic captions
 (path 1) or recognize the speech ourselves (path 2). The decision limits and sample sizes were fixed in
@@ -9,8 +10,8 @@ Carries out [Plan 28](../../plans/28-which-captions-to-trust.md): for each langu
 | Step | Question | State |
 | --- | --- | --- |
 | 1 | Which captions exist? | Complete, below |
-| 2 | Do they agree with Whisper? | Not started |
-| 3 | Does the owner hear the highlighted word? | Not started |
+| 2 | Do they agree with Whisper? | Complete; numbers held back until the labels are in |
+| 3 | Does the owner hear the highlighted word? | Task `caption-listening` published in Goldset on 24 December 2026; labels pending |
 
 ## Step 1: which captions exist
 
@@ -133,3 +134,90 @@ uv run python experiments/caption-sources/run_step1.py report   # no network
 
 [`results-step1.json`](results-step1.json) holds the counts and the facts for each video. The journals and caption files are in
 `data/experiments/caption-sources/step1/` and are not committed. yt-dlp 2026.8.19.
+
+## Steps 2 and 3: method
+
+Written before any label or summary was seen. New settings were added to `config-v1.json` for these steps; no earlier
+value was changed.
+
+### Videos
+
+| Use | Videos | Captions compared |
+| --- | --- | --- |
+| Main comparison | 40 with both kinds: es, en, ru, de, fr, nl, pl in turn, at most three per channel | Both, on the same 60 seconds |
+| Other languages | 10 in each of 16 languages, every channel before a second video | Automatic; creator for Chinese |
+| Listening, automatic | 25 each in es, en, ru, every channel before a second video | Automatic |
+| Listening, creator | 13 in es and 24 in en, all from videos with both kinds | Creator |
+
+283 different videos, drawn from step 1 with the seed. A video that fails is recorded and not replaced. All 283 were read successfully on 24 December
+2026; 18 needed a second attempt after a refused audio download. The audio is YouTube's smallest original-language track, about 48 kbit/s.
+
+### Listening clips
+
+1. A small index per caption kind is built by the product's own indexer.
+2. Lookup words are drawn at random from the words in it: known to the lemmatizer's dictionary, three letters or more, no
+   function words. Every word has the same chance, however often it is said, so most are not very common.
+3. The first passage that search returns for the word is the clip. It is skipped when its video already has two clips or
+   when it overlaps another clip.
+4. Result: 40 automatic clips each in es (22 videos, 20 channels), en (21, 21) and ru (22, 22); 15 creator clips each in es
+   (10, 5) and en (11, 6). Ten of the 150 are heard twice, late in the order.
+
+All clips and stretches were fixed before Whisper ran. SHA-256 of the frozen files: `sample.json`
+`db0658142ff0c57293a63beecd215c56aae694663989373aa3f65ad139287d22`, `clips.json` `edf3b1d4a84ad167e97985ef15cdce1c60767c2ef9b9c57b3359640c47e2f476`.
+
+### Recognition
+
+Whisper `large-v3` in 8-bit form, on the laptop's GPU with `mlx-whisper` 0.4.3. The CPU version (`faster-whisper`) had not finished one
+60-second stretch after 137 seconds on the busy laptop, against 28 on the GPU. This backend has no beam search. Whisper sees 60 seconds of audio, never the captions, and detects the language itself. Another language than
+expected is a failure. For a listening clip the speech is then recognized again in the expected language, so that question 4 has a text.
+
+### Comparison
+
+- **Text.** The words are aligned over the whole 60 seconds and errors are counted only in the middle 40. A caption shown too early is then
+  a timing failure and not also a text error at the edge. Word error rate; character error rate for Chinese, Japanese and Thai. Case and punctuation do not count.
+- **Timing.** Every caption word in the middle 40 seconds is *on time* (spoken within 0.5 s of its own time, or of its line for creator captions), at
+  *another time* (up to 10 s away, matched to a spoken word that no other caption word uses), or *not said*. A word counts as spoken from Whisper's start to its end.
+
+**Three rules were changed while recognition ran**, after reading single stretches and before any total was computed. (1) Whisper repeated one word through a whole stretch, because
+decoding had been fixed to a single pass; its standard retry at higher temperatures is now on. (2) Whisper often starts a word in the pause before it, so
+a caption is compared with the whole spoken word and not only with its start. The second change favours automatic captions slightly: a caption may now be late by the length of the word plus 0.5 s.
+(3) Whisper detects loops by how well the bytes of its text compress, and normal Thai or Hindi text compresses as well as a loop. It then rejected good text and ended with its most random
+attempt. Such a stretch is recognized once more in a single plain pass, which is kept unless one to six words repeat for more than ten words. If it is not kept, or the text loops anyway, the stretch is a recognition failure and is not scored. Listening clips
+keep the text that the task shows.
+
+### The listening task
+
+`goldset_task.py` builds it. The page plays the range the product would play and lights up the words as the product does. A button plays 5 seconds
+more on each side, to tell "another time" from "not said". Whisper's text is loaded only after the first three answers are saved, and
+those answers are kept as they were at that moment (`first`). When both texts have the same words, "equally close" is filled in and marked as automatic. The SHA-256 of `key.json`, which maps the
+items back to clips, is `684bcb9d56f0a81b074f5d689b2d87ef28c25244fc458a4a9eb9d52230249c2f`. In 2 of the 160 items the second text is empty, because Whisper skipped the passage.
+
+### What was completed
+
+350 stretches were recognized and 339 scored, which gives 379 comparisons, because the 40 main stretches have two kinds of captions. The 11 failures are recorded and were not replaced:
+
+- **Heard as another language (4):** en as Maori (a listening clip), id as Japanese, ja as Korean, nl as French.
+- **No reliable text from Whisper (7):** ru 2 (listening clips), hi 2, ja 2, it 1.
+
+All 40 main stretches were scored. Japanese has 7 of its 10 left and Hindi 8, so their numbers are the least certain.
+
+### Limitations known in advance
+
+- **Not fully blind.** Automatic captions light up word by word and a creator line does not, so the kind can be guessed. The limits for path 1 use automatic clips only.
+- **Whisper is not the truth**, and it is weaker in some languages. A low agreement in Thai or Greek may be Whisper's failure. Its word times also have an error of their own.
+- Numbers written as digits by one side and as words by the other count as different.
+- For languages compared by character, a common character is easily found nearby, so "another time" is overstated and "not said" understated.
+
+### Reproduce
+
+```bash
+R="uv run python experiments/caption-sources/run_step2.py"
+$R sample                     # no network
+$R download                   # exit code 3 when YouTube refuses; run again later
+$R clips
+nice -n 15 $R recognize       # resumes after a stop; --limit 10 for a trial
+$R score                      # writes the held-back results to data/
+uv run python experiments/caption-sources/goldset_task.py
+```
+
+Everything is in `data/experiments/caption-sources/step2/`, which is not committed. The clip list, the key and the scores are committed with the labels.

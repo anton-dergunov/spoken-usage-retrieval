@@ -31,11 +31,29 @@
     "on_time_tolerance_seconds": 0.5,
     "nearby_seconds": 10.0,
     "asr_model": "large-v3",
-    "asr_compute_type": "int8"
+    "asr_compute_type": "int8",
+    "asr_backend": "mlx-whisper",
+    "asr_weights": "mlx-community/whisper-large-v3-mlx-8bit",
+    "asr_settings": {
+      "temperature": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+      "compression_ratio_threshold": 2.4,
+      "logprob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "condition_on_previous_text": false,
+      "word_timestamps": true
+    },
+    "main_languages": ["es", "en", "ru", "de", "fr", "nl", "pl"],
+    "creator_only_languages": ["zh"],
+    "minimum_scored_words": 30,
+    "minimum_scored_characters": 60
   },
   "step3": {
     "automatic_clips": {"es": 40, "en": 40, "ru": 40},
     "creator_clips": 30,
+    "creator_clips_by_language": {"es": 15, "en": 15},
+    "videos_per_language": 25,
+    "minimum_word_letters": 3,
+    "wider_seconds": 5.0,
     "clips_per_video": 2,
     "minimum_channels_per_language": 5,
     "repeated_clips": 10

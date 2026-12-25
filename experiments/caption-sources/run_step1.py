@@ -75,11 +75,11 @@ class Transient(RuntimeError):
     """A network failure: nothing is recorded, so the next run tries again."""
 
 
-def run_ytdlp(arguments: Sequence[str]) -> tuple[str, str]:
+def run_ytdlp(arguments: Sequence[str], timeout: float = 180) -> tuple[str, str]:
     """Return stdout and the log. `--verbose` is needed to learn about captions left out."""
     command = [sys.executable, "-m", "yt_dlp", "--ignore-config", "--verbose", *arguments]
     try:
-        done = subprocess.run(command, text=True, capture_output=True, check=False, timeout=180)
+        done = subprocess.run(command, text=True, capture_output=True, check=False, timeout=timeout)
     except subprocess.TimeoutExpired as error:
         raise Transient("yt-dlp timed out") from error
     if done.returncode:

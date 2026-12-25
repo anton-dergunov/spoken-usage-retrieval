@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/lib/theme.css">
+<title>Goldset</title>
+<style>
+  #text { font: 25px/1.5 Georgia, serif; margin: 2px 0 16px; min-height: 3em; }
+  #text .upcoming { color: color-mix(in srgb, var(--fg) 45%, var(--card)); }
+  #text span { transition: color .16s ease; }
+  #text mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: .04em .14em; }
+  #play { min-width: 150px; font-size: 19px; }
+  #play kbd { color: inherit; border-color: currentColor; }
+  .question { margin-top: 18px; }
+  .question p { margin: 0 0 8px; font-weight: 600; }
+  .question small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+  .question.later { opacity: .45; }
+  .versions { display: grid; gap: 8px; margin-bottom: 10px; }
+  .versions div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: 19px/1.45 Georgia, serif; }
+  .versions b { display: block; font: 600 13px var(--font); color: var(--muted); }
+  #note { min-height: 52px; margin-top: 18px; }
+  .nav { margin-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div id="text"></div>
+    <div class="row">
+      <button id="play" class="primary">▶ Play<kbd>Space</kbd></button>
+      <button id="wide">Play 5 s more on each side<kbd>W</kbd></button>
+      <span id="problem" class="muted"></span>
+    </div>
+    <div id="questions"></div>
+    <textarea id="note" placeholder="Note (optional)" aria-label="Note"></textarea>
+  </div>
+  <div class="row nav">
+    <button id="prev">‹ Prev<kbd>←</kbd></button>
+    <button id="cannot">Cannot judge<kbd>C</kbd></button>
+    <span class="spacer"></span>
+    <button id="next">Next<kbd>→</kbd></button>
+  </div>
+</main>
+<script type="module">
+import * as goldset from "/lib/goldset.js";
+const { el } = goldset;
+const $ = (id) => document.getElementById(id);
+
+const QUESTIONS = [
+  { key: "said", ask: "Is the marked word said when it is highlighted?",
+    options: [["yes", "Yes"], ["another_time", "At another time"], ["not_said", "Not said"]] },
+  { key: "text", ask: "Does the text match what is said?",
+    hint: "Ignore words cut off at the very start or end of the clip.",
+    options: [["yes", "Yes"], ["small", "Small differences"], ["no", "No"]] },
+  { key: "easy", ask: "Is it easy to understand?",
+    options: [["yes", "Yes"], ["effort", "With effort"], ["no", "No"]] },
+];
+const CLOSER = [["captions", "First"], ["whisper", "Second"], ["same", "Equally close"], ["neither", "Neither"]];
+const FIRST = QUESTIONS.map((q) => q.key);
+
+const t = await goldset.open();
+t.header();
+
+let value = {};        // the answers of the item on screen
+let other = null;      // the second text, once the first three answers are saved
+let noteTimer = null;
+let shown = null;      // the item these answers belong to
+
+// ---------- playing, with the words lighting up as in the product ----------
+const audio = new Audio();
+audio.preload = "auto";
+let stopAt = 0, frame = 0, lit = [];
+
+function paint() {
+  const now = audio.currentTime;
+  for (const [node, start] of lit) node.classList.toggle("upcoming", now < start);
+}
+function finish() { cancelAnimationFrame(frame); audio.pause(); paint(); }
+function tick() {
+  if (audio.currentTime >= stopAt) return finish();
+  paint();
+  frame = requestAnimationFrame(tick);
+}
+function play(wide) {
+  const item = t.items[t.current];
+  cancelAnimationFrame(frame);
+  const from = wide ? 0 : item.from;
+  stopAt = wide ? Infinity : item.to;
+  audio.currentTime = from;
+  const counter = wide ? "wide" : "plays";
+  audio.play().then(() => {
+    value[counter] = (value[counter] || 0) + 1;
+    frame = requestAnimationFrame(tick);
+  }).catch(() => {});                     // a blocked autoplay waits for a tap
+}
+audio.addEventListener("timeupdate", () => { if (!audio.paused && audio.currentTime >= stopAt) finish(); });
+audio.addEventListener("ended", finish);
+audio.addEventListener("error", () => { $("problem").textContent = "This recording could not be loaded."; });
+for (const name of ["play", "pause"]) {
+  audio.addEventListener(name, () => { $("play").firstChild.textContent = audio.paused ? "▶ Play" : "◼ Playing"; });
+}
+
+function showText(item) {
+  const chars = Array.from(item.text), [from, to] = item.match;
+  const cuts = new Set([0, chars.length, from, to]);
+  for (const [a, b] of item.timing) { cuts.add(a); cuts.add(b); }
+  const points = [...cuts].sort((a, b) => a - b);
+  const mark = el("mark");
+  lit = [];
+  $("text").replaceChildren();
+  $("text").lang = item.language;
+  for (let i = 0; i + 1 < points.length; i++) {
+    const [a, b] = [points[i], points[i + 1]];
+    const node = el("span", {}, chars.slice(a, b).join(""));
+    const timed = item.timing.find(([x, y]) => a >= x && b <= y);
+    if (timed) { lit.push([node, timed[2]]); node.classList.add("upcoming"); }
+    if (a >= from && b <= to) { if (!mark.isConnected) $("text").append(mark); mark.append(node); }
+    else $("text").append(node);
+  }
+}
+
+// ---------- answers ----------
+const ready = () => FIRST.every((key) => value[key]);
+
+function save() {
+  clearTimeout(noteTimer); noteTimer = null;
+  const id = shown;
+  if (value.cannot || (ready() && value.closer)) t.save(id, { ...value });
+  else if (FIRST.some((key) => value[key]) || value.note) t.flag(id, { ...value });
+  else t.clear(id);
+}
+
+// The second text is asked for only now: the first three answers must not depend on it.
+async function reveal() {
+  const id = t.current;
+  if (!ready() || other || value.cannot) return;
+  if (!value.first) { value.first = Object.fromEntries(FIRST.map((key) => [key, value[key]])); save(); }
+  let loaded;
+  try {
+    const answer = await fetch(t.url(t.items[id].other), { credentials: "same-origin" });
+    if (!answer.ok) throw new Error(answer.status);
+    loaded = await answer.json();
+  } catch (e) { goldset.toast("The second text could not be loaded. Try again when online."); return; }
+  if (t.current !== id) return;
+  other = loaded;
+  if (other.same && !value.closer) { value.closer = "same"; value.closer_auto = true; save(); advance(); }
+  render();
+}
+
+function pick(key, choice) {
+  if (key === "closer" && !other) return;
+  value[key] = value[key] === choice ? undefined : choice;
+  if (key === "closer") delete value.closer_auto;
+  delete value.cannot;
+  save();
+  render();
+  if (key === "closer" && value.closer) advance();
+  else reveal();
+}
+
+function advance() {
+  if (document.activeElement === $("note")) return;
+  const here = t.current;
+  setTimeout(() => { if (t.current === here && t.isDone(here)) t.nextOpen(); }, 450);
+}
+
+function choices(key, options, active) {
+  return el("div", { class: "seg", role: "radiogroup" }, options.map(([choice, label], i) =>
+    el("button", { type: "button", role: "radio", dataset: { key, choice }, "aria-pressed": String(value[key] === choice),
+      onclick: () => pick(key, choice) }, label, active ? el("kbd", {}, i + 1) : null)));
+}
+
+const openQuestion = () => FIRST.find((key) => !value[key]) || (other && !value.closer ? "closer" : null);
+
+function render() {
+  const item = t.items[t.current], open = openQuestion();
+  const blocks = QUESTIONS.map((q) => {
+    const hint = q.key !== "said" ? q.hint
+      : item.timing.length ? "It lights up when the captions say it is spoken. Up to half a second off is still yes."
+      : "This line does not light up word by word: is the word said while the clip plays?";
+    return el("div", { class: "question" }, el("p", {}, q.ask, hint ? el("small", {}, hint) : null),
+      choices(q.key, q.options, open === q.key));
+  });
+  if (other) {
+    blocks.push(el("div", { class: "question", id: "compare" },
+      el("p", {}, "Which text is closer to the speech?", other.same ? el("small", {}, "Both texts have the same words, so this is filled in.") : null),
+      el("div", { class: "versions", lang: item.language },
+        el("div", {}, el("b", {}, "First (shown above)"), item.text),
+        el("div", {}, el("b", {}, "Second"), other.text || "(nothing)")),
+      choices("closer", CLOSER, open === "closer")));
+  } else {
+    blocks.push(el("div", { class: "question later" }, el("p", {}, "Then: compare with a second text")));
+  }
+  $("questions").replaceChildren(...blocks);
+  $("cannot").setAttribute("aria-pressed", String(!!value.cannot));
+  $("cannot").classList.toggle("primary", !!value.cannot);
+}
+
+function show(id, item, label) {
+  finish();
+  if (noteTimer) save();                  // a note still being typed belongs to the item we leave
+  shown = id;
+  value = { ...((label && label.value) || {}) };
+  other = null;
+  $("problem").textContent = "";
+  $("note").value = value.note || "";
+  audio.src = t.url(item.audio);
+  showText(item);
+  render();
+  reveal();
+  play(false);
+  goldset.prefetch(t.upcoming(3).map((next) => t.url(t.items[next].audio)));
+}
+
+$("note").addEventListener("input", () => {
+  value.note = $("note").value.trim() || undefined;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(save, 700);
+});
+$("note").addEventListener("blur", () => { if (noteTimer) save(); });
+
+$("play").onclick = () => play(false);
+$("wide").onclick = () => play(true);
+$("prev").onclick = () => t.prev();
+$("next").onclick = () => t.next();
+$("cannot").onclick = () => {
+  value.cannot = value.cannot ? undefined : true;
+  save(); render();
+  if (value.cannot) advance(); else reveal();
+};
+
+t.onItem(show);
+t.navKeys({
+  ...Object.fromEntries([0, 1, 2, 3].map((i) => [String(i + 1), () => {
+    const key = openQuestion();
+    if (!key) return;
+    const options = key === "closer" ? CLOSER : QUESTIONS.find((q) => q.key === key).options;
+    if (options[i]) pick(key, options[i][0]);
+  }])),
+  " ": () => play(false),
+  w: () => play(true),
+  c: () => $("cannot").click(),
+});
+</script>
+</body>
+</html>
