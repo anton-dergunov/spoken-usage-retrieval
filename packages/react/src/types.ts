@@ -403,6 +403,12 @@ export interface ChannelCreate {
   description?: string | null;
 }
 
+/** A removed channel, and how many of its cached videos were deleted from disk with it. */
+export interface ChannelRemoval {
+  channel: ChannelRecord;
+  videos_deleted: number;
+}
+
 export interface ChannelUpdate {
   name?: string | null;
   url?: string | null;

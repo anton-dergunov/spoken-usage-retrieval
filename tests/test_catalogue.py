@@ -114,6 +114,8 @@ def test_every_repository_catalogue_loads_and_is_named_by_its_language(path):
     catalogue = load_catalogue(path)
     assert path.stem == catalogue.language
     assert len(catalogue.enabled_channels) >= 4  # fewer would dominate the language
+    # A host's own list may have one, after its last channel is removed. A packaged list has no use for it.
+    assert [section.id for section in catalogue.sections if not section.channels] == []
     # An empty list says "no single region"; a missing field only says nobody decided.
     assert [channel.id for channel in catalogue.channels if channel.regions is None] == []
     # A bare channel page lists its tabs, not its videos, so nothing would ever be downloaded.

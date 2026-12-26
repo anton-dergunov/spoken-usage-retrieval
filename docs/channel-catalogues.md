@@ -10,7 +10,8 @@ channel is worth indexing, so the corpus can be audited by reading the file.
   in turns, so that no channel dominates a language, and a language whose catalogue enables nothing is skipped without error.
 - **Index builds** leave out cached videos of a channel marked `enabled: false`, so disabling a
   channel takes its clips out of search at the next build, and enabling it again brings them back
-  without a download. A channel removed from the file altogether keeps its clips.
+  without a download. A channel deleted from the file by hand keeps its clips; `channels remove` also deletes
+  its downloads.
 - **Regional search.** A search that asks for a variety, such as `es-MX`, ranks the clips of channels
   whose `regions` include that country before all others. Index builds read `varieties` and `regions`
   from this file, so a correction takes effect at the next `reindex`, without a download. Only a
@@ -63,8 +64,8 @@ and a file that does not validate breaks loading.
 What `load_catalogue` (`src/speech_retrieval/catalogue.py`) enforces:
 
 - `language` is a canonical BCP-47 tag and matches the filename (`pt-BR.json` holds `"pt-BR"`).
-- `sections` is non-empty and **every section has at least one channel**. An empty section is an
-  error, not a placeholder.
+- `sections` is non-empty. A section may have no channels, because a host can remove its last one. A catalogue in
+  this repository has no empty sections, and a test checks that.
 - Section IDs, channel IDs and channel URLs are unique within the file. Channel IDs are kebab-case
   and stable: they key a channel's videos in the cache and index, so never rename one.
 - No keys beyond those shown. `varieties` and `speech_style` are optional arrays of free-text

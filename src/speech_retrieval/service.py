@@ -9,9 +9,10 @@ from pathlib import Path
 from typing import Any
 
 from .acquisition import Runner, acquire
-from .cached_videos import usable_by_channel
-from .catalogue import load_catalogue_directory
-from .contracts import FailureRecord, LanguageUpdate, UpdateSummary
+from .cached_videos import delete_channel_videos, usable_by_channel
+from .catalogue import load_catalogue, load_catalogue_directory
+from .channels import ChannelRepository
+from .contracts import ChannelRemoval, FailureRecord, LanguageUpdate, UpdateSummary
 from .indexing import build_index
 from .settings import Settings
 
@@ -33,8 +34,12 @@ def activity_is_alive(activity: object) -> bool:
     return True
 
 
+class CorpusBusyError(RuntimeError):
+    """Another update, reindex or removal holds the corpus."""
+
+
 class Indexer:
-    """Foreground acquisition and full-index operations."""
+    """Foreground acquisition and full-index operations, and removing a channel."""
 
     def __init__(self, settings: Settings, *, runner: Runner | None = None):
         self.settings = settings
@@ -69,7 +74,7 @@ class Indexer:
             except (OSError, TypeError, ValueError):
                 self.lock_path.unlink(missing_ok=True)
                 return self._start(operation)
-            raise RuntimeError("another corpus operation is already running") from error
+            raise CorpusBusyError("another corpus operation is already running") from error
         with os.fdopen(descriptor, "w", encoding="utf-8") as output:
             output.write(str(os.getpid()))
         state = self._read_state()
@@ -88,7 +93,7 @@ class Indexer:
                 ][: self.settings.recent_failure_limit]
             else:
                 self.lock_path.unlink(missing_ok=True)
-                raise RuntimeError(
+                raise CorpusBusyError(
                     "another corpus operation is already recorded: "
                     f"{current_record.get('operation', 'unknown')}"
                 )
@@ -139,6 +144,40 @@ class Indexer:
         except Exception as error:
             failures.append(
                 FailureRecord(occurred_at=_now(), operation="reindex", message=str(error))
+            )
+            raise
+        finally:
+            self._finish(state, failures)
+
+    def remove_channel(
+        self, channels: ChannelRepository, source_language: str, channel_id: str
+    ) -> ChannelRemoval:
+        """Remove a channel, and delete everything downloaded from it.
+
+        Only this deletes: a channel that is merely missing from a catalogue keeps its videos. Its
+        clips leave search at the next index build. The files go first, so a removal that fails
+        leaves the channel listed and can be repeated. It holds the lock of an update, which would
+        otherwise read or write the same files.
+        """
+        channel = channels.get(source_language, channel_id)
+        _started_at, state = self._start("remove_channel")
+        failures: list[FailureRecord] = []
+        try:
+            path = channels.catalogue_dir / f"{channel.source_language}.json"
+            deleted = delete_channel_videos(
+                self.settings.data_dir, load_catalogue(path), channel.id
+            )
+            channels.remove(channel.source_language, channel.id)
+            return ChannelRemoval(channel=channel, videos_deleted=deleted)
+        except Exception as error:
+            failures.append(
+                FailureRecord(
+                    occurred_at=_now(),
+                    operation="remove_channel",
+                    source_language=channel.source_language,
+                    channel=channel.id,
+                    message=str(error),
+                )
             )
             raise
         finally:

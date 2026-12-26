@@ -242,8 +242,9 @@ def load_catalogue(path: Path) -> Catalogue:
         if section_description is not None:
             section_description = _string(section_description, f"{section_path}.description")
         raw_channels = section.get("channels")
-        if not isinstance(raw_channels, list) or not raw_channels:
-            raise _error(f"{section_path}.channels", "expected a non-empty array")
+        # It may be empty: a section keeps its place when its last channel is removed.
+        if not isinstance(raw_channels, list):
+            raise _error(f"{section_path}.channels", "expected an array")
         channels: list[Channel] = []
         for channel_index, raw_channel in enumerate(raw_channels):
             channel_path = f"{section_path}.channels[{channel_index}]"

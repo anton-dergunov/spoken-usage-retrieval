@@ -119,8 +119,8 @@ const clip = await speech.clip(results.results[0].segment_id);
 ```
 
 The client exposes search, suggestions, clip lookup, status, statistics, health, channel listing,
-and channel management. An optional `operatorToken` is sent only by `addChannel`, `updateChannel`, and
-`setChannelEnabled`; it is never attached to read requests. Service failures throw
+and channel management. An optional `operatorToken` is sent only by `addChannel`, `updateChannel`,
+`setChannelEnabled`, and `removeChannel`; it is never attached to read requests. Service failures throw
 `SpeechRetrievalApiError` with `status`, `code`, `requestId`, and `details`.
 
 ## Styling

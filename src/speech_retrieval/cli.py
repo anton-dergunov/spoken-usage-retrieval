@@ -222,6 +222,15 @@ def _channels_enabled(args: argparse.Namespace, enabled: bool) -> int:
     return 0
 
 
+def _channels_remove(args: argparse.Namespace) -> int:
+    settings = _settings(args)
+    result = Indexer(settings).remove_channel(
+        ChannelRepository(settings.catalogue_dir), args.language, args.id
+    )
+    _emit(result, args.json)
+    return 0
+
+
 def _status(args: argparse.Namespace) -> int:
     with Corpus(_settings(args)) as corpus:
         result = corpus.status()
@@ -589,6 +598,15 @@ def _parser() -> argparse.ArgumentParser:
         command.add_argument("--id", required=True)
         command.add_argument("--json", action="store_true")
         command.set_defaults(handler=lambda args, value=enabled: _channels_enabled(args, value))
+
+    channel_remove = channel_commands.add_parser(
+        "remove", help="Remove a channel and delete everything downloaded from it."
+    )
+    _common(channel_remove)
+    channel_remove.add_argument("--language", required=True)
+    channel_remove.add_argument("--id", required=True)
+    channel_remove.add_argument("--json", action="store_true")
+    channel_remove.set_defaults(handler=_channels_remove)
 
     status = commands.add_parser("status", help="Show corpus readiness and counts.")
     _common(status)

@@ -160,9 +160,15 @@ same-image rule by construction.
 
 **Disabling a channel takes its clips out of search at the next build.** Both `update` and
 `reindex` leave out cached videos of a channel its catalogue marks `enabled: false`; the captions
-stay cached, so enabling it again brings them back without a download. A channel removed from the
-catalogue altogether keeps its clips. The build report lists what it left out under
+stay cached, so enabling it again brings them back without a download. A channel that is only missing from
+the catalogue, because its line was deleted by hand, keeps its clips. The build report lists what it left out under
 `excluded_disabled_channels`.
+
+**Removing a channel deletes its downloads.** `DELETE /api/v1/channels/{language}/{channel_id}`, or
+`speech-retrieval channels remove --language es --id some-channel`, takes the channel off the list and deletes its cached
+captions and audio. Its clips leave search at the next `update` or `reindex`. Adding the channel again downloads everything
+from the start, so disable a channel you may want back. While an update or a reindex is running, the request is refused with
+409 `corpus_busy`.
 
 **A blocked channel never appears.** The package carries a short list of blocked channels. Their videos are not
 downloaded and are left out of every index build, even when a catalogue enables the channel or its captions are already
@@ -174,6 +180,11 @@ out of the index until an update has fetched its automatic ones. Every update lo
 in addition to the acquisition limit, and asks YouTube about each only once. It also checks older videos whose automatic
 captions may be a machine translation. `captions_switched` and `captions_refused`
 in the update's summary count them, and the build report lists the ones left out under `excluded_unusable_captions`.
+
+### Upgrading a host to 0.8.0
+
+Nothing to do when coming from 0.7.0. **Before rolling back**, look for a section without channels in the host's catalogues and delete
+it: 0.7.0 rejects such a file.
 
 ### Upgrading a host to 0.7.0
 

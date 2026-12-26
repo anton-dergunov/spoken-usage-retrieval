@@ -32,6 +32,7 @@ from .channels import (
 from .contracts import (
     ChannelCreate,
     ChannelRecord,
+    ChannelRemoval,
     ChannelUpdate,
     Clip,
     CorpusOperation,
@@ -48,6 +49,7 @@ from .contracts import (
 )
 from .operations import CorpusOperations
 from .search import Corpus, IncompatibleIndexError, SearchError
+from .service import CorpusBusyError, Indexer
 from .settings import Settings
 from .translations import TranslationProvider, TranslationService, WordAlignmentProvider
 
@@ -438,6 +440,37 @@ def create_app(
             return repository.update(language, channel_id, body)
         except ChannelNotFoundError as error:
             raise ServiceError(404, "channel_not_found", str(error)) from error
+        except Exception as error:
+            raise translate_domain_error(error) from error
+
+    @app.delete("/api/v1/channels/{language}/{channel_id}", response_model=ChannelRemoval)
+    def remove_channel(
+        language: str,
+        channel_id: str,
+        _allowed: None = Depends(management),
+        repository: ChannelRepository = Depends(channels),
+    ) -> ChannelRemoval:
+        """Remove a channel and delete its downloaded captions and audio.
+
+        Its clips leave search at the next update or reindex. While one of those is running the
+        response is 409 `corpus_busy`, and nothing is removed.
+        """
+        try:
+            return Indexer(settings).remove_channel(repository, language, channel_id)
+        except ChannelNotFoundError as error:
+            raise ServiceError(404, "channel_not_found", str(error)) from error
+        except CorpusBusyError as error:
+            raise ServiceError(
+                409,
+                "corpus_busy",
+                "The corpus is being updated. Remove the channel when the update has finished.",
+            ) from error
+        except OSError as error:
+            raise ServiceError(
+                500,
+                "channel_files_not_deleted",
+                f"The channel's files could not be deleted: {error.strerror or error}",
+            ) from error
         except Exception as error:
             raise translate_domain_error(error) from error
 

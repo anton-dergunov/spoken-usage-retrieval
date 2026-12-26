@@ -494,6 +494,11 @@ class ChannelRecord(ContractModel):
     description: str | None = None
 
 
+class ChannelRemoval(ContractModel):
+    channel: ChannelRecord
+    videos_deleted: int = Field(description="Cached videos deleted from disk with the channel.")
+
+
 class ChannelCreate(ContractModel):
     model_config = ConfigDict(
         frozen=True,

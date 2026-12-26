@@ -40,6 +40,10 @@ describe("createSpeechRetrievalClient", () => {
     expect(new Headers(fetchImplementation.mock.calls[0][1].headers).has("Authorization")).toBe(false);
     expect(new Headers(fetchImplementation.mock.calls[1][1].headers).get("Authorization")).toBe("Bearer secret");
     expect(fetchImplementation.mock.calls[1][0]).toBe("/api/v1/channels/pt-BR/channel%2Fid/enable");
+    await client.removeChannel("pt-BR", "channel/id");
+    const [url, init] = fetchImplementation.mock.calls[2];
+    expect([url, init.method]).toEqual(["/api/v1/channels/pt-BR/channel%2Fid", "DELETE"]);
+    expect(new Headers(init.headers).get("Authorization")).toBe("Bearer secret");
   });
 
   it("throws a typed service error", async () => {

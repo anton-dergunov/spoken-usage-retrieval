@@ -199,6 +199,32 @@ class ChannelRepository:
             self._write(path, replace(catalogue, sections=tuple(sections)))
             return changed
 
+    def get(self, source_language: str, channel_id: str) -> ChannelRecord:
+        for record in self.list(source_language):
+            if record.id == channel_id:
+                return record
+        raise ChannelNotFoundError(f"Channel does not exist: {channel_id}")
+
+    def remove(self, source_language: str, channel_id: str) -> ChannelRecord:
+        """Take a channel off its language's list, and nothing else.
+
+        `Indexer.remove_channel` also deletes what was downloaded from it. The section stays, even
+        empty: deleting a language's last one would delete its file, and the next `channels seed`
+        would then bring back the whole packaged list.
+        """
+        with self._lock:
+            removed = self.get(source_language, channel_id)
+            path, catalogue = self._load(source_language)
+            sections = tuple(
+                replace(
+                    section,
+                    channels=tuple(item for item in section.channels if item.id != channel_id),
+                )
+                for section in catalogue.sections
+            )
+            self._write(path, replace(catalogue, sections=sections))
+            return removed
+
     def set_enabled(self, source_language: str, channel_id: str, enabled: bool) -> ChannelRecord:
         with self._lock:
             path, catalogue = self._load(source_language)

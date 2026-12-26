@@ -7,6 +7,8 @@ An update counts usable videos towards its target and an index build leaves the 
 from __future__ import annotations
 
 import json
+import shutil
+import uuid
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -107,6 +109,31 @@ def cached_videos(data_dir: Path, catalogue: Catalogue) -> Iterator[CachedVideo]
             break
 
 
+def delete_channel_videos(data_dir: Path, catalogue: Catalogue, channel_id: str) -> int:
+    """Delete everything downloaded from a channel, and say how many videos that was.
+
+    A video's folder is renamed out of the cache before it is deleted. An interruption then leaves
+    whole videos or none in the cache, and never half of one, which would stop every index build.
+    What an interruption did leave behind goes with the next removal.
+    """
+    data_dir = Path(data_dir)
+    removed = data_dir / "raw" / "removed"
+    audio_clips = data_dir / "derived" / "audio" / "clips" / catalogue.language
+    count = 0
+    for video in list(cached_videos(data_dir, catalogue)):
+        if video.channel != channel_id:
+            continue
+        if (audio_clips / video.directory.name).is_dir():
+            shutil.rmtree(audio_clips / video.directory.name)
+        removed.mkdir(parents=True, exist_ok=True)
+        video.directory.rename(removed / f"{video.directory.name}-{uuid.uuid4().hex}")
+        count += 1
+    if removed.is_dir():
+        shutil.rmtree(removed)
+    SkippedVideos(data_dir, catalogue.language).forget_channel(channel_id)
+    return count
+
+
 def usable_by_channel(data_dir: Path, catalogue: Catalogue) -> Counter[str]:
     """How many usable videos each channel has."""
     return Counter(
@@ -137,4 +164,13 @@ class SkippedVideos:
             "reason": reason,
             "skipped_at": datetime.now(UTC).isoformat(),
         }
+        self._write()
+
+    def forget_channel(self, channel: str) -> None:
+        kept = {key: item for key, item in self.videos.items() if item.get("channel") != channel}
+        if len(kept) != len(self.videos):
+            self.videos = kept
+            self._write()
+
+    def _write(self) -> None:
         write_json(self.path, {"schema_version": 1, "videos": self.videos})

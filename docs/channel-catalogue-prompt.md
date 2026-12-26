@@ -10,8 +10,7 @@ each channel with `scripts/check_channels.py`; see [`channel-catalogues.md`](cha
 
 To reuse it for another language, replace the Chinese-specific parts: the language name and code,
 the "Regional coverage" list and its `varieties` labels, and the list of platforms that host content
-outside YouTube. Note that the loader rejects a section with no channels, so remove empty sections
-from whatever comes back.
+outside YouTube. Remove empty sections from whatever comes back: a catalogue in this repository has none.
 
 ---
 

@@ -2,6 +2,7 @@ import type {
   ApiErrorBody,
   ChannelCreate,
   ChannelRecord,
+  ChannelRemoval,
   ChannelUpdate,
   CorpusStatistics,
   CorpusStatus,
@@ -96,6 +97,8 @@ export interface SpeechRetrievalClient {
   addChannel(channel: ChannelCreate, options?: RequestOptions): Promise<ChannelRecord>;
   updateChannel(language: string, channelId: string, update: ChannelUpdate, options?: RequestOptions): Promise<ChannelRecord>;
   setChannelEnabled(language: string, channelId: string, enabled: boolean, options?: RequestOptions): Promise<ChannelRecord>;
+  /** Also deletes the channel's downloads. Rejects with `corpus_busy` while an update is running. */
+  removeChannel(language: string, channelId: string, options?: RequestOptions): Promise<ChannelRemoval>;
 }
 
 function normalizedBaseUrl(baseUrl: string): string {
@@ -222,6 +225,11 @@ export function createSpeechRetrievalClient(options: SpeechRetrievalClientOption
         { method: "POST", signal: requestOptions?.signal },
         true,
       );
+    },
+    removeChannel(language, channelId, requestOptions) {
+      return request<ChannelRemoval>(`/channels/${part(language)}/${part(channelId)}`, {
+        method: "DELETE", signal: requestOptions?.signal,
+      }, true);
     },
   };
 }

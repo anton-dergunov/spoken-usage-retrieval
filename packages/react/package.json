@@ -1,6 +1,6 @@
 {
   "name": "@spoken-usage-retrieval/react",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Reusable React player and typed client for spoken-usage-retrieval clips",
   "type": "module",
   "sideEffects": [
