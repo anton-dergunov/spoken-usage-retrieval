@@ -1,7 +1,7 @@
 # Plan 32: Incremental indexing
 
-**Status:** Waiting for its trigger: a rebuild that is slow enough to hurt, or the start of
-[Plan 35](35-chinese-speech-recognition.md), where each video takes a long time and must be processed only once.
+**Status:** Next. It is also needed before [Plan 35](35-chinese-speech-recognition.md), where each video takes a long time and must be
+processed only once.
 
 **Depends on:** nothing. It also takes over the alignment and feature jobs of Plans 27, 29 and 35 when they exist.
 
@@ -15,19 +15,19 @@ the work resumable and orders it by priority. Users would notice no difference e
 
 Read how long recent updates took on the server from `GET /api/v1/corpus/operations`. Start when a rebuild
 takes more than about 30 minutes there, or when alignment jobs (Plan 29) need a queue. The 30 minutes are a
-proposal, not a measured limit. **Expect this soon:** updates now add up to 100 videos a night, about 60 hours of video, which
-adds about 80 seconds to every rebuild at the laptop's speed. That reaches 30 minutes after about three weeks, and sooner on a
-slower server. Acervo stops following an update after six hours.
+proposal, not a measured limit. Updates now add up to 100 videos a night, which adds about 1.5 minutes to every
+rebuild on the server. With English, Spanish and Chinese at 500 videos each, a rebuild there would take about 25 minutes; every further language
+adds to that. Acervo stops following an update after six hours. The owner chose to do this plan next, before the limit is reached.
 
 ## Current state
 
 - Indexing works and is safe: the new index replaces the old one only when it is complete, so search keeps
   running during a rebuild.
-- Measured on Acervo's server (a NAS) on 2026-12-25 with version 0.6.1: 215 videos with 49,671 segments in 192 s. That is about three times slower per
-  segment than the laptop, so with 100 new videos a night a rebuild there may take 30 minutes after a week or two, not three.
+- Measured on Acervo's server (a NAS) on 2026-12-26 with version 0.7.0: 311 videos with 86,832 segments in 238 s, about half the laptop's
+  speed. The estimate above assumes the segments per video seen there: 720 in English, 228 in Spanish and 120 in Chinese.
 - Measured on 2026-12-25 on the development laptop: 259 videos with 60 hours and 61,174 segments in 79 s, about 460 MB of
   memory, a 188 MB index. In proportion, 19 languages with 500 videos each (about 5,500 hours, because most channels have longer
-  videos than the Spanish ones) take about two hours. The server's own time is not known.
+  videos than the Spanish ones) take about two hours. Twice that on the server.
 - Most of the time is spent analyzing text in Python, spread over many small steps; writing the index is a small part. Passages do not
   change once made, so keeping their analysis between builds may already be enough.
 - There is no pause, retry history, priority, or progress per stage.
