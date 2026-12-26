@@ -54,9 +54,12 @@
           "url": "https://www.youtube.com/@mandarinwithyoyo/videos",
           "enabled": false,
           "varieties": [
+            "Mainland China",
             "Mandarin"
           ],
-          "regions": [],
+          "regions": [
+            "CN"
+          ],
           "speech_style": [
             "intermediate",
             "monologue",
@@ -91,9 +94,12 @@
           "url": "https://www.youtube.com/@xiaoguachinese/videos",
           "enabled": true,
           "varieties": [
+            "Mainland China",
             "Mandarin"
           ],
-          "regions": [],
+          "regions": [
+            "CN"
+          ],
           "speech_style": [
             "conversation",
             "storytelling",
@@ -128,16 +134,19 @@
           "url": "https://www.youtube.com/@chinese-at-dawn/videos",
           "enabled": true,
           "varieties": [
+            "Mainland China",
             "Mandarin"
           ],
-          "regions": [],
+          "regions": [
+            "CN"
+          ],
           "speech_style": [
             "vlog",
             "storytelling",
             "intermediate",
             "language learning"
           ],
-          "description": "Calm stories, walks and talk about life in China, mostly for HSK 3–4."
+          "description": "Calm stories, walks and talk about life in China, mostly for HSK 3–4, by a teacher in Shanghai."
         },
         {
           "id": "chinese-with-mini",
@@ -145,16 +154,19 @@
           "url": "https://www.youtube.com/@chinesewithmini/videos",
           "enabled": true,
           "varieties": [
+            "Mainland China",
             "Mandarin"
           ],
-          "regions": [],
+          "regions": [
+            "CN"
+          ],
           "speech_style": [
             "vlog",
             "everyday life",
             "elementary",
             "language learning"
           ],
-          "description": "Vlogs about shopping, cooking and days at home, with everyday words said while doing things."
+          "description": "Vlogs about shopping, cooking and days at home, with everyday words said while doing things, by a teacher from China who lives in Canada."
         },
         {
           "id": "zhangkai-chinese",
@@ -209,9 +221,12 @@
           "url": "https://www.youtube.com/@ChinesePodcastStation101/videos",
           "enabled": true,
           "varieties": [
+            "Mainland China",
             "Mandarin"
           ],
-          "regions": [],
+          "regions": [
+            "CN"
+          ],
           "speech_style": [
             "podcast",
             "elementary",
@@ -225,9 +240,12 @@
           "url": "https://www.youtube.com/@ChineseDailyPodcast/videos",
           "enabled": true,
           "varieties": [
+            "Mainland China",
             "Mandarin"
           ],
-          "regions": [],
+          "regions": [
+            "CN"
+          ],
           "speech_style": [
             "podcast",
             "culture",
@@ -242,9 +260,12 @@
           "url": "https://www.youtube.com/@LearnChineseThroughPodcast/videos",
           "enabled": true,
           "varieties": [
+            "Mainland China",
             "Mandarin"
           ],
-          "regions": [],
+          "regions": [
+            "CN"
+          ],
           "speech_style": [
             "podcast",
             "conversation",
@@ -266,9 +287,12 @@
           "url": "https://www.youtube.com/@MandarinChinesePodcast/videos",
           "enabled": false,
           "varieties": [
+            "Mainland China",
             "Mandarin"
           ],
-          "regions": [],
+          "regions": [
+            "CN"
+          ],
           "speech_style": [
             "podcast",
             "conversation",

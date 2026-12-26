@@ -137,6 +137,10 @@ question here was only whether they can be used. `mediastorm` and `mr-wildman` s
 channels at once, and YouTube refused the caption files with HTTP 429 after about 40 in one hour. It was stopped after six channels, and gives only whether captions exist. The numbers were computed by a draft of
 [`caption_lines.py`](caption_lines.py), which now asks one video at a time and stops at the first refusal; the finished script has not been run against YouTube. A file with pinyin rows is one where under half of the letters are Chinese characters.
 
+**Regions.** All 14 channels are marked `CN`, so that a search for `zh-CN` does not put them behind others. Eight say or show a home in China, or that the speaker comes from there. For the other six (`mandarin-with-yoyo`,
+`xiaogua-chinese` and the four podcasts) the owner accepted simplified captions as enough. In the short excerpts kept from the first sample (25 to 167 Chinese characters per channel) all 14 channels use
+characters that exist only in simplified writing, 7 to 42 of them, and none that is only traditional. This is a sign, not proof: Singapore and Malaysia write simplified too, and a teacher from Taiwan may choose it for learners.
+
 **Limitations.** One or two caption files per channel. A channel without pinyin here may have it in other videos. The text was not compared with the sound; the owner has listened to the channels, not to these videos.
 The channel checker calls 12 of the 14 `wrong-language`, because their titles are English and YouTube declares no language. That is a false alarm.
 

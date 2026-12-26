@@ -87,6 +87,8 @@ on; `varieties` is only shown.
   search for any of them (Easy Spanish: `ES`, `MX`).
 - A pan-regional outlet, or one whose speakers' origin is unknown, gets an empty list. It never
   matches, and still appears after the preferred clips.
+- For a Chinese channel that does not say where its speakers come from, captions written only in simplified characters are
+  taken as `CN`. That is a guess the owner accepted, and one to correct when more is known.
 - A region inside a country uses the country's code (`Kansai` → `JP`, `Flanders` → `BE`).
 
 A missing field behaves like an empty list in search, but says that nobody has decided yet. Every
