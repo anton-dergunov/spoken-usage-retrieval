@@ -12,7 +12,7 @@
           "id": "mandarin-corner",
           "name": "Mandarin Corner",
           "url": "https://www.youtube.com/@mandarincorner2/videos",
-          "enabled": true,
+          "enabled": false,
           "varieties": [
             "Mainland China",
             "Mandarin"
@@ -26,7 +26,7 @@
             "podcast",
             "language learning"
           ],
-          "description": "One of the strongest corpus sources: street and in-depth interviews with ordinary speakers, plus conversational audio. Particularly valuable for varied accents, colloquial phrasing and Chinese subtitle-supported retrieval."
+          "description": "One of the strongest corpus sources: street and in-depth interviews with ordinary speakers, plus conversational audio. Particularly valuable for varied accents and colloquial phrasing. Has no Chinese caption files (12 of 12 videos asked in December 2026), so it is off until its speech can be recognized."
         },
         {
           "id": "dashu-mandarin",
@@ -54,7 +54,7 @@
           "id": "peggy-teaches-chinese",
           "name": "PeggyTeachesChinese",
           "url": "https://www.youtube.com/@PeggyTeachesChinese/videos",
-          "enabled": true,
+          "enabled": false,
           "varieties": [
             "Taiwan",
             "Taiwanese Mandarin"
@@ -68,7 +68,7 @@
             "conversation",
             "language learning"
           ],
-          "description": "Taiwan-based native speech with a particularly useful Street Mandarin series interviewing random people, plus travel and cultural material. Excellent for colloquial Taiwanese Mandarin."
+          "description": "Taiwan-based native speech with a particularly useful Street Mandarin series interviewing random people, plus travel and cultural material. Excellent for colloquial Taiwanese Mandarin. Has no Chinese caption files (12 of 12 videos asked in December 2026), so it is off until its speech can be recognized."
         },
         {
           "id": "shuoshuochinese",
@@ -108,6 +108,22 @@
             "language learning"
           ],
           "description": "Slow, clear beginner-to-intermediate Mandarin: podcasts with guests from Taiwan and Mainland China, travel vlogs and simple stories. Recent videos carry creator-authored Simplified and Traditional Chinese subtitles, making it a clean source of everyday vocabulary at learner pace."
+        },
+        {
+          "id": "jiayou-chinese",
+          "name": "jiayouchinese",
+          "url": "https://www.youtube.com/@jiayouchinese2023/videos",
+          "enabled": false,
+          "varieties": [
+            "Mandarin"
+          ],
+          "regions": [],
+          "speech_style": [
+            "comprehensible input",
+            "vlog",
+            "language learning"
+          ],
+          "description": "Slow, simple vlogs about home, cooking and errands for beginners, with Chinese captions. Only about 24 long videos, at roughly a third of normal speaking speed."
         }
       ]
     },
@@ -157,6 +173,63 @@
             "long-form narration"
           ],
           "description": "Very large long-form archive with native Chinese hosts and extensive spoken narration. Particularly useful for sustained discourse, connectors and explanatory constructions, though less spontaneous than interviews."
+        },
+        {
+          "id": "mediastorm",
+          "name": "Mediastorm影视飓风",
+          "url": "https://www.youtube.com/@mediastorm6801/videos",
+          "enabled": true,
+          "varieties": [
+            "Mainland China",
+            "Mandarin"
+          ],
+          "regions": [
+            "CN"
+          ],
+          "speech_style": [
+            "documentary",
+            "conversation",
+            "travel",
+            "technology"
+          ],
+          "description": "Film and camera team that travels, tests things and talks among themselves. Mixes narration with spontaneous group conversation. Chinese captions on all videos sampled back to 2021."
+        },
+        {
+          "id": "chef-wang",
+          "name": "Chef Wang 美食作家王刚",
+          "url": "https://www.youtube.com/@chefwang/videos",
+          "enabled": true,
+          "varieties": [
+            "Mainland China",
+            "Mandarin",
+            "Sichuan accent"
+          ],
+          "regions": [
+            "CN"
+          ],
+          "speech_style": [
+            "cooking",
+            "instruction",
+            "everyday life"
+          ],
+          "description": "Sichuan chef who explains dishes while cooking them, often with family. Everyday verbs, food and kitchen vocabulary. Chinese captions on all videos sampled back to 2021."
+        },
+        {
+          "id": "mr-wildman",
+          "name": "野人一夫 Mr. Wildman",
+          "url": "https://www.youtube.com/@wildmanyif/videos",
+          "enabled": true,
+          "varieties": [
+            "Mandarin"
+          ],
+          "regions": [],
+          "speech_style": [
+            "travel",
+            "street interviews",
+            "vlog",
+            "conversation"
+          ],
+          "description": "Walks through unusual towns, markets and buildings, mostly in China, and talks with the people there. Chinese captions on most videos; about 60 videos so far."
         }
       ]
     },
@@ -169,7 +242,7 @@
           "id": "muyao-4",
           "name": "木曜4超玩",
           "url": "https://www.youtube.com/@muyao4/videos",
-          "enabled": true,
+          "enabled": false,
           "varieties": [
             "Taiwan",
             "Taiwanese Mandarin"
@@ -183,7 +256,7 @@
             "street interaction",
             "reality"
           ],
-          "description": "Extremely large archive of Taiwanese multi-speaker entertainment and real-world interaction. Excellent for colloquialisms, discourse particles, turn-taking and spontaneous everyday speech."
+          "description": "Extremely large archive of Taiwanese multi-speaker entertainment and real-world interaction. Excellent for colloquialisms, discourse particles, turn-taking and spontaneous everyday speech. Has no Chinese caption files (12 of 12 videos asked in December 2026), so it is off until its speech can be recognized."
         },
         {
           "id": "zhiki77",
@@ -244,6 +317,25 @@
             "storytelling"
           ],
           "description": "Taiwan-focused history and culture explainers with native Taiwanese Mandarin. Valuable for formal vocabulary and culturally specific expressions."
+        },
+        {
+          "id": "dodo-men-podcast",
+          "name": "跳脫Do式圈",
+          "url": "https://www.youtube.com/@TheDoDoMenPodcast/videos",
+          "enabled": true,
+          "varieties": [
+            "Taiwan",
+            "Taiwanese Mandarin"
+          ],
+          "regions": [
+            "TW"
+          ],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "interview"
+          ],
+          "description": "Relaxed talk podcast of The DoDo Men about work, relationships and current life, with guests. Very colloquial. Chinese captions since about the middle of 2025, with one or two new episodes a week."
         }
       ]
     },
@@ -356,6 +448,40 @@
             "education"
           ],
           "description": "Story-driven explanations of companies, finance and economics. Especially useful for contemporary business language and longer discourse structures."
+        },
+        {
+          "id": "xiaoningzi-xnz",
+          "name": "小宁子 XNZ",
+          "url": "https://www.youtube.com/@xnzxnz/videos",
+          "enabled": true,
+          "varieties": [
+            "Mandarin"
+          ],
+          "regions": [],
+          "speech_style": [
+            "technology",
+            "games",
+            "storytelling",
+            "vlog"
+          ],
+          "description": "One presenter talks fast and informally about games, gadgets and home projects. Chinese captions on most videos since about 2024."
+        },
+        {
+          "id": "silicon-valley-101",
+          "name": "硅谷101",
+          "url": "https://www.youtube.com/@TheValley101/videos",
+          "enabled": false,
+          "varieties": [
+            "Mandarin"
+          ],
+          "regions": [],
+          "speech_style": [
+            "interviews",
+            "technology",
+            "business",
+            "podcast"
+          ],
+          "description": "Long interviews and reports about technology companies, with Chinese captions. Educated speech with many English names and technical terms."
         }
       ]
     },

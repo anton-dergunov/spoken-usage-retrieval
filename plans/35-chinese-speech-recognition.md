@@ -14,7 +14,9 @@ YouTube does not recognize Mandarin: 2 of 47 sampled videos had automatic captio
 characters differ), and 67% had nothing. In the other 18 languages 83–99% of the videos have automatic captions
 ([evidence](../experiments/caption-sources/README.md)).
 
-A cheaper first step is to add Chinese channels that upload their own captions.
+The cheaper first step is done: since December 2026 the catalogue enables seven channels that upload their own captions
+([evidence](../experiments/corpus-growth/README.md#better-chinese-channels)). Mandarin Corner, PeggyTeachesChinese and 木曜4超玩 have none and are
+switched off. Enable them again with this plan: they are the best sources of street interviews and casual talk.
 
 ## Work, in this order
 

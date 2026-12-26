@@ -35,7 +35,7 @@ Success meant that two updates in a row both add videos, that no video is asked 
 - **Both updates added all 20 videos.** YouTube refused nothing, and there were no failures. They took 152 and 158 seconds, with 75 and 77 calls of yt-dlp, about four per new video.
   At that rate 100 new videos take about 13 minutes.
 - **German spreads evenly** over its four channels (6, 5, 5 and 4 videos).
-- **Chinese comes from only two of its five channels**, `dashu-mandarin` (12) and `yit` (8). `mandarin-corner`, `peggy-teaches-chinese` and `muyao-4` had no usable captions on any video asked about.
+- **Chinese comes from only two of its five channels**, `dashu-mandarin` (12) and `yit` (8). `mandarin-corner`, `peggy-teaches-chinese` and `muyao-4` had no usable captions on any video asked about. They have been [replaced](#better-chinese-channels).
 - Not tested for real: a refusal. The tests cover it at every stage.
 
 ## Are vanished videos recognized?
@@ -71,11 +71,46 @@ The same 259 videos (60 hours, 61,174 passages), built by the old and the new co
 All 60 channels enabled for the 15 languages that had none passed [`scripts/check_channels.py`](../../scripts/check_channels.py) on 25 December 2026: reachable, active, in the right language, and with automatic
 captions on both probed videos. Six carry the informational note that their titles are in another language.
 
+## Better Chinese channels
+
+YouTube does not recognize Mandarin, so a Chinese video is usable only with caption files from its creator. Three of the five enabled channels never had
+them: 12 of 12 videos asked in each had none.
+
+**How the new ones were chosen**
+
+1. 48 channels: some from YouTube searches limited to videos with subtitles, others already in the catalogue or known. News, politics and Cantonese were left out where that was clear from the start.
+   44 had long videos to look at.
+2. First look: two or three videos of each, spread over the newest 120, judged by the package's own caption rule. 56 of 105 videos were usable. 19 channels had
+   captions on every video asked, 15 on none.
+3. Twelve finalists went through the real download, three videos each. All 36 had running speech in Chinese. This was judged by the measures below and by reading about seven lines
+   from the middle of each video.
+4. Deeper look at the five chosen: eight videos each, spread over the newest 500.
+
+| Channel | Usable in the deeper look | Chinese characters per minute | Time covered by captions | Kind of speech |
+| --- | ---: | ---: | ---: | --- |
+| `mediastorm` 影视飓风 | 8 of 8 | 207–302 | 67–86% | Narration and group talk |
+| `chef-wang` 美食作家王刚 | 8 of 8 | 174–207 | 53–68% | Explaining while cooking |
+| `mr-wildman` 野人一夫 | 6 of 8 | 240–250 | 80–86% | Travel, talks with people met |
+| `dodo-men-podcast` 跳脫Do式圈 | 3 of 8 | 276–303 | 97–99% | Relaxed conversation, Taiwan |
+| `xiaoningzi-xnz` 小宁子 | 2 of 8 | 296–324 | 94–98% | One fast, informal speaker |
+
+- **The last two have captions only on newer videos**: the podcast since about mid-2025, 小宁子 since about 2024. That is roughly 125 and 75 videos. Mr. Wildman has about
+  60 videos in all. The other two have hundreds.
+- Passed over: Rising Podcast (Malaysian business talk, 15–61% Latin letters), REALFAKE (14–20% Latin letters), HahaTai (street talks that may mix in Taiwanese; not checked).
+- `silicon-valley-101` (interviews about technology) and `jiayou-chinese` (slow speech for beginners) also have captions. They are in the catalogue, switched off.
+
+**Result.** One more real update with the new list and a limit of 15 added all 15 videos, from all seven enabled channels (1 to 3 each), and met **one video without captions**. The
+two updates before it met 19 and 20, for 10 Chinese videos each. It took 85 seconds, with 48 calls of yt-dlp.
+
+**Limitations.** Nobody listened: the text was read, but not compared with the sound. In [an earlier experiment](../caption-sources/README.md) the creator captions of ten other Chinese videos
+agreed with Whisper on 87% of characters. Two or three videos are a small sample for the channels passed over. For `mr-wildman` and `xiaoningzi-xnz` it is not known where the speakers come from, so they have no region.
+
 ## Reproduce
 
 ```bash
 uv run python experiments/corpus-growth/run_updates.py --updates 2 --limit 20 --languages de zh
+uv run python experiments/corpus-growth/channel_captions.py zh --videos 8 --depth 500 @mediastorm6801 @chefwang @wildmanyif @TheDoDoMenPodcast @xnzxnz
 uv run python experiments/corpus-growth/word_coverage.py es <acervo>/vocabularies/es-ES/es <acervo>/vocabularies/es-MX/es
 ```
 
-[`results.jsonl`](results.jsonl) holds the two updates in full. yt-dlp was 2026.8.19. Captions stay in the ignored `data/`, and the word counts depend on them.
+[`results.jsonl`](results.jsonl) holds the updates in full, and [`chinese-channels.jsonl`](chinese-channels.jsonl) every Chinese video asked about in steps 2 and 4, as `channel_captions.py` reports them. yt-dlp was 2026.8.19. Captions stay in the ignored `data/`, and the word counts depend on them.

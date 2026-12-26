@@ -89,6 +89,17 @@ a corpus that grows by itself. Remove this section when the steps are done.
    creator captions (58 Spanish, 7 English, 2 Russian); until then they are missing from search.
 6. Turn on channels for the languages you need in Settings ▸ Clips, those you are learning first. The server keeps its own channel lists, so the
    release does not enable any. All enabled languages share the 100 new videos a night.
+7. For Chinese, add the five new channels (Settings ▸ Clips ▸ Add a channel also works, but cannot set the region), and turn off Mandarin Corner,
+   PeggyTeachesChinese and 木曜4超玩, which have no Chinese captions:
+
+   ```bash
+   add() { docker exec acervo-speech-retrieval-1 speech-retrieval channels add --language zh --enabled "$@"; }
+   add --section mainland_conversation_and_vlogs --id mediastorm --name "Mediastorm影视飓风" --url https://www.youtube.com/@mediastorm6801/videos --region CN
+   add --section mainland_conversation_and_vlogs --id chef-wang --name "Chef Wang 美食作家王刚" --url https://www.youtube.com/@chefwang/videos --region CN
+   add --section mainland_conversation_and_vlogs --id mr-wildman --name "野人一夫 Mr. Wildman" --url https://www.youtube.com/@wildmanyif/videos
+   add --section taiwan_conversation_and_life --id dodo-men-podcast --name "跳脫Do式圈" --url https://www.youtube.com/@TheDoDoMenPodcast/videos --region TW
+   add --section science_education_and_knowledge --id xiaoningzi-xnz --name "小宁子 XNZ" --url https://www.youtube.com/@xnzxnz/videos
+   ```
 
 What to expect: at least 192 of the 412 clips that Acervo had stored on 25 December 2026 lose their passage and use the saved video and time instead
 ([evidence](../experiments/passage-fixes/README.md)). Clips saved since then from videos with creator captions do too.
