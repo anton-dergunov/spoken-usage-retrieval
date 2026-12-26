@@ -2,7 +2,7 @@
 
 Open work only. Each numbered plan can be carried out in one focused development session, or a few.
 A completed plan is deleted once anything lasting in it has moved into [`docs/`](../docs/). Git
-history keeps the full text, and numbers are not reused: Plans 01–08, 19–24, 28 and 32 are completed work.
+history keeps the full text, and numbers are not reused: Plans 01–08, 19–24, 28, 32 and 37 are completed work.
 
 The open plans were renumbered in December 2026 to follow the order of work. Old commits and reports use the old
 numbers: 09→28, 10→29, 11→26, 12→27, 13→33, 14→24 and 32, 15→31, 16→30, 17→23 and 25, 18→34. Plan 36 was the second half of 32.
@@ -52,10 +52,10 @@ documented negative result; they do not have to justify shipping a model.
 
 In the order of work. Everything serves one path: a video's captions are cut into **passages** (25), more
 videos give more to choose from (every update now adds some), search **ranks** them (27, 33, measured by 26), and the player shows the chosen
-one in time with the voice. The captions are YouTube's automatic ones, except in Chinese, where they come from the creators (37):
+one in time with the voice. The captions are YouTube's automatic ones, except in Chinese, where they come from the creators:
 [the experiment behind this](../experiments/caption-sources/README.md).
 
-**Next: Plan 37**, a small one that makes the highlight follow the voice in Chinese, and removes the pinyin that some creators write into their captions. Plan 25 follows.
+**Next: Plan 25.**
 
 Everything that needs audio models on the server is [postponed](postponed/README.md): forced alignment (29), deployment portability (30), target-language speech spans (34), Chinese
 speech recognition (35) and the job queue (36). The caption lines of Chinese creators turned out to be good enough.
@@ -67,16 +67,18 @@ speech recognition (35) and the job queue (36). The caption lines of Chinese cre
 | [27 · Ranking and diversity](27-ranking-features-and-diversification.md) | Planned | 26 | No | Better clips in the top 20, with an explainable score. |
 | [31 · Release and public evidence](31-release-and-public-evidence.md) | Planned | — | Little | Documentation, licenses and reports ready for the public. |
 | [33 · Learned reranker](33-learned-multilingual-reranker.md) | Optional | 26, 27 | No | A neural ranker, only if Plan 27 leaves good clips outside the top 20. |
-| [37 · Caption line times](37-caption-line-times.md) | **Next** | — | No | The highlight follows the voice in Chinese clips. |
 
 ## Watching the corpus grow
 
 Version 0.7.0 went live on 26 December 2026. Its first update took 26 minutes and added 100 videos (34 English, 33 Spanish, 33 Chinese). It
-also switched 63 older videos to automatic captions. YouTube refused nothing. The index then held 311 videos. Three things to watch:
+also switched 63 older videos to automatic captions. YouTube refused nothing. The index then held 311 videos. Four things to watch:
 
 - **How long indexing takes on the server.** A rebuild took 4 minutes for these 311 videos, and until version 0.9.0 each night added about 1.5 minutes.
   From the second update with 0.9.0 on, it should stay near 1.5 minutes for 100 new videos. That is an estimate: read `summary.index.seconds` in
   `GET /api/v1/corpus/operations` and write the measured time here. Downloading them takes far longer, about 13 minutes or more.
+- **Whether pinyin is really gone in Chinese.** YouTube refused the caption files on 26 December 2026, so the rule for pinyin rows was tested on written examples and not on whole files of
+  `dada-mandarin`, `mandarin-with-yoyo`, `johnny-chinese` and `mandarin-chinese-podcast`. After the first update with them, look for passages with letters like `ǎ` or `ì` (known videos with pinyin:
+  `jVxbIsKMmmI`, `j00hS1QfRlg`, `X90wE4Dc1b0`, `1M0ZZfWgpg4`, `aAzfKwH-iNs`), and for 🕺 or 💃 in `learn-chinese-through-podcast`. Watch one clip of the slow `jiayou-chinese` too: its lines overlap.
 - **Whether the corpus helps.** Before 0.7.0, 340 of Acervo's 957 Spanish words had a clip. When Spanish has 500 videos, search again for the other 617 and count
   (Acervo searches only once, when a word is saved). If rare words still have too few passages, raise `SPEECH_RETRIEVAL_TARGET_VIDEOS`; it continues from what is there.
 

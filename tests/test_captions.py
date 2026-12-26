@@ -25,10 +25,10 @@ def test_manual_captions_become_complete_padded_sentences():
     assert segments[0].clip_start == 0.65
     assert segments[-1].clip_end == 5.65
     assert segments[0].quality_score > 0.8
-    assert len(segments[0].segments) == 1
-    assert segments[0].segments[0].text == segments[0].text
-    assert segments[0].segments[0].char_start == 0
-    assert segments[0].segments[0].char_end == len(segments[0].text)
+    assert [(part.text, part.start, part.end) for part in segments[0].segments] == [
+        ("Sí, la verdad", 1.0, 1.5),
+        ("es una buena idea.", 1.5, 2.4),
+    ]
 
 
 def test_automatic_caption_tokens_are_timestamp_deduplicated():
@@ -226,3 +226,83 @@ def test_an_ellipsis_is_a_weak_end():
     )
     assert [segment.boundary_reason for segment in segments] == ["ellipsis", "punctuation"]
     assert segments[0].boundary_confidence < 0.6
+
+
+def creator(*events):
+    """The passages of creator captions, given as (start, end, text) in seconds."""
+    payload = {
+        "events": [
+            {
+                "tStartMs": round(start * 1000),
+                "dDurationMs": round((end - start) * 1000),
+                "segs": [{"utf8": text}],
+            }
+            for start, end, text in events
+        ]
+    }
+    segments = segment_payload(payload, video_id="v", source_language="zh", caption_kind="manual")
+    for segment in segments:
+        for part in segment.segments:
+            assert segment.text[part.char_start : part.char_end] == part.text
+    return segments
+
+
+def parts(segment):
+    return [(part.start, part.end, part.text) for part in segment.segments]
+
+
+def test_every_creator_line_keeps_its_time():
+    (segment,) = creator((1, 2, "你看"), (2, 3.5, "用这个瓶子"), (4, 5, "很方便。"))
+    assert segment.text == "你看 用这个瓶子 很方便。"
+    # Nothing is lit between 3.5 and 4.
+    assert parts(segment) == [(1, 2, "你看"), (2, 3.5, "用这个瓶子"), (4, 5, "很方便。")]
+    (single,) = creator((1, 3, "今天天气很好。"))
+    assert parts(single) == [(1, 3, "今天天气很好。")]
+
+
+def test_a_creator_line_ends_when_the_next_one_starts():
+    first, second = creator((1, 4, "我先切西红柿"), (3, 6, "再切奶酪。"), (5, 7, "然后放罗勒叶。"))
+    assert parts(first) == [(1, 3, "我先切西红柿"), (3, 5, "再切奶酪。")]
+    assert (first.end, second.start) == (5, 5)
+
+
+def test_a_creator_line_added_later_is_put_in_its_place():
+    (segment,) = creator((1, 2, "他说不是"), (4, 6, "总共几楼啊？"), (2.5, 3.5, "这是住宅"))
+    assert segment.text == "他说不是 这是住宅 总共几楼啊？"
+    assert (segment.start, segment.end) == (1, 6)
+
+
+def test_a_note_shown_while_someone_speaks_is_left_out():
+    (segment,) = creator((1, 2, "你看这进门"), (2, 4, "得蹲进去吧。"), (1, 3.5, "*本人身高1米8"))
+    assert parts(segment) == [(1, 2, "你看这进门"), (2, 4, "得蹲进去吧。")]
+
+
+def test_pinyin_rows_are_dropped():
+    first, second = creator(
+        (0, 2, "jiù zhège shì qìshuǐ\n就这个是汽水。"),
+        (2, 3, "OK"),
+        (3, 5, "这个是奶盖。\nzhège shì nǎigài"),
+    )
+    assert first.text == "就这个是汽水。"
+    assert second.text == "OK 这个是奶盖。"
+
+
+def test_a_latin_row_in_a_normal_track_stays():
+    texts = ["OK\n我们走吧。", *["今天天气很好。"] * 9]
+    segments = creator(*((index * 2, index * 2 + 2, text) for index, text in enumerate(texts)))
+    assert segments[0].text == "OK 我们走吧。"
+
+
+def test_an_emoji_marks_the_speaker_of_every_line():
+    segments = creator(
+        (0, 2, "🕺我们养成了一个坏习惯"),
+        (2, 4, "🕺不用思考就会去做"),
+        (4, 6, "💃那我们该怎么改变这个习惯呢？"),
+        (6, 7, "🕺对。"),
+    )
+    assert [segment.text for segment in segments] == [
+        "我们养成了一个坏习惯 不用思考就会去做",
+        "那我们该怎么改变这个习惯呢？ >> 对。",
+    ]
+    assert segments[0].boundary_reason == "speaker"
+    assert parts(segments[0])[0] == (0, 2, "我们养成了一个坏习惯")

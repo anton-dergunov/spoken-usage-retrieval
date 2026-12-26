@@ -12,7 +12,7 @@
           "id": "dada-mandarin",
           "name": "大大 Mandarin Chinese",
           "url": "https://www.youtube.com/@DadaMandarinChinese/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Mainland China",
             "Mandarin"
@@ -26,7 +26,7 @@
             "vlog",
             "language learning"
           ],
-          "description": "Slow vlogs from Chengdu about shops, parks, the subway and ordering drinks, for HSK 1–3. A few videos are for members only. Some videos have a line of pinyin above every Chinese line in the captions, so it is off until these are removed (Plan 37)."
+          "description": "Slow vlogs from Chengdu about shops, parks, the subway and ordering drinks, for HSK 1–3. A few videos are for members only."
         },
         {
           "id": "jiayou-chinese",
@@ -52,7 +52,7 @@
           "id": "mandarin-with-yoyo",
           "name": "Chinese Mandarin with YOYO",
           "url": "https://www.youtube.com/@mandarinwithyoyo/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Mainland China",
             "Mandarin"
@@ -66,7 +66,7 @@
             "culture",
             "language learning"
           ],
-          "description": "Clear half-hour talks about daily life and culture in China, for HSK 4–5. A young channel with about 15 videos. Some videos have a line of pinyin above every Chinese line in the captions, so it is off until these are removed (Plan 37)."
+          "description": "Clear half-hour talks about daily life and culture in China, for HSK 4–5. A young channel with about 15 videos."
         },
         {
           "id": "annie-story-chinese",
@@ -192,7 +192,7 @@
           "id": "johnny-chinese",
           "name": "Johnny Chinese",
           "url": "https://www.youtube.com/@JohnnyChinese/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Mainland China",
             "Mandarin"
@@ -206,7 +206,7 @@
             "elementary",
             "language learning"
           ],
-          "description": "Food, markets and trips in China with real conversations on the spot, for HSK 2–4. About 30 videos. Some videos have a line of pinyin above every Chinese line in the captions, so it is off until these are removed (Plan 37)."
+          "description": "Food, markets and trips in China with real conversations on the spot, for HSK 2–4. About 30 videos."
         }
       ]
     },
@@ -285,7 +285,7 @@
           "id": "mandarin-chinese-podcast",
           "name": "Mandarin Chinese Podcast",
           "url": "https://www.youtube.com/@MandarinChinesePodcast/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Mainland China",
             "Mandarin"
@@ -299,7 +299,7 @@
             "intermediate",
             "language learning"
           ],
-          "description": "Two voices talk about language, customs and everyday situations, near normal speed. About 17 videos, none since January 2026. Some videos have a line of pinyin above every Chinese line in the captions, so it is off until these are removed (Plan 37)."
+          "description": "Two voices talk about language, customs and everyday situations, near normal speed. About 17 videos, none since January 2026."
         }
       ]
     },

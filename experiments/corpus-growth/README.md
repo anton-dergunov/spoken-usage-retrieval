@@ -129,7 +129,7 @@ question here was only whether they can be used. `mediastorm` and `mr-wildman` s
 
 - **There is enough:** 1,298 public videos and about 408 hours, for a target of 500 videos. Members-only videos are left out.
 - **All 57 sampled videos may be embedded**, and 50 have usable captions. All captions are from the creators.
-- **Pinyin above every Chinese line** was found on four channels, in five of 26 files. Today's code would mix it into the passage, so these four stay off until [Plan 37](../../plans/37-caption-line-times.md).
+- **Pinyin above every Chinese line** was found on four channels, in five of 26 files. The code of that day would have mixed it into the passage, so these four stayed off until version 0.9.0, which [drops such rows](../../docs/design.md#segmentation).
 - **The podcasts are not slow.** They reach 190–252 characters per minute, about as fast as `mediastorm` (207–302). Their words are simpler. The vlogs are slower, down to 69.
 - **Passages stay long** where captions have no punctuation: a median of 16 seconds in one video each of `mandarin-with-yoyo` and `annie-story-chinese`. That is for [Plan 25](../../plans/25-passage-extraction-comparison.md).
 

@@ -201,7 +201,12 @@ in the update's summary count them, and the build report lists the ones left out
 
 ### Upgrading a host to 0.9.0
 
-- Nothing to do. Search keeps working with the old index. The first update builds the whole index once more; the following ones only add to it.
+- Nothing to do. Search keeps working with the old index. The first update builds the whole index once more, from captions it already has; the following ones only add to it.
+- **Chinese clips follow the voice line by line.** Their `segments` now hold one part per caption line instead of one for the whole passage. These are not word times.
+- Chinese passages no longer contain pinyin rows or speaker emoji. A few `segment_id`s change: where a creator's lines overlapped or stood in the wrong order. Other languages are unchanged.
+- **Four Chinese channels are switched on in the packaged catalogue**, which does not change a catalogue the host already has. Enable them there only after the upgrade, because 0.8.0 would mix the pinyin of `dada-mandarin`,
+  `mandarin-with-yoyo`, `johnny-chinese` and `mandarin-chinese-podcast` into the clips.
+- A corrected `speech_style` in a catalogue now reaches videos that are already downloaded, at the next update.
 - `derived/corpora/` is no longer used. The first update deletes the `segments.jsonl.gz` files in it, whose content is in the index.
 - Rolling back needs nothing either: 0.8.0 reads the new index.
 

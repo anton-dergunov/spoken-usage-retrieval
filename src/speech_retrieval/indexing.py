@@ -236,9 +236,11 @@ def _video_row(metadata: dict[str, Any], channel: Channel | None) -> tuple[Any, 
     if channel is None:
         varieties = metadata.get("varieties", [])
         regions = metadata.get("regions", [])
+        speech_style = metadata.get("speech_style", [])
     else:
         varieties = list(channel.varieties or ())
         regions = list(channel.regions or ())
+        speech_style = list(channel.speech_style or ())
     return (
         metadata["video_key"],
         metadata["source_language"],
@@ -255,7 +257,7 @@ def _video_row(metadata: dict[str, Any], channel: Channel | None) -> tuple[Any, 
         metadata.get("thumbnail"),
         json.dumps(varieties, ensure_ascii=False),
         json.dumps(regions, ensure_ascii=False),
-        json.dumps(metadata.get("speech_style", []), ensure_ascii=False),
+        json.dumps(speech_style, ensure_ascii=False),
     )
 
 
@@ -747,7 +749,7 @@ def build_index(
     captions stay on disk, so enabling it again brings them back without a download. Only an
     explicit `enabled: false` excludes: a channel a catalogue no longer lists at all keeps its
     cached videos, because removing a line from a file is not a decision about what was already
-    fetched. A listed channel's varieties and regions are also read from its catalogue.
+    fetched. A listed channel's varieties, regions and speech style are also read from its catalogue.
 
     A blocked channel (`blocking.py`) is always left out, listed or not. So is a video that still
     has creator captions in a language whose clips come from automatic ones, which an update switches,

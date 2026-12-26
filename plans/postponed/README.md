@@ -7,7 +7,7 @@ history, because they hold measured decisions that would be expensive to find ag
 YouTube does not recognize Mandarin. It turned out not to:
 
 - The times of the creators' caption lines are nearly as good as forced alignment ([evidence](../../experiments/chinese-word-timing/README.md)), and cost nothing.
-  [Plan 37](../37-caption-line-times.md) uses them.
+  The player uses them since version 0.9.0.
 - There are enough channels with Chinese captions that suit the owner, a beginner ([evidence](../../experiments/corpus-growth/README.md#easier-chinese-channels)).
 
 | Plan | What would bring it back |

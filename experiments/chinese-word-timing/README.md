@@ -2,7 +2,7 @@
 
 **Status:** complete, 26 December 2026.
 
-**Decision: no. Keep the times of the caption lines, which the index throws away today.** They put 83% of the words within 0.3 seconds of Whisper's
+**Decision: no. Keep the times of the caption lines, which the index threw away until version 0.9.0.** They put 83% of the words within 0.3 seconds of Whisper's
 time, against 5% now. The best alignment model reaches 84%, and needs the audio and a model for it.
 
 Chinese is the one language that uses creator captions, and these have no word times. A Chinese passage lasts 12 seconds (median of the local index), and the player gets a single
@@ -117,7 +117,7 @@ The first seven were the enabled ones. **`shuoshuochinese` is the exception**: s
 and not enabled.
 
 *Added later that day.* The owner replaced five of the seven channels by [easier ones for learners](../corpus-growth/README.md#easier-chinese-channels), so slow speech with pauses is now
-the normal case. These channels were not measured. [Plan 37](../../plans/37-caption-line-times.md) therefore lights up a whole line at a time, which does not depend on an even pace.
+the normal case. These channels were not measured. Version 0.9.0 therefore [lights up](../../docs/design.md#segmentation) a whole line at a time, which does not depend on an even pace.
 
 **Why are line times so good?** The owner's explanation is that most creators time their captions with an alignment tool themselves. That fits the results, but was not tested.
 

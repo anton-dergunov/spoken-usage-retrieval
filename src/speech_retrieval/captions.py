@@ -13,6 +13,7 @@ from .text import (
     clean_spacing,
     ends_sentence,
     has_sound_label,
+    has_unspaced_script,
     join_text,
     normalize_token,
     spoken_word_count,
@@ -24,6 +25,10 @@ TAG_RE = re.compile(r"<[^>]+>")
 SPEAKER_RE = re.compile(r"^(?:>>+\s*)+")
 # Creators write a dash there. In automatic captions a dash is a minus or stands inside a sentence.
 CREATOR_SPEAKER_RE = re.compile(r"^(?:>>|[-–—](?!\d))")
+# Some creators mark every line of a dialogue with an emoji for its speaker.
+SPEAKER_EMOJI_RE = re.compile(r"^([🕺💃])[\ufe0f\U0001f3fb-\U0001f3ff]*\s*")
+# Tracks with pinyin have it on nearly every line, others have a second row on under 1% of them.
+ROMANIZED_SHARE = 0.2
 # YouTube recognizes no Mandarin, so only there clips come from creator captions. Everywhere else
 # they come from automatic ones, which time every word (`experiments/caption-sources`).
 CREATOR_CAPTION_LANGUAGES = frozenset({"zh"})
@@ -54,16 +59,76 @@ def _events(payload: dict[str, Any]) -> Iterable[dict[str, Any]]:
             yield event
 
 
-def manual_units(payload: dict[str, Any]) -> list[TimedUnit]:
-    units: list[TimedUnit] = []
+def _events_in_order(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    """The events by time, without notes that are shown while something else is said.
+
+    What a creator adds later stands at the end of the file with an earlier time. In a gap it is
+    speech that was missing. Over lines that are already there it is a remark, like "I am 1.80 m".
+    """
+    kept: list[dict[str, Any]] = []
+    latest = 0.0
     for event in _events(payload):
-        text = _clean_caption("".join(str(seg.get("utf8", "")) for seg in event["segs"]))
+        start = float(event["tStartMs"])
+        duration = float(event.get("dDurationMs", 0))
+        if start < latest:
+            covered = sum(
+                max(
+                    0.0,
+                    min(start + duration, other["tStartMs"] + other.get("dDurationMs", 0))
+                    - max(start, other["tStartMs"]),
+                )
+                for other in kept
+            )
+            if covered > duration / 2:
+                continue
+        latest = max(latest, start)
+        kept.append(event)
+    return sorted(kept, key=lambda event: float(event["tStartMs"]))
+
+
+def _without_romanization(lines: list[list[str]]) -> list[list[str]]:
+    """The rows of every line, without the pinyin that some creators write above the characters.
+
+    Only where a good part of the track is written like this. Otherwise a second row without
+    characters is something that was said.
+    """
+    kept = [[row for row in rows if has_unspaced_script(row)] for rows in lines]
+    doubled = [bool(some) and len(some) < len(rows) for rows, some in zip(lines, kept, strict=True)]
+    if sum(doubled) < ROMANIZED_SHARE * sum(map(bool, lines)):
+        return lines
+    return [some or rows for rows, some in zip(lines, kept, strict=True)]
+
+
+def manual_units(payload: dict[str, Any]) -> list[TimedUnit]:
+    """The lines of a creator, in the order in which they are shown."""
+    events = _events_in_order(payload)
+    lines = [
+        [
+            row
+            for row in "".join(str(seg.get("utf8", "")) for seg in event["segs"]).splitlines()
+            if _clean_caption(row)
+        ]
+        for event in events
+    ]
+    units: list[TimedUnit] = []
+    speaker = ""
+    for event, rows in zip(events, _without_romanization(lines), strict=True):
+        text = _clean_caption(" ".join(rows))
+        if mark := SPEAKER_EMOJI_RE.match(text):
+            changed = speaker not in ("", mark[1])
+            speaker = mark[1]
+            text = (">> " if changed else "") + text[mark.end() :]
         if not text:
             continue
         start = float(event["tStartMs"]) / 1000
         end = start + max(float(event.get("dDurationMs", 0)) / 1000, 0.08)
         units.append(TimedUnit(text=text, start=start, end=end))
-    return _deduplicate_units(units)
+    units = _deduplicate_units(units)
+    # Some lines stay on the screen while the next one is already spoken.
+    for index, following in enumerate(units[1:]):
+        if following.start > units[index].start:
+            units[index] = replace(units[index], end=min(units[index].end, following.start))
+    return units
 
 
 def automatic_units(payload: dict[str, Any]) -> list[TimedUnit]:
@@ -144,16 +209,6 @@ def _segment_from_units(
     clip_end = end + 0.65
     if video_duration and video_duration > 0:
         clip_end = min(video_duration, clip_end)
-    if caption_kind == "manual":
-        timed_segments = [
-            TimedTextSegment(
-                text=text,
-                start=round(start, 3),
-                end=round(end, 3),
-                char_start=0,
-                char_end=len(text),
-            )
-        ]
     return Segment(
         id=segment_id(
             provider_video_id=video_id,

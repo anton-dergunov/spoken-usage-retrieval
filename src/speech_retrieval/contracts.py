@@ -68,6 +68,13 @@ class TimedText(ContractModel):
     char_end: int
 
 
+SEGMENTS = (
+    "The timed parts of the text, in order. Automatic captions time every word. Creator captions "
+    "(video.caption_kind 'manual', used for Chinese) time every caption line, so a part is then a "
+    "whole line and says nothing about when its words are spoken."
+)
+
+
 class BoundaryInfo(ContractModel):
     reason: str
     confidence: float
@@ -113,7 +120,7 @@ class SearchResult(ContractModel):
     sentence_end: float
     clip_start: float
     clip_end: float
-    segments: list[TimedText]
+    segments: list[TimedText] = Field(description=SEGMENTS)
     boundary: BoundaryInfo
     quality_score: float
     score: float
@@ -172,7 +179,7 @@ class Clip(ContractModel):
     sentence_end: float
     clip_start: float
     clip_end: float
-    segments: list[TimedText]
+    segments: list[TimedText] = Field(description=SEGMENTS)
     boundary: BoundaryInfo
     quality_score: float
     analyzer: AnalyzerInfo

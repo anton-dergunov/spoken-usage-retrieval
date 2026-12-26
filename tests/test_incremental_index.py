@@ -190,7 +190,11 @@ def test_all_at_once(site):
 def test_new_labels_do_not_analyze_the_video_again(site, monkeypatch):
     path = site.catalogues / "es.json"
     catalogue = json.loads(path.read_text())
-    catalogue["sections"][0]["channels"][0] |= {"varieties": ["es-MX"], "regions": ["MX"]}
+    catalogue["sections"][0]["channels"][0] |= {
+        "varieties": ["es-MX"],
+        "regions": ["MX"],
+        "speech_style": ["street interviews"],
+    }
     path.write_text(json.dumps(catalogue))
     site.relabel(site.tracks("perros")[0], title="Otro título", playable_in_embed=True)
     monkeypatch.setattr(indexing, "_insert_video", None)
@@ -204,6 +208,7 @@ def test_new_labels_do_not_analyze_the_video_again(site, monkeypatch):
         "casas", source_language="es", variety="es-MX"
     )
     assert found.variety_occurrences
+    assert found.results[0].video.speech_style == ["street interviews"]
 
 
 def test_a_disabled_channel_leaves_and_returns(site):

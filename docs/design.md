@@ -89,8 +89,8 @@ A multilingual subtitle-only architecture, verified end to end with the initial 
 
 ### Corpus representation
 
-The indexed unit is a **segment**: one reconstructed utterance with its timing, its per-word timed
-sub-segments where the caption source provides them, character offsets back into the original text,
+The indexed unit is a **segment**: one reconstructed utterance with its timing, its timed parts (words in
+automatic captions, whole lines in creator captions), character offsets back into the original text,
 a stable content-derived ID, and the provenance of the track it came from. Surface and lemma tokens
 are stored once with their positions and character spans. A query seeds lookup with its first token
 and verifies adjacent positions, so a match can be highlighted in the original text without
@@ -176,6 +176,16 @@ ranking should be able to tell the difference. The rules were checked by reading
 - **Labels.** `[music]`, `♪` and the like stay in the text, as YouTube shows them. Words inside square
   brackets are not counted, indexed or suggested, and no phrase is found across a label. A label never
   extends a passage over a pause. `has_sound_label` marks the passage for ranking.
+
+**Creator captions**, used for Chinese, need four more rules:
+
+- **Every line keeps its own time**, and the player lights up a whole line at once. Nobody knows when a character inside it is spoken, and in slow
+  speech with pauses an even pace would be wrong ([evidence](../experiments/chinese-word-timing/README.md)). A line ends at the latest when the next one starts.
+- **Pinyin is dropped.** Some creators write it as a second row of every line. Where at least a fifth of the lines have a row with Chinese characters and a row
+  without, only the first is kept. Elsewhere a second row stays, because it was probably said.
+- **Lines are put in order.** What a creator adds later stands at the end of the file with an earlier time. In a gap it is speech that was missing. Over lines that are already
+  there it is a remark on the screen, and is left out.
+- **An emoji can mark the speaker.** One channel starts every line with 🕺 or 💃. Only a change of it counts as a new speaker, and it is not part of the text.
 
 The intended output is a clip that starts shortly before the relevant utterance and ends when the
 sentence or conversational turn is complete, which is why clips carry a small amount of padding on
@@ -362,8 +372,8 @@ horizontal overflow.
 ## Known constraints
 
 - **YouTube's automatic captions are the source to trust, except in Chinese.** They exist on 83–99% of videos in 18 languages, they
-  time every word, and in 118 of 118 clips the word was said when it lit up. Creator captions read slightly better but have no
-  word times, and contain sound labels and descriptions that nobody says. YouTube does not recognize Mandarin.
+  time every word, and in 118 of 118 clips the word was said when it lit up. Creator captions read slightly better but time only
+  whole lines, and contain sound labels and descriptions that nobody says. YouTube does not recognize Mandarin.
   See the [caption experiment](../experiments/caption-sources/README.md).
 - Automatic captions often arrive as rolling word events with limited punctuation. Pause and hard
   boundaries are useful baselines, not reliable linguistic sentence boundaries.

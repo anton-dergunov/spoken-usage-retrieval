@@ -4,7 +4,7 @@
 
 **Only for videos that we recognize ourselves**, if the word times of that recognition are not good enough. Whisper starts Chinese words about 0.12 s early, while the aligners
 are within 0.03 s of hand-checked times. **Chinese creator captions do not need it**: the times of their lines are nearly as good
-([evidence](../../experiments/chinese-word-timing/README.md), [Plan 37](../37-caption-line-times.md)). All other languages use
+([evidence](../../experiments/chinese-word-timing/README.md)), and the player uses them. All other languages use
 automatic captions, which already time every word: in 118 of 118 clips the word was said when it lit up
 ([evidence](../../experiments/caption-sources/README.md)). The aligner, which handles Chinese since December 2026, its cache and the Spanish measurement are in the code, unused.
 

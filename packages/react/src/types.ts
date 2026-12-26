@@ -76,6 +76,10 @@ export interface SearchResult {
   sentence_end: number;
   clip_start: number;
   clip_end: number;
+  /**
+   * One part per word with automatic captions. With creator captions (`video.caption_kind` is
+   * "manual", as in Chinese) one part per caption line, whose words have no times of their own.
+   */
   segments: TimedText[];
   boundary: { reason: string; confidence: number };
   quality_score: number;
@@ -92,6 +96,10 @@ export interface SpeechClip {
   sentence_end: number;
   clip_start: number;
   clip_end: number;
+  /**
+   * One part per word with automatic captions. With creator captions (`video.caption_kind` is
+   * "manual", as in Chinese) one part per caption line, whose words have no times of their own.
+   */
   segments: TimedText[];
   boundary: { reason: string; confidence: number };
   quality_score: number;
