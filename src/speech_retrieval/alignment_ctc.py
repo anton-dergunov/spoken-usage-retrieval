@@ -16,8 +16,11 @@ raises nothing until a caller actually asks for a model.
 
 from __future__ import annotations
 
+import re
 import unicodedata
 import wave
+from bisect import bisect_right
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
@@ -36,6 +39,8 @@ from .alignment import (
     unavailable_result,
     validate_groups,
 )
+from .analysis import UnsupportedAnalysisError, get_analyzer
+from .text import to_simplified
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     import numpy as np
@@ -108,8 +113,8 @@ def uroman_language(language: str) -> str | None:
     return _UROMAN_LANGUAGES.get(language.split("-")[0].lower())
 
 
-def identity_map(text: str) -> list[MappedChar]:
-    return [MappedChar(char, index, index + 1) for index, char in enumerate(text)]
+def identity_map(text: str, offset: int = 0) -> list[MappedChar]:
+    return [MappedChar(char, index, index + 1) for index, char in enumerate(text, offset)]
 
 
 def romanized_map(text: str, romanizer: Any, language: str) -> list[MappedChar]:
@@ -127,6 +132,44 @@ def romanized_map(text: str, romanizer: Any, language: str) -> list[MappedChar]:
         text, lcode=uroman_language(language), rom_format=RomFormat.EDGES
     )
     return [MappedChar(char, edge.start, edge.end) for edge in edges for char in edge.txt]
+
+
+_HAN_RE = re.compile(r"[\u3400-\u9fff\uf900-\ufaff\U00020000-\U000323af]+")
+
+
+def pinyin_map(text: str) -> list[MappedChar]:
+    """Chinese as toneless pinyin, each letter pointing at the character it came from.
+
+    ``uroman`` reads every character alone: it gives 银行 the wrong reading and writes 一 as the
+    digit 1, which no vocabulary has. ``pypinyin`` chooses the reading from the words around it.
+    Everything that is not a Chinese character stays as it is.
+    """
+    from pypinyin import lazy_pinyin
+
+    mapped: list[MappedChar] = []
+    cursor = 0
+    for match in _HAN_RE.finditer(text):
+        mapped += identity_map(text[cursor : match.start()], cursor)
+        run = to_simplified(match.group())
+        readings = lazy_pinyin(run, errors=lambda unknown: [""] * len(unknown))
+        if len(readings) != len(run):
+            readings = [lazy_pinyin(char, errors=lambda _: [""])[0] for char in run]
+        for index, reading in enumerate(readings, match.start()):
+            # pypinyin writes ü as v.
+            mapped += [MappedChar(letter, index, index + 1) for letter in reading.replace("v", "u")]
+        cursor = match.end()
+    return mapped + identity_map(text[cursor:], cursor)
+
+
+def word_starts(text: str, language: str) -> list[int] | None:
+    """Where words start in a language written without spaces, or ``None`` where spaces tell."""
+    if language.split("-")[0].lower() != "zh":
+        return None
+    try:
+        analyzer = get_analyzer(language, "jieba")
+    except UnsupportedAnalysisError:  # without the languages extra, every character is a word
+        analyzer = get_analyzer(language, "unicode")
+    return [token.start for token in analyzer.analyze(text).tokens]
 
 
 def vocabulary_key(char: str, vocab: dict[str, int]) -> str | None:
@@ -162,17 +205,23 @@ class TokenPlan:
     word_index: list[int]
 
 
-def plan_tokens(mapped: list[MappedChar], emissions: Emissions) -> TokenPlan:
+def plan_tokens(
+    mapped: list[MappedChar], emissions: Emissions, starts: Sequence[int] | None = None
+) -> TokenPlan:
     """Turn mapped source characters into a CTC target sequence.
 
     Characters with no vocabulary entry are dropped from the target but keep their place in
     the output, because the grouping step fills every gap explicitly.
+
+    ``starts`` says where words start in text without spaces. No delimiter is fed to the model
+    then: a checkpoint for such a language has never heard one.
     """
     token_ids: list[int] = []
     spans: list[tuple[int, int]] = []
     word_index: list[int] = []
     word = -1
     in_word = False
+    current = 0
     for entry in mapped:
         if entry.char.isspace():
             in_word = False
@@ -180,9 +229,13 @@ def plan_tokens(mapped: list[MappedChar], emissions: Emissions) -> TokenPlan:
         key = vocabulary_key(entry.char, emissions.vocab)
         if key is None:
             continue
+        if starts is not None:
+            position = bisect_right(starts, entry.source_start)
+            in_word = in_word and position == current
+            current = position
         if not in_word:
             word += 1
-            if token_ids and emissions.word_delimiter is not None:
+            if starts is None and token_ids and emissions.word_delimiter is not None:
                 token_ids.append(emissions.vocab[emissions.word_delimiter])
                 spans.append((-1, -1))
                 word_index.append(-1)
@@ -438,8 +491,12 @@ class Wav2Vec2ForcedAligner:
         )
 
     def _map_source(self, text: str, language: str) -> list[MappedChar]:
+        chinese = language.split("-")[0].lower() == "zh"
         if not self._backend.model.romanize:
-            return identity_map(text)
+            # The Chinese checkpoint knows Simplified characters. Offsets stay the same.
+            return identity_map(to_simplified(text) if chinese else text)
+        if chinese:
+            return pinyin_map(text)
         if self._romanizer is None:
             from uroman import Uroman
 
@@ -493,7 +550,9 @@ class Wav2Vec2ForcedAligner:
         import torch
         import torchaudio
 
-        plan = plan_tokens(self._map_source(text, source_language), emissions)
+        plan = plan_tokens(
+            self._map_source(text, source_language), emissions, word_starts(text, source_language)
+        )
         if not plan.token_ids:
             raise ValueError("no source character mapped to the model vocabulary")
         frames = int(emissions.log_probs.shape[1])

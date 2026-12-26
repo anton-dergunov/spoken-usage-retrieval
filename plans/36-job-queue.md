@@ -1,7 +1,7 @@
 # Plan 36: Job queue
 
-**Status:** Next. It is the first step of the Chinese work: [Plan 35](35-chinese-speech-recognition.md) and
-[Plan 29](29-forced-alignment.md) both need it.
+**Status:** Waiting until Chinese has about 250 videos on the server, expected in early January 2027. It then starts together with its first job, the
+recognition of [Plan 35](35-chinese-speech-recognition.md). Nothing else needs it.
 
 **Depends on:** nothing. It was one half of Plan 32; the other half, indexing only what changed, is done
 ([how it works](../docs/design.md#building-the-index)).
@@ -14,9 +14,9 @@ video that fails must not block the others.
 
 ## Before starting
 
-- **Look at how well Chinese is covered now.** On 26 December 2026 seven channels that upload their own captions were enabled, and
-  each update adds videos until there are 500. Search Acervo's Chinese words and count those without a clip. If few are missing, this
-  can wait.
+- **Look at how well Chinese is covered then.** On 26 December 2026, 30 videos from two channels already gave a clip to 412 of the 517 words (80%) in Acervo's
+  Chinese starter vocabulary. This does not make the plan unnecessary: these are the most common words, and the channels were chosen because they have
+  captions, not because they are the best. Count again with `experiments/corpus-growth/word_coverage.py`, and copy the server's captions for it instead of downloading them again.
 - **Write the queue together with its first job,** the recognition step of Plan 35. A queue without a job cannot be tested for real.
   If Plan 35's first measurement shows that the NAS is too slow, decide first where the worker runs.
 
@@ -27,7 +27,7 @@ video that fails must not block the others.
 - The index needs none either: an update compares it with the caption cache and indexes what differs. So a job that writes
   captions into the cache is picked up by the next update without further work.
 - `corpus/operations` runs one update or reindex at a time in the serving process. An operation that is interrupted does not resume.
-- There is no pause, retry history, priority, or progress per video.
+- There is no pause, retry history, or progress per video.
 
 ## Why SQLite
 
@@ -45,7 +45,7 @@ thousands of short jobs per second, would need PostgreSQL or a message broker.
 - States: `pending`, `running`, `succeeded`, `retryable`, `failed`, `cancelled`.
 - Temporary failures are retried a limited number of times, with growing, slightly random delays. Permanent failures stay visible and do not
   block other work. A person can retry one.
-- An integer priority, then first in, first out. Aligning a clip somebody opened comes before ordinary backfill.
+- First in, first out. Add a priority only when a second kind of job needs it.
 - One worker process at first. It runs in the foreground; the host starts, stops and restarts it.
 - Jobs exist only for capabilities that are configured. A missing extra must not create jobs that always fail.
 - The worker must not make search slow. Limit its threads and memory as [Plan 30](30-deployment-portability.md) describes.
@@ -57,12 +57,12 @@ thousands of short jobs per second, would need PostgreSQL or a message broker.
 3. A foreground command that takes jobs until a signal or a pause, and finishes or returns the current one.
 4. `POST /api/v1/indexer/pause` and `resume`, behind the operator token.
 5. Counts per state, the oldest waiting job, recent failures and the current job in the existing statistics.
-6. The first jobs: Chinese recognition (Plan 35), then alignment (Plan 29).
+6. The first job: Chinese recognition (Plan 35). Creator captions [need no alignment](../experiments/chinese-word-timing/README.md).
 
 ## Acceptance tests and verification
 
 - Finding the same work twice creates no second job and no second result.
-- Tests cover retry and delay, a permanent failure beside healthy jobs, recovery after a killed process, priority, pause and
+- Tests cover retry and delay, a permanent failure beside healthy jobs, recovery after a killed process, order, pause and
   resume, and a clean stop on a signal.
 - Two workers started by mistake never run the same job at once.
 - The status answers while a job runs, and says enough to find out why nothing moves.

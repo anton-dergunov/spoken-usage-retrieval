@@ -6,6 +6,8 @@ deliberately **not re-reviewed** — the reviewer judged the ranking stable and 
 English, Russian, and at least one language the reviewer does not speak are **required and not
 started**; they need channel catalogues.
 
+Chinese was measured in December 2026, [with a different result](../chinese-word-timing/README.md): its caption lines are short enough to do without alignment.
+
 Relates to [Plan 29](../../plans/29-forced-alignment.md).
 
 ## Decision this experiment exists to make

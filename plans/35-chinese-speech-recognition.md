@@ -1,13 +1,16 @@
 # Plan 35: Recognize Chinese speech ourselves
 
-**Status:** Waiting, soon. It starts after [Plan 36](36-job-queue.md). Until then Chinese uses creator captions.
+**Status:** Waiting until Chinese has about 250 videos on the server, expected in early January 2027. It then starts together with
+[Plan 36](36-job-queue.md). Until then Chinese uses creator captions.
 
-**Depends on:** [Plan 34](34-target-language-speech-spans.md) and [Plan 36](36-job-queue.md), which starts with a look at how well
-Chinese is covered now.
+**Depends on:** [Plan 34](34-target-language-speech-spans.md) and [Plan 36](36-job-queue.md).
 
 ## Outcome
 
 Chinese videos without captions can be searched and played like any other.
+
+The reason is variety, more than missing words. Today's channels were chosen because they have captions, not because they are the best,
+and 67% of the sampled Chinese videos have none.
 
 ## Why only Chinese
 
@@ -27,9 +30,11 @@ switched off. Enable them again with this plan: they are the best sources of str
 2. **Download** the original audio and any creator captions.
 3. **Find the Chinese speech** with Plan 34. This comes before recognition, because Whisper turned English speech into fluent Chinese. Drop a video
    with little of it.
-4. **Recognize it,** one job per video in the queue of Plan 36. Store the result in the caption cache; the next update then indexes it. Whisper gives word times. Take up [Plan 29](29-forced-alignment.md) only if they are not good enough.
+4. **Recognize it,** one job per video in the queue of Plan 36. Store the result in the caption cache; the next update then indexes it. Whisper gives word times, about 0.12 s early and 0.12 s off in the median. Take up [Plan 29](29-forced-alignment.md) only if they are not good enough.
 5. **Delete the audio.** Keep the text, the times and the model's version.
-6. The owner listens to about 40 clips. The limit is the one of the caption experiment: the marked word is said at the right time in at least 95%.
+6. **Check text and times with metrics.** The owner does not know Chinese well enough to judge by ear. Use the measures of the
+   [word-timing experiment](../experiments/chinese-word-timing/README.md), or ask a Chinese speaker to hear about 40 clips. For a listener the limit is the
+   one of the caption experiment: the marked word is said at the right time in at least 95%.
 
 ## Non-goals
 

@@ -1,6 +1,6 @@
 # Plan 34: Target-language speech spans from audio
 
-**Status:** Waiting. The first experiment is finished and its method works on labelled real audio. It is the **first step** of
+**Status:** Waiting for Plan 35. The first experiment is finished and its method works on labelled real audio. It is the **first step** of
 [Plan 35](35-chinese-speech-recognition.md): recognition must run only on speech in the target language, and a video with too little of it is
 dropped. The other 18 languages use YouTube's captions and do not need it. The open questions below still block using it.
 

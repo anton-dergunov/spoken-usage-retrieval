@@ -270,6 +270,12 @@ PERMISSIVE_MODELS: dict[str, AlignmentModel] = {
         romanize=False,
         languages=("en",),
     ),
+    "zh": AlignmentModel(
+        model_id="jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn",
+        license="apache-2.0",
+        romanize=False,
+        languages=("zh",),
+    ),
 }
 
 ALIGNMENT_PROFILES = ("mms", "permissive")

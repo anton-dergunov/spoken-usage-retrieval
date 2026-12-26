@@ -22,10 +22,12 @@ pytest.importorskip("torch", reason="alignment extra not installed")
 from speech_retrieval.alignment_ctc import (  # noqa: E402
     Emissions,
     identity_map,
+    pinyin_map,
     plan_tokens,
     romanized_map,
     uroman_language,
     vocabulary_key,
+    word_starts,
 )
 
 #: Languages the roadmap intends to align. Spanish is measured; the rest are required and pending.
@@ -75,7 +77,7 @@ def test_every_target_language_has_a_romanization_code(language: str) -> None:
 
 def test_the_permissive_map_covers_exactly_the_target_languages() -> None:
     """Fails when a language is added to the roadmap without a permissive checkpoint."""
-    assert set(PERMISSIVE_MODELS) == set(TARGET_LANGUAGES)
+    assert set(PERMISSIVE_MODELS) == {*TARGET_LANGUAGES, "zh"}
 
 
 @pytest.mark.parametrize("language", TARGET_LANGUAGES)
@@ -137,6 +139,65 @@ def test_vocabulary_folding_stays_inside_the_checkpoints_script(
 def test_an_unmapped_language_never_borrows_another_languages_model(language: str) -> None:
     assert resolve_model("xx", profile="permissive") is None
     assert resolve_model(language, profile="permissive") is not None
+
+
+def chinese_words(text: str) -> list[str]:
+    """The text of each word as the aligner would time it, through pinyin."""
+    pytest.importorskip("pypinyin")
+    plan = plan_tokens(
+        pinyin_map(text), emissions(LATIN_VOCAB, delimiter=None), word_starts(text, "zh")
+    )
+    spans: dict[int, list[tuple[int, int]]] = {}
+    for word, span in zip(plan.word_index, plan.spans, strict=True):
+        spans.setdefault(word, []).append(span)
+    return [
+        text[min(start for start, _ in item) : max(end for _, end in item)]
+        for item in spans.values()
+    ]
+
+
+@pytest.mark.parametrize(
+    ("text", "words"),
+    [
+        ("我昨天去银行。", ["我", "昨天", "去", "银行"]),
+        ("我昨天去銀行。", ["我", "昨天", "去", "銀行"]),
+        ("他在YouTube上看电影", ["他", "在", "YouTube", "上", "看", "电影"]),
+        # A caption line ends inside the sentence; the space must not join or lose words.
+        ("我们 明天去", ["我们", "明天", "去"]),
+        # Nobody knows how digits were read, so they get no time.
+        ("我有2024年的票", ["我", "有", "年", "的", "票"]),
+    ],
+)
+def test_chinese_is_timed_word_by_word(text: str, words: list[str]) -> None:
+    """Without word boundaries a whole Chinese sentence is one word with one time."""
+    pytest.importorskip("jieba")
+    assert chinese_words(text) == words
+
+
+def test_pinyin_follows_the_word_and_keeps_every_character() -> None:
+    pytest.importorskip("pypinyin")
+
+    def reading(text: str) -> str:
+        return "".join(entry.char for entry in pinyin_map(text))
+
+    assert reading("银行") == reading("銀行") == "yinhang"
+    assert reading("一个女人") == "yigenuren"
+    assert reading("很OK，三") == "henOK，san"
+    mapped = pinyin_map("去银行")
+    assert {(entry.source_start, entry.source_end) for entry in mapped} == {(0, 1), (1, 2), (2, 3)}
+
+
+def test_the_chinese_checkpoint_gets_no_word_delimiter() -> None:
+    pytest.importorskip("jieba")
+    vocab = {"<pad>": 0, "|": 1, "我": 2, "昨": 3, "天": 4, "去": 5}
+    plan = plan_tokens(identity_map("我昨天去"), emissions(vocab), word_starts("我昨天去", "zh"))
+    assert plan.token_ids == [2, 3, 4, 5]
+    assert plan.word_index == [0, 1, 1, 2]
+
+
+@pytest.mark.parametrize("language", TARGET_LANGUAGES)
+def test_languages_with_spaces_take_their_words_from_them(language: str) -> None:
+    assert word_starts(SAMPLES[language], language) is None
 
 
 @pytest.mark.skipif(not RUN_MODEL_TESTS, reason="set SPEECH_RETRIEVAL_ALIGNMENT_MODEL_TESTS=1")

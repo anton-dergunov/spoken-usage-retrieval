@@ -1,11 +1,12 @@
 # Plan 29: Forced alignment
 
-**Status:** Waiting, soon. It follows the [job queue](36-job-queue.md), as part of the work on Chinese.
+**Status:** Waiting for [Plan 35](35-chinese-speech-recognition.md), and perhaps never needed.
 
-**Only for Chinese.** Its creator captions have no word times, and YouTube does not recognize Mandarin. Whether the videos we recognize ourselves
-([Plan 35](35-chinese-speech-recognition.md)) need it too depends on the word times that recognition gives. All other languages use
+**Only for videos that we recognize ourselves**, if the word times of that recognition are not good enough. Whisper starts Chinese words about 0.12 s early, while the aligners
+are within 0.03 s of hand-checked times. **Chinese creator captions do not need it**: the times of their lines are nearly as good
+([evidence](../experiments/chinese-word-timing/README.md), [Plan 37](37-caption-line-times.md)). All other languages use
 automatic captions, which already time every word: in 118 of 118 clips the word was said when it lit up
-([evidence](../experiments/caption-sources/README.md)). The aligner, its cache and the Spanish measurement are in the code, unused.
+([evidence](../experiments/caption-sources/README.md)). The aligner, which handles Chinese since December 2026, its cache and the Spanish measurement are in the code, unused.
 
 **Depends on:** [Plan 36](36-job-queue.md) and the existing audio cache. Running it on the server also
 needs [Plan 30](30-deployment-portability.md): audio, ffmpeg and the alignment packages are not in the
@@ -60,8 +61,7 @@ manual-caption material instead of requiring full-corpus alignment.
   falling back to another language's checkpoint, which would produce confident nonsense.
 - Align the bounded clip around a segment before considering full-video work. Return timed source
   character ranges, unmatched ranges, coverage, confidence, and provenance.
-- Use this priority order: a clip the user opens, then remaining manual-caption videos, then
-  nothing else: automatic captions do not need it.
+- Align only videos that we recognized ourselves. Automatic captions and creator captions do not need it.
 - Fall back to original cue timing whenever a model is unavailable, the language is unsupported,
   audio is missing, or output does not meet documented sample-derived checks. Never interpolate
   fake word times to hide low coverage.
@@ -83,7 +83,7 @@ cached alignment works, producing and drawing one does not.
    the same response as fallback, and pass it to the player's `sourceTiming` prop. **Left:** the player side.
 6. Allow a synchronous bounded request during development and connect the work to Plan 36's priority
    queue, without inventing a separate alignment service. **Left:** all of it. Start with
-   a command that aligns given segment IDs, and align only authored tracks.
+   a command that aligns given segment IDs.
 7. Record a benchmark comparing the permissive path against MMS and against reviewed timing on a
    small difficult sample. Document coverage, boundary error, runtime, memory, supported languages,
    licenses, and the promotion decision. Skip the comparison if the initial spike clearly fails the
@@ -142,8 +142,8 @@ What is missing, in order:
    pass extends to unfamiliar languages, and it is the only way to separate "this timing is good"
    from "I know what was said and filled in the gaps." What it cannot check in an unknown language
    is whether the caption text itself is right, so those runs judge sync only.
-4. **Chinese or Japanese**, where a "word" to highlight is not separated by spaces. All 10 indexed
-   Chinese videos have authored captions, so this is where alignment would help most.
+4. ~~Chinese~~: [measured in December 2026](../experiments/chinese-word-timing/README.md). Its words now come from the splitter of the search index. Japanese and Thai are also
+   written without spaces, and would need the same.
 5. **Russian specifically, because it is the case Spanish cannot test.** MMS aligns through a
    romanized vocabulary. In Spanish that is near-identity accent folding; in Cyrillic it is a real
    transliteration where one source character can become several romanized ones. The character-range

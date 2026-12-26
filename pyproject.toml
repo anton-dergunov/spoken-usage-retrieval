@@ -90,6 +90,7 @@ speech-span-experiments = [
   "torchaudio>=2.6,<3",
 ]
 alignment = [
+  "pypinyin>=0.55,<1",
   "torch>=2.6,<3",
   "torchaudio>=2.6,<3",
   "transformers>=4.44,<6",

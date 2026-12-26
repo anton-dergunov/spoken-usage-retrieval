@@ -1,0 +1,39 @@
+{
+  "experiment_id": "chinese-word-timing",
+  "config_version": 1,
+  "seed": 20261226,
+  "sample": {
+    "videos_per_new_channel": 2,
+    "new_channels": ["mediastorm", "chef-wang", "mr-wildman", "dodo-men-podcast", "xiaoningzi-xnz"],
+    "stretch_seconds": 60,
+    "minimum_characters_in_middle": 60,
+    "minimum_words": 4
+  },
+  "hand_checked": {
+    "corpus": "CSMSC (BZNSYP), Databaker",
+    "archive": "https://weixinxcxdb.oss-cn-beijing.aliyuncs.com/gwYinPinKu/BZNSYP.rar",
+    "sentences": 200
+  },
+  "systems": ["whole", "lines", "mms", "xlsr-zh", "qwen"],
+  "models": ["mms", "xlsr-zh", "qwen"],
+  "qwen_model": "Qwen/Qwen3-ForcedAligner-0.6B-hf",
+  "tolerances_seconds": [0.2, 0.3, 0.5],
+  "cuts": {
+    "recognizer": "mlx-community/whisper-large-v3-turbo",
+    "words": 3,
+    "minimum_characters": 4,
+    "reference_seconds": [0.4, 3.0],
+    "margin_seconds": 0.1,
+    "control_shift_seconds": 1.0,
+    "recognized_share": 0.5
+  },
+  "decision": {
+    "tolerance_seconds": 0.3,
+    "best_model": "the model with the most words within the tolerance of Whisper's times",
+    "minimum_share_against_hand_checked": 0.9,
+    "minimum_gain_over_lines": 0.15,
+    "gain_interval_above_zero": "95%, resampled by video",
+    "cuts": "strictly more recognized cuts than lines",
+    "otherwise": "keep only the line times"
+  }
+}
