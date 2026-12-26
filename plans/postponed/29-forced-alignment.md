@@ -1,12 +1,12 @@
 # Plan 29: Forced alignment
 
-**Status:** Waiting for [Plan 35](35-chinese-speech-recognition.md), and perhaps never needed.
+**Status:** Postponed on 26 December 2026 with [Plan 35](35-chinese-speech-recognition.md), and perhaps never needed.
 
 **Only for videos that we recognize ourselves**, if the word times of that recognition are not good enough. Whisper starts Chinese words about 0.12 s early, while the aligners
 are within 0.03 s of hand-checked times. **Chinese creator captions do not need it**: the times of their lines are nearly as good
-([evidence](../experiments/chinese-word-timing/README.md), [Plan 37](37-caption-line-times.md)). All other languages use
+([evidence](../../experiments/chinese-word-timing/README.md), [Plan 37](../37-caption-line-times.md)). All other languages use
 automatic captions, which already time every word: in 118 of 118 clips the word was said when it lit up
-([evidence](../experiments/caption-sources/README.md)). The aligner, which handles Chinese since December 2026, its cache and the Spanish measurement are in the code, unused.
+([evidence](../../experiments/caption-sources/README.md)). The aligner, which handles Chinese since December 2026, its cache and the Spanish measurement are in the code, unused.
 
 **Depends on:** [Plan 36](36-job-queue.md) and the existing audio cache. Running it on the server also
 needs [Plan 30](30-deployment-portability.md): audio, ffmpeg and the alignment packages are not in the
@@ -109,7 +109,7 @@ cached alignment works, producing and drawing one does not.
   breaking playback.
 - A dated experiment report compares candidates against reviewed examples and records why one was
   promoted, limited to certain source classes, or left experimental.
-  Done for Spanish: [`experiments/forced-alignment`](../experiments/forced-alignment/README.md),
+  Done for Spanish: [`experiments/forced-alignment`](../../experiments/forced-alignment/README.md),
   2026-09-08. Authored captions improve from 333 ms to 59 ms median word-start error (98% within
   200 ms); the Apache-2.0 model matches MMS to 4 ms; automatic captions already agree within the
   models' own inter-model noise. The recommendation is therefore **align authored tracks, skip
@@ -133,7 +133,7 @@ What is missing, in order:
 
 1. ~~Channel catalogues for `en` and `ru`~~: done in December 2026. `config/channels/en.json` and
    `ru.json` each enable four starter channels, and a smoke run cached transcripts for all of them
-   ([evidence](../experiments/channel-catalogues/README.md)). Nothing else blocks the runs below.
+   ([evidence](../../experiments/channel-catalogues/README.md)). Nothing else blocks the runs below.
 2. **A measured run per language.** `config-v1.json` takes a `languages` list and the experiment
    already produces one results table per language, so adding a language is a configuration change,
    not code. `report --markdown` writes the per-language tables ready to paste.
@@ -142,7 +142,7 @@ What is missing, in order:
    pass extends to unfamiliar languages, and it is the only way to separate "this timing is good"
    from "I know what was said and filled in the gaps." What it cannot check in an unknown language
    is whether the caption text itself is right, so those runs judge sync only.
-4. ~~Chinese~~: [measured in December 2026](../experiments/chinese-word-timing/README.md). Its words now come from the splitter of the search index. Japanese and Thai are also
+4. ~~Chinese~~: [measured in December 2026](../../experiments/chinese-word-timing/README.md). Its words now come from the splitter of the search index. Japanese and Thai are also
    written without spaces, and would need the same.
 5. **Russian specifically, because it is the case Spanish cannot test.** MMS aligns through a
    romanized vocabulary. In Spanish that is near-identity accent folding; in Cyrillic it is a real

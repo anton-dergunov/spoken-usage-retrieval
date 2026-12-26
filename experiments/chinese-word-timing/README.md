@@ -113,8 +113,13 @@ Share of words within 0.3 s. The last column uses the two agreeing models as the
 | `taiwan-bar` | 165 | 100% | 98% | 99% |
 | `zhiki77` | 434 | 85% | 88% | 83% |
 
-The first seven are the enabled ones. **`shuoshuochinese` is the exception**: slow speech for learners with long pauses inside long lines, where an even pace is wrong. It is one video
-and not enabled. If such channels are added, look again.
+The first seven were the enabled ones. **`shuoshuochinese` is the exception**: slow speech for learners with long pauses inside long lines, where an even pace is wrong. It is one video
+and not enabled.
+
+*Added later that day.* The owner replaced five of the seven channels by [easier ones for learners](../corpus-growth/README.md#easier-chinese-channels), so slow speech with pauses is now
+the normal case. These channels were not measured. [Plan 37](../../plans/37-caption-line-times.md) therefore lights up a whole line at a time, which does not depend on an even pace.
+
+**Why are line times so good?** The owner's explanation is that most creators time their captions with an alignment tool themselves. That fits the results, but was not tested.
 
 ## Examples
 

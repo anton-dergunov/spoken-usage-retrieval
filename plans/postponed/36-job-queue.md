@@ -1,10 +1,10 @@
 # Plan 36: Job queue
 
-**Status:** Waiting until Chinese has about 250 videos on the server, expected in early January 2027. It then starts together with its first job, the
+**Status:** Postponed on 26 December 2026. It comes back only together with its first job, the
 recognition of [Plan 35](35-chinese-speech-recognition.md). Nothing else needs it.
 
 **Depends on:** nothing. It was one half of Plan 32; the other half, indexing only what changed, is done
-([how it works](../docs/design.md#building-the-index)).
+([how it works](../../docs/design.md#building-the-index)).
 
 ## Outcome
 
@@ -57,7 +57,7 @@ thousands of short jobs per second, would need PostgreSQL or a message broker.
 3. A foreground command that takes jobs until a signal or a pause, and finishes or returns the current one.
 4. `POST /api/v1/indexer/pause` and `resume`, behind the operator token.
 5. Counts per state, the oldest waiting job, recent failures and the current job in the existing statistics.
-6. The first job: Chinese recognition (Plan 35). Creator captions [need no alignment](../experiments/chinese-word-timing/README.md).
+6. The first job: Chinese recognition (Plan 35). Creator captions [need no alignment](../../experiments/chinese-word-timing/README.md).
 
 ## Acceptance tests and verification
 

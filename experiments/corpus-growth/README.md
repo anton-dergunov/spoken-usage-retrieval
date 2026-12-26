@@ -105,6 +105,41 @@ two updates before it met 19 and 20, for 10 Chinese videos each. It took 85 seco
 **Limitations.** Nobody listened: the text was read, but not compared with the sound. In [an earlier experiment](../caption-sources/README.md) the creator captions of ten other Chinese videos
 agreed with Whisper on 87% of characters. Two or three videos are a small sample for the channels passed over. For `mr-wildman` and `xiaoningzi-xnz` it is not known where the speakers come from, so they have no region.
 
+## Easier Chinese channels
+
+*26 December 2026.* The five channels above have captions, but the owner, a beginner, found them too fast and too hard, and did not want cooking with meat. The owner chose 14 channels for learners. The
+question here was only whether they can be used. `mediastorm` and `mr-wildman` stay on.
+
+| Channel | Public long videos | Hours | Videos with usable captions | Files with pinyin rows | Seconds per line | Chinese characters per minute | Time covered by lines |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `dada-mandarin` | 28 | 6 | 5 of 6 | **1 of 2** | 4.0 / 2.4 | 70–136 | 61 / 67% |
+| `jiayou-chinese` | 24 | 5 | 6 of 7 | 0 of 1 | 2.9 | 69 | 144% |
+| `mandarin-with-yoyo` | 15 | 8 | 7 of 7 | **1 of 2** | 2.6 / 2.3 | 176–198 | 89 / 88% |
+| `annie-story-chinese` | 188 | 60 | 7 of 7 | 0 of 2 | 6.6 / 6.4 | 106–191 | 91 / 87% |
+| `xiaogua-chinese` | 285 | 78 | 6 of 7 | 0 of 2 | 2.4 / 1.9 | 89–204 | 77 / 90% |
+| `lala-chinese` | 60 | 10 | **3 of 7** | 0 of 1 | 1.6 | 143 | 69% |
+| `chinese-at-dawn` | 61 | 16 | 2 of 2 | 0 of 2 | 2.5 / 2.8 | 160–182 | 72 / 90% |
+| `chinese-with-mini` | 65 | 15 | 2 of 2 | 0 of 2 | 2.1 / 2.2 | 119–144 | 77 / 75% |
+| `zhangkai-chinese` | 93 | 19 | 2 of 2 | 0 of 2 | 2.3 / 1.9 | 135–165 | 84 / 83% |
+| `johnny-chinese` | 30 | 8 | 2 of 2 | **1 of 2** | 1.4 / 1.9 | 124–142 | 53 / 72% |
+| `chinese-podcast-station` | 19 | 4 | 2 of 2 | 0 of 2 | 2.6 / 2.5 | 190–211 | 94 / 91% |
+| `chinese-daily-podcast` | 124 | 34 | 2 of 2 | 0 of 2 | 2.7 / 2.1 | 215–252 | 99 / 99% |
+| `learn-chinese-through-podcast` | 289 | 141 | 2 of 2 | 0 of 2 | 2.3 / 2.0 | 206–210 | 95 / 96% |
+| `mandarin-chinese-podcast` | 17 | 4 | 2 of 2 | **2 of 2** | 2.4 / 2.4 | 234–242 | 100 / 100% |
+
+- **There is enough:** 1,298 public videos and about 408 hours, for a target of 500 videos. Members-only videos are left out.
+- **All 57 sampled videos may be embedded**, and 50 have usable captions. All captions are from the creators.
+- **Pinyin above every Chinese line** was found on four channels, in five of 26 files. Today's code would mix it into the passage, so these four stay off until [Plan 37](../../plans/37-caption-line-times.md).
+- **The podcasts are not slow.** They reach 190–252 characters per minute, about as fast as `mediastorm` (207–302). Their words are simpler. The vlogs are slower, down to 69.
+- **Passages stay long** where captions have no punctuation: a median of 16 seconds in one video each of `mandarin-with-yoyo` and `annie-story-chinese`. That is for [Plan 25](../../plans/25-passage-extraction-comparison.md).
+
+**Method.** Two samples, spread evenly over each channel's public uploads of two minutes and more. The first read two videos per channel, with their caption files. The second wanted five more, asked three
+channels at once, and YouTube refused the caption files with HTTP 429 after about 40 in one hour. It was stopped after six channels, and gives only whether captions exist. The numbers were computed by a draft of
+[`caption_lines.py`](caption_lines.py), which now asks one video at a time and stops at the first refusal; the finished script has not been run against YouTube. A file with pinyin rows is one where under half of the letters are Chinese characters.
+
+**Limitations.** One or two caption files per channel. A channel without pinyin here may have it in other videos. The text was not compared with the sound; the owner has listened to the channels, not to these videos.
+The channel checker calls 12 of the 14 `wrong-language`, because their titles are English and YouTube declares no language. That is a false alarm.
+
 ## An English channel without automatic captions
 
 In the first update on the server, SBS Insight added nothing: all 16 videos asked about had no automatic captions. A sample of five more, from 2016 to 2026, had none either. It was the
@@ -116,7 +151,10 @@ and Kara and Nate, had automatic captions on five of five sampled videos ([`engl
 ```bash
 uv run python experiments/corpus-growth/run_updates.py --updates 2 --limit 20 --languages de zh
 uv run python experiments/corpus-growth/channel_captions.py zh --videos 8 --depth 500 @mediastorm6801 @chefwang @wildmanyif @TheDoDoMenPodcast @xnzxnz
+uv run python experiments/corpus-growth/caption_lines.py --videos 2 <file with one channel address per line>
 uv run python experiments/corpus-growth/word_coverage.py es <acervo>/vocabularies/es-ES/es <acervo>/vocabularies/es-MX/es
 ```
+
+[`learner-channels.jsonl`](learner-channels.jsonl) has every video of the learner channels, with the sample (`run`) it came from.
 
 [`results.jsonl`](results.jsonl) holds the updates in full, and [`chinese-channels.jsonl`](chinese-channels.jsonl) every Chinese video asked about in steps 2 and 4, as `channel_captions.py` reports them. yt-dlp was 2026.8.19. Captions stay in the ignored `data/`, and the word counts depend on them.

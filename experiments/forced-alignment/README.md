@@ -8,7 +8,7 @@ started**; they need channel catalogues.
 
 Chinese was measured in December 2026, [with a different result](../chinese-word-timing/README.md): its caption lines are short enough to do without alignment.
 
-Relates to [Plan 29](../../plans/29-forced-alignment.md).
+Relates to [Plan 29](../../plans/postponed/29-forced-alignment.md).
 
 ## Decision this experiment exists to make
 
@@ -219,7 +219,7 @@ Two requirements carry over rather than being optional:
   alignment cannot starve whatever else the box is doing.
 
 These figures are extrapolations from one machine, not measurements on a NAS.
-[Plan 30](../../plans/30-deployment-portability.md) carries the actual porting work.
+[Plan 30](../../plans/postponed/30-deployment-portability.md) carries the actual porting work.
 
 ## Listening review (`run-1`)
 
@@ -433,4 +433,4 @@ other language has been measured against audio.
   transliteration where one source character can become several romanized ones.
 - Whether the constant offset should be corrected before rendering.
 - A measured CPU run on the actual target hardware for
-  [Plan 30](../../plans/30-deployment-portability.md), replacing this report's extrapolation.
+  [Plan 30](../../plans/postponed/30-deployment-portability.md), replacing this report's extrapolation.

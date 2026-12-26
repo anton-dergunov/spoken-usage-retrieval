@@ -45,31 +45,28 @@ Keep secrets out of Git. Treat large or copyrighted inputs cautiously, but do no
 publication bans: small fixtures, derived data, labels, reports, and model artifacts may be tracked
 when their license permits it and doing so materially improves reproducibility.
 
-Statuses are `Planned`, `In progress`, `Blocked`, `Waiting` (for a stated trigger), `Optional`, `Shelved`, and `Later`. Experimental decision gates can finish with a
+Statuses are `Planned`, `In progress`, `Blocked`, `Waiting` (for a stated trigger), `Optional`, `Shelved`, and `Later`. A plan that nothing needs for now moves to [`postponed/`](postponed/README.md). Experimental decision gates can finish with a
 documented negative result; they do not have to justify shipping a model.
 
 ## Open plans
 
 In the order of work. Everything serves one path: a video's captions are cut into **passages** (25), more
 videos give more to choose from (every update now adds some), search **ranks** them (27, 33, measured by 26), and the player shows the chosen
-one in time with the voice. The captions are YouTube's automatic ones, except in Chinese (35):
+one in time with the voice. The captions are YouTube's automatic ones, except in Chinese, where they come from the creators (37):
 [the experiment behind this](../experiments/caption-sources/README.md).
 
-**Next: Plan 37**, a small one that makes the highlight follow the voice in Chinese. Plan 25 follows. More Chinese, which is Plans 36, 34 and 35, waits until the server
-has about 250 Chinese videos.
+**Next: Plan 37**, a small one that makes the highlight follow the voice in Chinese, and removes the pinyin that some creators write into their captions. Plan 25 follows.
+
+Everything that needs audio models on the server is [postponed](postponed/README.md): forced alignment (29), deployment portability (30), target-language speech spans (34), Chinese
+speech recognition (35) and the job queue (36). The caption lines of Chinese creators turned out to be good enough.
 
 | Plan | Status | Depends on | Needs the owner | Outcome |
 | --- | --- | --- | --- | --- |
 | [25 · Passage comparison](25-passage-extraction-comparison.md) | Planned | — | Yes: blind judging | Whether a model cuts passages better than the rules. |
 | [26 · Evaluation and labels](26-evaluation-labeling-and-llm-judge.md) | Planned | Best after 25's pilot | Yes: labels | Judged clips to measure search with, shared with Acervo. |
 | [27 · Ranking and diversity](27-ranking-features-and-diversification.md) | Planned | 26 | No | Better clips in the top 20, with an explainable score. |
-| [29 · Forced alignment](29-forced-alignment.md) | Waiting | 35, 36 | No | Better word times for videos we recognize ourselves, if they need them. |
-| [30 · Deployment portability](30-deployment-portability.md) | Planned | — | For the NAS measurement | Audio and alignment work on the server within fixed limits. |
 | [31 · Release and public evidence](31-release-and-public-evidence.md) | Planned | — | Little | Documentation, licenses and reports ready for the public. |
 | [33 · Learned reranker](33-learned-multilingual-reranker.md) | Optional | 26, 27 | No | A neural ranker, only if Plan 27 leaves good clips outside the top 20. |
-| [34 · Target-language speech spans](34-target-language-speech-spans.md) | Waiting | — | Partly | Finding the speech in the target language. The first step of Plan 35. |
-| [35 · Chinese speech recognition](35-chinese-speech-recognition.md) | Waiting | 34, 36 | No: metrics | Chinese videos without captions can be used. |
-| [36 · Job queue](36-job-queue.md) | Waiting | — | No | Long jobs survive a restart and are done once. Needed by 35. |
 | [37 · Caption line times](37-caption-line-times.md) | **Next** | — | No | The highlight follows the voice in Chinese clips. |
 
 ## Watching the corpus grow
@@ -83,8 +80,8 @@ also switched 63 older videos to automatic captions. YouTube refused nothing. Th
 - **Whether the corpus helps.** Before 0.7.0, 340 of Acervo's 957 Spanish words had a clip. When Spanish has 500 videos, search again for the other 617 and count
   (Acervo searches only once, when a word is saved). If rare words still have too few passages, raise `SPEECH_RETRIEVAL_TARGET_VIDEOS`; it continues from what is there.
 
-- **Whether Chinese is ready for its own recognition.** At about 250 Chinese videos, expected in early January 2027, count the words without a clip again and start Plan 36. On
-  26 December 2026, 30 videos gave a clip to 80% of the 517 starter words.
+- **Whether the new Chinese channels are the right ones.** On 26 December 2026 the owner replaced five of the seven channels by easier ones for learners
+  ([evidence](../experiments/corpus-growth/README.md#easier-chinese-channels)). At about 250 Chinese videos, count the starter words without a clip again: before the change, 30 videos gave a clip to 80% of the 517.
 
 ## Sequencing
 
@@ -94,8 +91,3 @@ pilot before collecting several hundred labels.
 
 **Labels before ranking.** Plans 27 and 33 cannot show that they help without Plan 26. Plan 27 ships with
 text and metadata features alone, and none that needs audio. The human-only held-out set remains the headline evaluation.
-
-**The queue before Chinese speech.** Recognizing one video takes a long time and must be done once, so Plan 36 comes before
-Plan 35. All other work does without it.
-
-**Plan 30 is needed only for Chinese:** alignment and Plan 35 are the only work that needs audio on the server.

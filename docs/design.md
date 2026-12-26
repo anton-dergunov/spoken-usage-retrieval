@@ -379,7 +379,7 @@ horizontal overflow.
 
 What the baseline cannot yet answer. Each linked plan carries the method:
 
-- Is speech recognition on a small server good enough for Chinese ([Plan 35](../plans/35-chinese-speech-recognition.md))?
+- Is speech recognition on a small server good enough for Chinese? [Postponed](../plans/postponed/README.md), because creator captions suffice for now.
 - Do retrieved clips actually help a learner, and can any ranker beat the deterministic baseline
   ([Plan 26](../plans/26-evaluation-labeling-and-llm-judge.md),
   [Plan 27](../plans/27-ranking-features-and-diversification.md),

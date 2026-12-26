@@ -3,7 +3,7 @@
 **Status:** Planned
 
 **Depends on:** nothing. It comes last because it describes results, so it follows the experiments worth
-publishing. It does not wait for Plan 36.
+publishing.
 
 ## Outcome
 

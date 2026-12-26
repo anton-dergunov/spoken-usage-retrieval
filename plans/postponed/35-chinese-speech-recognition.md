@@ -1,7 +1,7 @@
 # Plan 35: Recognize Chinese speech ourselves
 
-**Status:** Waiting until Chinese has about 250 videos on the server, expected in early January 2027. It then starts together with
-[Plan 36](36-job-queue.md). Until then Chinese uses creator captions.
+**Status:** Postponed on 26 December 2026. The owner found channels with creator captions that suit them, so Chinese uses those. If it
+comes back, it starts together with [Plan 36](36-job-queue.md).
 
 **Depends on:** [Plan 34](34-target-language-speech-spans.md) and [Plan 36](36-job-queue.md).
 
@@ -16,10 +16,10 @@ and 67% of the sampled Chinese videos have none.
 
 YouTube does not recognize Mandarin: 2 of 47 sampled videos had automatic captions. 29% had creator captions, which agree well with Whisper (13% of
 characters differ), and 67% had nothing. In the other 18 languages 83–99% of the videos have automatic captions
-([evidence](../experiments/caption-sources/README.md)).
+([evidence](../../experiments/caption-sources/README.md)).
 
-The cheaper first step is done: since December 2026 the catalogue enables seven channels that upload their own captions
-([evidence](../experiments/corpus-growth/README.md#better-chinese-channels)). Mandarin Corner, PeggyTeachesChinese and 木曜4超玩 have none and are
+The cheaper first step is done: since December 2026 the catalogue enables only channels that upload their own captions
+([evidence](../../experiments/corpus-growth/README.md#better-chinese-channels)). Mandarin Corner, PeggyTeachesChinese and 木曜4超玩 have none and are
 switched off. Enable them again with this plan: they are the best sources of street interviews and casual talk.
 
 ## Work, in this order
@@ -33,7 +33,7 @@ switched off. Enable them again with this plan: they are the best sources of str
 4. **Recognize it,** one job per video in the queue of Plan 36. Store the result in the caption cache; the next update then indexes it. Whisper gives word times, about 0.12 s early and 0.12 s off in the median. Take up [Plan 29](29-forced-alignment.md) only if they are not good enough.
 5. **Delete the audio.** Keep the text, the times and the model's version.
 6. **Check text and times with metrics.** The owner does not know Chinese well enough to judge by ear. Use the measures of the
-   [word-timing experiment](../experiments/chinese-word-timing/README.md), or ask a Chinese speaker to hear about 40 clips. For a listener the limit is the
+   [word-timing experiment](../../experiments/chinese-word-timing/README.md), or ask a Chinese speaker to hear about 40 clips. For a listener the limit is the
    one of the caption experiment: the marked word is said at the right time in at least 95%.
 
 ## Non-goals

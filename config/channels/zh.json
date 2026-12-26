@@ -4,6 +4,282 @@
   "description": "Chinese-language YouTube corpus candidates for native Mandarin speech retrieval experiments, emphasizing contemporary conversational language, regional variety, and useful subtitle-indexable speech.",
   "sections": [
     {
+      "id": "learner_vlogs_and_talk",
+      "name": "For learners: vlogs and talk",
+      "description": "Teachers filmed in daily life, on trips or talking to the camera, in slow or simple Mandarin. Chosen by the owner, a beginner, in order of preference.",
+      "channels": [
+        {
+          "id": "dada-mandarin",
+          "name": "大大 Mandarin Chinese",
+          "url": "https://www.youtube.com/@DadaMandarinChinese/videos",
+          "enabled": false,
+          "varieties": [
+            "Mainland China",
+            "Mandarin"
+          ],
+          "regions": [
+            "CN"
+          ],
+          "speech_style": [
+            "slow speech",
+            "beginner",
+            "vlog",
+            "language learning"
+          ],
+          "description": "Slow vlogs from Chengdu about shops, parks, the subway and ordering drinks, for HSK 1–3. A few videos are for members only. Some videos have a line of pinyin above every Chinese line in the captions, so it is off until these are removed (Plan 37)."
+        },
+        {
+          "id": "jiayou-chinese",
+          "name": "jiayouchinese",
+          "url": "https://www.youtube.com/@jiayouchinese2023/videos",
+          "enabled": true,
+          "varieties": [
+            "Mainland China",
+            "Mandarin"
+          ],
+          "regions": [
+            "CN"
+          ],
+          "speech_style": [
+            "slow speech",
+            "beginner",
+            "vlog",
+            "language learning"
+          ],
+          "description": "Slow, simple vlogs about home, baking and errands for beginners, by a teacher from Chengdu who lives in Germany. Only about 24 long videos, at roughly a third of normal speaking speed."
+        },
+        {
+          "id": "mandarin-with-yoyo",
+          "name": "Chinese Mandarin with YOYO",
+          "url": "https://www.youtube.com/@mandarinwithyoyo/videos",
+          "enabled": false,
+          "varieties": [
+            "Mandarin"
+          ],
+          "regions": [],
+          "speech_style": [
+            "intermediate",
+            "monologue",
+            "culture",
+            "language learning"
+          ],
+          "description": "Clear half-hour talks about daily life and culture in China, for HSK 4–5. A young channel with about 15 videos. Some videos have a line of pinyin above every Chinese line in the captions, so it is off until these are removed (Plan 37)."
+        },
+        {
+          "id": "annie-story-chinese",
+          "name": "Story learning Chinese with Annie",
+          "url": "https://www.youtube.com/@annieluo1307/videos",
+          "enabled": true,
+          "varieties": [
+            "Mainland China",
+            "Mandarin"
+          ],
+          "regions": [
+            "CN"
+          ],
+          "speech_style": [
+            "storytelling",
+            "conversation",
+            "elementary",
+            "language learning"
+          ],
+          "description": "A teacher from Beijing tells stories with pictures, plays games and talks with friends, mostly for HSK 3–5. Large archive; about a quarter of it is for members only. Caption lines are long."
+        },
+        {
+          "id": "xiaogua-chinese",
+          "name": "Xiaogua Chinese",
+          "url": "https://www.youtube.com/@xiaoguachinese/videos",
+          "enabled": true,
+          "varieties": [
+            "Mandarin"
+          ],
+          "regions": [],
+          "speech_style": [
+            "conversation",
+            "storytelling",
+            "elementary",
+            "language learning"
+          ],
+          "description": "Short stories, picture descriptions and relaxed talk between teachers, labelled from beginner to intermediate. The largest archive of these vlogs, with very different speeds."
+        },
+        {
+          "id": "lala-chinese",
+          "name": "Lala Chinese 啦啦的中文课",
+          "url": "https://www.youtube.com/@LalaChinese/videos",
+          "enabled": true,
+          "varieties": [
+            "Mainland China",
+            "Mandarin"
+          ],
+          "regions": [
+            "CN"
+          ],
+          "speech_style": [
+            "vlog",
+            "conversation",
+            "elementary",
+            "language learning"
+          ],
+          "description": "Everyday vlogs at home, in the gym or out for food, by a teacher who has taught in Shanghai. Also lessons on tones and grammar. Many older videos have no Chinese captions."
+        },
+        {
+          "id": "chinese-at-dawn",
+          "name": "Chinese at Dawn",
+          "url": "https://www.youtube.com/@chinese-at-dawn/videos",
+          "enabled": true,
+          "varieties": [
+            "Mandarin"
+          ],
+          "regions": [],
+          "speech_style": [
+            "vlog",
+            "storytelling",
+            "intermediate",
+            "language learning"
+          ],
+          "description": "Calm stories, walks and talk about life in China, mostly for HSK 3–4."
+        },
+        {
+          "id": "chinese-with-mini",
+          "name": "Chinese with Mini",
+          "url": "https://www.youtube.com/@chinesewithmini/videos",
+          "enabled": true,
+          "varieties": [
+            "Mandarin"
+          ],
+          "regions": [],
+          "speech_style": [
+            "vlog",
+            "everyday life",
+            "elementary",
+            "language learning"
+          ],
+          "description": "Vlogs about shopping, cooking and days at home, with everyday words said while doing things."
+        },
+        {
+          "id": "zhangkai-chinese",
+          "name": "Zhangkai Chinese",
+          "url": "https://www.youtube.com/@ZhangkaiChinese/videos",
+          "enabled": true,
+          "varieties": [
+            "Mainland China",
+            "Mandarin"
+          ],
+          "regions": [
+            "CN"
+          ],
+          "speech_style": [
+            "vlog",
+            "everyday life",
+            "beginner",
+            "language learning"
+          ],
+          "description": "Days out and at home in China in simple words, and a listening series for beginners about numbers, colours and food."
+        },
+        {
+          "id": "johnny-chinese",
+          "name": "Johnny Chinese",
+          "url": "https://www.youtube.com/@JohnnyChinese/videos",
+          "enabled": false,
+          "varieties": [
+            "Mainland China",
+            "Mandarin"
+          ],
+          "regions": [
+            "CN"
+          ],
+          "speech_style": [
+            "vlog",
+            "conversation",
+            "elementary",
+            "language learning"
+          ],
+          "description": "Food, markets and trips in China with real conversations on the spot, for HSK 2–4. About 30 videos. Some videos have a line of pinyin above every Chinese line in the captions, so it is off until these are removed (Plan 37)."
+        }
+      ]
+    },
+    {
+      "id": "learner_podcasts_with_pictures",
+      "name": "For learners: podcasts with pictures",
+      "description": "Spoken for learners over generated pictures. By the owner's ear the voices are real or of good quality.",
+      "channels": [
+        {
+          "id": "chinese-podcast-station",
+          "name": "Chinese Podcast Station",
+          "url": "https://www.youtube.com/@ChinesePodcastStation101/videos",
+          "enabled": true,
+          "varieties": [
+            "Mandarin"
+          ],
+          "regions": [],
+          "speech_style": [
+            "podcast",
+            "elementary",
+            "language learning"
+          ],
+          "description": "Simple talks about habits, school and learning. Captions with punctuation. About 19 videos, none since February 2026."
+        },
+        {
+          "id": "chinese-daily-podcast",
+          "name": "Chinese Daily Podcast",
+          "url": "https://www.youtube.com/@ChineseDailyPodcast/videos",
+          "enabled": true,
+          "varieties": [
+            "Mandarin"
+          ],
+          "regions": [],
+          "speech_style": [
+            "podcast",
+            "culture",
+            "elementary",
+            "language learning"
+          ],
+          "description": "Short episodes on customs, food and daily life in China, for HSK 1–5. Near normal speed. Captions with punctuation."
+        },
+        {
+          "id": "learn-chinese-through-podcast",
+          "name": "Learn Chinese Through Podcast",
+          "url": "https://www.youtube.com/@LearnChineseThroughPodcast/videos",
+          "enabled": true,
+          "varieties": [
+            "Mandarin"
+          ],
+          "regions": [],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "elementary",
+            "language learning"
+          ],
+          "description": "Dialogues and stories for HSK 1–3 with a new episode almost every day. By far the most hours of these channels. Some captions mark the speakers with emoji."
+        }
+      ]
+    },
+    {
+      "id": "learner_podcasts_sound_only",
+      "name": "For learners: podcasts, sound only",
+      "description": "Good speech over a still picture.",
+      "channels": [
+        {
+          "id": "mandarin-chinese-podcast",
+          "name": "Mandarin Chinese Podcast",
+          "url": "https://www.youtube.com/@MandarinChinesePodcast/videos",
+          "enabled": false,
+          "varieties": [
+            "Mandarin"
+          ],
+          "regions": [],
+          "speech_style": [
+            "podcast",
+            "conversation",
+            "intermediate",
+            "language learning"
+          ],
+          "description": "Two voices talk about language, customs and everyday situations, near normal speed. About 17 videos, none since January 2026. Some videos have a line of pinyin above every Chinese line in the captions, so it is off until these are removed (Plan 37)."
+        }
+      ]
+    },
+    {
       "id": "learning_and_language",
       "name": "Language learning and language-focused content",
       "description": "Native Mandarin teaching and interview material that provides unusually clear speech, useful transcripts or subtitles, and coverage from beginner through advanced listening.",
@@ -32,7 +308,7 @@
           "id": "dashu-mandarin",
           "name": "Dashu Mandarin",
           "url": "https://www.youtube.com/@dashumandarin/videos",
-          "enabled": true,
+          "enabled": false,
           "varieties": [
             "Mainland China",
             "Taiwan",
@@ -108,22 +384,6 @@
             "language learning"
           ],
           "description": "Slow, clear beginner-to-intermediate Mandarin: podcasts with guests from Taiwan and Mainland China, travel vlogs and simple stories. Recent videos carry creator-authored Simplified and Traditional Chinese subtitles, making it a clean source of everyday vocabulary at learner pace."
-        },
-        {
-          "id": "jiayou-chinese",
-          "name": "jiayouchinese",
-          "url": "https://www.youtube.com/@jiayouchinese2023/videos",
-          "enabled": false,
-          "varieties": [
-            "Mandarin"
-          ],
-          "regions": [],
-          "speech_style": [
-            "comprehensible input",
-            "vlog",
-            "language learning"
-          ],
-          "description": "Slow, simple vlogs about home, cooking and errands for beginners, with Chinese captions. Only about 24 long videos, at roughly a third of normal speaking speed."
         }
       ]
     },
@@ -136,7 +396,7 @@
           "id": "yit",
           "name": "一条 Yit",
           "url": "https://www.youtube.com/@yit/videos",
-          "enabled": true,
+          "enabled": false,
           "varieties": [
             "Mainland China",
             "Mandarin"
@@ -198,7 +458,7 @@
           "id": "chef-wang",
           "name": "Chef Wang 美食作家王刚",
           "url": "https://www.youtube.com/@chefwang/videos",
-          "enabled": true,
+          "enabled": false,
           "varieties": [
             "Mainland China",
             "Mandarin",
@@ -322,7 +582,7 @@
           "id": "dodo-men-podcast",
           "name": "跳脫Do式圈",
           "url": "https://www.youtube.com/@TheDoDoMenPodcast/videos",
-          "enabled": true,
+          "enabled": false,
           "varieties": [
             "Taiwan",
             "Taiwanese Mandarin"
@@ -453,7 +713,7 @@
           "id": "xiaoningzi-xnz",
           "name": "小宁子 XNZ",
           "url": "https://www.youtube.com/@xnzxnz/videos",
-          "enabled": true,
+          "enabled": false,
           "varieties": [
             "Mandarin"
           ],

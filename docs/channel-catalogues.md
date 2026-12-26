@@ -112,7 +112,8 @@ These are what made the Spanish catalogue good, and they apply to every language
   where the language has them, regional varieties. Include both clear, controlled speech and natural
   conversation.
 - Learner-oriented channels are welcome when the speakers are native and the speech is useful
-  evidence, but they should not dominate the enabled set.
+  evidence, but they should not dominate the enabled set. **Chinese is an exception on purpose:** the owner is a
+  beginner and chose learner channels for it, because clips of ordinary speech were too hard to follow.
 - A channel needs usable source-language captions: creator-authored or original-language automatic.
   YouTube's advertised auto-translations do not count.
 - Judge music, Shorts, dubbing and mirrors by their actual retrieval value and provenance rather
@@ -154,7 +155,7 @@ rejected candidates, variety labels) is in [`experiments/channel-catalogues/`](.
 To add a language, follow the same brief: research about 1.5× the target count, check, write the
 file with every channel disabled, and commit the evidence next to the others.
 
-**Every language has at least four channels enabled** since 0.7.0. English has five and Chinese seven. Until then 15 of them had none, because every enabled channel
+**Every language has at least four channels enabled** since 0.7.0. English has five and Chinese twelve. Until then 15 of them had none, because every enabled channel
 was scanned each night. An update now stops asking about a language that has its videos, and limits what it downloads
 in total. The starters are mostly unscripted speech, with automatic captions on at least four of five sampled videos and recent
 uploads. News and politics were avoided where possible. With 500 videos wanted per language, four channels give about 125
@@ -166,7 +167,8 @@ and `dreaming-spanish` forbid it on every video sampled, `france-culture` on 9 o
 
 **A Chinese channel is only useful when it uploads Chinese caption files**, because YouTube does not recognize Mandarin. Subtitles drawn into
 the picture do not count, and many channels have only those. Three enabled channels turned out to be of this kind and were replaced
-([how the new ones were chosen](../experiments/corpus-growth/README.md#better-chinese-channels)).
+([how the new ones were chosen](../experiments/corpus-growth/README.md#better-chinese-channels)). In December 2026 the owner then moved to
+[easier channels](../experiments/corpus-growth/README.md#easier-chinese-channels). They come first in the file, in the owner's order, and five earlier ones are switched off but kept. Look at the caption text as well as for its presence: some creators write pinyin above every line.
 
 The manual chat-assistant prompt used for the Chinese draft is kept in
 [`channel-catalogue-prompt.md`](channel-catalogue-prompt.md).
@@ -178,7 +180,7 @@ The manual chat-assistant prompt used for the Chinese draft is kept in
 | Language | Starter | File | State | Enabled |
 | --- | --- | --- | --- | --- |
 | Spanish | es-MX, es-ES | `es.json` | Reviewed | 4 starter channels |
-| Chinese (Mandarin) | zh-CN | `zh.json` | Drafted with a chat assistant, hand-edited, extended December 2026, 24 channels | 7 |
+| Chinese (Mandarin) | zh-CN | `zh.json` | Drafted with a chat assistant, hand-edited, extended December 2026 with the owner's own choice, 37 channels | 12: 10 for learners, 2 others |
 | English | en-US | `en.json` | Reviewed (generated December 2026), 30 channels | 5 starter channels |
 | Russian | ru | `ru.json` | Reviewed (generated December 2026), 29 channels | 4 starter channels |
 | German | de-DE | `de.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |

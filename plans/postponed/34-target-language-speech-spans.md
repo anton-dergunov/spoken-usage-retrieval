@@ -1,6 +1,6 @@
 # Plan 34: Target-language speech spans from audio
 
-**Status:** Waiting for Plan 35. The first experiment is finished and its method works on labelled real audio. It is the **first step** of
+**Status:** Postponed on 26 December 2026 with Plan 35. The first experiment is finished and its method works on labelled real audio. It is the **first step** of
 [Plan 35](35-chinese-speech-recognition.md): recognition must run only on speech in the target language, and a video with too little of it is
 dropped. The other 18 languages use YouTube's captions and do not need it. The open questions below still block using it.
 
@@ -24,7 +24,7 @@ like caption units.
   Whisper — multilingual or forced to the target — is not a language filter: on the spike's
   MinuteMandarin clip it labelled 59 of 59 segments Chinese while 158 of 242 s were English, and
   forced decoding translates isolated English into fluent target text.
-- The spike [`experiments/target-language-speech-spans/`](../experiments/target-language-speech-spans/README.md)
+- The spike [`experiments/target-language-speech-spans/`](../../experiments/target-language-speech-spans/README.md)
   built the pipeline, a synthetic code-switched benchmark with exact truth, a blind labelling server
   and a committed label store. **All 735 review units of the four real clips are now labelled**,
   so the pipeline has a real precision number rather than a caption proxy.

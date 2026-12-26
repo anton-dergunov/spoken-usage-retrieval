@@ -2,8 +2,8 @@
 
 **Status:** Planned, in two stages.
 
-**Depends on:** nothing. The rules of version 0.7.0 are the baseline here ([what they do](../docs/design.md#segmentation)). The text is YouTube's automatic captions, except in Chinese. Uses the existing audio cache. Its measured costs are an input to Plan 30's resource caps. Videos with no target-language
-captions, or that mix two languages, are out of scope until [Plan 34](34-target-language-speech-spans.md).
+**Depends on:** nothing. The rules of version 0.7.0 are the baseline here ([what they do](../docs/design.md#segmentation)). The text is YouTube's automatic captions, except in Chinese. Uses the existing audio cache. Videos with no target-language
+captions, or that mix two languages, are out of scope until [Plan 34](postponed/34-target-language-speech-spans.md), which is postponed.
 
 ## Stages
 
@@ -35,7 +35,9 @@ Version 0.7.0 fixed the defects that need no comparison ([evidence](../experimen
 measured on 2026-12-24:
 
 - **Chinese is poor**: 70% of passages are cut by the length limit, because its captions have almost no
-  punctuation.
+  punctuation. The owner, a beginner, finds them too long and too hard (26 December 2026). In two videos of
+  the new learner channels, spoken slowly, half of the passages still last 16 seconds or more. So Chinese
+  belongs in the comparison early, and short, complete sentences are what to aim for there.
 - **One pause length for two kinds of timing.** 0.9 s applies both to gaps between authored cues, which
   reflect display time, and to gaps between automatic words, whose end is itself an estimate. None of
   the limits can be set from outside.
@@ -99,7 +101,7 @@ separate blind card.
 Each arm records model size, peak RSS, and seconds per hour of captions **measured on the DS923+**,
 plus a `pi_viable` field of `yes` / `no` / `untested` derived from peak RSS and architecture. Never
 report a Pi number that was not measured on a Pi. An arm with no DS923+ measurement cannot be
-promoted. These measurements are the natural input to Plan 30's resource caps.
+promoted.
 
 One **non-promotable ceiling arm** (Gemini) is judged blind alongside the rest, marked
 `promotable: false` and excluded from the promotion gate by construction. It exists so a result can
@@ -148,7 +150,7 @@ for the cost table and the Pi target instead of consuming a card.
 **A6 changes the displayed text, which is a product decision beyond this plan.** Whisper re-derives
 the transcript rather than segmenting captions, so it cannot be scored on the same character
 offsets, and adopting it would mean showing ASR output instead of caption text — exactly the trust
-question [the caption experiment](../experiments/caption-sources/README.md) answered, and mapping it back onto caption text needs Plan 29's alignment.
+question [the caption experiment](../experiments/caption-sources/README.md) answered, and mapping it back onto caption text needs the alignment of the postponed [Plan 29](postponed/29-forced-alignment.md).
 Judge it blind like any other card; if it wins, the report states what adopting it would require
 rather than treating it as a drop-in.
 
