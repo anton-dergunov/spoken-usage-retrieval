@@ -122,7 +122,7 @@
             "interviews",
             "politics"
           ],
-          "description": "France 5's early-evening talk show around a dinner table: politicians, actors, writers and journalists in conversation, with full episodes. Educated conversational French at a natural pace. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+          "description": "France 5's early-evening talk show around a dinner table: politicians, actors, writers and journalists in conversation, with full episodes. Educated conversational French at a natural pace. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French. Forbids embedded playback on 4 of 10 videos sampled in December 2026; those cannot be shown."
         },
         {
           "id": "studio-bagel",
@@ -262,7 +262,7 @@
             "interviews",
             "discussion"
           ],
-          "description": "Filmed radio programmes from the public cultural station: interviews with researchers, writers and artists, and documentary series such as \"Les Pieds sur terre\". Formal, educated spoken French at length. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French."
+          "description": "Filmed radio programmes from the public cultural station: interviews with researchers, writers and artists, and documentary series such as \"Les Pieds sur terre\". Formal, educated spoken French at length. The titles-other-language flag comes from machine-translated English titles in the listing; the audio and captions are French. Forbids embedded playback on 9 of 11 videos sampled in December 2026; those cannot be shown."
         }
       ]
     },

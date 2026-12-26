@@ -21,6 +21,8 @@ from .captions import captions_are_used
 from .catalogue import Catalogue, Channel
 
 Exclusion = Literal["blocked", "captions", "unavailable", "disabled"]
+#: Why a video is skipped or unavailable when its uploader forbids embedded playback.
+NOT_EMBEDDABLE = "not_embeddable"
 
 
 def exclusion(
@@ -85,6 +87,17 @@ class CachedVideo:
         if checked is None:
             checked = self.manifest.get("enumerated_at") or self.metadata.get("acquired_at")
         return str(checked or "")
+
+    @property
+    def forbids_embedding(self) -> bool:
+        """The uploader does not allow embedded playback. This is taken as final."""
+        availability = self.manifest.get("availability") or {}
+        if availability.get("status"):
+            return bool(
+                availability["status"] == "unavailable"
+                and availability.get("reason") == NOT_EMBEDDABLE
+            )
+        return self.metadata.get("playable_in_embed") is False
 
 
 def cached_videos(data_dir: Path, catalogue: Catalogue) -> Iterator[CachedVideo]:
@@ -155,8 +168,11 @@ class SkippedVideos:
     def __contains__(self, video_id: str) -> bool:
         return video_id in self.videos
 
-    def of_channel(self, channel: str) -> int:
-        return sum(item.get("channel") == channel for item in self.videos.values())
+    def of_channel(self, channel: str, reason: str | None = None) -> int:
+        return sum(
+            item.get("channel") == channel and reason in (None, item.get("reason"))
+            for item in self.videos.values()
+        )
 
     def add(self, video_id: str, *, channel: str, reason: str) -> None:
         self.videos[video_id] = {

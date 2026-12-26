@@ -4,7 +4,8 @@
 For each channel it reads one flat listing of recent uploads and probes two recent long videos with
 `yt-dlp -J`. Nothing is downloaded and no caption text is fetched. The record says whether the
 channel is reachable, active, mostly long-form, in the target language, and whether recent videos
-carry source-language captions (creator-authored, or YouTube's original-language ASR).
+carry source-language captions (creator-authored, or YouTube's original-language ASR) and may be
+played in an embedded player.
 
 Usage:
     uv run python scripts/check_channels.py config/channels/en.json --output data/channel-checks/en
@@ -64,6 +65,7 @@ FLAGS = (
     "shorts-or-music",
     "wrong-language",
     "no-source-captions",
+    "not-embeddable",
     # Informational only: titles are not in the target language, but the audio is (for example an
     # English-titled learner channel whose speech is German).
     "titles-other-language",
@@ -286,6 +288,7 @@ def probe_video(entry: dict[str, Any], language: str, runner: Runner) -> dict[st
     record.update(
         {
             "upload_date": info.get("upload_date"),
+            "playable_in_embed": info.get("playable_in_embed"),
             "declared_language": info.get("language"),
             "audio_language": audio,
             "manual": manual,
@@ -438,6 +441,8 @@ def check_channel(
         probe.get("manual") or probe.get("automatic_is_source") for probe in answered
     ):
         flags.append("no-source-captions")
+    if answered and all(probe.get("playable_in_embed") is False for probe in answered):
+        flags.append("not-embeddable")
     if probes and not answered:
         record["probe_errors"] = True
     record["flags"] = flags

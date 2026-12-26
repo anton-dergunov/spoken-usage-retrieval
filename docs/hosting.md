@@ -113,6 +113,13 @@ a service with no corpus yet is working exactly as intended. Show readiness in t
 instead; `GET /api/v1/status` degrades gracefully and carries counts, `built_at`, indexed languages
 and the analyzer, which is what a status pane actually wants.
 
+### Open the host application by name
+
+**Give people an address with a host name, not an IP address.** YouTube refuses to play some videos on a page opened as `http://192.168.1.20` or
+`http://127.0.0.1`, with the same error as for a video that forbids embedding. The same videos play on `localhost` or on any host name, such as `nas.local`.
+In a random sample of 124 cached videos this concerned 11, all from one channel ([measured](../experiments/embedded-playback/README.md)). None of the
+YouTube answers we checked tells in advance which videos these are, so they stay in the index, and the player explains the problem.
+
 ### Keeping the corpus fresh
 
 ```bash
@@ -128,11 +135,14 @@ against another `update` or `reindex`.
 **What an update does.** For each enabled language, the one with the fewest videos first:
 
 1. It checks up to 5 cached videos that were not checked for the longest time. One that is private, removed or no longer
-   embeddable leaves the index, and returns if it comes back. Its captions stay cached. A failed request changes nothing.
+   embeddable leaves the index. Its captions stay cached. A failed request changes nothing. A private or removed video is asked about again and
+   returns if it comes back. One that forbids embedding is not asked about again, because uploaders rarely change that. To bring such
+   videos back, remove their channel with `channels remove`, which deletes its downloads, and add it again.
 2. It downloads new videos, going back in each channel from the newest one, until the language has its share of the
    acquisition limit. Channels take turns, and the one with the fewest videos goes first. Cached captions are not
    downloaded again, and videos without usable captions are remembered in `raw/skipped/`. To ask about them
-   again, delete that file.
+   again, delete that file. A channel is passed over once 5 of its videos forbid embedding, if they outnumber its usable ones; the
+   language's `reports/acquisition-<language>.json` names it in `channels_not_embeddable`.
 
 3. It indexes what changed: new videos, and those whose captions, labels or availability are different. The time depends on how many
    those are, not on the size of the corpus. In the update's `index`, `mode` is then `incremental`; `videos_added`, `videos_updated` and

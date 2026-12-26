@@ -18,6 +18,7 @@ import type {
   WordAlignmentGraph,
 } from "./types.js";
 import {
+  embedRefusalMessage,
   loadYouTubeApi,
   type YouTubeApiLoader,
   type YouTubePlayer,
@@ -583,7 +584,7 @@ export function SpeechClipPlayer({
             const unavailable = data === 101 || data === 150;
             setPlayerError({
               message: unavailable
-                ? "This video does not allow embedded playback."
+                ? embedRefusalMessage(window.location.hostname)
                 : `YouTube player error ${data}.`,
               code: unavailable ? "embed-unavailable" : "player-error",
               recoverable: !unavailable,

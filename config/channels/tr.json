@@ -93,7 +93,7 @@
           "id": "az-once-konustum",
           "name": "Candaş Tolga Işık ile Az Önce Konuştum",
           "url": "https://www.youtube.com/@candastolgaileazoncekonustum/videos",
-          "enabled": true,
+          "enabled": false,
           "varieties": [
             "Turkey"
           ],
@@ -105,7 +105,7 @@
             "talk show",
             "conversation"
           ],
-          "description": "TV100's late-night interview show: long conversations with actors, athletes, academics and politicians, uploaded as full segments. Clear studio speech with frequent laughter and interruptions."
+          "description": "TV100's late-night interview show: long conversations with actors, athletes, academics and politicians, uploaded as full segments. Clear studio speech with frequent laughter and interruptions. Forbids embedded playback on every video sampled in December 2026, so its clips cannot be shown."
         },
         {
           "id": "teke-tek-bilim",
@@ -147,7 +147,7 @@
           "id": "sinan-canan-acik-beyin",
           "name": "Prof. Dr. Sinan Canan ile Açık Beyin",
           "url": "https://www.youtube.com/@ProfDrSinanCananileAcikBeyin/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Turkey"
           ],

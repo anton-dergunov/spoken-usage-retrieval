@@ -49,8 +49,10 @@ def video(
     language: str | None = "de",
     manual: Sequence[str] = (),
     automatic: Sequence[str] = ("de-orig", "de", "en"),
+    embed: bool | None = True,
 ) -> dict[str, Any]:
     return {
+        "playable_in_embed": embed,
         "upload_date": upload_date,
         "language": language,
         "subtitles": {key: [{}] for key in manual},
@@ -371,3 +373,24 @@ def test_a_failed_localized_listing_falls_back_to_default_titles():
 
     record = check_channel("https://www.youtube.com/@x", "de", runner, today=TODAY)
     assert record["title_sample"] == ["Ein Tag in Wien"]
+
+
+@pytest.mark.parametrize(
+    ("answers", "flagged"),
+    [((False, False), True), ((False, True), False), ((None, None), False), ((False, "x"), True)],
+)
+def test_a_channel_is_flagged_when_every_answered_probe_forbids_embedding(answers, flagged):
+    entries = [entry(f"v{i}", f"Wie ist das Leben in Berlin? Teil {i}", 600) for i in range(60)]
+    responses: dict[str, Any] = {
+        "https://www.youtube.com/@talk/videos": listing("talk", entries),
+    }
+    for number, answer in enumerate(answers):
+        failed = isinstance(answer, str)
+        responses[watch(f"v{number}")] = (
+            AcquisitionError("HTTP Error 500") if failed else video(embed=answer)
+        )
+    record = check_channel(
+        "https://www.youtube.com/@talk", "de", FakeRunner(responses), today=TODAY
+    )
+    assert ("not-embeddable" in record["flags"]) is flagged
+    assert record["probes"][0]["playable_in_embed"] is answers[0]

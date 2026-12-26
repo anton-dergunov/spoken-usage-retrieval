@@ -44,7 +44,7 @@
             "monologue",
             "conversation"
           ],
-          "description": "A very large learner-oriented corpus built around comprehensible input. Speakers are native and the material spans slow beginner speech through substantially more natural conversational Spanish."
+          "description": "A very large learner-oriented corpus built around comprehensible input. Speakers are native and the material spans slow beginner speech through substantially more natural conversational Spanish. Forbids embedded playback on every video sampled in December 2026, so its clips cannot be shown."
         },
         {
           "id": "spanish-after-hours",

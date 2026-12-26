@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from speech_retrieval import Settings
-from speech_retrieval.acquisition import RECHECKS, acquire
+from speech_retrieval.acquisition import NOT_EMBEDDABLE_LIMIT, RECHECKS, acquire
 from speech_retrieval.indexing import build_index
 from speech_retrieval.provider_answers import is_refusal, unavailable_reason
 from speech_retrieval.search import Corpus
@@ -268,6 +268,56 @@ def test_embedding_switched_off_takes_a_video_out(host):
     host.grow_old()
     assert host.acquire(limit=0)["unavailable"] == 1
     assert host.searchable() == {"two-000"}
+
+
+def test_a_video_that_forbids_embedding_is_not_asked_about_again(host):
+    host.acquire(limit=2)
+    host.youtube.answers = {"one-000": {"playable_in_embed": False}, "two-000": PRIVATE}
+    host.grow_old()
+    assert host.acquire(limit=0)["unavailable"] == 2
+    host.grow_old()
+    host.youtube.asked.clear()
+    assert host.acquire(limit=0)["rechecked"] == 1
+    assert host.youtube.asked == ["two-000"]  # a private one may come back
+    host.youtube.asked.clear()
+    assert "one-000" not in ids(host.acquire(limit=2))
+    assert "one-000" not in host.youtube.asked
+
+
+def forbid_embedding(host, videos):
+    host.youtube.answers |= {video: {"playable_in_embed": False} for video in videos}
+
+
+def test_a_channel_that_forbids_embedding_is_passed_over(host):
+    forbid_embedding(host, host.youtube.channels["one"])
+    report = host.acquire(limit=8)
+    assert ids(report) == [f"two-{number:03}" for number in range(8)]
+    assert report["skipped"] == {"not_embeddable": NOT_EMBEDDABLE_LIMIT}
+    assert report["channels_not_embeddable"] == ["one"]
+    host.youtube.asked.clear()
+    host.youtube.listed.clear()
+    report = host.acquire(limit=2)
+    assert host.youtube.asked == ["two-008", "two-009"]
+    assert (len(host.youtube.listed), report["channels_not_embeddable"]) == (1, ["one"])
+
+
+def test_a_channel_is_kept_when_fewer_videos_forbid_embedding(host):
+    host.language("es", "one")
+    forbid_embedding(host, host.youtube.channels["one"][: NOT_EMBEDDABLE_LIMIT - 1])
+    report = host.acquire(limit=5)
+    assert (len(report["videos"]), report["channels_not_embeddable"]) == (5, [])
+    # Later ones do not outnumber the usable ones.
+    forbid_embedding(host, ["one-009"])
+    report = host.acquire(limit=2)
+    assert (ids(report), report["channels_not_embeddable"]) == (["one-010", "one-011"], [])
+
+
+def test_only_channels_that_forbid_embedding_is_an_end_and_not_a_failure(host):
+    host.language("es", "one")
+    forbid_embedding(host, host.youtube.channels["one"])
+    assert host.acquire(limit=4)["stopped"] == "exhausted"
+    report = host.acquire(limit=4)
+    assert (report["stopped"], report["complete"]) == ("exhausted", True)
 
 
 def test_one_failed_or_unclear_check_does_not_remove_a_video(host):

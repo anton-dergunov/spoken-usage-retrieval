@@ -71,3 +71,16 @@ export function loadYouTubeApi(): Promise<YouTubeNamespace> {
 }
 
 export type YouTubeApiLoader = () => Promise<YouTubeNamespace>;
+
+/**
+ * What to say when YouTube refuses to play a video here (errors 101 and 150).
+ *
+ * It gives the same answer when the uploader forbids embedding and, for some videos, when the page
+ * was opened by IP address. The same videos play on a page opened by a host name.
+ */
+export function embedRefusalMessage(hostname: string): string {
+  const isIpAddress = /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname) || hostname.startsWith("[");
+  return isIpAddress
+    ? "YouTube does not play some videos on a page opened by IP address. Open this page by a host name instead."
+    : "This video does not allow embedded playback.";
+}

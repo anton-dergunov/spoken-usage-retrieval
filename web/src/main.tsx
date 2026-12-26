@@ -8,7 +8,13 @@ import "@fontsource/literata/600.css";
 import "@spoken-usage-retrieval/react/styles.css";
 import "./styles.css";
 import App from "./App";
+import { playableAddress } from "./address";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode><App /></React.StrictMode>
-);
+const address = playableAddress(window.location.href);
+if (address) {
+  window.location.replace(address);
+} else {
+  ReactDOM.createRoot(document.getElementById("root")!).render(
+    <React.StrictMode><App /></React.StrictMode>
+  );
+}

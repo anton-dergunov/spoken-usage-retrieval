@@ -64,6 +64,15 @@ describe("SpeechClipPlayer", () => {
     vi.restoreAllMocks();
   });
 
+  it.each([101, 150])("explains YouTube error %i and offers the source", async (data) => {
+    const onError = vi.fn();
+    render(<SpeechClipPlayer clip={clip} youtubeApiLoader={loader} onError={onError} />);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Play video" })).toBeInTheDocument());
+    act(() => MockPlayer.latest.options.events.onError({ data }));
+    expect(screen.getByRole("alert")).toHaveTextContent("This video does not allow embedded playback.");
+    expect(onError).toHaveBeenCalledWith(expect.objectContaining({ code: "embed-unavailable", recoverable: false }));
+  });
+
   it("bounds playback, seeking, and replay to the supplied clip", async () => {
     render(<SpeechClipPlayer clip={clip} youtubeApiLoader={loader} />);
     await waitFor(() => expect(screen.getByRole("button", { name: "Play video" })).toBeInTheDocument());

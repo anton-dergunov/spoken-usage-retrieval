@@ -134,8 +134,8 @@ uv run python scripts/check_channels.py candidates.txt --language de --output da
 
 For each channel it reads one listing of recent uploads and probes two recent long videos, then
 flags channels that are `unreachable`, `empty`, `inactive`, `shorts-or-music`, `wrong-language` (by
-the spoken language yt-dlp reports) or `no-source-captions` (no creator-authored or original-language
-automatic track). `titles-other-language` is informational. It paces its requests and backs off on
+the spoken language yt-dlp reports), `no-source-captions` (no creator-authored or original-language
+automatic track) or `not-embeddable` (every probed video forbids embedded playback, so its clips cannot be shown). `titles-other-language` is informational. It paces its requests and backs off on
 HTTP 429, and it resumes from `records.jsonl` after an interruption. How the December 2026 generation used
 it, and the pitfalls found on the way (AI-dubbed audio tracks, translated titles, locale-formatted durations), are
 in [`experiments/channel-catalogues/`](../experiments/channel-catalogues/README.md).
@@ -159,6 +159,10 @@ was scanned each night. An update now stops asking about a language that has its
 in total. The starters are mostly unscripted speech, with automatic captions on at least four of five sampled videos and recent
 uploads. News and politics were avoided where possible. With 500 videos wanted per language, four channels give about 125
 each, so enabling more channels is what adds variety.
+
+**Few channels forbid embedded playback.** In December 2026 one video of each of 552 reachable channels was checked, and ten more where the first was blocked. `az-once-konustum` (Turkish)
+and `dreaming-spanish` forbid it on every video sampled, `france-culture` on 9 of 11 and `c-a-vous` on 4 of 10. All four are switched off
+([evidence](../experiments/embedded-playback/README.md)).
 
 **A Chinese channel is only useful when it uploads Chinese caption files**, because YouTube does not recognize Mandarin. Subtitles drawn into
 the picture do not count, and many channels have only those. Three enabled channels turned out to be of this kind and were replaced

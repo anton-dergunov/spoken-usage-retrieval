@@ -24,6 +24,7 @@ from .audio_acquisition import (
 )
 from .blocking import is_blocked_channel
 from .cached_videos import (
+    NOT_EMBEDDABLE,
     CachedVideo,
     SkippedVideos,
     cached_videos,
@@ -55,6 +56,9 @@ CAPTIONS_MAY_COME = timedelta(days=7)
 # Cached videos checked for deletion per language and update, and how long an answer is good for.
 RECHECKS = 5
 RECHECK_AFTER = timedelta(days=7)
+# Forbidding embedded playback is usually a setting of the whole channel. After this many such
+# videos, if they outnumber the usable ones, the channel is not asked about any more.
+NOT_EMBEDDABLE_LIMIT = 5
 
 
 class AcquisitionError(RuntimeError):
@@ -742,7 +746,7 @@ def _download_one(
     if duration is not None and float(duration) < 60:
         raise AcquisitionError("video is shorter than 60 seconds")
     if info.get("playable_in_embed") is False:
-        raise Unavailable("not_embeddable")
+        raise Unavailable(NOT_EMBEDDABLE)
     try:
         track = select_caption_track(info, catalogue.language)
         source_status, metadata = _download_track(
@@ -956,7 +960,8 @@ def _recheck(
     """Ask again about the cached videos that were not asked about for the longest time.
 
     One that can no longer be played leaves the index, and its captions stay. It is asked about
-    again in its turn, so a video that comes back returns. A failed request proves nothing.
+    again in its turn, so a video that comes back returns. Only one whose uploader forbids embedding
+    is not, because that setting rarely changes. A failed request proves nothing.
     """
     limit = (datetime.now(UTC) - RECHECK_AFTER).isoformat()
     waiting = [
@@ -964,6 +969,7 @@ def _recheck(
         for video in cached_videos(data_dir, catalogue)
         if video.manifest
         and video.exclusion in (None, "unavailable")
+        and not video.forbids_embedding
         and video.checked_at < limit
         and not _needs_check(video.manifest, catalogue.language)
     ]
@@ -978,7 +984,7 @@ def _recheck(
         try:
             url = str(video.metadata.get("url") or f"https://youtu.be/{video.video_id}")
             info = _json_output(["--skip-download", url], runner)
-            reason = "not_embeddable" if info.get("playable_in_embed") is False else None
+            reason = NOT_EMBEDDABLE if info.get("playable_in_embed") is False else None
         except Refused:
             raise
         except Exception as error:
@@ -1203,6 +1209,7 @@ def acquire(
         "skipped": Counter(),
         "rechecked": 0,
         "unavailable": 0,
+        "channels_not_embeddable": [],
         "captions_switched": 0,
         "captions_refused": Counter(),
         "authored_secondary_downloaded": 0,
@@ -1301,6 +1308,12 @@ def _download_new(
         )
         for channel in catalogue.enabled_channels
     }
+
+    def forbids_embedding(channel: str) -> bool:
+        videos = skipped.of_channel(channel, NOT_EMBEDDABLE)
+        return videos >= NOT_EMBEDDABLE_LIMIT and videos > usable[channel]
+
+    passed_over: list[str] = report["channels_not_embeddable"]
     added = attempts = 0
     while True:
         tried = False
@@ -1310,6 +1323,10 @@ def _download_new(
                 return at_end
             if attempts >= wanted * ATTEMPTS_PER_VIDEO:
                 return "limit"
+            if forbids_embedding(channel.id):
+                if channel.id not in passed_over:
+                    passed_over.append(channel.id)
+                continue
             candidate = uploads[channel.id].next()
             if candidate is None:
                 continue
@@ -1349,7 +1366,7 @@ def _download_new(
                 raise Refused(record["audio"]["error"])
         if not tried:
             listed = any(item.listed for item in uploads.values())
-            return "exhausted" if listed else "failed"
+            return "exhausted" if listed or len(passed_over) == len(uploads) else "failed"
 
 
 def _add_missing_audio(

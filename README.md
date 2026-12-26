@@ -47,7 +47,7 @@ npm ci --prefix web
 # Cache captions of 20 new videos from the enabled channels and add them to data/index/corpus.sqlite3.
 uv run speech-retrieval update --once --limit 20
 
-# Build and serve the interface at http://127.0.0.1:8000.
+# Build and serve the interface at http://localhost:8000.
 npm --prefix web run build
 uv run speech-retrieval serve --port 8000 --web-dist web/dist
 ```

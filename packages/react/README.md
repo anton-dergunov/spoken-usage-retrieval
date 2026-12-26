@@ -41,6 +41,9 @@ export function Clip({ clip }: { clip: SpeechClip }) {
 No service is required when the host already has that data. Both forms include the direct media URL,
 which remains available if embedded playback fails.
 
+Open the page by a host name (`localhost`, `nas.local`), not by IP address: YouTube refuses to play some videos on a page
+opened as `http://192.168.1.20` or `http://127.0.0.1`. The player then says so, with the error code `embed-unavailable`.
+
 The component does not create a dialog. A host can compose one without coupling player state to
 modal state:
 
