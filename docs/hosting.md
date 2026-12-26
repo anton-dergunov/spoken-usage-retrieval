@@ -73,7 +73,7 @@ lose the expensive one:
 ```
 <data_dir>/raw/          acquired captions, and which videos have none — not politely re-fetchable
 <data_dir>/index/        the search index — rebuilt from raw/ by `reindex`
-<data_dir>/derived/      segments, translations, alignments — rebuildable, except translations
+<data_dir>/derived/      translations, alignments — rebuildable, except translations
 <data_dir>/reports/      what the last run did, plus the operation lock
 ```
 
@@ -120,7 +120,7 @@ speech-retrieval update --once
 ```
 
 A scheduled invocation is all this milestone needs; there is no background worker. It is safe to run
-against the same data directory as a live `serve`: it builds into a temporary file and swaps it in
+against the same data directory as a live `serve`: it works on a copy of the index and swaps it in
 with an atomic rename, and readers open a fresh read-only connection per query, so a request that
 straddles the swap still sees one consistent snapshot. A PID lock in `reports/` serializes it
 against another `update` or `reindex`.
@@ -134,7 +134,15 @@ against another `update` or `reindex`.
    downloaded again, and videos without usable captions are remembered in `raw/skipped/`. To ask about them
    again, delete that file.
 
-**When YouTube refuses (HTTP 429), the whole update stops**, builds the index from what it has, and reports `successful: false`. The
+3. It indexes what changed: new videos, and those whose captions, labels or availability are different. The time depends on how many
+   those are, not on the size of the corpus. In the update's `index`, `mode` is then `incremental`; `videos_added`, `videos_updated` and
+   `videos_removed` count them and `seconds` is the time.
+
+**Sometimes an update has to build the whole index**: after an upgrade that changes how passages are made, or when `max_ngram` or the analyzer
+setting changes. `mode` is then `full` and `rebuild_reason` says why. It takes about 0.8 seconds per video on a small server. `reindex` always does this; use it
+when the index seems damaged.
+
+**When YouTube refuses (HTTP 429), the whole update stops**, updates the index from what it has, and reports `successful: false`. The
 next scheduled update goes on from there. Do not retry at once.
 
 Each language in the summary says in `stopped` why it ended: `target`, `limit`, `exhausted` (the channels have no more), `failed` (no
@@ -180,6 +188,12 @@ out of the index until an update has fetched its automatic ones. Every update lo
 in addition to the acquisition limit, and asks YouTube about each only once. It also checks older videos whose automatic
 captions may be a machine translation. `captions_switched` and `captions_refused`
 in the update's summary count them, and the build report lists the ones left out under `excluded_unusable_captions`.
+
+### Upgrading a host to 0.9.0
+
+- Nothing to do. Search keeps working with the old index. The first update builds the whole index once more; the following ones only add to it.
+- `derived/corpora/` is no longer used. The first update deletes the `segments.jsonl.gz` files in it, whose content is in the index.
+- Rolling back needs nothing either: 0.8.0 reads the new index.
 
 ### Upgrading a host to 0.8.0
 

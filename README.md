@@ -44,7 +44,7 @@ npm ci --prefix packages/react
 npm --prefix packages/react run build
 npm ci --prefix web
 
-# Cache captions of 20 new videos from the enabled channels and rebuild data/index/corpus.sqlite3.
+# Cache captions of 20 new videos from the enabled channels and add them to data/index/corpus.sqlite3.
 uv run speech-retrieval update --once --limit 20
 
 # Build and serve the interface at http://127.0.0.1:8000.
@@ -60,7 +60,7 @@ track when one was acquired, otherwise it remains source-only.
 `update --once` is the only quick-start command that contacts YouTube. Its limit counts new videos and is
 shared between the enabled languages, so with few videos some languages get one or none. Run it again to add
 more: each run goes further back in the channels, until every language has 500 usable videos (`--target`).
-Use `reindex` to rebuild solely from immutable local caption caches. The repository scripts remain
+It indexes only what changed. Use `reindex` to build the whole index again from the immutable local caption caches. The repository scripts remain
 available as compatibility wrappers, but the installed CLI exposes only the stable command set.
 
 The quick start downloads no audio. Search, ranking, and the viewer never require it.
@@ -368,7 +368,6 @@ data/
 │                                  # optional immutable source audio and its own manifest
 ├── derived/audio/clips/<language>/<video-key>/<clip-key>/
 │                                  # rebuildable 16 kHz mono PCM analysis clips
-├── derived/corpora/<language>/  # rebuildable segments and debug artifacts
 ├── index/corpus.sqlite3         # rebuildable search index
 └── reports/                     # acquisition and index-build reports
 ```

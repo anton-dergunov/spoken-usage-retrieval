@@ -252,10 +252,11 @@ def test_versions_determinism_and_existing_analyzer_selection(tmp_path, monkeypa
     build_index(data_dir=tmp_path)
     corpus = Corpus(tmp_path)
     before = corpus.search("casa", source_language="es")
-    derived = (tmp_path / "derived/corpora/es/segments.jsonl.gz").read_bytes()
+    passages = list(indexing.indexed_passages(tmp_path, "es"))
     build_index(data_dir=tmp_path)
     assert corpus.search("casa", source_language="es") == before
-    assert (tmp_path / "derived/corpora/es/segments.jsonl.gz").read_bytes() == derived
+    assert list(indexing.indexed_passages(tmp_path, "es")) == passages
+    assert [token["lemma"] for token in passages[0]["analysis"]["tokens"]][1] == "casa"
     with sqlite3.connect(corpus.database) as connection:
         record = json.loads(
             connection.execute("SELECT provenance_json FROM analyzers").fetchone()[0]
@@ -351,11 +352,10 @@ def test_primary_language_analysis_preserves_full_corpus_language(tmp_path):
     assert result["results"][0]["source_language"] == "pt-BR"
 
 
-def test_failed_analysis_preserves_previous_index_and_derived_cache(tmp_path, monkeypatch):
+def test_failed_analysis_preserves_previous_index(tmp_path, monkeypatch):
     add_text(tmp_path, "Casas bonitas.")
     build_index(data_dir=tmp_path)
     database = (tmp_path / "index/corpus.sqlite3").read_bytes()
-    derived = (tmp_path / "derived/corpora/es/segments.jsonl.gz").read_bytes()
     analyzer = SimplemmaAnalyzer("es")
 
     def invalid(text):
@@ -366,7 +366,6 @@ def test_failed_analysis_preserves_previous_index_and_derived_cache(tmp_path, mo
     with pytest.raises(InvalidAnalysisError):
         build_index(data_dir=tmp_path)
     assert (tmp_path / "index/corpus.sqlite3").read_bytes() == database
-    assert (tmp_path / "derived/corpora/es/segments.jsonl.gz").read_bytes() == derived
 
 
 def test_accents_choose_strongest_occurrence_in_one_sentence(tmp_path):

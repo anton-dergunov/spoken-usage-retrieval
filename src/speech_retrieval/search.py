@@ -710,7 +710,7 @@ class Corpus:
                 SELECT normalized, n, surface, total_count, video_count
                 FROM ngram_stats
                 WHERE source_language = ? AND n BETWEEN 1 AND 3
-                ORDER BY video_count DESC, total_count DESC, n ASC
+                ORDER BY video_count DESC, total_count DESC, n ASC, normalized ASC
                 LIMIT 1000
                 """,
                 (source_language,),

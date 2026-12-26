@@ -8,7 +8,6 @@ only the versioned cache contract.
 from __future__ import annotations
 
 import argparse
-import gzip
 import hashlib
 import json
 import platform
@@ -25,7 +24,7 @@ from speech_retrieval.identity import (
     track_id,
     video_key,
 )
-from speech_retrieval.indexing import build_index
+from speech_retrieval.indexing import build_index, indexed_passages
 from speech_retrieval.search import Corpus
 from speech_retrieval.text import tokens_with_spans
 
@@ -48,9 +47,8 @@ def measure_query(corpus: Corpus, query: str, mode: str, repeats: int) -> dict:
 
 
 def prefix_terms(root: Path) -> list[str]:
-    segments = root / "derived" / "corpora" / "es" / "segments.jsonl.gz"
-    for line in gzip.decompress(segments.read_bytes()).decode().splitlines():
-        tokens = tokens_with_spans(json.loads(line)["text"])
+    for passage in indexed_passages(root, "es"):
+        tokens = tokens_with_spans(passage["text"])
         if len(tokens) >= 5:
             return [token.text for token in tokens[:5]]
     raise ValueError("No five-token segment in benchmark corpus")

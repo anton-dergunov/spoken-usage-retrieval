@@ -1,16 +1,20 @@
 from __future__ import annotations
 
-import gzip
 import json
 import re
 import shutil
+import sqlite3
 import sys
+from contextlib import closing
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, get_args
 
 import pytest
 from audio_fixtures import install_caption_video, install_raw_audio, write_wave
+
+from speech_retrieval.indexing import SCHEMA
+from speech_retrieval.packing import pack
 
 EXPERIMENT = Path(__file__).parents[1] / "experiments/audio-caption-reliability"
 sys.path.insert(0, str(EXPERIMENT))
@@ -282,10 +286,28 @@ def build_corpus(tmp_path: Path, *, videos=2, segments_per_video=3):
                     "token_count": len(text.split()),
                 }
             )
-    path = tmp_path / "derived" / "corpora" / "es" / "segments.jsonl.gz"
+    path = tmp_path / "index" / "corpus.sqlite3"
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = "\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n"
-    path.write_bytes(gzip.compress(text.encode()))
+    with closing(sqlite3.connect(path)) as connection:
+        connection.executescript(SCHEMA)
+        for row in rows:
+            connection.execute(
+                """INSERT OR IGNORE INTO videos VALUES
+                (?, 'es', 'youtube', ?, '', '', NULL, '', '', 60, NULL, NULL, NULL, '', '', '')""",
+                (row["video_key"], row["video_id"]),
+            )
+            connection.execute(
+                "INSERT OR IGNORE INTO transcripts VALUES (?, 'es', ?, '', 'es', '', 1, 1)",
+                (row["track_id"], row["video_key"]),
+            )
+            columns = [name for name in row if name not in ("id", "video_id")]
+            connection.execute(
+                f"""INSERT INTO segments(segment_id, {", ".join(columns)}, has_sound_label,
+                    segments_packed, analysis_packed, analyzed_token_count)
+                VALUES ({", ".join("?" * len(columns))}, ?, 0, ?, ?, 0)""",
+                (row["id"], *(row[name] for name in columns), pack([]), pack({"tokens": []})),
+            )
+        connection.commit()
     return rows
 
 

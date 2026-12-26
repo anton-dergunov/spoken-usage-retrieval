@@ -6,7 +6,6 @@ arithmetic can be tested offline. Provider, ASR, and model adapters live in ``ru
 
 from __future__ import annotations
 
-import gzip
 import hashlib
 import json
 import math
@@ -19,6 +18,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from speech_retrieval.audio_scoring import SCORING_NORMALIZERS
+from speech_retrieval.indexing import indexed_passages
 
 CONFIG_VERSION = 1
 RESULT_SCHEMA_VERSION = 1
@@ -337,59 +337,49 @@ def load_inventory(data_dir: Path, languages: Sequence[str]) -> list[Candidate]:
     """Join indexed segments with their source-track metadata for provenance and channel."""
     candidates: list[Candidate] = []
     for language in languages:
-        segments_path = Path(data_dir) / "derived" / "corpora" / language / "segments.jsonl.gz"
-        if not segments_path.is_file():
-            continue
         metadata_cache: dict[tuple[str, str], dict[str, Any] | None] = {}
-        with gzip.open(segments_path, "rt", encoding="utf-8") as stream:
-            for line in stream:
-                line = line.strip()
-                if not line:
-                    continue
-                row = json.loads(line)
-                key = (row["video_key"], row["track_id"])
-                if key not in metadata_cache:
-                    path = (
-                        Path(data_dir)
-                        / "raw"
-                        / "corpora"
-                        / language
-                        / row["video_key"]
-                        / row["track_id"]
-                        / "metadata.json"
-                    )
-                    try:
-                        metadata_cache[key] = json.loads(path.read_text(encoding="utf-8"))
-                    except (OSError, json.JSONDecodeError):
-                        metadata_cache[key] = None
-                metadata = metadata_cache[key]
-                if metadata is None:
-                    continue
-                caption_kind = str(metadata.get("caption_kind", ""))
-                candidates.append(
-                    Candidate(
-                        segment_id=row["id"],
-                        video_key=row["video_key"],
-                        video_id=row["video_id"],
-                        track_id=row["track_id"],
-                        source_language=language,
-                        channel=metadata.get("channel_config_id"),
-                        caption_provenance=(
-                            "authored" if caption_kind == "manual" else "automatic"
-                        ),
-                        caption_kind=caption_kind,
-                        text=row["text"],
-                        token_count=int(row.get("token_count") or 0),
-                        start=float(row["start"]),
-                        end=float(row["end"]),
-                        clip_start=float(row["clip_start"]),
-                        clip_end=float(row["clip_end"]),
-                        quality_score=row.get("quality_score"),
-                        boundary_reason=row.get("boundary_reason"),
-                        boundary_confidence=row.get("boundary_confidence"),
-                        speech_style=tuple(metadata.get("speech_style") or ()),
-                    )
+        for row in indexed_passages(data_dir, language):
+            key = (row["video_key"], row["track_id"])
+            if key not in metadata_cache:
+                path = (
+                    Path(data_dir)
+                    / "raw"
+                    / "corpora"
+                    / language
+                    / row["video_key"]
+                    / row["track_id"]
+                    / "metadata.json"
                 )
+                try:
+                    metadata_cache[key] = json.loads(path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    metadata_cache[key] = None
+            metadata = metadata_cache[key]
+            if metadata is None:
+                continue
+            caption_kind = str(metadata.get("caption_kind", ""))
+            candidates.append(
+                Candidate(
+                    segment_id=row["id"],
+                    video_key=row["video_key"],
+                    video_id=row["video_id"],
+                    track_id=row["track_id"],
+                    source_language=language,
+                    channel=metadata.get("channel_config_id"),
+                    caption_provenance=("authored" if caption_kind == "manual" else "automatic"),
+                    caption_kind=caption_kind,
+                    text=row["text"],
+                    token_count=int(row.get("token_count") or 0),
+                    start=float(row["start"]),
+                    end=float(row["end"]),
+                    clip_start=float(row["clip_start"]),
+                    clip_end=float(row["clip_end"]),
+                    quality_score=row.get("quality_score"),
+                    boundary_reason=row.get("boundary_reason"),
+                    boundary_confidence=row.get("boundary_confidence"),
+                    speech_style=tuple(metadata.get("speech_style") or ()),
+                )
+            )
     return candidates
 
 

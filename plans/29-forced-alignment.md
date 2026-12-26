@@ -1,13 +1,13 @@
 # Plan 29: Forced alignment
 
-**Status:** Shelved on 25 December 2026. Automatic captions already have a time for every word, and in 118 of 118 clips the word was
-said when it lit up ([evidence](../experiments/caption-sources/README.md)). The aligner, its cache and the Spanish
-measurement stay in the code, unused.
+**Status:** Waiting, soon. It follows the [job queue](36-job-queue.md), as part of the work on Chinese.
 
-**When to take it up again:** for Chinese, whose creator captions have no word times, and only if the times that come with our own
-recognition ([Plan 35](35-chinese-speech-recognition.md)) are not good enough.
+**Only for Chinese.** Its creator captions have no word times, and YouTube does not recognize Mandarin. Whether the videos we recognize ourselves
+([Plan 35](35-chinese-speech-recognition.md)) need it too depends on the word times that recognition gives. All other languages use
+automatic captions, which already time every word: in 118 of 118 clips the word was said when it lit up
+([evidence](../experiments/caption-sources/README.md)). The aligner, its cache and the Spanish measurement are in the code, unused.
 
-**Depends on:** the existing audio cache. Running it on the server also
+**Depends on:** [Plan 36](36-job-queue.md) and the existing audio cache. Running it on the server also
 needs [Plan 30](30-deployment-portability.md): audio, ffmpeg and the alignment packages are not in the
 production image.
 
@@ -81,8 +81,8 @@ cached alignment works, producing and drawing one does not.
    and relevant settings. A failed result may be retried after its inputs or implementation change.
 5. Expose alignment availability and progressive timing through clip lookup, with cue-level timing in
    the same response as fallback, and pass it to the player's `sourceTiming` prop. **Left:** the player side.
-6. Allow a synchronous bounded request during development and connect the work to Plan 32's priority
-   queue when that exists, without inventing a separate alignment service. **Left:** all of it. Start with
+6. Allow a synchronous bounded request during development and connect the work to Plan 36's priority
+   queue, without inventing a separate alignment service. **Left:** all of it. Start with
    a command that aligns given segment IDs, and align only authored tracks.
 7. Record a benchmark comparing the permissive path against MMS and against reviewed timing on a
    small difficult sample. Document coverage, boundary error, runtime, memory, supported languages,

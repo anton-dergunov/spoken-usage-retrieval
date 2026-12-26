@@ -64,7 +64,7 @@ The same 259 videos (60 hours, 61,174 passages), built by the old and the new co
   measured only once, on a cold cache (5.9 ms), so this does not show that search became faster.
 - After the two updates, 299 videos with 89 hours need 4 MB per hour, captions included. 500 videos in each of 19 languages are about 5,500 hours at the average length of 35 minutes, so about
   25 GB. The length is estimated from about five videos per channel.
-- **Rebuild time is the next limit.** In proportion, 5,500 hours take about two hours on this laptop. See [Plan 32](../../plans/32-incremental-background-indexing.md).
+- **Rebuild time is the next limit.** In proportion, 5,500 hours take about two hours on this laptop. Since version 0.9.0 an update [indexes only what changed](../incremental-indexing/README.md), and no longer writes `segments.jsonl`.
 
 ## Starter channels
 

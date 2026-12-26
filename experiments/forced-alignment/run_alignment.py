@@ -15,7 +15,6 @@ Every stage checkpoints after each item, so an interrupted run resumes rather th
 from __future__ import annotations
 
 import argparse
-import gzip
 import json
 import statistics
 import sys
@@ -52,6 +51,7 @@ from alignment_eval import (  # noqa: E402
 from speech_retrieval.alignment import resolve_model  # noqa: E402
 from speech_retrieval.audio import audio_availability, prepare_clip  # noqa: E402
 from speech_retrieval.captions import automatic_units  # noqa: E402
+from speech_retrieval.indexing import indexed_passages  # noqa: E402
 
 DEFAULT_CONFIG = Path(__file__).resolve().parent / "config-v1.json"
 DEFAULT_DATA_DIR = REPO / "data"
@@ -112,19 +112,6 @@ def track_metadata(data_dir: Path, language: str) -> dict[str, list[dict[str, An
     return tracks
 
 
-def load_segments(data_dir: Path, language: str) -> list[dict[str, Any]]:
-    path = data_dir / "derived" / "corpora" / language / "segments.jsonl.gz"
-    if not path.is_file():
-        return []
-    rows = []
-    with gzip.open(path, "rt", encoding="utf-8") as stream:
-        for line in stream:
-            line = line.strip()
-            if line:
-                rows.append(json.loads(line))
-    return rows
-
-
 def reference_path(run_root_dir: Path, video_key: str) -> Path:
     return run_root_dir / "reference-captions" / f"{video_key}.json3"
 
@@ -157,7 +144,7 @@ def command_preflight(args: argparse.Namespace, config: ExperimentConfig) -> int
     data_dir = Path(args.data_dir)
     report: dict[str, Any] = {"generated_at": now(), "languages": {}}
     for language in config.languages:
-        segments = load_segments(data_dir, language)
+        segments = list(indexed_passages(data_dir, language))
         tracks = track_metadata(data_dir, language)
         if not segments:
             report["languages"][language] = {"indexed_segments": 0, "note": "no indexed corpus"}
@@ -237,7 +224,7 @@ def command_reference(args: argparse.Namespace, config: ExperimentConfig) -> int
     fetched = skipped = failed = 0
     for language in config.languages:
         tracks = track_metadata(data_dir, language)
-        segments = load_segments(data_dir, language)
+        segments = list(indexed_passages(data_dir, language))
         video_ids = {row["video_key"]: row["video_id"] for row in segments}
         for video_key, entries in sorted(tracks.items()):
             kinds = {item.get("caption_kind") for item in entries}
@@ -307,7 +294,7 @@ def command_sample(args: argparse.Namespace, config: ExperimentConfig) -> int:
     rows: list[ResultRow] = []
     for language in config.languages:
         tracks = track_metadata(data_dir, language)
-        segments = load_segments(data_dir, language)
+        segments = list(indexed_passages(data_dir, language))
         if not segments:
             continue
         kinds = {

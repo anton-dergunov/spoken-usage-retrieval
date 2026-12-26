@@ -116,7 +116,6 @@ data/
 │   └── manifest.json            # requested/effective range, checksums, preparation version
 ├── index/corpus.sqlite3         # derived, rebuildable
 ├── derived/translations.sqlite3 # persistent, lazily generated translation artifacts
-├── derived/corpora/<language>/  # language-partitioned derived debug dumps
 └── reports/                     # what a local run actually did
 ```
 
@@ -132,6 +131,25 @@ rebuilt rather than supported through compatibility readers. Acquired captions a
 their source licenses and stay local by default. A deliberately published fixture,
 dataset, report, label set, or model artifact must record its source, license, and reproducibility
 purpose alongside it.
+
+### Building the index
+
+An update indexes only what changed. It copies the current index, removes the videos that changed or left, adds the new ones,
+and puts the copy in place of the old file in one step. So search always reads a complete index, and a failed update changes nothing.
+Copying is cheap next to cutting and analyzing passages, which is nearly all of the work. Changing the file in place was
+rejected: it could make searches wait.
+
+- **What changed** is found by comparing the videos and caption tracks that the cache and the catalogues ask for with the
+  ones in the index. Nothing else has to record it, so an interrupted update is simply continued by the next one. New labels only rewrite the
+  video's row. A changed analyzer re-indexes its language.
+- **Totals** (suggestions, known word forms, occurrences) are kept by adding what new videos bring and subtracting what
+  removed ones brought. The result is the same as after a full build, except that a suggestion may keep a
+  spelling that only a removed video had.
+- **A full build** happens when the index is missing or unreadable, when a setting it depends on changed, or when the code that makes passages and
+  index rows changed. The index records a hash of that code, because old and new passage rules must never mix. `reindex` always builds in full,
+  and also checks every caption file against its checksum.
+
+The [measurement](../experiments/incremental-indexing/README.md) compares both ways on the local corpus.
 
 ### Segmentation
 
@@ -199,7 +217,7 @@ and lemmatization. It falls back to simplemma, to a light splitter for Chinese, 
 Thai and Korean (the `languages` extra) or to affix rules for Arabic, and then to exact-only Unicode
 analysis. Each segment is
 analyzed once. Provenance records the package/model version
-and settings in the index and derived cache. Query analysis uses the recorded analyzer, not whatever
+and settings in the index. Query analysis uses the recorded analyzer, not whatever
 new toolkit happens to have been installed since indexing. The index-build selection and resolved
 per-language analyzers are exposed in the build report and status API. Query endpoints deliberately
 have no analyzer override. Changing an analyzer identity requires a rebuild; if the recorded package
@@ -354,8 +372,6 @@ horizontal overflow.
 - Lemma matching can miss inflections or group unintended senses. The no-model analyzer has no
   context, POS, or features. Neither route retrieves discontinuous expressions, paraphrases, or
   spelling corrections. See the [morphology benchmark](../experiments/morphological-retrieval/README.md).
-- Token streams keep the index compact, but corpus updates still rebuild the full disposable index.
-  Incremental replacement remains Plan 32 work.
 - A video can disable embedding or disappear after indexing, so the viewer always exposes a
   timestamped link back to the source.
 

@@ -39,7 +39,7 @@ class CorpusBusyError(RuntimeError):
 
 
 class Indexer:
-    """Foreground acquisition and full-index operations, and removing a channel."""
+    """Foreground updates and full rebuilds of the corpus, and removing a channel."""
 
     def __init__(self, settings: Settings, *, runner: Runner | None = None):
         self.settings = settings
@@ -130,17 +130,26 @@ class Indexer:
         finally:
             self.lock_path.unlink(missing_ok=True)
 
+    def _build_index(self, *, incremental: bool) -> dict[str, Any]:
+        # A build that was killed leaves its unfinished file, as large as the index. The lock says
+        # that no other build is using it.
+        for path in (self.settings.data_dir / "index").glob("corpus-*.sqlite3*"):
+            path.unlink(missing_ok=True)
+        return build_index(
+            data_dir=self.settings.data_dir,
+            max_ngram=self.settings.max_ngram,
+            analyzer=self.settings.analyzer,
+            models_dir=self.settings.resolved_models_dir,
+            catalogue_dir=self.settings.catalogue_dir,
+            incremental=incremental,
+        )
+
     def reindex(self) -> dict[str, Any]:
+        """Build the whole index again from the cached captions."""
         _started_at, state = self._start("reindex")
         failures: list[FailureRecord] = []
         try:
-            return build_index(
-                data_dir=self.settings.data_dir,
-                max_ngram=self.settings.max_ngram,
-                analyzer=self.settings.analyzer,
-                models_dir=self.settings.resolved_models_dir,
-                catalogue_dir=self.settings.catalogue_dir,
-            )
+            return self._build_index(incremental=False)
         except Exception as error:
             failures.append(
                 FailureRecord(occurred_at=_now(), operation="reindex", message=str(error))
@@ -184,6 +193,7 @@ class Indexer:
             self._finish(state, failures)
 
     def update_once(self) -> UpdateSummary:
+        """Download new videos, then index what changed."""
         started_at, state = self._start("update")
         failures: list[FailureRecord] = []
         languages: list[LanguageUpdate] = []
@@ -347,13 +357,7 @@ class Indexer:
                 )
 
         try:
-            index_report = build_index(
-                data_dir=self.settings.data_dir,
-                max_ngram=self.settings.max_ngram,
-                analyzer=self.settings.analyzer,
-                models_dir=self.settings.resolved_models_dir,
-                catalogue_dir=self.settings.catalogue_dir,
-            )
+            index_report = self._build_index(incremental=True)
         except Exception as error:
             failures.append(
                 FailureRecord(occurred_at=_now(), operation="index", message=str(error))

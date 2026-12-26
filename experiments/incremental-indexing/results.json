@@ -1,0 +1,76 @@
+{
+  "run_at": "2026-12-26T02:11:02+00:00",
+  "machine": "Darwin arm64, Python 3.14.7",
+  "database_schema_version": 8,
+  "seed": 32,
+  "add to the small index": {
+    "mode": "incremental",
+    "seconds": 6.2,
+    "videos_added": 20,
+    "videos_removed": 0,
+    "videos_unchanged": 50,
+    "video_count": 70,
+    "segment_count": 14837,
+    "index_mb_before": 42.6
+  },
+  "add to the large index": {
+    "mode": "incremental",
+    "seconds": 4.5,
+    "videos_added": 20,
+    "videos_removed": 0,
+    "videos_unchanged": 294,
+    "video_count": 314,
+    "segment_count": 80758,
+    "index_mb_before": 281.2
+  },
+  "remove from the large index": {
+    "mode": "incremental",
+    "seconds": 0.4,
+    "videos_added": 0,
+    "videos_removed": 5,
+    "videos_unchanged": 309,
+    "video_count": 309,
+    "segment_count": 80192
+  },
+  "nothing to do": {
+    "mode": "incremental",
+    "seconds": 0.0,
+    "videos_added": 0,
+    "videos_removed": 0,
+    "videos_unchanged": 309,
+    "video_count": 309,
+    "segment_count": 80192
+  },
+  "full rebuild": {
+    "mode": "full",
+    "seconds": 75.8,
+    "videos_added": 309,
+    "videos_removed": 0,
+    "videos_unchanged": 0,
+    "video_count": 309,
+    "segment_count": 80192
+  },
+  "index_mb": {
+    "updated": 297.5,
+    "rebuilt": 296.0
+  },
+  "rows_that_differ": {
+    "videos": 0,
+    "transcripts": 0,
+    "segments": 0,
+    "analyzers": 0,
+    "form_lexicon": 0,
+    "language_stats": 0,
+    "video_totals": 0,
+    "ngram_stats": 0,
+    "ngram_stats, with spelling": 372,
+    "token streams": 0
+  },
+  "searches": {
+    "compared": 300,
+    "different": 0,
+    "with_results": 300,
+    "median_ms_updated": 28.76,
+    "median_ms_rebuilt": 28.8
+  }
+}

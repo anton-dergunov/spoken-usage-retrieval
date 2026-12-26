@@ -1,19 +1,32 @@
+"""Building the search index from the caption cache, in full or only where something changed.
+
+Both ways run the same code. A full build starts from an empty database. An incremental one starts
+from a copy of the current index, removes the videos that changed or left, and adds the new ones.
+Either way the finished file replaces the old one in a single step, so search never sees half of it
+and a failed build changes nothing.
+
+An index can be continued only by the code that built it, so it records a hash of that code.
+"""
+
 from __future__ import annotations
 
-import gzip
 import hashlib
 import json
 import os
+import shutil
 import sqlite3
 import tempfile
-from collections import Counter, defaultdict
-from dataclasses import asdict
+import time
+from collections import Counter
+from collections.abc import Callable, Iterable, Iterator
+from contextlib import closing
+from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, BinaryIO
+from typing import Any
 
 from ._version import __version__
-from .analysis import Analysis, AnalyzedToken, get_analyzer
+from .analysis import Analysis, AnalyzedToken, TextAnalyzer, get_analyzer
 from .cached_videos import exclusion
 from .captions import segments_from_files
 from .catalogue import Channel, load_catalogue_directory
@@ -22,7 +35,7 @@ from .identity import (
     DATABASE_SCHEMA_VERSION,
     REPORT_SCHEMA_VERSION,
 )
-from .packing import pack
+from .packing import pack, unpack
 from .text import has_unspaced_script, label_spans, tokens_with_spans, without_gaps
 
 SCHEMA = """
@@ -138,7 +151,29 @@ CREATE TABLE language_stats (
     source_language TEXT PRIMARY KEY,
     occurrence_count INTEGER NOT NULL
 );
+-- What each video adds to the counts of the index. Only builds read it.
+CREATE TABLE video_totals (
+    video_key TEXT PRIMARY KEY REFERENCES videos(video_key),
+    segment_count INTEGER NOT NULL,
+    occurrence_count INTEGER NOT NULL,
+    boundaries_json TEXT NOT NULL
+);
 """
+
+# The modules that decide what the index holds for given captions.
+INDEXING_MODULES = ("analysis", "captions", "identity", "indexing", "models", "packing", "text")
+
+
+def indexing_code() -> str:
+    """A hash of the code that turns captions into index rows.
+
+    A version number would have to be raised by hand, and forgetting it would mix passages cut by
+    old and new rules in one index. A changed comment costs one full build, which is harmless.
+    """
+    digest = hashlib.sha256()
+    for name in INDEXING_MODULES:
+        digest.update(Path(__file__).with_name(f"{name}.py").read_bytes())
+    return digest.hexdigest()[:20]
 
 
 def _metadata_rows(
@@ -177,14 +212,11 @@ def _metadata_rows(
             "video_key": expected_video_key,
             "track_id": expected_track_id,
         }
-        for field, expected in checks.items():
-            if metadata.get(field) != expected:
+        for name, expected in checks.items():
+            if metadata.get(name) != expected:
                 raise ValueError(
-                    f"{metadata_path}: {field} must be {expected!r}, got {metadata.get(field)!r}"
+                    f"{metadata_path}: {name} must be {expected!r}, got {metadata.get(name)!r}"
                 )
-        caption_checksum = hashlib.sha256(captions_path.read_bytes()).hexdigest()
-        if metadata.get("content_sha256") != caption_checksum:
-            raise ValueError(f"{captions_path}: content checksum does not match metadata")
         channel = channels.get((metadata["source_language"], metadata["channel_config_id"]))
         reason = exclusion(manifest, metadata, channel)
         if (manifest.get("availability") or {}).get("status") == "available":
@@ -198,9 +230,7 @@ def _embeddable(reported: Any) -> int | None:
     return None if reported is None else int(bool(reported))
 
 
-def _insert_video(
-    connection: sqlite3.Connection, metadata: dict[str, Any], channel: Channel | None
-) -> None:
+def _video_row(metadata: dict[str, Any], channel: Channel | None) -> tuple[Any, ...]:
     # The catalogue wins over what was cached at download, so correcting a label takes effect at
     # the next build. A channel no catalogue lists any more keeps its cached labels.
     if channel is None:
@@ -209,69 +239,229 @@ def _insert_video(
     else:
         varieties = list(channel.varieties or ())
         regions = list(channel.regions or ())
+    return (
+        metadata["video_key"],
+        metadata["source_language"],
+        metadata["provider"],
+        metadata["video_id"],
+        metadata["url"],
+        metadata["title"],
+        metadata.get("channel_id"),
+        metadata.get("channel") or metadata["channel_config_id"],
+        metadata["channel_config_id"],
+        metadata.get("duration"),
+        _embeddable(metadata.get("playable_in_embed")),
+        metadata.get("upload_date"),
+        metadata.get("thumbnail"),
+        json.dumps(varieties, ensure_ascii=False),
+        json.dumps(regions, ensure_ascii=False),
+        json.dumps(metadata.get("speech_style", []), ensure_ascii=False),
+    )
+
+
+def _track_row(metadata: dict[str, Any]) -> tuple[Any, ...]:
+    return (
+        metadata["track_id"],
+        metadata["source_language"],
+        metadata["video_key"],
+        metadata["caption_kind"],
+        metadata["caption_language"],
+        metadata["content_sha256"],
+        metadata["cache_schema_version"],
+        metadata["catalogue_schema_version"],
+    )
+
+
+@dataclass
+class _Video:
+    """A video as the index holds it, or should hold it: its row and those of its tracks."""
+
+    row: tuple[Any, ...]
+    tracks: list[tuple[Any, ...]] = field(default_factory=list)
+    files: list[tuple[Path, Path]] = field(default_factory=list)
+
+    @property
+    def language(self) -> str:
+        return self.row[1]
+
+    def same_passages(self, other: _Video) -> bool:
+        """Whether both give the same passages. A clip ends where its video does (column 9)."""
+        return self.row[9] == other.row[9] and sorted(self.tracks) == sorted(other.tracks)
+
+
+@dataclass
+class _Index:
+    """What the current index holds."""
+
+    built_at: str
+    videos: dict[str, _Video]
+    analyzer_ids: dict[str, str]
+
+
+@dataclass
+class _Changes:
+    add: list[str]
+    replace: list[str]
+    relabel: list[str]
+    remove: list[str]
+
+    def __bool__(self) -> bool:
+        return bool(self.add or self.replace or self.relabel or self.remove)
+
+
+def _read_index(database: Path, expected: dict[str, str]) -> tuple[_Index | None, str | None]:
+    """The current index if this build can continue it, or why it cannot."""
+    if not database.exists():
+        return None, "there was no index"
+    try:
+        with closing(sqlite3.connect(f"file:{database}?mode=ro", uri=True)) as connection:
+            meta = dict(connection.execute("SELECT key, value FROM meta"))
+            for key, value in expected.items():
+                if meta.get(key) != value:
+                    return None, f"{key} changed"
+            videos = {row[0]: _Video(row) for row in connection.execute("SELECT * FROM videos")}
+            for row in connection.execute("SELECT * FROM transcripts"):
+                videos[row[2]].tracks.append(row)
+            analyzer_ids = {
+                language: json.loads(provenance)["identity"]
+                for language, provenance in connection.execute(
+                    "SELECT source_language, provenance_json FROM analyzers"
+                )
+            }
+            return _Index(meta["built_at"], videos, analyzer_ids), None
+    except (sqlite3.Error, KeyError, ValueError):
+        return None, "the index could not be read"
+
+
+def _changes(
+    wanted: dict[str, _Video], index: _Index | None, analyzer_ids: dict[str, str]
+) -> _Changes:
+    current = index.videos if index else {}
+    changes = _Changes([], [], [], [key for key in current if key not in wanted])
+    for key, video in wanted.items():
+        indexed = current.get(key)
+        if index is None or indexed is None:
+            changes.add.append(key)
+        elif (
+            not video.same_passages(indexed)
+            or index.analyzer_ids.get(video.language) != analyzer_ids[video.language]
+        ):
+            changes.replace.append(key)
+        elif video.row != indexed.row:
+            changes.relabel.append(key)
+    return changes
+
+
+def _said(text: str) -> Callable[[int, int], bool]:
+    """Whether a span is spoken. What stands in square brackets is not, so it is never found."""
+    labels = label_spans(text)
+    return lambda start, end: not any(first < end and start < last for first, last in labels)
+
+
+def _surfaces(tokens: Iterable[AnalyzedToken]) -> list[AnalyzedToken]:
+    """Surface words by source-token boundaries, not synthetic MWT word strings."""
+    surfaces: list[AnalyzedToken] = []
+    for token in tokens:
+        if not surfaces or (surfaces[-1].start, surfaces[-1].end) != (token.start, token.end):
+            surfaces.append(token)
+    return surfaces
+
+
+def _observe_words(
+    connection: sqlite3.Connection,
+    video_key: str,
+    language: str,
+    text: str,
+    tokens: tuple[AnalyzedToken, ...],
+    max_ngram: int,
+    change: int,
+) -> None:
+    """Note the words and short phrases of a passage that is added (1) or removed (-1).
+
+    `_apply_observations` turns the notes into counts, all at once.
+    """
+    said = _said(text)
+    connection.executemany(
+        "INSERT INTO lexicon_observations VALUES (?, ?, ?, ?, ?)",
+        [
+            (language, token.normalized, token.lemma, token.upos, change)
+            for token in tokens
+            if token.lemma and said(token.start, token.end)
+        ],
+    )
+    surfaces = _surfaces(tokens)
+    phrases = []
+    for start in range(len(surfaces)):
+        for size in range(1, min(3, max_ngram, len(surfaces) - start) + 1):
+            selected = surfaces[start : start + size]
+            bounds = (selected[0].start, selected[-1].end)
+            if not said(*bounds):
+                break
+            phrases.append(
+                (
+                    language,
+                    " ".join(token.normalized for token in selected),
+                    size,
+                    without_gaps(text[bounds[0] : bounds[1]]),
+                    video_key,
+                    change,
+                )
+            )
+    connection.executemany("INSERT INTO suggestion_observations VALUES (?, ?, ?, ?, ?, ?)", phrases)
+
+
+def _apply_observations(connection: sqlite3.Connection) -> None:
+    # After a removal a phrase may keep a spelling that only the removed video had. Finding the
+    # next one would mean reading every passage with the phrase, for an accent in a suggestion.
     connection.execute(
         """
-        INSERT OR IGNORE INTO videos(
-            video_key, source_language, provider, video_id, url, title, channel_id, channel,
-            channel_config_id, duration, playable_in_embed, upload_date, thumbnail,
-            varieties_json, regions_json, speech_style_json
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """,
-        (
-            metadata["video_key"],
-            metadata["source_language"],
-            metadata["provider"],
-            metadata["video_id"],
-            metadata["url"],
-            metadata["title"],
-            metadata.get("channel_id"),
-            metadata.get("channel") or metadata["channel_config_id"],
-            metadata["channel_config_id"],
-            metadata.get("duration"),
-            _embeddable(metadata.get("playable_in_embed")),
-            metadata.get("upload_date"),
-            metadata.get("thumbnail"),
-            json.dumps(varieties, ensure_ascii=False),
-            json.dumps(regions, ensure_ascii=False),
-            json.dumps(metadata.get("speech_style", []), ensure_ascii=False),
-        ),
+        INSERT INTO ngram_stats(
+            source_language, normalized, n, surface, total_count, video_count
+        )
+        SELECT source_language, normalized, n, MIN(surface), SUM(change),
+               COUNT(DISTINCT CASE WHEN change > 0 THEN video_key END)
+               - COUNT(DISTINCT CASE WHEN change < 0 THEN video_key END)
+        FROM suggestion_observations
+        WHERE TRUE
+        GROUP BY source_language, normalized, n
+        ON CONFLICT DO UPDATE SET
+            surface = MIN(surface, excluded.surface),
+            total_count = total_count + excluded.total_count,
+            video_count = video_count + excluded.video_count
+        """
     )
     connection.execute(
         """
-        INSERT INTO transcripts(
-            track_id, source_language, video_key, caption_kind, caption_language, content_sha256,
-            cache_schema_version, catalogue_schema_version
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        """,
-        (
-            metadata["track_id"],
-            metadata["source_language"],
-            metadata["video_key"],
-            metadata["caption_kind"],
-            metadata["caption_language"],
-            metadata["content_sha256"],
-            metadata["cache_schema_version"],
-            metadata["catalogue_schema_version"],
-        ),
+        INSERT INTO form_lexicon(source_language, normalized, lemma, upos, frequency)
+        SELECT source_language, normalized, lemma, upos, SUM(change)
+        FROM lexicon_observations
+        WHERE TRUE
+        GROUP BY source_language, normalized, lemma, upos
+        ON CONFLICT DO UPDATE SET frequency = frequency + excluded.frequency
+        """
     )
+    connection.execute(
+        """
+        DELETE FROM ngram_stats
+        WHERE total_count = 0 AND (source_language, normalized, n) IN (
+            SELECT source_language, normalized, n FROM suggestion_observations WHERE change < 0
+        )
+        """
+    )
+    connection.execute("DELETE FROM form_lexicon WHERE frequency = 0")
 
 
 def _insert_token_streams(
     connection: sqlite3.Connection,
     segment_id: str,
-    video_key: str,
     language: str,
     text: str,
     analysis: Analysis,
     max_ngram: int,
 ) -> int:
     spans: set[tuple[int, int]] = set()
-    # What stands in square brackets is not said, so it is never found. The other words keep their
-    # positions, so no phrase is found across a label either.
-    labels = label_spans(text)
-
-    def said(start: int, end: int) -> bool:
-        return not any(first < end and start < last for first, last in labels)
+    # Words around a label keep their positions, so no phrase is found across one.
+    said = _said(text)
 
     def insert_stream(
         name: str,
@@ -316,17 +506,7 @@ def _insert_token_streams(
         "unicode", "exact", unicode_rows, len(legacy), counted=not has_unspaced_script(text)
     )
 
-    # Surface words use source-token boundaries, not synthetic MWT word strings.
-    surfaces: list[AnalyzedToken] = []
-    for token in analysis.tokens:
-        if not surfaces or (surfaces[-1].start, surfaces[-1].end) != (token.start, token.end):
-            surfaces.append(token)
-        if token.lemma and said(token.start, token.end):
-            connection.execute(
-                """INSERT INTO form_lexicon VALUES (?, ?, ?, ?, 1)
-                ON CONFLICT DO UPDATE SET frequency = frequency + 1""",
-                (language, token.normalized, token.lemma, token.upos),
-            )
+    surfaces = _surfaces(analysis.tokens)
     surface_rows = [
         (position, token.normalized, token.start, token.end)
         for position, token in enumerate(surfaces)
@@ -342,23 +522,6 @@ def _insert_token_streams(
                     break
                 spans.add((first[2], last[3]))
 
-    for start in range(len(surfaces)):
-        for size in range(1, min(3, max_ngram, len(surfaces) - start) + 1):
-            selected = surfaces[start : start + size]
-            bounds = (selected[0].start, selected[-1].end)
-            if not said(*bounds):
-                break
-            connection.execute(
-                "INSERT INTO suggestion_observations VALUES (?, ?, ?, ?, ?)",
-                (
-                    language,
-                    " ".join(token.normalized for token in selected),
-                    size,
-                    without_gaps(text[bounds[0] : bounds[1]]),
-                    video_key,
-                ),
-            )
-
     lemma_rows = [
         (position, str(token.lemma), token.start, token.end)
         for position, token in enumerate(analysis.tokens)
@@ -366,6 +529,93 @@ def _insert_token_streams(
     ]
     insert_stream("lemma", "lemma", lemma_rows, len(analysis.tokens))
     return len(spans)
+
+
+def _check_captions(video: _Video) -> None:
+    for (_, captions_path), track in zip(video.files, video.tracks, strict=True):
+        if hashlib.sha256(captions_path.read_bytes()).hexdigest() != track[5]:
+            raise ValueError(f"{captions_path}: content checksum does not match metadata")
+
+
+def _insert_video(
+    connection: sqlite3.Connection, video: _Video, analyzer: TextAnalyzer, max_ngram: int
+) -> None:
+    language, video_key = video.language, video.row[0]
+    connection.execute(
+        "INSERT INTO videos VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", video.row
+    )
+    boundaries: Counter[str] = Counter()
+    occurrences = 0
+    for track, files in zip(video.tracks, video.files, strict=True):
+        connection.execute("INSERT INTO transcripts VALUES (?, ?, ?, ?, ?, ?, ?, ?)", track)
+        for segment in segments_from_files(*files):
+            analysis = analyzer.analyze(segment.text).validate(segment.text)
+            connection.execute(
+                """
+                INSERT INTO segments(
+                    segment_id, source_language, track_id, video_key, text, start, end,
+                    clip_start, clip_end, boundary_reason, boundary_confidence, quality_score,
+                    token_count, has_sound_label, segments_packed, analysis_packed,
+                    analyzed_token_count
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    segment.id,
+                    segment.source_language,
+                    segment.track_id,
+                    segment.video_key,
+                    segment.text,
+                    segment.start,
+                    segment.end,
+                    segment.clip_start,
+                    segment.clip_end,
+                    segment.boundary_reason,
+                    segment.boundary_confidence,
+                    segment.quality_score,
+                    segment.token_count,
+                    segment.has_sound_label,
+                    pack([asdict(item) for item in segment.segments]),
+                    pack(analysis.as_dict()),
+                    len(analysis.tokens),
+                ),
+            )
+            boundaries[segment.boundary_reason] += 1
+            occurrences += _insert_token_streams(
+                connection, segment.id, language, segment.text, analysis, max_ngram
+            )
+            _observe_words(
+                connection, video_key, language, segment.text, analysis.tokens, max_ngram, 1
+            )
+    connection.execute(
+        "INSERT INTO video_totals VALUES (?, ?, ?, ?)",
+        (video_key, boundaries.total(), occurrences, json.dumps(boundaries, sort_keys=True)),
+    )
+
+
+def _delete_video(
+    connection: sqlite3.Connection, language: str, video_key: str, max_ngram: int
+) -> None:
+    video = (language, video_key)  # The language comes first in the indexes used here.
+    for text, analysis in connection.execute(
+        "SELECT text, analysis_packed FROM segments WHERE source_language = ? AND video_key = ?",
+        video,
+    ).fetchall():
+        tokens = tuple(AnalyzedToken(**token) for token in unpack(analysis)["tokens"])
+        _observe_words(connection, video_key, language, text, tokens, max_ngram, -1)
+    segments = "SELECT segment_id FROM segments WHERE source_language = ? AND video_key = ?"
+    connection.execute(
+        f"""DELETE FROM stream_tokens WHERE stream_id IN (
+            SELECT stream_id FROM token_streams WHERE segment_id IN ({segments})
+        )""",
+        video,
+    )
+    connection.execute(f"DELETE FROM token_streams WHERE segment_id IN ({segments})", video)
+    for table in ("segments", "transcripts"):
+        connection.execute(
+            f"DELETE FROM {table} WHERE source_language = ? AND video_key = ?", video
+        )
+    for table in ("video_totals", "videos"):
+        connection.execute(f"DELETE FROM {table} WHERE video_key = ?", (video_key,))
 
 
 def _catalogue_channels(catalogue_dir: Path | None) -> dict[tuple[str, str], Channel]:
@@ -379,6 +629,103 @@ def _catalogue_channels(catalogue_dir: Path | None) -> dict[tuple[str, str], Cha
     }
 
 
+def _write_index(
+    connection: sqlite3.Connection,
+    *,
+    index: _Index | None,
+    wanted: dict[str, _Video],
+    changes: _Changes,
+    analyzers: dict[str, TextAnalyzer],
+    meta: dict[str, str],
+    max_ngram: int,
+) -> None:
+    """Bring a new database, or a copy of the current index, to what is wanted."""
+    # The file is thrown away when anything fails, so nothing needs to be rolled back.
+    connection.execute("PRAGMA journal_mode = OFF")
+    if index is None:
+        connection.executescript(SCHEMA)
+    connection.executescript(
+        """
+        CREATE TEMP TABLE suggestion_observations (
+            source_language TEXT NOT NULL,
+            normalized TEXT NOT NULL,
+            n INTEGER NOT NULL,
+            surface TEXT NOT NULL,
+            video_key TEXT NOT NULL,
+            change INTEGER NOT NULL
+        );
+        CREATE TEMP TABLE lexicon_observations (
+            source_language TEXT NOT NULL,
+            normalized TEXT NOT NULL,
+            lemma TEXT NOT NULL,
+            upos TEXT,
+            change INTEGER NOT NULL
+        );
+        DELETE FROM meta;
+        DELETE FROM analyzers;
+        DELETE FROM language_stats;
+        """
+    )
+    connection.executemany("INSERT INTO meta(key, value) VALUES (?, ?)", meta.items())
+    connection.executemany(
+        "INSERT INTO analyzers VALUES (?, ?, ?, ?)",
+        [
+            (
+                language,
+                json.dumps(item.provenance.as_dict(), ensure_ascii=False, sort_keys=True),
+                item.morphology_available,
+                item.unavailable_reason,
+            )
+            for language, item in analyzers.items()
+        ],
+    )
+    if index is not None:
+        for key in (*changes.remove, *changes.replace):
+            _delete_video(connection, index.videos[key].language, key, max_ngram)
+    for key in changes.relabel:
+        row = wanted[key].row
+        columns = [item[1] for item in connection.execute("PRAGMA table_info(videos)")]
+        connection.execute(
+            f"UPDATE videos SET {', '.join(f'{name} = ?' for name in columns)} WHERE video_key = ?",
+            (*row, key),
+        )
+    for key in (*changes.replace, *changes.add):
+        video = wanted[key]
+        _insert_video(connection, video, analyzers[video.language], max_ngram)
+    _apply_observations(connection)
+    connection.execute(
+        """
+        INSERT INTO language_stats
+        SELECT source_language, SUM(occurrence_count)
+        FROM videos JOIN video_totals USING (video_key)
+        GROUP BY source_language
+        """
+    )
+    connection.commit()
+    connection.execute("PRAGMA optimize")
+
+
+def _totals(database: Path) -> dict[str, Counter[str]]:
+    """Per language, the number of passages, of occurrences, and of each boundary reason."""
+    totals: dict[str, Counter[str]] = {}
+    with closing(sqlite3.connect(f"file:{database}?mode=ro", uri=True)) as connection:
+        for language, segments, occurrences, boundaries in connection.execute(
+            """SELECT source_language, segment_count, occurrence_count, boundaries_json
+            FROM videos JOIN video_totals USING (video_key)"""
+        ):
+            counts = totals.setdefault(language, Counter())
+            counts.update(segments=segments, occurrences=occurrences)
+            for reason, count in json.loads(boundaries).items():
+                counts[f"boundary:{reason}"] += count
+    return totals
+
+
+def _delete_old_dumps(data_dir: Path) -> None:
+    """Before 0.9.0 a build also wrote its passages to files. The index holds all of it."""
+    for path in (data_dir / "derived" / "corpora").glob("*/segments.jsonl*"):
+        path.unlink(missing_ok=True)
+
+
 def build_index(
     *,
     data_dir: Path,
@@ -386,8 +733,14 @@ def build_index(
     analyzer: str = "auto",
     models_dir: Path | None = None,
     catalogue_dir: Path | None = None,
+    incremental: bool = False,
 ) -> dict[str, Any]:
-    """Rebuild the index from the caption cache.
+    """Build the index from the caption cache.
+
+    With `incremental`, only videos that are new, changed or no longer wanted are touched, and an
+    index with nothing to change is left alone. The report says how many there were. Where the
+    current index cannot be continued, because there is none or because other code or settings built
+    it, the build is a full one, and `rebuild_reason` says why. Without `incremental` it always is.
 
     With `catalogue_dir`, a video from a channel its catalogue has disabled is left out: disabling a
     channel stops new downloads *and* takes its clips out of search at the next build. The cached
@@ -402,6 +755,7 @@ def build_index(
     """
     if not 1 <= max_ngram <= 8:
         raise ValueError("max_ngram must be between 1 and 8")
+    started = time.monotonic()
     channels = _catalogue_channels(catalogue_dir)
     all_rows = _metadata_rows(data_dir / "raw" / "corpora", channels)
     if not all_rows:
@@ -434,236 +788,150 @@ def build_index(
         for language in sorted({row[2]["source_language"] for row in raw_rows})
     }
     analyzer_ids = {language: item.provenance.identity for language, item in analyzers.items()}
-    index_dir = data_dir / "index"
-    derived_root = data_dir / "derived" / "corpora"
-    reports_dir = data_dir / "reports"
-    index_dir.mkdir(parents=True, exist_ok=True)
-    derived_root.mkdir(parents=True, exist_ok=True)
-    reports_dir.mkdir(parents=True, exist_ok=True)
-    built_at = datetime.now(UTC).isoformat()
+    analyzer_id = next(iter(analyzer_ids.values())) if len(analyzer_ids) == 1 else "mixed"
 
-    file_descriptor, temporary_name = tempfile.mkstemp(
-        prefix="corpus-", suffix=".sqlite3", dir=index_dir
+    wanted: dict[str, _Video] = {}
+    for metadata_path, captions_path, metadata in raw_rows:
+        channel = channels.get((metadata["source_language"], metadata["channel_config_id"]))
+        # A video cached by a very old version can have several tracks. The first one describes it.
+        video = wanted.setdefault(metadata["video_key"], _Video(_video_row(metadata, channel)))
+        video.tracks.append(_track_row(metadata))
+        video.files.append((metadata_path, captions_path))
+
+    database = data_dir / "index" / "corpus.sqlite3"
+    recorded = {
+        "schema_version": str(DATABASE_SCHEMA_VERSION),
+        "max_ngram": str(max_ngram),
+        "analyzer_selection": analyzer,
+        "indexing_code": indexing_code(),
+    }
+    index, rebuild_reason = (
+        _read_index(database, recorded) if incremental else (None, "it was asked for")
     )
-    os.close(file_descriptor)
-    temporary_db = Path(temporary_name)
-    temporary_segments: dict[str, Path] = {}
-    segment_files: dict[str, BinaryIO] = {}
-    segment_outputs: dict[str, gzip.GzipFile] = {}
-    language_counts: dict[str, Counter[str]] = defaultdict(Counter)
-    caption_counts: Counter[str] = Counter()
-    boundary_counts: Counter[str] = Counter()
-    segment_count = 0
-    occurrence_count = 0
-    connection: sqlite3.Connection | None = None
+    changes = _changes(wanted, index, analyzer_ids)
+    built_at = index.built_at if index and not changes else datetime.now(UTC).isoformat()
 
-    def open_files() -> list[gzip.GzipFile | BinaryIO]:
-        # The compressor first: closing it writes its last bytes into the file.
-        return [*segment_outputs.values(), *segment_files.values()]
-
-    try:
-        connection = sqlite3.connect(temporary_db)
-        connection.executescript(SCHEMA)
-        connection.execute(
-            """CREATE TEMP TABLE suggestion_observations (
-                source_language TEXT NOT NULL,
-                normalized TEXT NOT NULL,
-                n INTEGER NOT NULL,
-                surface TEXT NOT NULL,
-                video_key TEXT NOT NULL
-            )"""
+    if changes:
+        for key in (*changes.replace, *changes.add):
+            _check_captions(wanted[key])
+        database.parent.mkdir(parents=True, exist_ok=True)
+        file_descriptor, temporary_name = tempfile.mkstemp(
+            prefix="corpus-", suffix=".sqlite3", dir=database.parent
         )
-        connection.executemany(
-            "INSERT INTO meta(key, value) VALUES (?, ?)",
-            [
-                ("schema_version", str(DATABASE_SCHEMA_VERSION)),
-                ("package_version", __version__),
-                ("built_at", built_at),
-                ("max_ngram", str(max_ngram)),
-                ("analyzer_selection", analyzer),
-                (
-                    "analyzer_id",
-                    next(iter(analyzer_ids.values())) if len(analyzer_ids) == 1 else "mixed",
-                ),
-            ],
-        )
-        connection.executemany(
-            "INSERT INTO analyzers VALUES (?, ?, ?, ?)",
-            [
-                (
-                    language,
-                    json.dumps(item.provenance.as_dict(), ensure_ascii=False, sort_keys=True),
-                    item.morphology_available,
-                    item.unavailable_reason,
-                )
-                for language, item in analyzers.items()
-            ],
-        )
-        for metadata_path, captions_path, metadata in raw_rows:
-            language = metadata["source_language"]
-            if language not in segment_outputs:
-                language_dir = derived_root / language
-                language_dir.mkdir(parents=True, exist_ok=True)
-                descriptor, name = tempfile.mkstemp(
-                    prefix="segments-", suffix=".jsonl.gz.tmp", dir=language_dir
-                )
-                segment_files[language] = os.fdopen(descriptor, "wb")
-                # Without a name and a time inside, the same captions always give the same file.
-                segment_outputs[language] = gzip.GzipFile(
-                    filename="",
-                    mode="wb",
-                    compresslevel=6,
-                    fileobj=segment_files[language],
-                    mtime=0,
-                )
-                temporary_segments[language] = Path(name)
-            _insert_video(
-                connection, metadata, channels.get((language, metadata["channel_config_id"]))
-            )
-            caption_counts[metadata["caption_kind"]] += 1
-            language_counts[language]["videos"] += 1
-            language_counts[language][f"channel:{metadata['channel_config_id']}"] += 1
-            language_counts[language][f"caption:{metadata['caption_kind']}"] += 1
-            segments = segments_from_files(metadata_path, captions_path)
-            for segment in segments:
-                analysis = analyzers[language].analyze(segment.text).validate(segment.text)
-                line = json.dumps(
-                    {
-                        **segment.as_dict(),
-                        "analysis": analysis.as_dict(),
-                        "analysis_schema_version": 1,
-                    },
-                    ensure_ascii=False,
-                )
-                segment_outputs[language].write(f"{line}\n".encode())
-                connection.execute(
-                    """
-                    INSERT INTO segments(
-                        segment_id, source_language, track_id, video_key, text, start, end,
-                        clip_start, clip_end, boundary_reason, boundary_confidence, quality_score,
-                        token_count, has_sound_label, segments_packed, analysis_packed,
-                        analyzed_token_count
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        segment.id,
-                        segment.source_language,
-                        segment.track_id,
-                        segment.video_key,
-                        segment.text,
-                        segment.start,
-                        segment.end,
-                        segment.clip_start,
-                        segment.clip_end,
-                        segment.boundary_reason,
-                        segment.boundary_confidence,
-                        segment.quality_score,
-                        segment.token_count,
-                        segment.has_sound_label,
-                        pack([asdict(item) for item in segment.segments]),
-                        pack(analysis.as_dict()),
-                        len(analysis.tokens),
-                    ),
-                )
-                boundary_counts[segment.boundary_reason] += 1
-                language_counts[language]["segments"] += 1
-                segment_count += 1
-                count = _insert_token_streams(
+        os.close(file_descriptor)
+        temporary_db = Path(temporary_name)
+        try:
+            if index is not None:
+                shutil.copyfile(database, temporary_db)
+            with closing(sqlite3.connect(temporary_db)) as connection:
+                _write_index(
                     connection,
-                    segment.id,
-                    segment.video_key,
-                    language,
-                    segment.text,
-                    analysis,
-                    max_ngram,
+                    index=index,
+                    wanted=wanted,
+                    changes=changes,
+                    analyzers=analyzers,
+                    meta={
+                        **recorded,
+                        "package_version": __version__,
+                        "built_at": built_at,
+                        "analyzer_id": analyzer_id,
+                    },
+                    max_ngram=max_ngram,
                 )
-                occurrence_count += count
-                language_counts[language]["occurrences"] += count
-        connection.execute(
-            """
-            INSERT INTO ngram_stats(
-                source_language, normalized, n, surface, total_count, video_count
-            )
-            SELECT source_language, normalized, n, MIN(surface), COUNT(*),
-                   COUNT(DISTINCT video_key)
-            FROM suggestion_observations
-            GROUP BY source_language, normalized, n
-            """
-        )
-        connection.executemany(
-            "INSERT INTO language_stats VALUES (?, ?)",
-            [
-                (language, counts["occurrences"])
-                for language, counts in sorted(language_counts.items())
-            ],
-        )
-        connection.commit()
-        connection.execute("PRAGMA optimize")
-        connection.close()
-        connection = None
-        for output in open_files():
-            output.close()
-        temporary_db.replace(index_dir / "corpus.sqlite3")
-        for language, temporary_path in temporary_segments.items():
-            temporary_path.replace(derived_root / language / "segments.jsonl.gz")
-            # Written uncompressed before 0.7.0.
-            (derived_root / language / "segments.jsonl").unlink(missing_ok=True)
-    except Exception:
-        if connection is not None:
-            connection.close()
-        for output in open_files():
-            if not output.closed:
-                output.close()
-        temporary_db.unlink(missing_ok=True)
-        for temporary_path in temporary_segments.values():
-            temporary_path.unlink(missing_ok=True)
-        raise
+            temporary_db.replace(database)
+        except BaseException:
+            temporary_db.unlink(missing_ok=True)
+            raise
+    _delete_old_dumps(data_dir)
 
+    totals = _totals(database)
     languages: dict[str, Any] = {}
-    for language, counts in sorted(language_counts.items()):
+    for language, item in analyzers.items():
+        metadata_of_language = [row[2] for row in raw_rows if row[2]["source_language"] == language]
         languages[language] = {
-            "videos": counts["videos"],
-            "channels": {
-                key.removeprefix("channel:"): value
-                for key, value in sorted(counts.items())
-                if key.startswith("channel:")
-            },
-            "segments": counts["segments"],
-            "occurrences": counts["occurrences"],
-            "caption_kinds": {
-                key.removeprefix("caption:"): value
-                for key, value in sorted(counts.items())
-                if key.startswith("caption:")
-            },
+            "videos": len(metadata_of_language),
+            "channels": dict(
+                sorted(Counter(row["channel_config_id"] for row in metadata_of_language).items())
+            ),
+            "segments": totals[language]["segments"],
+            "occurrences": totals[language]["occurrences"],
+            "caption_kinds": dict(
+                sorted(Counter(row["caption_kind"] for row in metadata_of_language).items())
+            ),
             "analyzer_id": analyzer_ids[language],
-            "analyzer": analyzers[language].provenance.as_dict(),
-            "morphology_available": analyzers[language].morphology_available,
+            "analyzer": item.provenance.as_dict(),
+            "morphology_available": item.morphology_available,
         }
+    combined = sum(totals.values(), Counter[str]())
     report = {
         "report_schema_version": REPORT_SCHEMA_VERSION,
         "database_schema_version": DATABASE_SCHEMA_VERSION,
         "built_at": built_at,
         "package_version": __version__,
+        "mode": "full" if index is None else "incremental",
+        "rebuild_reason": rebuild_reason,
+        "videos_added": len(changes.add),
+        "videos_updated": len(changes.replace) + len(changes.relabel),
+        "videos_removed": len(changes.remove),
+        "videos_unchanged": len(wanted)
+        - len(changes.add)
+        - len(changes.replace)
+        - len(changes.relabel),
+        "seconds": round(time.monotonic() - started, 1),
         "analyzer_selection": analyzer,
-        "analyzer_id": next(iter(analyzer_ids.values())) if len(analyzer_ids) == 1 else "mixed",
+        "analyzer_id": analyzer_id,
         "analyzers": {language: item.provenance.as_dict() for language, item in analyzers.items()},
         "max_ngram": max_ngram,
         "video_count": len(raw_rows),
-        "segment_count": segment_count,
-        "occurrence_count": occurrence_count,
-        "caption_kinds": dict(sorted(caption_counts.items())),
+        "segment_count": combined["segments"],
+        "occurrence_count": combined["occurrences"],
+        "caption_kinds": dict(sorted(Counter(row[2]["caption_kind"] for row in raw_rows).items())),
         "excluded_disabled_channels": dict(sorted(disabled.items())),
         "excluded_blocked_videos": excluded["blocked"],
         "excluded_unusable_captions": left_out("captions"),
         "excluded_unavailable_videos": left_out("unavailable"),
-        "boundaries": dict(sorted(boundary_counts.items())),
+        "boundaries": {
+            key.removeprefix("boundary:"): count
+            for key, count in sorted(combined.items())
+            if key.startswith("boundary:")
+        },
         "languages": languages,
-        "database": str(index_dir / "corpus.sqlite3"),
+        "database": str(database),
     }
-    report_path = reports_dir / "index-build.json"
+    report_path = data_dir / "reports" / "index-build.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_report = report_path.with_suffix(".json.tmp")
     temporary_report.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     temporary_report.replace(report_path)
     return report
+
+
+def indexed_passages(data_dir: Path, language: str) -> Iterator[dict[str, Any]]:
+    """Every indexed passage of a language with its timing and analysis, video by video.
+
+    For experiments that read the whole corpus. Without an index there are none.
+    """
+    database = Path(data_dir) / "index" / "corpus.sqlite3"
+    if not database.exists():
+        return
+    with closing(sqlite3.connect(f"file:{database}?mode=ro", uri=True)) as connection:
+        connection.row_factory = sqlite3.Row
+        for row in connection.execute(
+            """
+            SELECT s.segment_id AS id, s.video_key, v.video_id, s.source_language, s.track_id,
+                   s.text, s.start, s.end, s.clip_start, s.clip_end, s.boundary_reason,
+                   s.boundary_confidence, s.quality_score, s.token_count, s.has_sound_label,
+                   s.segments_packed, s.analysis_packed
+            FROM segments s JOIN videos v ON v.video_key = s.video_key
+            WHERE s.source_language = ?
+            ORDER BY s.video_key, s.track_id, s.start, s.end, s.segment_id
+            """,
+            (language,),
+        ):
+            passage = dict(row)
+            passage["has_sound_label"] = bool(passage["has_sound_label"])
+            passage["segments"] = unpack(passage.pop("segments_packed"))
+            passage["analysis"] = unpack(passage.pop("analysis_packed"))
+            yield passage

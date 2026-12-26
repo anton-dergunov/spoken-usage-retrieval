@@ -16,7 +16,6 @@ The numbers of step 2 stay in the ignored output directory until the owner has l
 from __future__ import annotations
 
 import argparse
-import gzip
 import hashlib
 import json
 import re
@@ -76,7 +75,7 @@ from speech_retrieval.audio_acquisition import acquire_audio, yt_dlp_version  # 
 from speech_retrieval.audio_scoring import CHARACTER_SCORED_LANGUAGES  # noqa: E402
 from speech_retrieval.catalogue import load_catalogue  # noqa: E402
 from speech_retrieval.identity import video_key  # noqa: E402
-from speech_retrieval.indexing import build_index  # noqa: E402
+from speech_retrieval.indexing import build_index, indexed_passages  # noqa: E402
 from speech_retrieval.search import Corpus  # noqa: E402
 from speech_retrieval.text import normalize_token  # noqa: E402
 
@@ -346,19 +345,8 @@ def draw_clips(
             for language, count in wanted.items():
                 lemmas = {
                     token["lemma"]
-                    for line in gzip.decompress(
-                        (
-                            output
-                            / "index"
-                            / kind
-                            / "derived/corpora"
-                            / language
-                            / "segments.jsonl.gz"
-                        ).read_bytes()
-                    )
-                    .decode()
-                    .splitlines()
-                    for token in json.loads(line)["analysis"]["tokens"]
+                    for passage in indexed_passages(output / "index" / kind, language)
+                    for token in passage["analysis"]["tokens"]
                     if token["lemma"]
                 }
 

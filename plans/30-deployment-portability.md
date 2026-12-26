@@ -3,7 +3,7 @@
 **Status:** Planned
 
 **Depends on:** nothing that is missing: the aligner from Plan 29 exists. Goes together with the rest of
-Plan 29, and later runs under the worker loop of Plan 32.
+Plan 29, and later runs under the worker loop of [Plan 36](36-job-queue.md).
 
 ## Outcome
 
@@ -70,7 +70,7 @@ for derived work; predictable resource use does, because the host is running oth
 4. Extend the Plan 29 experiment with an `onnx` system so the quantization delta is measured on the
    same sample and the same reference, rather than in a separate benchmark.
 5. Add a compose file with the caps above, and a worker entrypoint that processes derived work in a
-   bounded loop and shuts down on a signal. Connect it to Plan 32's queue if that exists by then;
+   bounded loop and shuts down on a signal. Connect it to Plan 36's queue if that exists by then;
    otherwise a simple bounded pass.
 6. Document the operational surface: volumes and which are precious, environment variables, expected
    throughput and memory per worker, how to check progress, and how to stop derived work without
@@ -106,4 +106,4 @@ for derived work; predictable resource use does, because the host is running oth
 - ARM NAS hardware, or any host without AVX2.
 - Publishing images to a public registry.
 - Making alignment mandatory anywhere, or bundling model weights into an image.
-- Replacing Plan 32's queue with a deployment-specific scheduler.
+- Replacing Plan 36's queue with a deployment-specific scheduler.
