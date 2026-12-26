@@ -346,7 +346,7 @@
           "id": "jolly",
           "name": "JOLLY",
           "url": "https://www.youtube.com/@jolly/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "United Kingdom"
           ],
@@ -432,7 +432,7 @@
           "id": "sbs-insight",
           "name": "SBS Insight",
           "url": "https://www.youtube.com/@SBSInsight/videos",
-          "enabled": true,
+          "enabled": false,
           "varieties": [
             "Australia"
           ],
@@ -444,7 +444,7 @@
             "personal testimony",
             "interview"
           ],
-          "description": "Studio discussions in which ordinary Australians tell their own stories about health, family, work and society. Spontaneous first-person speech across ages and backgrounds, recorded cleanly, with creator-authored captions on both probed videos."
+          "description": "Studio discussions in which ordinary Australians tell their own stories about health, family, work and society. Spontaneous first-person speech across ages and backgrounds, recorded cleanly, with creator-authored captions on both probed videos. YouTube has no automatic captions for it (none on 21 videos asked in December 2026), so it adds nothing and is off."
         },
         {
           "id": "abc-news-in-depth",
@@ -592,7 +592,7 @@
           "id": "easy-english",
           "name": "Easy English",
           "url": "https://www.youtube.com/@EasyEnglishVideos/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "United Kingdom"
           ],

@@ -154,7 +154,7 @@ rejected candidates, variety labels) is in [`experiments/channel-catalogues/`](.
 To add a language, follow the same brief: research about 1.5× the target count, check, write the
 file with every channel disabled, and commit the evidence next to the others.
 
-**Every language has at least four channels enabled** since 0.7.0, and Chinese has seven. Until then 15 of them had none, because every enabled channel
+**Every language has at least four channels enabled** since 0.7.0. English has five and Chinese seven. Until then 15 of them had none, because every enabled channel
 was scanned each night. An update now stops asking about a language that has its videos, and limits what it downloads
 in total. The starters are mostly unscripted speech, with automatic captions on at least four of five sampled videos and recent
 uploads. News and politics were avoided where possible. With 500 videos wanted per language, four channels give about 125
@@ -175,7 +175,7 @@ The manual chat-assistant prompt used for the Chinese draft is kept in
 | --- | --- | --- | --- | --- |
 | Spanish | es-MX, es-ES | `es.json` | Reviewed | 4 starter channels |
 | Chinese (Mandarin) | zh-CN | `zh.json` | Drafted with a chat assistant, hand-edited, extended December 2026, 24 channels | 7 |
-| English | en-US | `en.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
+| English | en-US | `en.json` | Reviewed (generated December 2026), 30 channels | 5 starter channels |
 | Russian | ru | `ru.json` | Reviewed (generated December 2026), 29 channels | 4 starter channels |
 | German | de-DE | `de.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |
 | French | fr-FR | `fr.json` | Reviewed (generated December 2026), 30 channels | 4 starter channels |

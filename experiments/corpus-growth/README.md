@@ -105,6 +105,12 @@ two updates before it met 19 and 20, for 10 Chinese videos each. It took 85 seco
 **Limitations.** Nobody listened: the text was read, but not compared with the sound. In [an earlier experiment](../caption-sources/README.md) the creator captions of ten other Chinese videos
 agreed with Whisper on 87% of characters. Two or three videos are a small sample for the channels passed over. For `mr-wildman` and `xiaoningzi-xnz` it is not known where the speakers come from, so they have no region.
 
+## An English channel without automatic captions
+
+In the first update on the server, SBS Insight added nothing: all 16 videos asked about had no automatic captions. A sample of five more, from 2016 to 2026, had none either. It was the
+only enabled English channel outside the United States, so it was replaced for variety by two British ones, JOLLY (casual talk) and Easy English (street interviews). Both, and also Jubilee
+and Kara and Nate, had automatic captions on five of five sampled videos ([`english-channels.jsonl`](english-channels.jsonl)). Only the presence of captions was checked.
+
 ## Reproduce
 
 ```bash
