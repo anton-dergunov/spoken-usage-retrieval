@@ -23,6 +23,8 @@ slower server. Acervo stops following an update after six hours.
 
 - Indexing works and is safe: the new index replaces the old one only when it is complete, so search keeps
   running during a rebuild.
+- Measured on Acervo's server (a NAS) on 2026-12-25 with version 0.6.1: 215 videos with 49,671 segments in 192 s. That is about three times slower per
+  segment than the laptop, so with 100 new videos a night a rebuild there may take 30 minutes after a week or two, not three.
 - Measured on 2026-12-25 on the development laptop: 259 videos with 60 hours and 61,174 segments in 79 s, about 460 MB of
   memory, a 188 MB index. In proportion, 19 languages with 500 videos each (about 5,500 hours, because most channels have longer
   videos than the Spanish ones) take about two hours. The server's own time is not known.

@@ -106,7 +106,8 @@ What to expect: at least 192 of the 412 clips that Acervo had stored on 25 Decem
 
 Then watch two things:
 
-- **How long an update takes on the server.** At about 30 minutes for a rebuild, start [Plan 32](32-incremental-background-indexing.md).
+- **How long an update takes on the server.** A rebuild took 192 seconds for 215 videos with 0.6.1, about three times slower than the laptop.
+  At about 30 minutes, possibly after a week or two, updates are too slow, so do this one first: [Plan 32](32-incremental-background-indexing.md).
 - **Whether the corpus helps.** When Spanish has 500 videos, count the words without a clip again. If rare words still have too few, raise
   `SPEECH_RETRIEVAL_TARGET_VIDEOS`; it continues from what is there.
 
