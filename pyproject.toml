@@ -36,7 +36,7 @@ dependencies = [
   "pydantic>=2.11,<3",
   "python-dotenv>=1.1,<2",
   "uvicorn>=0.35,<1",
-  "yt-dlp>=2026.7.4",
+  "yt-dlp[default]>=2026.12.12",
 ]
 
 [project.urls]
@@ -80,6 +80,11 @@ audio-experiments = [
   "silero-vad>=5.1,<7",
   "torch>=2.6,<3",
   "torchaudio>=2.6,<3",
+]
+passage-experiments = [
+  "google-auth>=2.40,<3",
+  "scikit-learn>=1.10,<2",
+  "wtpsplit-lite>=0.2,<1",
 ]
 speech-span-experiments = [
   "faster-whisper>=1.1,<2",

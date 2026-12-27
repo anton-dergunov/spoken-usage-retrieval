@@ -131,7 +131,7 @@ question here was only whether they can be used. `mediastorm` and `mr-wildman` s
 - **All 57 sampled videos may be embedded**, and 50 have usable captions. All captions are from the creators.
 - **Pinyin above every Chinese line** was found on four channels, in five of 26 files. The code of that day would have mixed it into the passage, so these four stayed off until version 0.9.0, which [drops such rows](../../docs/design.md#segmentation).
 - **The podcasts are not slow.** They reach 190–252 characters per minute, about as fast as `mediastorm` (207–302). Their words are simpler. The vlogs are slower, down to 69.
-- **Passages stay long** where captions have no punctuation: a median of 16 seconds in one video each of `mandarin-with-yoyo` and `annie-story-chinese`. That is for [Plan 25](../../plans/25-passage-extraction-comparison.md).
+- **Passages stay long** where captions have no punctuation: a median of 16 seconds in one video each of `mandarin-with-yoyo` and `annie-story-chinese`. That was for the [comparison of methods](../passage-extraction/README.md), and [Plan 38](../../plans/38-ship-better-cuts.md) improves it.
 
 **Method.** Two samples, spread evenly over each channel's public uploads of two minutes and more. The first read two videos per channel, with their caption files. The second wanted five more, asked three
 channels at once, and YouTube refused the caption files with HTTP 429 after about 40 in one hour. It was stopped after six channels, and gives only whether captions exist. The numbers were computed by a draft of

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -317,24 +317,19 @@ def _sentence_end(text: str, language: str, following: str) -> str | None:
     return "punctuation" if ends_sentence(text, language, following) else None
 
 
-def segment_payload(
-    payload: dict[str, Any],
-    *,
-    video_id: str,
-    video_key: str | None = None,
-    source_language: str = "und",
-    track_id: str = "unknown",
-    caption_kind: str,
-    video_duration: float | None = None,
-    pause_seconds: float = 0.9,
-    hard_seconds: float = 15.0,
-    hard_tokens: int = 32,
-) -> list[Segment]:
-    units = manual_units(payload) if caption_kind == "manual" else automatic_units(payload)
-    if not units:
-        return []
+Groups = list[tuple[list[TimedUnit], str]]
 
-    groups: list[tuple[list[TimedUnit], str]] = []
+
+def split_by_rules(
+    units: list[TimedUnit],
+    source_language: str,
+    caption_kind: str,
+    pause_seconds: float,
+    hard_seconds: float,
+    hard_tokens: int,
+) -> Groups:
+    """The units in groups, each with the reason why it ends there."""
+    groups: Groups = []
     current: list[TimedUnit] = []
     text = ""
     for index, unit in enumerate(units):
@@ -360,7 +355,28 @@ def segment_payload(
             groups.append((current, reason))
             current = []
             text = ""
+    return groups
 
+
+def segment_payload(
+    payload: dict[str, Any],
+    *,
+    video_id: str,
+    video_key: str | None = None,
+    source_language: str = "und",
+    track_id: str = "unknown",
+    caption_kind: str,
+    video_duration: float | None = None,
+    pause_seconds: float = 0.9,
+    hard_seconds: float = 15.0,
+    hard_tokens: int = 32,
+    split: Callable[..., Groups] = split_by_rules,
+) -> list[Segment]:
+    units = manual_units(payload) if caption_kind == "manual" else automatic_units(payload)
+    if not units:
+        return []
+
+    groups = split(units, source_language, caption_kind, pause_seconds, hard_seconds, hard_tokens)
     groups = _merge_short_segments(groups, caption_kind, pause_seconds, hard_seconds, hard_tokens)
     segments = [
         _segment_from_units(

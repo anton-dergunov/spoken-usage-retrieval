@@ -1,0 +1,72 @@
+{
+  "seed": 25,
+  "budget_usd": {
+    "approved": 20,
+    "cap": 40
+  },
+  "channels": {
+    "es": [
+      "easy-spanish",
+      "spanish-after-hours",
+      "luisito-comunica",
+      "luzu-tv"
+    ],
+    "zh": [
+      "mediastorm",
+      "mr-wildman",
+      "dashu-mandarin"
+    ]
+  },
+  "sat_model": "sat-12l-sm",
+  "tuning": {
+    "channels": [
+      "easy-spanish",
+      "spanish-after-hours"
+    ],
+    "videos": 24,
+    "test_videos": 24,
+    "windows": 40,
+    "window_seconds": 60
+  },
+  "ceiling": {
+    "models": {
+      "gemini-3.1-pro-preview": {
+        "flex": true
+      },
+      "gemini-4-argon": {
+        "flex": false
+      }
+    },
+    "default": "gemini-3.1-pro-preview",
+    "challenger": "gemini-4-argon",
+    "challenger_must_lead_by": 0.03,
+    "thinking": "high",
+    "window_seconds": 60,
+    "workers": 16
+  },
+  "sample": {
+    "unpunctuated": 60,
+    "punctuated": 40,
+    "chinese": 60,
+    "clips_per_video": 2,
+    "owner": {
+      "unpunctuated": 24,
+      "punctuated": 16,
+      "repeats": 4
+    },
+    "controls_per_language": 10
+  },
+  "judge": {
+    "model": "sonnet",
+    "effort": "medium",
+    "clips_per_call": 8,
+    "passes": 2,
+    "workers": 4
+  },
+  "decision": {
+    "gap": 0.2,
+    "recovered": 0.5,
+    "controls_rejected": 8,
+    "kappa": 0.4
+  }
+}

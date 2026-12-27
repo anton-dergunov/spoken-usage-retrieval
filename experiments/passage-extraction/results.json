@@ -1,0 +1,614 @@
+{
+ "owner": {
+  "unpunctuated": {
+   "clips": 24,
+   "good": {
+    "rules": 0.16666666666666666,
+    "pause": 0.20833333333333334,
+    "sat": 0.75,
+    "sat-pause": 0.875,
+    "gemini": 0.7916666666666666
+   },
+   "against_rules": {
+    "pause": {
+     "difference": 0.041666666666666664,
+     "low": -0.16666666666666666,
+     "high": 0.25
+    },
+    "sat": {
+     "difference": 0.5833333333333334,
+     "low": 0.3333333333333333,
+     "high": 0.8333333333333334
+    },
+    "sat-pause": {
+     "difference": 0.7083333333333334,
+     "low": 0.4583333333333333,
+     "high": 0.9166666666666666
+    },
+    "gemini": {
+     "difference": 0.625,
+     "low": 0.3333333333333333,
+     "high": 0.875
+    }
+   },
+   "sat_pause_against_pause": {
+    "difference": 0.6666666666666666,
+    "low": 0.4166666666666667,
+    "high": 0.875
+   },
+   "best": {
+    "rules": 0.08333333333333333,
+    "pause": 0.08333333333333333,
+    "sat": 0.5,
+    "sat-pause": 0.7083333333333334,
+    "gemini": 0.4583333333333333
+   },
+   "faults": {
+    "rules": {
+     "starts_mid": 7,
+     "too_long": 10,
+     "ends_mid": 2,
+     "other": 1
+    },
+    "pause": {
+     "too_short": 3,
+     "ends_mid": 2,
+     "too_long": 3,
+     "starts_mid": 8,
+     "other": 1
+    },
+    "sat": {
+     "too_short": 5,
+     "starts_mid": 1
+    },
+    "sat-pause": {
+     "starts_mid": 1,
+     "too_short": 1,
+     "too_long": 1
+    },
+    "gemini": {
+     "too_short": 2,
+     "starts_mid": 2
+    }
+   },
+   "cut_through_the_match": {
+    "rules": 1,
+    "pause": 1,
+    "sat": 0,
+    "sat-pause": 0,
+    "gemini": 1
+   }
+  },
+  "punctuated": {
+   "clips": 16,
+   "good": {
+    "rules": 0.375,
+    "pause": 0.625,
+    "sat": 0.625,
+    "sat-pause": 0.6875,
+    "gemini": 0.75
+   },
+   "against_rules": {
+    "pause": {
+     "difference": 0.25,
+     "low": 0.0625,
+     "high": 0.5
+    },
+    "sat": {
+     "difference": 0.25,
+     "low": -0.0625,
+     "high": 0.5625
+    },
+    "sat-pause": {
+     "difference": 0.3125,
+     "low": 0.0,
+     "high": 0.625
+    },
+    "gemini": {
+     "difference": 0.375,
+     "low": 0.0,
+     "high": 0.75
+    }
+   },
+   "sat_pause_against_pause": {
+    "difference": 0.0625,
+    "low": -0.1875,
+    "high": 0.3125
+   },
+   "best": {
+    "rules": 0.25,
+    "pause": 0.375,
+    "sat": 0.25,
+    "sat-pause": 0.4375,
+    "gemini": 0.5
+   },
+   "faults": {
+    "rules": {
+     "too_short": 1,
+     "ends_mid": 5,
+     "too_long": 2,
+     "starts_mid": 2
+    },
+    "pause": {
+     "too_long": 3,
+     "ends_mid": 3
+    },
+    "sat": {
+     "too_long": 3,
+     "starts_mid": 1,
+     "ends_mid": 2
+    },
+    "sat-pause": {
+     "too_long": 3,
+     "starts_mid": 1,
+     "ends_mid": 1
+    },
+    "gemini": {
+     "ends_mid": 2,
+     "starts_mid": 1
+    }
+   },
+   "cut_through_the_match": {
+    "rules": 0,
+    "pause": 0,
+    "sat": 0,
+    "sat-pause": 0,
+    "gemini": 0
+   }
+  }
+ },
+ "owner_repeats": {
+  "cards": 13,
+  "same": 1.0,
+  "kappa": 1.0
+ },
+ "owner_by_words": {
+  "1-5": {
+   "passages": 10,
+   "good": 2
+  },
+  "6-10": {
+   "passages": 14,
+   "good": 6
+  },
+  "11-15": {
+   "passages": 20,
+   "good": 13
+  },
+  "16-22": {
+   "passages": 37,
+   "good": 22
+  },
+  "23-28": {
+   "passages": 18,
+   "good": 12
+  },
+  "29+": {
+   "passages": 32,
+   "good": 10
+  }
+ },
+ "judge": {
+  "unpunctuated": {
+   "clips": 60,
+   "good": {
+    "rules": 0.03333333333333333,
+    "pause": 0.1,
+    "sat": 0.6166666666666667,
+    "sat-pause": 0.725,
+    "gemini": 0.7666666666666667
+   },
+   "against_rules": {
+    "pause": {
+     "difference": 0.06666666666666667,
+     "low": -0.016666666666666666,
+     "high": 0.15833333333333333
+    },
+    "sat": {
+     "difference": 0.5833333333333334,
+     "low": 0.4583333333333333,
+     "high": 0.7
+    },
+    "sat-pause": {
+     "difference": 0.6916666666666667,
+     "low": 0.5666666666666667,
+     "high": 0.8
+    },
+    "gemini": {
+     "difference": 0.7333333333333333,
+     "low": 0.6166666666666667,
+     "high": 0.8416666666666667
+    }
+   },
+   "sat_pause_against_pause": {
+    "difference": 0.625,
+    "low": 0.49166666666666664,
+    "high": 0.7416666666666667
+   },
+   "best": {
+    "rules": 0.008333333333333333,
+    "pause": 0.041666666666666664,
+    "sat": 0.4666666666666667,
+    "sat-pause": 0.6333333333333333,
+    "gemini": 0.6166666666666667
+   },
+   "faults": {
+    "rules": {
+     "starts_mid": 84,
+     "ends_mid": 75,
+     "other": 11,
+     "too_long": 7,
+     "too_short": 1
+    },
+    "pause": {
+     "starts_mid": 72,
+     "ends_mid": 76,
+     "too_short": 12,
+     "other": 3
+    },
+    "sat": {
+     "too_short": 15,
+     "starts_mid": 30,
+     "ends_mid": 14,
+     "other": 1
+    },
+    "sat-pause": {
+     "starts_mid": 19,
+     "ends_mid": 15,
+     "other": 4,
+     "too_short": 4
+    },
+    "gemini": {
+     "too_short": 8,
+     "starts_mid": 16,
+     "ends_mid": 4
+    }
+   },
+   "cut_through_the_match": {
+    "rules": 2,
+    "pause": 3,
+    "sat": 0,
+    "sat-pause": 0,
+    "gemini": 1
+   }
+  },
+  "punctuated": {
+   "clips": 40,
+   "good": {
+    "rules": 0.1625,
+    "pause": 0.35,
+    "sat": 0.575,
+    "sat-pause": 0.5625,
+    "gemini": 0.65
+   },
+   "against_rules": {
+    "pause": {
+     "difference": 0.1875,
+     "low": 0.0375,
+     "high": 0.3375
+    },
+    "sat": {
+     "difference": 0.4125,
+     "low": 0.2375,
+     "high": 0.575
+    },
+    "sat-pause": {
+     "difference": 0.4,
+     "low": 0.225,
+     "high": 0.5625
+    },
+    "gemini": {
+     "difference": 0.4875,
+     "low": 0.325,
+     "high": 0.65
+    }
+   },
+   "sat_pause_against_pause": {
+    "difference": 0.2125,
+    "low": 0.1,
+    "high": 0.3375
+   },
+   "best": {
+    "rules": 0.1625,
+    "pause": 0.2375,
+    "sat": 0.5625,
+    "sat-pause": 0.6375,
+    "gemini": 0.6875
+   },
+   "faults": {
+    "rules": {
+     "starts_mid": 21,
+     "ends_mid": 50,
+     "too_short": 11
+    },
+    "pause": {
+     "ends_mid": 42,
+     "starts_mid": 10,
+     "too_short": 4,
+     "other": 2,
+     "too_long": 1
+    },
+    "sat": {
+     "ends_mid": 21,
+     "starts_mid": 12,
+     "other": 2
+    },
+    "sat-pause": {
+     "ends_mid": 21,
+     "starts_mid": 13,
+     "other": 2
+    },
+    "gemini": {
+     "ends_mid": 15,
+     "starts_mid": 14,
+     "too_short": 2
+    }
+   },
+   "cut_through_the_match": {
+    "rules": 0,
+    "pause": 0,
+    "sat": 0,
+    "sat-pause": 0,
+    "gemini": 1
+   }
+  },
+  "chinese": {
+   "clips": 60,
+   "good": {
+    "rules": 0.23333333333333334,
+    "pause": 0.38333333333333336,
+    "sat": 0.725,
+    "sat-pause": 0.8,
+    "gemini": 0.875
+   },
+   "against_rules": {
+    "pause": {
+     "difference": 0.15,
+     "low": 0.03333333333333333,
+     "high": 0.26666666666666666
+    },
+    "sat": {
+     "difference": 0.49166666666666664,
+     "low": 0.3333333333333333,
+     "high": 0.65
+    },
+    "sat-pause": {
+     "difference": 0.5666666666666667,
+     "low": 0.425,
+     "high": 0.7083333333333334
+    },
+    "gemini": {
+     "difference": 0.6416666666666667,
+     "low": 0.5083333333333333,
+     "high": 0.7666666666666667
+    }
+   },
+   "sat_pause_against_pause": {
+    "difference": 0.4166666666666667,
+    "low": 0.25833333333333336,
+    "high": 0.5666666666666667
+   },
+   "best": {
+    "rules": 0.09166666666666666,
+    "pause": 0.13333333333333333,
+    "sat": 0.5583333333333333,
+    "sat-pause": 0.5416666666666666,
+    "gemini": 0.4666666666666667
+   },
+   "faults": {
+    "rules": {
+     "ends_mid": 58,
+     "starts_mid": 45,
+     "other": 18,
+     "too_long": 1,
+     "too_short": 1
+    },
+    "pause": {
+     "starts_mid": 32,
+     "ends_mid": 48,
+     "other": 12,
+     "too_short": 3
+    },
+    "sat": {
+     "other": 7,
+     "ends_mid": 14,
+     "too_short": 3,
+     "starts_mid": 12
+    },
+    "sat-pause": {
+     "ends_mid": 10,
+     "too_short": 4,
+     "other": 3,
+     "starts_mid": 12
+    },
+    "gemini": {
+     "ends_mid": 2,
+     "other": 2,
+     "too_short": 11,
+     "starts_mid": 1
+    }
+   },
+   "cut_through_the_match": {
+    "rules": 0,
+    "pause": 0,
+    "sat": 0,
+    "sat-pause": 0,
+    "gemini": 0
+   }
+  }
+ },
+ "judge_on_the_owners_clips": {
+  "unpunctuated": {
+   "clips": 24,
+   "good": {
+    "rules": 0.041666666666666664,
+    "pause": 0.10416666666666667,
+    "sat": 0.6666666666666666,
+    "sat-pause": 0.8541666666666666,
+    "gemini": 0.7291666666666666
+   },
+   "against_rules": {
+    "pause": {
+     "difference": 0.0625,
+     "low": -0.0625,
+     "high": 0.20833333333333334
+    },
+    "sat": {
+     "difference": 0.625,
+     "low": 0.4583333333333333,
+     "high": 0.7916666666666666
+    },
+    "sat-pause": {
+     "difference": 0.8125,
+     "low": 0.6666666666666666,
+     "high": 0.9375
+    },
+    "gemini": {
+     "difference": 0.6875,
+     "low": 0.4791666666666667,
+     "high": 0.8541666666666666
+    }
+   },
+   "sat_pause_against_pause": {
+    "difference": 0.75,
+    "low": 0.5833333333333334,
+    "high": 0.8958333333333334
+   },
+   "best": {
+    "rules": 0.020833333333333332,
+    "pause": 0.08333333333333333,
+    "sat": 0.4791666666666667,
+    "sat-pause": 0.6666666666666666,
+    "gemini": 0.5208333333333334
+   },
+   "faults": {
+    "rules": {
+     "starts_mid": 32,
+     "ends_mid": 29,
+     "other": 3,
+     "too_long": 1
+    },
+    "pause": {
+     "starts_mid": 29,
+     "ends_mid": 27,
+     "too_short": 5,
+     "other": 1
+    },
+    "sat": {
+     "too_short": 7,
+     "starts_mid": 13
+    },
+    "sat-pause": {
+     "starts_mid": 7
+    },
+    "gemini": {
+     "too_short": 5,
+     "starts_mid": 7
+    }
+   },
+   "cut_through_the_match": {
+    "rules": 1,
+    "pause": 1,
+    "sat": 0,
+    "sat-pause": 0,
+    "gemini": 1
+   }
+  },
+  "punctuated": {
+   "clips": 16,
+   "good": {
+    "rules": 0.125,
+    "pause": 0.4375,
+    "sat": 0.53125,
+    "sat-pause": 0.625,
+    "gemini": 0.65625
+   },
+   "against_rules": {
+    "pause": {
+     "difference": 0.3125,
+     "low": 0.125,
+     "high": 0.5625
+    },
+    "sat": {
+     "difference": 0.40625,
+     "low": 0.1875,
+     "high": 0.625
+    },
+    "sat-pause": {
+     "difference": 0.5,
+     "low": 0.28125,
+     "high": 0.71875
+    },
+    "gemini": {
+     "difference": 0.53125,
+     "low": 0.28125,
+     "high": 0.75
+    }
+   },
+   "sat_pause_against_pause": {
+    "difference": 0.1875,
+    "low": 0.03125,
+    "high": 0.375
+   },
+   "best": {
+    "rules": 0.125,
+    "pause": 0.3125,
+    "sat": 0.53125,
+    "sat-pause": 0.78125,
+    "gemini": 0.6875
+   },
+   "faults": {
+    "rules": {
+     "starts_mid": 8,
+     "ends_mid": 22,
+     "too_short": 4
+    },
+    "pause": {
+     "ends_mid": 18,
+     "starts_mid": 2
+    },
+    "sat": {
+     "ends_mid": 11,
+     "starts_mid": 5
+    },
+    "sat-pause": {
+     "ends_mid": 7,
+     "starts_mid": 6
+    },
+    "gemini": {
+     "ends_mid": 5,
+     "starts_mid": 7,
+     "too_short": 2
+    }
+   },
+   "cut_through_the_match": {
+    "rules": 0,
+    "pause": 0,
+    "sat": 0,
+    "sat-pause": 0,
+    "gemini": 0
+   }
+  }
+ },
+ "judge_with_owner": {
+  "cards": 131,
+  "same": 0.8320610687022901,
+  "kappa": 0.6635535839364932
+ },
+ "judge_with_itself": {
+  "cards": 576,
+  "same": 0.9322916666666666,
+  "kappa": 0.8622584126361228
+ },
+ "planted_bad_cuts_rejected": {
+  "es": 10,
+  "zh": 10
+ },
+ "chinese_result_counts": true,
+ "decisions": {
+  "unpunctuated": "stage 2",
+  "punctuated": "stage 2",
+  "chinese": "stage 2"
+ },
+ "decision": "stage 2"
+}

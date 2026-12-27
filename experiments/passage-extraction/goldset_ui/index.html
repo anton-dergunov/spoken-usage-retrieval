@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/lib/theme.css">
+<title>Goldset</title>
+<style>
+  .lead { margin: 0 0 12px; }
+  .lead b { font: 600 21px Georgia, serif; }
+  .lead small, .passage small { color: var(--muted); font-size: 14px; }
+  #whole { min-width: 190px; font-size: 18px; }
+  #cards { display: grid; gap: 12px; margin: 14px 0; }
+  .passage { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .passage.best { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .passage p { font: 21px/1.5 Georgia, serif; margin: 0 0 10px; }
+  .passage p span { transition: color .16s ease; }
+  .passage p .upcoming { color: color-mix(in srgb, var(--fg) 45%, var(--card)); }
+  .passage p mark { background: var(--accent-soft); color: inherit; border-radius: 3px; padding: .04em .14em; }
+  .passage .row { flex-wrap: wrap; }
+  .passage .letter { font-weight: 700; min-width: 1.2em; }
+  .faults { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .faults button { font-size: 14px; }
+  button[aria-pressed="true"].good { background: var(--accent); color: var(--accent-fg); }
+  button[aria-pressed="true"].bad { background: var(--accent-soft); font-weight: 600; }
+  #hint { min-height: 1.4em; }
+  #note { min-height: 48px; margin-top: 12px; }
+  .nav { margin-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <p class="lead">A learner searched <b id="searched"></b><br>
+      <small>Is each passage good enough to show? It should start and end where a sentence or thought does, make sense on
+        its own and not be tiring. Ignore missing punctuation and misheard words.</small></p>
+    <div class="row">
+      <button id="whole">▶ Whole stretch<kbd>Space</kbd></button>
+      <span id="problem" class="muted"></span>
+    </div>
+    <div id="cards"></div>
+    <div class="row">
+      <button id="equal">No best one: equally good or bad<kbd>E</kbd></button>
+      <span id="hint" class="muted"></span>
+    </div>
+    <textarea id="note" placeholder="Note (optional)" aria-label="Note"></textarea>
+  </div>
+  <div class="row nav">
+    <button id="prev">‹ Prev<kbd>←</kbd></button>
+    <button id="cannot">Cannot judge<kbd>C</kbd></button>
+    <span class="spacer"></span>
+    <button id="next">Next<kbd>→</kbd></button>
+  </div>
+</main>
+<script type="module">
+import * as goldset from "/lib/goldset.js";
+const { el } = goldset;
+const $ = (id) => document.getElementById(id);
+const LETTERS = "ABCDEFGH";
+const FAULTS = [["starts_mid", "Starts mid-sentence"], ["ends_mid", "Ends mid-sentence"], ["too_long", "Too long"],
+  ["too_short", "Too short"], ["other", "Other"]];
+
+const t = await goldset.open();
+t.header();
+
+let value = {};        // {good: {A: true|false}, best: "A"|"equal", marks: {A: [...]}, note, cannot, plays}
+let shown = null, noteTimer = null;
+
+// ---------- playing ----------
+const audio = new Audio();
+audio.preload = "auto";
+let stopAt = 0, frame = 0, lit = [], playing = null;
+
+function paint() {
+  const now = audio.currentTime;
+  for (const [node, start, card] of lit) node.classList.toggle("upcoming", playing === card && now < start);
+}
+function finish() {
+  cancelAnimationFrame(frame);
+  audio.pause();
+  playing = null;
+  paint();
+  labels();
+}
+function tick() {
+  if (audio.currentTime >= stopAt) return finish();
+  paint();
+  frame = requestAnimationFrame(tick);
+}
+function play(which) {
+  const item = t.items[t.current], card = which === "whole" ? null : item.cards[which];
+  if (playing === which) return finish();
+  cancelAnimationFrame(frame);
+  playing = which;
+  stopAt = card ? card.to : Infinity;
+  audio.currentTime = card ? card.from : 0;
+  audio.play().then(() => {
+    value.plays = (value.plays || 0) + 1;
+    labels();
+    frame = requestAnimationFrame(tick);
+  }).catch(() => { playing = null; labels(); });     // a blocked autoplay waits for a tap
+}
+audio.addEventListener("timeupdate", () => { if (!audio.paused && audio.currentTime >= stopAt) finish(); });
+audio.addEventListener("ended", finish);
+audio.addEventListener("error", () => { $("problem").textContent = "This recording could not be loaded."; });
+function labels() {
+  $("whole").firstChild.textContent = playing === "whole" ? "◼ Stop" : "▶ Whole stretch";
+  document.querySelectorAll("[data-play]").forEach((b) => {
+    b.textContent = playing === Number(b.dataset.play) ? "◼ Stop" : "▶ This passage";
+  });
+}
+
+function passageText(card, index) {
+  const chars = Array.from(card.text), [from, to] = card.match;
+  const cuts = new Set([0, chars.length, from, to]);
+  for (const [a, b] of card.timing) { cuts.add(a); cuts.add(Math.min(b, chars.length)); }
+  const points = [...cuts].sort((a, b) => a - b);
+  const p = el("p"), mark = el("mark");
+  for (let i = 0; i + 1 < points.length; i++) {
+    const [a, b] = [points[i], points[i + 1]];
+    const node = el("span", {}, chars.slice(a, b).join(""));
+    const timed = card.timing.find(([x, y]) => a >= x && b <= y);
+    if (timed) lit.push([node, timed[2], index]);
+    if (a >= from && b <= to) { if (!mark.parentNode) p.append(mark); mark.append(node); } else p.append(node);
+  }
+  return p;
+}
+
+// ---------- answers ----------
+const names = () => t.items[t.current].cards.map((_, i) => LETTERS[i]);
+const judged = () => names().every((n) => typeof (value.good || {})[n] === "boolean");
+const complete = () => value.cannot || (judged() && (names().length === 1 || value.best));
+
+function save() {
+  clearTimeout(noteTimer); noteTimer = null;
+  const answer = JSON.parse(JSON.stringify(value));
+  if (complete()) t.save(shown, answer);
+  else if (Object.keys(value.good || {}).length || value.best || value.note) t.flag(shown, answer);
+  else t.clear(shown);
+}
+function changed() { delete value.cannot; save(); render(); advance(); }
+function advance() {
+  if (document.activeElement === $("note")) return;
+  const here = t.current;
+  $("hint").textContent = complete() ? "Saved. Next with →" : judged() ? "Now: which one is best?" : "";
+  if (value.cannot) setTimeout(() => { if (t.current === here) t.nextOpen(); }, 450);
+}
+function setGood(name, answer) {
+  value.good = { ...value.good };
+  if (value.good[name] === answer) delete value.good[name]; else value.good[name] = answer;
+  if (value.good[name] === true && value.marks) delete value.marks[name];
+  changed();
+}
+function setBest(name) { value.best = value.best === name ? undefined : name; changed(); }
+function toggleFault(name, fault) {
+  const had = (value.marks || {})[name] || [];
+  value.marks = { ...value.marks, [name]: had.includes(fault) ? had.filter((f) => f !== fault) : [...had, fault] };
+  changed();
+}
+
+function render() {
+  const item = t.items[t.current];
+  lit = [];
+  $("cards").lang = item.language;
+  $("cards").replaceChildren(...item.cards.map((card, i) => {
+    const name = LETTERS[i], good = (value.good || {})[name], marks = (value.marks || {})[name] || [];
+    const press = (on, cls, label, run) => el("button", { type: "button", class: cls, "aria-pressed": String(on), onclick: run }, label);
+    return el("div", { class: "passage" + (value.best === name ? " best" : "") },
+      passageText(card, i),
+      el("div", { class: "row" },
+        el("span", { class: "letter" }, name),
+        el("button", { type: "button", dataset: { play: i }, onclick: () => play(i) }, "▶ This passage"),
+        el("small", {}, `${card.seconds} s`),
+        el("span", { class: "spacer" }),
+        press(good === true, "good", "Good enough", () => setGood(name, true)),
+        press(good === false, "bad", "Not good", () => setGood(name, false)),
+        item.cards.length > 1 ? press(value.best === name, "good", "★ Best", () => setBest(name)) : null),
+      good === false ? el("div", { class: "faults" }, FAULTS.map(([key, label]) =>
+        press(marks.includes(key), "bad", label, () => toggleFault(name, key)))) : null);
+  }));
+  $("equal").hidden = item.cards.length === 1;
+  $("equal").setAttribute("aria-pressed", String(value.best === "equal"));
+  $("equal").classList.toggle("primary", value.best === "equal");
+  $("cannot").setAttribute("aria-pressed", String(!!value.cannot));
+  $("cannot").classList.toggle("primary", !!value.cannot);
+  labels();
+  paint();
+}
+
+function show(id, item, label) {
+  if (playing !== null) finish();
+  if (noteTimer) save();                  // a note still being typed belongs to the item we leave
+  shown = id;
+  value = JSON.parse(JSON.stringify((label && label.value) || {}));
+  $("problem").textContent = "";
+  $("hint").textContent = "";
+  $("searched").textContent = `“${item.searched}”`;
+  $("note").value = value.note || "";
+  audio.src = t.url(item.audio);
+  render();
+  play("whole");
+  goldset.prefetch(t.upcoming(3).map((next) => t.url(t.items[next].audio)));
+}
+
+$("note").addEventListener("input", () => {
+  value.note = $("note").value.trim() || undefined;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(save, 700);
+});
+$("note").addEventListener("blur", () => { if (noteTimer) save(); });
+$("whole").onclick = () => play("whole");
+$("equal").onclick = () => setBest("equal");
+$("prev").onclick = () => t.prev();
+$("next").onclick = () => t.next();
+$("cannot").onclick = () => { value.cannot = value.cannot ? undefined : true; save(); render(); advance(); };
+
+t.onItem(show);
+t.navKeys({
+  ...Object.fromEntries([0, 1, 2, 3, 4].map((i) => [String(i + 1), () => { if (t.items[t.current].cards[i]) play(i); }])),
+  " ": () => play("whole"),
+  e: () => { if (!$("equal").hidden) setBest("equal"); },
+  c: () => $("cannot").click(),
+});
+</script>
+</body>
+</html>

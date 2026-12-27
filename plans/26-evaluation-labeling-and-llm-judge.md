@@ -1,132 +1,60 @@
-# Plan 26: Evaluation, labeling, and LLM judge
+# Plan 26: One set of judged clips, for ranking and for Acervo
 
-**Status:** Planned
+**Status:** Planned.
 
-**Depends on:** nothing, but best after the pilot of
-[Plan 25](25-passage-extraction-comparison.md). A label belongs to one passage, and changing where passages start and end gives every changed passage a new ID. Labels
-collected before that would be lost. The rubric and the pilot can be prepared earlier.
+**Depends on:** [Plan 38](38-ship-better-cuts.md), released and indexed on the server. A judgement belongs to one passage, and new cuts make new passages.
+
+**Needs the owner:** one sitting with about 80 clips. A guess is 30 to 40 minutes: a screen with up to five passages took 68 seconds, and here each has one.
 
 ## Outcome
 
-Build the measuring stick for search results: a set of clips that a person has judged, so that a change
-to ranking can be shown to help or hurt. Then check whether an LLM judge agrees with the person well
-enough to speed up later experiments. Human judgments on held-out queries stay the headline evidence.
+One set of search results in which every clip is judged: is it a good example, and of which meaning? Two sessions then use it:
 
-## How the results are used
+- [Plan 27](27-ranking-features-and-diversification.md) brings better clips into the top 20;
+- Acervo's plan `docs/plans/clip-prompt.md` makes its model choose better among them, or refuse.
 
-Acervo sends a word, takes the **top 20** clips, and a language model picks at most one per meaning. So
-the first question is whether a good clip for each meaning is **among those 20**, not which clip is
-first. The order matters more where a person searches by hand.
+**Why one set.** Both need the same judgement, and the owner's time is the scarcest thing here. **Why two sessions:** if ranking and prompt change together, nobody can tell which one helped. Each keeps the other half fixed, and
+a joint run at the end checks them together. They may run in parallel. If only one can be done first, take the prompt: it makes the final choice, and only it can refuse.
 
-Acervo has its own planned session on its half, the query and the choosing prompt (`5-clip-prompt.md` in
-its `docs/plans/quality/`). It also needs judged clips for about 40 Spanish words. Use one word list, one
-rubric and one label set for both.
+## What a good clip is
 
-## Current state
+In the owner's words, after judging 44 screens: *I should hear this, and I basically should understand, even maybe abstractly, what we are talking about, and in which context this word is used.*
 
-- Retrieval tests establish deterministic behavior but do not measure whether a clip is genuinely
-  useful to a learner.
-- There is no versioned judgment format, label guidance, split policy, or review interface.
-- Public resources measure related lexical or sentence properties, not this project's full
-  query-in-authentic-speech judgment.
-- Plan 06 exports a player with a blind mode and keyboard operation, which is the review tool's core.
+- **Good:** you hear it once and understand what is going on and how the word is used. One or two complete sentences, about 15 words as a guide; rather a bit more than less. If you can imagine the situation, nothing is missing.
+- **Usable:** right meaning and understandable, but dull, a bit too long, or with a rough start or end.
+- **Bad:** wrong meaning, not understandable alone, mumbled or rushed, or the captions misheard it. A clip in which the word was never said is bad, whatever its text.
+- **No fault:** natural, untidy speech; the word at the very start or end; a passage that begins with *y* or *porque*.
 
 ## Decisions
 
-- Record **which meaning** of the word the clip shows, from the meanings in Acervo's article, or "none of
-  these". Without it a clip can be excellent and still be useless for the meaning asked.
-- Label each query–clip pair `bad`, `usable`, or `excellent`. Add multi-select flags for boundary
-  error, transcript mismatch, unclear/fast/overlapping speech, noise, context dependence, difficulty,
-  named entities, and near duplication, plus an optional note.
-- Target 30–50 Spanish queries and 15–20 candidates per query after a smaller pilot establishes that
-  the rubric works. Include words and phrases across frequencies, forms, registers, and failure
-  modes; do not inflate the dataset before reviewing label consistency. Take candidates from beyond the
-  first 20 results as well, or the set cannot show what ranking misses.
-- Spanish first. Add a small set in one more language the owner reads before claiming that a ranking
-  change helps the other 18.
-- Split by query and video so near-identical occurrences cannot leak across train/development/test.
-  Freeze a human-only test set before using judge labels.
-- Judge the clip as played, not the transcript as written. Speech clarity flags are set from
-  listening, which is why local audio is not required.
-- Use an LLM judge only offline with schema-constrained output, prompt/model provenance, and
-  calibration against repeated human labels. Judge-generated labels are visibly marked and never
-  replace the human headline benchmark.
-- Treat related public datasets as optional research inputs, not mandatory dependencies. The
-  [original GDEX criteria](https://euralex.org/elx_proceedings/Euralex2008/095_Euralex_2008_Adam%20Kilgarriff_Milos%20Husak_Katy%20McAdam_Michael%20Rundell_Pavel%20Rychly_GDEX_Automatically%20Finding_Good_Di.pdf)
-  and [later human evaluation](https://aclanthology.org/2024.lrec-main.1538/) inform the rubric.
-  CompLex/MultiLS-style resources can inform difficulty but cannot stand in for authentic
-  spoken-example labels.
+- **Claude judges every clip, and the owner judges the judge.** The judge's answers carry the numbers, and every report says how well it agreed with the owner. This replaces the rule that only human labels count as headline
+  evidence, which would have cost several hundred labels. Sonnet reached a kappa of 0.66 with the owner on [passage cuts](../experiments/passage-extraction/README.md); this question is harder, so it is measured again.
+- **The limit is fixed in advance:** kappa of at least 0.5 for "good or usable" on the random part of the owner's clips. Below that, improve the judge's prompt once on half of the clips and check on the other half. If it still fails, tell the owner before
+  anything is tuned with it.
+- **The judge cannot hear.** The owner's flags "hard to hear" and "misheard" show how much it misses, and which cheap signals (Plan 27) give such clips away.
+- **Spanish first.** Acervo's plan adds 20 English words later.
 
-### Distant supervision for training data
+## Steps
 
-Human labels will be too few to train anything beyond a small logistic model, so this plan also
-defines a cheap, larger, clearly-marked silver source for Plans 27 and 33:
+1. **Words.** 40 Spanish words, most with several meanings, common and rare, from Acervo's starter vocabularies with their articles. Nothing from the owner's own vocabulary, because this repository is public.
+2. **Candidates.** For each word the 20 results Acervo would get, and 10 drawn from the rest, or the set cannot show what ranking misses. About 1,200 clips at most. Save them once with everything Acervo sees, so that both sessions work with the same.
+3. **Judge.** For each clip: which meaning of the article or none, good / usable / bad, and flags (`misheard`, `hard_to_follow`, `needs_context`, `cut_badly`, `too_long`, `too_short`, `song_or_noise`). Reuse `ask_claude` and the two passes from
+   `experiments/passage-extraction/`.
+4. **The owner's 80.** 50 at random, to measure the judge, and 30 where its two passes or its meaning are unsure, where a label teaches most. A Goldset task with the packaged player in blind mode, so no audio has to be downloaded. One screen: play, meaning, good / usable / bad,
+   optional flags with `hard to hear` among them, and **"the example itself is bad"**, which the last task lacked. Show the meanings as short labels, large enough for an iPad. Ask for the fast answer first; the rest is optional.
+5. **Split by word**, 28 to work with and 12 kept aside. Both sessions use the same split and look at the 12 once.
+6. **Report:** how many clips are good, by rank and by word; the share of meanings with a good clip in the top 20 and among all 30; the judge against the owner; which flags go with "hard to hear".
+7. **Is the corpus large enough?** The owner's guess is that one clip in ten is good. If the share is p, about 3/p clips per meaning are needed to have one good one 19 times out of 20: 30 for one in ten. Compare with what 1,500 videos give, and say if the target should change.
 
-- Curated dictionary example sentences are positives and random corpus segments containing the same
-  headword are negatives. This is the approach in
-  [Khan et al. 2021's GDEX experiment](https://onlinelibrary.wiley.com/doi/abs/10.1155/2021/2553199),
-  which reached about 77% accuracy on English good-example prediction under distant supervision.
-- Candidate sources: Tatoeba sentences (CC-BY 2.0 FR, already the example source for JMdict and
-  OpenRussian), Wiktionary usage examples from `kaikki.org` wiktextract dumps that the companion
-  Acervo repository already downloads, and the
-  [English GDEX dataset](https://github.com/MuhammadYaseenKhan/english-gdex), which stays a local-only
-  research candidate until its absent or unclear license is resolved.
-- State the domain gap plainly. These are written, curated sentences, so they supervise *general
-  example goodness* — the query-independent half of Plan 27's feature split — and not spoken-clip
-  usefulness. They are pretraining and feature-validation material, never evaluation data.
-- The LLM judge is the second silver source, with its own provenance and lower weight.
+## Files
 
-## Implementation work
+`evaluation/clips-v1/`: words with meanings, candidates, judgements with their source (`owner` or `judge`, model, prompt version), the split, and a README with the numbers. Scan the texts and titles for blocked content before the first commit.
 
-1. Write the rubric with positive/negative examples, flag definitions, and guidance for borderline
-   cases. Pilot it on a small shared set and revise once before freezing version 1.
-2. Define a versioned judgment record with query, stable segment ID, shown text/timing/provenance,
-   label, flags, reviewer pseudonym/ID, timestamp, rubric version, and optional note.
-3. Make a labelling task in Goldset, the owner's labelling server, instead of building another review
-   page: it already has progress, saved labels and resume. The task page plays the clip in the packaged
-   player's blind mode.
-4. Generate a reproducible candidate pool containing deterministic, random, and later ranker output
-   without silently replacing candidates after labeling begins.
-5. Collect the target Spanish benchmark, duplicate a useful subset across reviewers where possible,
-   adjudicate important disagreements, and assign leakage-safe splits.
-6. Add a provider-injected offline judge command that emits the same label/flag schema plus
-   confidence/rationale fields, prompt/model/provider version, and source-label provenance.
-7. Measure exact/weighted agreement, per-class precision/recall, confusion, and flag agreement on a
-   human-labeled development set and once on held-out data. Record both successful and negative
-   calibration findings.
-8. Build the distant-supervision dataset from at least one licensed source, with a documented
-   extraction method, headword alignment, negative sampling procedure, and size, and measure how well
-   its labels correlate with human labels on the overlapping subset.
-9. Add a short research-data registry recording each candidate dataset's purpose, source, license
-   status, permitted use, and whether it was actually used.
+## Done when
 
-## Public interfaces and data
+The two sessions can start from the folder alone, and the judge has passed its limit or the owner knows that it did not.
 
-- Human, judge, and distant-supervision records share identifiers and label vocabularies but require
-  `label_source: human|llm|distant` with source-specific provenance.
-- Labels are pulled from Goldset into this repository as a stable, versioned snapshot.
-- Published benchmark material includes only source content and identifiers that can legally be
-  redistributed; a reproducible local build may fill licensed or local-only inputs.
+## Left out
 
-## Acceptance tests and verification
-
-- Schema/rubric tests reject unknown labels, invalid flags, missing provenance, and records whose
-  candidate snapshot no longer matches.
-- The task page is checked for play and replay, context, and blind mode.
-- The report gives the share of word meanings with at least one usable clip in the top 20.
-- The dataset report describes query/candidate selection, label distribution, agreement,
-  adjudication, splits, missing data, and known biases.
-- Judge evaluation reports agreement and confusion against human labels and never mixes judge rows
-  into the human-only headline metric.
-- The distant-supervision report states its size, license, extraction method, and measured
-  correlation with human labels, including a negative finding if the correlation is weak.
-- Every external dataset actually used has a recorded compatible license and provenance.
-
-## Non-goals
-
-- Crowdsourcing infrastructure, a universal pedagogical rubric, or a large multilingual benchmark in
-  the first pass.
-- Using LLM or distant labels online, hiding them as human gold, or requiring an API key for
-  evaluation.
-- Treating lexical difficulty data or written dictionary examples as direct spoken-clip relevance
-  labels.
+- **Training data from dictionary examples.** Written, tidy sentences say little about speech, and the judge gives labels of the right kind.
+- A register of research datasets, several reviewers, more languages.

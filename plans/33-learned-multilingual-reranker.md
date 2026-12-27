@@ -7,8 +7,8 @@ that its simple model cannot bring in.
 
 ## Outcome
 
-Establish whether a neural reranker beats the interpretable baseline on this task, using human gold
-plus lower-weight provenance-marked silver labels. Promote it only when it improves held-out ranking
+Establish whether a neural reranker beats the interpretable baseline on this task, using the judged clips
+of Plan 26. Promote it only when it improves held-out ranking
 without placing more bad examples near the top; otherwise publish the negative result and keep the
 logistic ranker.
 
@@ -22,11 +22,9 @@ logistic ranker.
 
 ## Current state
 
-- Plan 27 supplies an auditable feature baseline and a leakage-safe evaluation harness.
-- Plan 26 supplies a small human gold set, an optional calibrated judge, and a larger written-example
-  distant-supervision set.
-- Human labels will initially be few and Spanish-heavy, making an unconstrained model comparison
-  likely to overfit.
+- Plan 27 supplies an explainable baseline and the way to measure it.
+- Plan 26 supplies about 1,200 clips of 40 Spanish words, judged by Claude, and about 80 of them also by the owner.
+- 40 words of one language are few, so training a model on them is likely to overfit. The judge can label more words cheaply.
 
 ## Decisions
 
@@ -44,10 +42,7 @@ logistic ranker.
   note.
 - Fine-tune the three-class judgment task or an ordinal equivalent, then derive a ranking score that
   rewards `excellent` and penalizes `bad`.
-- Consider a two-stage schedule: pretrain on Plan 26's distant-supervision data, then fine-tune on
-  human labels. This is the standard remedy for a small gold set and is worth reporting either way.
-- Human labels receive full weight. Calibrated judge labels may expand training with lower sample
-  weight and explicit provenance; development and test headline results remain human-only.
+- Train on the judge's labels, for more words than Plan 26 has. Test on the 12 words that Plan 26 keeps aside, and say how well the judge agreed with the owner.
 - Compare against Plan 27 under identical candidate pools and splits. Evaluate overall and by
   language and query type when sample sizes support a meaningful reading.
 - Keep artifacts external by default because of size, but permit a licensed model, config or result
@@ -64,10 +59,9 @@ logistic ranker.
    record it as its own result row before any training.
 3. Encode query, matched form, source sentence, and a small provenance marker without leaking video
    identity or target labels. Document truncation and non-Latin handling.
-4. Train the variants that the zero-shot result justifies — human-only, human plus lower-weight
-   judge, and optionally distant-supervision pretraining — within a modest compute budget. Save
+4. Train the variants that the zero-shot result justifies, within a modest compute budget. Save
    checkpoints only when needed for comparison.
-5. Calibrate score outputs on human development data and run the unchanged human-only test once for
+5. Calibrate score outputs on the working words and run the unchanged test on the 12 others once for
    the final comparison.
 6. Integrate the selected checkpoint behind an optional `ranking-ml` dependency and configuration
    with batched candidate inference. A load or inference failure uses the interpretable ranker and
@@ -75,7 +69,7 @@ logistic ranker.
 7. Produce a model card with intended use, languages and data, label provenance, licensing, metrics,
    limitations, environmental and compute notes, and artifact retrieval and checksum details.
 8. Publish the experiment configuration and report whether promoted or rejected, including per-query
-   failures and the measured effect of judge and distant supervision.
+   failures.
 
 ## Public interfaces and data
 
@@ -92,7 +86,7 @@ logistic ranker.
 - A tiny fixture trains, loads and scores deterministically enough for CI without downloading the
   real model; the full experiment is a separately recorded command.
 - The report compares deterministic, random, logistic, zero-shot cross-encoder, fine-tuned, and
-  best-plus-diversity rankings on the same human-only test candidates and metrics.
+  best-plus-diversity rankings on the same test candidates and metrics.
 - Optional inference batches candidates and falls back to the logistic baseline on missing weights,
   unsupported runtime, or recoverable model failure.
 - Latency of the promoted option is measured on the target hardware and stated next to its quality
@@ -103,5 +97,5 @@ logistic ranker.
 
 - A large generative ranker, an online serving dependency, an architecture sweep, or claiming broad
   multilingual quality from a small Spanish-heavy test.
-- Training on the human-only test set or presenting judge or distant labels as gold.
+- Training on the test words, or presenting the judge's labels as the owner's.
 - Requiring model weights for core package installation or exact retrieval.

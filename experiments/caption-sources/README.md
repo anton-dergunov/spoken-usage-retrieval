@@ -105,7 +105,7 @@ channel. Thai (8 of 8 unpunctuated; Thai does not normally use full stops) and C
 The change falls during 2025. The sample is mostly recent, so the early years are thin. It agrees with the local Spanish
 index, where all 32 unpunctuated videos are from 2024 or 2025. Reaching 250 videos per language with punctuated captions
 therefore means preferring recent videos, or cutting passages without punctuation
-([Plan 25](../../plans/25-passage-extraction-comparison.md)).
+([measured later](../passage-extraction/README.md)).
 
 ### Channels rejected earlier for having no captions
 

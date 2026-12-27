@@ -191,9 +191,9 @@ The intended output is a clip that starts shortly before the relevant utterance 
 sentence or conversational turn is complete, which is why clips carry a small amount of padding on
 each side.
 
-Better boundaries are a progression, not a single fix: subtitle timestamps, then punctuation
-restoration, then pause inference, then audio VAD, then ASR word timestamps, then forced alignment.
-The baseline deliberately stops at the first two.
+Better boundaries are a progression, not a single fix, and the next step is measured. On clips without punctuation the owner found 17% of today's passages good, and 88% of
+those cut by a small sentence-splitting model together with the pauses. With punctuation it is enough that a pause no longer cuts
+([comparison of methods](../experiments/passage-extraction/README.md)). Neither needs audio. [Plan 38](../plans/38-ship-better-cuts.md) builds both.
 
 ### Retrieval
 
@@ -390,7 +390,7 @@ horizontal overflow.
 What the baseline cannot yet answer. Each linked plan carries the method:
 
 - Is speech recognition on a small server good enough for Chinese? [Postponed](../plans/postponed/README.md), because creator captions suffice for now.
-- Do retrieved clips actually help a learner, and can any ranker beat the deterministic baseline
+- How many retrieved clips are good examples, and can any ranker beat the deterministic baseline
   ([Plan 26](../plans/26-evaluation-labeling-and-llm-judge.md),
   [Plan 27](../plans/27-ranking-features-and-diversification.md),
   [Plan 33](../plans/33-learned-multilingual-reranker.md))?
@@ -445,8 +445,8 @@ not a side effect of a feature.
   source-only when absent, and a blind mode (no rank or score) serves the labeling tool.
 - **Honest degradation.** Missing model, missing audio, missing key, and missing alignment each have
   a documented visible state, never a silently fabricated value.
-- **Evaluation evidence.** Human labels are the only headline evidence. Judge and distant-supervision
-  labels carry explicit provenance and never enter the held-out test set.
+- **Evaluation evidence.** A language model may judge, but only after its agreement with a person was measured on the same
+  question, against a limit fixed in advance. Every report states that agreement, and every label says who gave it.
 - **Data.** Credentials stay local and untracked. Other artifacts are untracked by default and may be
   published deliberately when licensing, size, and reproducibility make that reasonable. Project
   code is MIT; data and model licences are independent of it.
@@ -459,5 +459,5 @@ phrases with judgments — makes experiments meaningfully comparable, and metric
 Recall@K for candidate generation, MRR and NDCG for ranking, pairwise preference accuracy, phrase
 recall, boundary error, and diversity.
 
-Two commitments hold across every ranking experiment: human labels are the only headline evidence,
-and a deterministic baseline plus a seeded random control are always reported alongside any model.
+Two commitments hold across every ranking experiment: a judge's labels count only together with its
+measured agreement with a person, and a deterministic baseline plus a seeded random control are always reported alongside any model.

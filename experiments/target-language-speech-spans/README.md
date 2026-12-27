@@ -5,7 +5,7 @@
 (pooled span precision **0.961**, 123/128, no hard failures). Still **not promotable**: no impostor
 set, no CTC verification and no DS923+ cost measurement.
 
-Prerequisite for [Plan 25](../../plans/25-passage-extraction-comparison.md): passages can only
+Prerequisite for [cutting passages](../passage-extraction/README.md) from such videos: passages can only
 be cut from speech that is actually in the catalogue's language.
 
 ## Decision this experiment exists to make
