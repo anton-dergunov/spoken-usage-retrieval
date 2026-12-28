@@ -1,6 +1,6 @@
 # Plan 38: Ship the better cuts
 
-**Status:** Planned, next.
+**Status:** In progress. Steps 1 and 2 are measured ([report](../experiments/better-cuts/README.md)); step 3 is next.
 
 **Depends on:** nothing. It comes before Plan 26, because new cuts give passages new IDs and would throw away labels collected earlier.
 
@@ -28,23 +28,24 @@ Passages that start and end where a sentence does, also where captions have no p
 
 ## Steps
 
-1. **Speed first, on the DS923+.** Time `sat-12l-sm` on its processor for a few hours of captions, with 2 threads, and note the memory. Do the same with `sat-3l-sm`, and score it on the known sentence ends (`stage_tune`).
-   Take the small one if the large one adds more than about an hour to a night with 100 new videos and the small one loses little. The server has 20 GB of memory, about 14 of them free.
-2. **Settle the very short sentences.** 47% of the passages in punctuated Spanish have fewer than 6 words, and the owner accepted 2 of 10 passages that short. Compare today's joining (under 4 words, and only where no sentence ended) with
-   joining a short sentence to its neighbour up to about 8 words, never over a change of speaker other than a question and its answer. Sonnet judges about 60 Spanish clips, with the prompt of the experiment changed in one point: a passage may begin
-   with a conjunction. Ship it if it wins by 10 points or more and the interval excludes zero. It must be decided now, because it changes IDs too.
+1. ✅ **Speed on the DS923+.** `sat-12l-sm` stays: 4.9 seconds per block, 1.3 GB with 4 texts at once, 2 threads. It reads in steps of 384 tokens, Chinese in steps of 256. The first full build needs about 2.2 hours for the model,
+   and 100 new videos take 32 minutes (Spanish without punctuation) to 101 minutes (Chinese). `sat-3l-sm` is four times as fast but loses too much (F1 0.674 instead of 0.723).
+2. ✅ **Very short sentences: not shipped as tested.** Joining a passage under 8 words to its neighbour won by 10.8 points, but the interval (−0.8 to 22.5) includes zero. **Open for the owner:** test a better rule on new clips, which
+   leaves long sentences alone, or keep today's joining. It must be decided before the release, because it changes IDs too. The code is an option of `segment_payload` (`join_below`), off by default.
 3. **Move the method into the product.** `cut_by_scores`, `required_cuts`, `pause_strength`, `fused_scores`, `model_text` and `is_punctuated` go from `experiments/passage-extraction/passages.py` to `src/speech_retrieval/`; the experiment
-   imports them from there. `segment_payload` already takes a `split`. Settings come from `tuning.json`; Chinese uses SaT's threshold as described in the report.
+   imports them from there. `segment_payload` already takes a `split`. Settings come from `experiments/better-cuts/tuning-384.json`; Chinese keeps the pilot's `tuning.json` with SaT's threshold as described there.
+   The extra must ask for `tokenizers<1`, or `wtpsplit-lite` does not start.
 4. **Keep SaT's scores.** Store them per caption track in `derived/`, under the checksum of the captions and the model's version. Otherwise each full rebuild, which every change of the indexing code causes, runs the model over the whole corpus.
    Add the new module to `INDEXING_MODULES`, and record the method in the index.
-5. **Check English and Russian with Sonnet**, about 40 clips each, new cuts against today's. Take the captions from the production server, not from YouTube. A language where the new cuts are worse keeps the rules.
+5. **Check English and Russian with Sonnet**, about 40 clips each, new cuts against today's. A copy of the server's captions is in `data/experiments/better-cuts/server`. It has no English or Russian track without punctuation, so
+   half of the clips have it removed, and the report says that this is a simulation. A language where the new cuts are worse keeps the rules.
 6. **Update** `docs/design.md` (segmentation), `docs/hosting.md` (the extra, its size, memory and download) and the changelog, and release. Acervo's image needs the extra and the model.
 7. **After the release**, set `SPEECH_RETRIEVAL_TARGET_VIDEOS=1500` on the server (decided by the owner; 500 today). At 100 new videos a night for four languages that is about six weeks. It follows this plan because older videos are the ones without punctuation.
 
 ## What it costs
 
 - **Changed passages get new IDs.** Clips stored in Acervo keep their text and times, but some lose the link to their passage, and their word alignment is made again. After version 0.7.0 this was 192 of 412. Count it before the release.
-- The first update on the server is a full build with the model. Tell the owner how long it will take, from step 1.
+- The first update on the server is a full build with the model. It takes about 2.2 hours for the model plus about 6 minutes for the index. Search works meanwhile.
 
 ## Done when
 

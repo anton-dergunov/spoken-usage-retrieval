@@ -1,0 +1,285 @@
+{
+ "blocks": {
+  "en": {
+   "videos": 109,
+   "hours": 56.5,
+   "need_the_model": 0,
+   "their_hours": 0.0,
+   "blocks": {
+    "256": 0,
+    "384": 0
+   }
+  },
+  "es": {
+   "videos": 389,
+   "hours": 125.1,
+   "need_the_model": 69,
+   "their_hours": 11.6,
+   "blocks": {
+    "256": 354,
+    "384": 270
+   }
+  },
+  "ru": {
+   "videos": 8,
+   "hours": 5.5,
+   "need_the_model": 0,
+   "their_hours": 0.0,
+   "blocks": {
+    "256": 0,
+    "384": 0
+   }
+  },
+  "zh": {
+   "videos": 110,
+   "hours": 37.3,
+   "need_the_model": 110,
+   "their_hours": 37.3,
+   "blocks": {
+    "256": 1365,
+    "384": 969
+   }
+  }
+ },
+ "speed_on_the_server": [
+  {
+   "model": "sat-12l-sm",
+   "threads": 2,
+   "batch": 4,
+   "blocks": 12,
+   "seconds_per_block": 5.011,
+   "cpu_seconds_per_block": 6.042,
+   "load_seconds": 1.5,
+   "memory_after_load_mb": 1256,
+   "peak_memory_mb": 1256,
+   "onnxruntime": "1.29.0"
+  },
+  {
+   "model": "sat-3l-sm",
+   "threads": 2,
+   "batch": 4,
+   "blocks": 24,
+   "seconds_per_block": 1.175,
+   "cpu_seconds_per_block": 1.483,
+   "load_seconds": 1.1,
+   "memory_after_load_mb": 1134,
+   "peak_memory_mb": 1134,
+   "onnxruntime": "1.29.0"
+  },
+  {
+   "model": "sat-12l-sm",
+   "threads": 2,
+   "batch": 1,
+   "blocks": 8,
+   "seconds_per_block": 5.259,
+   "cpu_seconds_per_block": 8.249,
+   "load_seconds": 1.4,
+   "memory_after_load_mb": 1255,
+   "peak_memory_mb": 1255,
+   "onnxruntime": "1.29.0"
+  },
+  {
+   "model": "sat-12l-sm",
+   "threads": 2,
+   "batch": 32,
+   "blocks": 32,
+   "seconds_per_block": 4.675,
+   "cpu_seconds_per_block": 5.111,
+   "load_seconds": 1.4,
+   "memory_after_load_mb": 1255,
+   "peak_memory_mb": 2380,
+   "onnxruntime": "1.29.0"
+  },
+  {
+   "model": "sat-3l-sm",
+   "threads": 2,
+   "batch": 32,
+   "blocks": 32,
+   "seconds_per_block": 1.177,
+   "cpu_seconds_per_block": 1.297,
+   "load_seconds": 1.2,
+   "memory_after_load_mb": 1134,
+   "peak_memory_mb": 2258,
+   "onnxruntime": "1.29.0"
+  },
+  {
+   "model": "sat-12l-sm",
+   "threads": 2,
+   "batch": 4,
+   "blocks": 12,
+   "seconds_per_block": 4.804,
+   "cpu_seconds_per_block": 5.956,
+   "load_seconds": 1.4,
+   "memory_after_load_mb": 1255,
+   "peak_memory_mb": 1255,
+   "onnxruntime": "1.29.0"
+  }
+ ],
+ "chinese_steps": {
+  "videos": 38,
+  "cuts": {
+   "128": 8014,
+   "256": 8030,
+   "384": 8072
+  },
+  "f1_against_step_128": {
+   "256": 0.8858140114684617,
+   "384": 0.8505532761407435
+  },
+  "f1_384_against_256": 0.8338094646627748
+ },
+ "sentence_ends": {
+  "sat-12l-sm, step 256": {
+   "settings": {
+    "pause_percentile": 85,
+    "pause_percentile_punctuated": null,
+    "sat_threshold": 0.3,
+    "offset": -0.7953698365368407,
+    "sat": 0.6523848313566769,
+    "pause": 1.1966162123648263
+   },
+   "test": {
+    "rules": {
+     "precision": 0.4996468926553672,
+     "recall": 0.35795598279787505,
+     "f1": 0.4170965364775239
+    },
+    "pause": {
+     "precision": 0.44108250328885545,
+     "recall": 0.593726283835062,
+     "f1": 0.5061462152253612
+    },
+    "sat": {
+     "precision": 0.6166235832173395,
+     "recall": 0.7844674930432582,
+     "f1": 0.6904920953017145
+    },
+    "sat-pause": {
+     "precision": 0.706888246628131,
+     "recall": 0.7424740703263344,
+     "f1": 0.7242442936458975
+    }
+   }
+  },
+  "sat-12l-sm, step 384": {
+   "settings": {
+    "pause_percentile": 85,
+    "pause_percentile_punctuated": null,
+    "sat_threshold": 0.3,
+    "offset": -0.8295307348115282,
+    "sat": 0.6427194998362605,
+    "pause": 1.214655003754016
+   },
+   "test": {
+    "rules": {
+     "precision": 0.4996468926553672,
+     "recall": 0.35795598279787505,
+     "f1": 0.4170965364775239
+    },
+    "pause": {
+     "precision": 0.44108250328885545,
+     "recall": 0.593726283835062,
+     "f1": 0.5061462152253612
+    },
+    "sat": {
+     "precision": 0.6161636219221605,
+     "recall": 0.7849734378952694,
+     "f1": 0.6903993770163532
+    },
+    "sat-pause": {
+     "precision": 0.7093476144109055,
+     "recall": 0.7371616493802176,
+     "f1": 0.7229872224289791
+    }
+   }
+  },
+  "sat-3l-sm, step 256": {
+   "settings": {
+    "pause_percentile": 85,
+    "pause_percentile_punctuated": null,
+    "sat_threshold": 0.3,
+    "offset": -0.653554383799247,
+    "sat": 0.6400099821889861,
+    "pause": 1.4468349034381074
+   },
+   "test": {
+    "rules": {
+     "precision": 0.4996468926553672,
+     "recall": 0.35795598279787505,
+     "f1": 0.4170965364775239
+    },
+    "pause": {
+     "precision": 0.44108250328885545,
+     "recall": 0.593726283835062,
+     "f1": 0.5061462152253612
+    },
+    "sat": {
+     "precision": 0.5213766187688487,
+     "recall": 0.7434859600303567,
+     "f1": 0.6129301355578728
+    },
+    "sat-pause": {
+     "precision": 0.5969218780440289,
+     "recall": 0.7751075132810523,
+     "f1": 0.6744441998679287
+    }
+   }
+  }
+ },
+ "short_sentences": {
+  "videos": 320,
+  "drawn": 640,
+  "differ": 231,
+  "counts": {
+   "today": {
+    "passages": 114013,
+    "under_6": 49659,
+    "under_8": 63078,
+    "over_25": 9112,
+    "words": 1084791
+   },
+   "joined": {
+    "passages": 70788,
+    "under_6": 4123,
+    "under_8": 6146,
+    "over_25": 9112,
+    "words": 1084791,
+    "new": 28962
+   }
+  },
+  "judged": 60,
+  "good": {
+   "today": 0.7333333333333333,
+   "joined": 0.8416666666666667
+  },
+  "difference": {
+   "difference": 0.10833333333333334,
+   "low": -0.008333333333333333,
+   "high": 0.225
+  },
+  "best": {
+   "joined": 61,
+   "today": 37,
+   "equal": 22
+  },
+  "faults": {
+   "today": {
+    "starts_mid": 6,
+    "too_short": 25,
+    "other": 3,
+    "ends_mid": 3
+   },
+   "joined": {
+    "other": 14,
+    "starts_mid": 7
+   }
+  },
+  "judge_with_itself": {
+   "cards": 140,
+   "same": 0.95,
+   "kappa": 0.8703017469560613
+  },
+  "planted_bad_cuts_rejected": "10 of 10",
+  "ship": false
+ }
+}

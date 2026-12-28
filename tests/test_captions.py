@@ -85,9 +85,9 @@ def words(text, *, start=0.0, step=0.3):
     return {"events": events}
 
 
-def cut(text, language="es", kind="automatic"):
+def cut(text, language="es", kind="automatic", **options):
     segments = segment_payload(
-        words(text), video_id="v", source_language=language, caption_kind=kind
+        words(text), video_id="v", source_language=language, caption_kind=kind, **options
     )
     return [segment.text for segment in segments]
 
@@ -159,6 +159,24 @@ def test_a_question_and_its_short_answer_stay_together():
     # Without a speaker sign nobody is known to answer, and after a pause it is no answer.
     assert cut("¿Tienes un poco de tiempo? No.") == ["¿Tienes un poco de tiempo?", "No."]
     assert len(cut("How are you doing today? | >> Good.", "en")) == 2
+
+
+def test_short_sentences_are_joined_only_where_it_is_asked_for():
+    text = "Hola. Me llamo Ana. Vivo en una casa muy vieja. Vale."
+    assert cut(text) == ["Hola.", "Me llamo Ana.", "Vivo en una casa muy vieja.", "Vale."]
+    # On to the next sentence until there are enough words, and the last one goes back.
+    assert cut(text, join_below=8) == [text]
+    assert cut("Vale. " + "palabra " * 24 + "fin.", join_below=8) == [
+        "Vale.",
+        "palabra " * 24 + "fin.",
+    ]
+
+
+def test_short_sentences_are_not_joined_over_a_silence_or_another_speaker():
+    assert cut("Muy bien. | Me llamo Ana.", join_below=8) == ["Muy bien.", "Me llamo Ana."]
+    assert cut("Muy bien. >> Me llamo Ana.", join_below=8) == ["Muy bien.", "Me llamo Ana."]
+    answered = "¿Cómo te llamas ahora? >> Me llamo Ana."
+    assert cut(answered, join_below=8) == [answered]
 
 
 def test_a_speaker_sign_inside_a_sentence_does_not_cut_it():

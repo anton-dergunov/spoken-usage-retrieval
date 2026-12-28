@@ -40,7 +40,13 @@ MAX_OUTPUT = 16_000
 class Sat:
     """`sat-12l-sm`. Its published ONNX file and the same weights on the GPU agree within 0.005."""
 
-    def __init__(self, name: str = "sat-12l-sm") -> None:
+    def __init__(self, name: str = "sat-12l-sm", *, stride: int = 256, gpu: bool = True) -> None:
+        self.stride = stride
+        if not gpu:
+            from wtpsplit_lite import SaT as OnnxSaT
+
+            self.sat = cast(Any, OnnxSaT(name, ort_providers=["CPUExecutionProvider"]))
+            return
         import torch
         from huggingface_hub import hf_hub_download
         from safetensors.torch import load_file
@@ -57,7 +63,7 @@ class Sat:
             self.sat.model = _OnGpu(model.eval().to("mps"), self.sat.model.config)
 
     def __call__(self, text: str) -> Any:
-        return self.sat.predict_proba(text, stride=256, block_size=512)
+        return self.sat.predict_proba(text, stride=self.stride, block_size=512, batch_size=8)
 
 
 class _OnGpu:

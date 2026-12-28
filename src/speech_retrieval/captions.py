@@ -33,6 +33,8 @@ ROMANIZED_SHARE = 0.2
 # they come from automatic ones, which time every word (`experiments/caption-sources`).
 CREATOR_CAPTION_LANGUAGES = frozenset({"zh"})
 SHORT_WORDS = 4
+# Where short sentences are joined, they are not joined to more than this many words.
+JOINED_WORDS = 25
 CONFIDENCE = {
     "punctuation": 1.0,
     "speaker": 0.9,
@@ -311,6 +313,43 @@ def _merge_short_segments(
     return merged
 
 
+def _join_short_sentences(
+    groups: list[tuple[list[TimedUnit], str]],
+    caption_kind: str,
+    pause_seconds: float,
+    hard_seconds: float,
+    minimum: int,
+) -> list[tuple[list[TimedUnit], str]]:
+    """Passages of fewer than `minimum` words together with the next sentence, or the previous one.
+
+    Never over a silence or a change of speaker, except between a question and its answer.
+    """
+
+    def joinable(units: list[TimedUnit], following: list[TimedUnit]) -> bool:
+        words = _words(units), _words(following)
+        answered = units[-1].text.rstrip("\"'»”’)").endswith(("?", "？", "؟"))
+        return (
+            all(words)
+            and sum(words) <= JOINED_WORDS
+            and following[0].start - units[-1].end < pause_seconds
+            and following[-1].end - units[0].start <= hard_seconds
+            and (answered or not _starts_turn(following[0], caption_kind))
+        )
+
+    joined: list[tuple[list[TimedUnit], str]] = []
+    index = 0
+    while index < len(groups):
+        units, reason = groups[index]
+        index += 1
+        while _words(units) < minimum and index < len(groups) and joinable(units, groups[index][0]):
+            units, reason = units + groups[index][0], groups[index][1]
+            index += 1
+        if _words(units) < minimum and joined and joinable(joined[-1][0], units):
+            units = joined.pop()[0] + units
+        joined.append((units, reason))
+    return joined
+
+
 def _sentence_end(text: str, language: str, following: str) -> str | None:
     if trails_off(text):
         return None if following[:1].islower() else "ellipsis"
@@ -371,6 +410,7 @@ def segment_payload(
     hard_seconds: float = 15.0,
     hard_tokens: int = 32,
     split: Callable[..., Groups] = split_by_rules,
+    join_below: int = 0,
 ) -> list[Segment]:
     units = manual_units(payload) if caption_kind == "manual" else automatic_units(payload)
     if not units:
@@ -378,6 +418,10 @@ def segment_payload(
 
     groups = split(units, source_language, caption_kind, pause_seconds, hard_seconds, hard_tokens)
     groups = _merge_short_segments(groups, caption_kind, pause_seconds, hard_seconds, hard_tokens)
+    if join_below:
+        groups = _join_short_sentences(
+            groups, caption_kind, pause_seconds, hard_seconds, join_below
+        )
     segments = [
         _segment_from_units(
             video_id,

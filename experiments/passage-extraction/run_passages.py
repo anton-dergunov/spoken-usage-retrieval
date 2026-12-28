@@ -92,7 +92,7 @@ class Track:
         read_units = manual_units if self.kind == "manual" else automatic_units
         return read_units(self.payload())
 
-    def segments(self, split: P.Split) -> list[Segment]:
+    def segments(self, split: P.Split, join_below: int = 0) -> list[Segment]:
         return segment_payload(
             self.payload(),
             video_id=self.video_id,
@@ -100,20 +100,23 @@ class Track:
             caption_kind=self.kind,
             video_duration=self.duration,
             split=split,
+            join_below=join_below,
         )
 
 
-def tracks(language: str, channels: Sequence[str]) -> list[Track]:
-    """The caption track that the product uses, of every cached video of these channels."""
+def tracks(
+    language: str, channels: Sequence[str] | None, roots: Sequence[Path] = CAPTIONS
+) -> list[Track]:
+    """The caption track that the product uses, of every cached video of these channels, or of all."""
     wanted = "manual" if language == "zh" else "automatic"
     found: dict[str, Track] = {}
-    for root in CAPTIONS:
+    for root in roots:
         for path in sorted((root / language).glob("*/*/metadata.json")):
             data = json.loads(path.read_text(encoding="utf-8"))
             if (
                 data["caption_kind"] != wanted
                 or not data.get("is_source", True)
-                or data["channel_config_id"] not in channels
+                or (channels is not None and data["channel_config_id"] not in channels)
                 or is_blocked_channel(data.get("channel_id"))
                 or (wanted == "automatic" and not data["provider_track_id"].endswith("-orig"))
             ):
@@ -144,14 +147,20 @@ def probabilities(name: str) -> dict[str, list[float]]:
 
 
 def stage_scores(config: dict[str, Any]) -> None:
-    """SaT's probability of a sentence end after every unit; for tuning also without marks."""
+    """SaT's probability of a sentence end after every unit; for tuning also without marks.
+
+    With `only_tuning` (another model or stride) nothing but the videos of `tune` is scored.
+    """
     from providers import Sat
 
-    model = Sat(config["sat_model"])
+    only_tuning = config.get("only_tuning", False)
+    model = Sat(
+        config["sat_model"], stride=config.get("stride", 256), gpu="12l" in config["sat_model"]
+    )
     started, seconds = time.monotonic(), 0.0
     tuning = {track.video_id for half in halves(config) for track in half}
     for language, found in all_tracks(config).items():
-        for name in ("bare", "plain"):
+        for name in ("bare",) if only_tuning else ("bare", "plain"):
             path = OUTPUT / "sat" / f"{language}-{name}.json"
             known = json.loads(path.read_text()) if path.exists() else {}
             for track in sorted(found, key=lambda track: track.duration):
@@ -784,6 +793,7 @@ def stage_judge(config: dict[str, Any]) -> None:
     from providers import ask_claude, json_lines
 
     judge, made = config["judge"], read(OUTPUT / "clips.json")
+    prompt = ROOT / judge.get("prompt", "experiments/passage-extraction/judge-prompt.md")
     items = judge_items(made["clips"] + made["controls"], judge["passes"])
     path = OUTPUT / "judged.json"
     known = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -801,9 +811,7 @@ def stage_judge(config: dict[str, Any]) -> None:
     def one(batch: list[dict[str, Any]]) -> None:
         text = "\n".join(json.dumps(item["seen"], ensure_ascii=False) for item in batch)
         try:
-            reply = ask_claude(
-                HERE / "judge-prompt.md", text, model=judge["model"], effort=judge["effort"]
-            )
+            reply = ask_claude(prompt, text, model=judge["model"], effort=judge["effort"])
         except Exception as error:  # noqa: BLE001 - said, and asked again by the next run
             print("a call failed:", str(error)[:200], flush=True)
             return
@@ -1011,7 +1019,23 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--labels", type=Path, help="report, publish: the pulled passage-cuts.latest.json"
     )
+    parser.add_argument("--model", help="scores, tune: another SaT model; needs --output")
+    parser.add_argument("--stride", type=int, default=256, help="scores: tokens between blocks")
+    parser.add_argument("--output", type=Path, help="scores, tune: a folder of its own")
     args = parser.parse_args(argv)
+    if args.output is not None:
+        if args.stage not in ("scores", "tune"):
+            parser.error("--output is only for scores and tune")
+        global OUTPUT
+        OUTPUT = args.output.resolve()
+        config = load_config()
+        config.update(
+            sat_model=args.model or config["sat_model"], stride=args.stride, only_tuning=True
+        )
+        STAGES[args.stage](config)
+        return 0
+    if args.model or args.stride != 256:
+        parser.error("--model and --stride need --output, so that the pilot's files stay")
     if args.stage in ("report", "publish"):
         if args.labels is None:
             parser.error(f"{args.stage} needs --labels")

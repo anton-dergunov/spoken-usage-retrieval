@@ -1,0 +1,25 @@
+{
+  "seed": 38,
+  "join": {
+    "today": 0,
+    "joined": 8
+  },
+  "sample": {
+    "clips": 60,
+    "clips_per_video": 2,
+    "controls": 10
+  },
+  "judge": {
+    "prompt": "experiments/better-cuts/judge-prompt.md",
+    "model": "sonnet",
+    "effort": "medium",
+    "clips_per_call": 8,
+    "passes": 2,
+    "workers": 8
+  },
+  "decision": {
+    "gain": 0.1,
+    "interval_excludes_zero": true,
+    "controls_rejected": 8
+  }
+}
