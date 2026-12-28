@@ -431,7 +431,8 @@ No track was cut without the model (`model_missing`), and `compare_product.py` f
 | Had its passage in 0.9.0, and is cut differently now | 127 |
 | Had lost its passage before | 201 |
 
-For those without a passage Acervo plays the video at the times it saved.
+For a clip without its passage, Acervo shows the saved sentence and a link that opens the video at the saved time, but not its player. For 312 of these 328 clips the new index has a passage at the same moment of the same video,
+so they could be linked again; 16 have none.
 
 **Twenty random passages of each language were read by Claude**, a random passage of a random video each (seed `0.10.0-<language>`), with the end and the start of its neighbours. The question was whether the passage is whole and could be understood.
 
