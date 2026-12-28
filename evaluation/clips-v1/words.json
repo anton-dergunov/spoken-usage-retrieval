@@ -1,0 +1,1395 @@
+{
+ "vocabulary": "es-ES",
+ "index": {
+  "sha256": "a2b310beb60d0d4f2f09ac7936ae183c4a33390187bba70a4be9491f27349f94",
+  "built_at": "2026-12-28T16:29:09.778074+00:00",
+  "package_version": "0.10.0",
+  "indexing_code": "6a21028905445c831f87",
+  "sentence_model": "sat-12l-sm@d70c72a9331b+e73636d4f797",
+  "videos": 325,
+  "passages": 65857
+ },
+ "words": [
+  {
+   "word": "aceite",
+   "headword": "el aceite",
+   "pos": "noun",
+   "file": "aceite.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "A smooth, thick liquid made from plants, used in cooking and on salads.",
+     "domain": "cooking",
+     "glosses": [
+      "oil",
+      "cooking oil"
+     ],
+     "examples": [
+      "Echa un poco de aceite en la sartén."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "A thick liquid used to lubricate engines or machines.",
+     "domain": "machinery",
+     "glosses": [
+      "oil",
+      "motor oil"
+     ],
+     "examples": [
+      "Tengo que cambiarle el aceite al coche."
+     ]
+    }
+   ],
+   "passages": 40,
+   "band": "middle",
+   "split": "aside"
+  },
+  {
+   "word": "almohada",
+   "headword": "la almohada",
+   "pos": "noun",
+   "file": "almohada.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "A soft cushion used to support the head while sleeping in bed.",
+     "domain": "bedding",
+     "glosses": [
+      "pillow"
+     ],
+     "examples": [
+      "Siempre pongo dos almohadas en la cama para dormir mejor."
+     ]
+    }
+   ],
+   "passages": 22,
+   "band": "rare",
+   "split": "work"
+  },
+  {
+   "word": "amable",
+   "headword": "amable",
+   "pos": "adj",
+   "file": "amable.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "Pleasant, polite, and helpful toward other people.",
+     "domain": "personality",
+     "glosses": [
+      "kind",
+      "friendly",
+      "polite"
+     ],
+     "examples": [
+      "El camarero fue muy amable con nosotros durante la cena.",
+      "Fue muy amable por su parte ayudarnos con el equipaje."
+     ]
+    }
+   ],
+   "passages": 34,
+   "band": "middle",
+   "split": "aside"
+  },
+  {
+   "word": "beber",
+   "headword": "beber",
+   "pos": "verb",
+   "file": "beber.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "To take liquid into the mouth and swallow it.",
+     "domain": "drinking",
+     "glosses": [
+      "to drink",
+      "drink"
+     ],
+     "examples": [
+      "Es importante beber mucha agua durante el día."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "To drink alcohol, especially regularly.",
+     "domain": "alcohol",
+     "glosses": [
+      "to drink"
+     ],
+     "examples": [
+      "Hoy no bebo porque tengo que conducir."
+     ]
+    }
+   ],
+   "passages": 70,
+   "band": "middle",
+   "split": "work"
+  },
+  {
+   "word": "blanco",
+   "headword": "blanco",
+   "pos": "adj",
+   "file": "blanco.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "Having the colour of snow or milk; of the lightest colour.",
+     "domain": "color",
+     "glosses": [
+      "white"
+     ],
+     "examples": [
+      "La nieve es muy blanca."
+     ]
+    }
+   ],
+   "passages": 203,
+   "band": "common",
+   "split": "aside"
+  },
+  {
+   "word": "calendario",
+   "headword": "el calendario",
+   "pos": "noun",
+   "file": "calendario.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "A chart, book, or digital app showing the days, weeks, and months of the year.",
+     "domain": "time",
+     "glosses": [
+      "calendar"
+     ],
+     "examples": [
+      "Tengo que mirar el calendario para ver cuándo es tu cumpleaños."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "A planned list of dates and events, such as holidays, exams, or sports matches.",
+     "domain": "planning",
+     "glosses": [
+      "schedule",
+      "calendar"
+     ],
+     "examples": [
+      "Ya han publicado el calendario escolar de este año."
+     ]
+    }
+   ],
+   "passages": 12,
+   "band": "rare",
+   "split": "work"
+  },
+  {
+   "word": "correr",
+   "headword": "correr",
+   "pos": "verb",
+   "file": "correr.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "To move quickly on foot.",
+     "domain": "movement",
+     "glosses": [
+      "to run",
+      "to jog"
+     ],
+     "examples": [
+      "Me gusta correr por el parque por la mañana."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "To act quickly or be in a rush, or for time to pass quickly.",
+     "domain": "speed",
+     "glosses": [
+      "to hurry",
+      "to rush",
+      "to fly"
+     ],
+     "examples": [
+      "¡Corre, que llegamos tarde al tren!"
+     ]
+    },
+    {
+     "number": 3,
+     "definition": "Of a liquid or air: to move in a steady stream.",
+     "domain": "flow",
+     "glosses": [
+      "to flow",
+      "to run"
+     ],
+     "examples": [
+      "El agua fría empieza a correr por la fuente."
+     ]
+    }
+   ],
+   "passages": 173,
+   "band": "common",
+   "split": "work"
+  },
+  {
+   "word": "cortar",
+   "headword": "cortar",
+   "pos": "verb",
+   "file": "cortar.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "To divide, slice, or shorten something with a sharp tool such as a knife or scissors.",
+     "domain": "cutting",
+     "glosses": [
+      "to cut",
+      "to slice",
+      "to chop"
+     ],
+     "examples": [
+      "Voy a cortar el pan con este cuchillo.",
+      "Ella corta las verduras para la ensalada."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "To stop a supply, a phone call, a road, or a conversation before it is finished.",
+     "domain": "interruption",
+     "glosses": [
+      "to cut off",
+      "to disconnect",
+      "to interrupt"
+     ],
+     "examples": [
+      "Se cortó la llamada cuando entré en el túnel."
+     ]
+    }
+   ],
+   "passages": 97,
+   "band": "middle",
+   "split": "work"
+  },
+  {
+   "word": "dibujar",
+   "headword": "dibujar",
+   "pos": "verb",
+   "file": "dibujar.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "To make a picture, shape, or design with a pencil, pen, or chalk.",
+     "domain": "art",
+     "glosses": [
+      "to draw",
+      "to sketch"
+     ],
+     "examples": [
+      "Me gusta dibujar animales en mi cuaderno.",
+      "El profesor dibujó un círculo en la pizarra."
+     ]
+    }
+   ],
+   "passages": 33,
+   "band": "middle",
+   "split": "work"
+  },
+  {
+   "word": "dormir",
+   "headword": "dormir",
+   "pos": "verb",
+   "file": "dormir.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "To rest with your eyes closed and your body inactive.",
+     "domain": "sleep",
+     "glosses": [
+      "to sleep",
+      "to rest"
+     ],
+     "examples": [
+      "Los niños necesitan dormir ocho horas."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "(reflexive, dormirse) To pass into the state of sleep.",
+     "domain": "falling asleep",
+     "glosses": [
+      "to fall asleep",
+      "to go to sleep"
+     ],
+     "examples": [
+      "Siempre me duermo leyendo un libro."
+     ]
+    }
+   ],
+   "passages": 303,
+   "band": "common",
+   "split": "aside"
+  },
+  {
+   "word": "débil",
+   "headword": "débil",
+   "pos": "adj",
+   "file": "debil.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "Having little physical strength or energy.",
+     "domain": "strength",
+     "glosses": [
+      "weak",
+      "frail"
+     ],
+     "examples": [
+      "Después de la enfermedad, se sentía muy débil."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "Not strong or intense, such as a sound, light, or argument.",
+     "domain": "intensity",
+     "glosses": [
+      "faint",
+      "weak",
+      "feeble"
+     ],
+     "examples": [
+      "Se veía una débil luz al fondo del pasillo."
+     ]
+    }
+   ],
+   "passages": 12,
+   "band": "rare",
+   "split": "work"
+  },
+  {
+   "word": "escritorio",
+   "headword": "el escritorio",
+   "pos": "noun",
+   "file": "escritorio.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "A table you work or study at, often with drawers.",
+     "domain": "furniture",
+     "glosses": [
+      "desk"
+     ],
+     "examples": [
+      "Tengo el ordenador portátil sobre el escritorio."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "The main screen of a computer where icons and files are placed.",
+     "domain": "computing",
+     "glosses": [
+      "desktop"
+     ],
+     "examples": [
+      "Guarda el documento en el escritorio para encontrarlo rápido."
+     ]
+    }
+   ],
+   "passages": 5,
+   "band": "rare",
+   "split": "work"
+  },
+  {
+   "word": "esperar",
+   "headword": "esperar",
+   "pos": "verb",
+   "file": "esperar.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "To stay in a place until something happens or someone arrives.",
+     "domain": "wait",
+     "glosses": [
+      "to wait",
+      "to wait for"
+     ],
+     "examples": [
+      "Voy a esperar aquí hasta que termines."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "To want something to happen and think that it is possible.",
+     "domain": "hope",
+     "glosses": [
+      "to hope"
+     ],
+     "examples": [
+      "Espero que haga buen tiempo mañana."
+     ]
+    },
+    {
+     "number": 3,
+     "definition": "To believe or suppose that something is going to happen.",
+     "domain": "expect",
+     "glosses": [
+      "to expect",
+      "to anticipate"
+     ],
+     "examples": [
+      "No esperaba verte por aquí hoy."
+     ]
+    }
+   ],
+   "passages": 440,
+   "band": "common",
+   "split": "aside"
+  },
+  {
+   "word": "examen",
+   "headword": "el examen",
+   "pos": "noun",
+   "file": "examen.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "A formal test of a person's knowledge or skill in a subject.",
+     "domain": "education",
+     "glosses": [
+      "exam",
+      "test"
+     ],
+     "examples": [
+      "Mañana tengo un examen muy difícil de matemáticas."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "A careful medical check or inspection of a person or thing.",
+     "domain": "medicine",
+     "glosses": [
+      "examination",
+      "check-up",
+      "inspection"
+     ],
+     "examples": [
+      "El médico me hizo un examen general."
+     ]
+    }
+   ],
+   "passages": 29,
+   "band": "rare",
+   "split": "aside"
+  },
+  {
+   "word": "falda",
+   "headword": "la falda",
+   "pos": "noun",
+   "file": "falda.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "A garment that hangs from the waist downwards.",
+     "domain": "clothing",
+     "glosses": [
+      "skirt"
+     ],
+     "examples": [
+      "Lleva una falda azul muy bonita."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "The lower slope or base of a mountain or hill.",
+     "domain": "geography",
+     "glosses": [
+      "foothills",
+      "lower slope",
+      "base"
+     ],
+     "examples": [
+      "Pusieron las tiendas en la falda de la montaña."
+     ]
+    }
+   ],
+   "passages": 14,
+   "band": "rare",
+   "split": "aside"
+  },
+  {
+   "word": "farmacia",
+   "headword": "la farmacia",
+   "pos": "noun",
+   "file": "farmacia.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "A shop where medicines are prepared and sold.",
+     "domain": "places",
+     "glosses": [
+      "pharmacy",
+      "chemist's",
+      "drugstore"
+     ],
+     "examples": [
+      "Voy a la farmacia a comprar unas pastillas para la garganta."
+     ]
+    }
+   ],
+   "passages": 17,
+   "band": "rare",
+   "split": "aside"
+  },
+  {
+   "word": "feo",
+   "headword": "feo",
+   "pos": "adj",
+   "file": "feo.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "Unpleasant to look at; lacking physical beauty.",
+     "domain": "appearance",
+     "glosses": [
+      "ugly",
+      "unattractive"
+     ],
+     "examples": [
+      "Ese edificio es muy feo."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "Of an action, remark, or situation: unpleasant, rude, or unkind.",
+     "domain": "behaviour",
+     "glosses": [
+      "nasty",
+      "unpleasant",
+      "mean"
+     ],
+     "examples": [
+      "Me hizo un gesto muy feo."
+     ]
+    }
+   ],
+   "passages": 46,
+   "band": "middle",
+   "split": "work"
+  },
+  {
+   "word": "hoja",
+   "headword": "la hoja",
+   "pos": "noun",
+   "file": "hoja.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "The flat, usually green part of a plant or tree that grows from a stem or branch.",
+     "domain": "plant",
+     "glosses": [
+      "leaf"
+     ],
+     "examples": [
+      "En otoño, las hojas caen de los árboles."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "A thin, flat piece of paper, either loose or in a notebook.",
+     "domain": "paper",
+     "glosses": [
+      "sheet of paper",
+      "sheet",
+      "page"
+     ],
+     "examples": [
+      "Escribió su nombre en una hoja en blanco."
+     ]
+    },
+    {
+     "number": 3,
+     "definition": "The flat, sharp cutting part of a knife, sword, or tool.",
+     "domain": "tool",
+     "glosses": [
+      "blade"
+     ],
+     "examples": [
+      "Este cuchillo tiene la hoja muy afilada."
+     ]
+    }
+   ],
+   "passages": 38,
+   "band": "middle",
+   "split": "work"
+  },
+  {
+   "word": "hombre",
+   "headword": "el hombre",
+   "pos": "noun",
+   "file": "hombre.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "An adult male human being.",
+     "domain": "person",
+     "glosses": [
+      "man"
+     ],
+     "examples": [
+      "Aquel hombre camina muy rápido por la calle."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "Human beings in general, or a person regardless of sex or age.",
+     "domain": "humanity",
+     "glosses": [
+      "humankind",
+      "mankind",
+      "human"
+     ],
+     "examples": [
+      "El perro es el mejor amigo del hombre."
+     ]
+    }
+   ],
+   "passages": 329,
+   "band": "common",
+   "split": "aside"
+  },
+  {
+   "word": "isla",
+   "headword": "la isla",
+   "pos": "noun",
+   "file": "isla.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "A piece of land completely surrounded by water.",
+     "domain": "geography",
+     "glosses": [
+      "island"
+     ],
+     "examples": [
+      "Pasaron las vacaciones en una isla tropical."
+     ]
+    }
+   ],
+   "passages": 170,
+   "band": "common",
+   "split": "work"
+  },
+  {
+   "word": "limpio",
+   "headword": "limpio",
+   "pos": "adj",
+   "file": "limpio.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "Free from dirt, marks, or stains; having tidy habits.",
+     "domain": "cleanliness",
+     "glosses": [
+      "clean",
+      "neat"
+     ],
+     "examples": [
+      "No tengo ninguna camisa limpia para mañana."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "Of the sky or a surface: clear and free of clouds or obstacles.",
+     "domain": "clarity",
+     "glosses": [
+      "clear"
+     ],
+     "examples": [
+      "El cielo está limpio hoy y se pueden ver las montañas."
+     ]
+    }
+   ],
+   "passages": 35,
+   "band": "middle",
+   "split": "aside"
+  },
+  {
+   "word": "llegar",
+   "headword": "llegar",
+   "pos": "verb",
+   "file": "llegar.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "To come to a place at the end of a journey.",
+     "domain": "travel",
+     "glosses": [
+      "to arrive",
+      "to get to"
+     ],
+     "examples": [
+      "Siempre llegamos a casa muy tarde."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "To extend as far as a specific point, level, or time.",
+     "domain": "extent",
+     "glosses": [
+      "to reach",
+      "to go up to"
+     ],
+     "examples": [
+      "El agua me llegaba a la cintura."
+     ]
+    }
+   ],
+   "passages": 1283,
+   "band": "common",
+   "split": "work"
+  },
+  {
+   "word": "luz",
+   "headword": "la luz",
+   "pos": "noun",
+   "file": "luz.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "The brightness from the sun, a lamp, or fire that lets you see things.",
+     "domain": "illumination",
+     "glosses": [
+      "light",
+      "brightness"
+     ],
+     "examples": [
+      "Entra mucha luz por esta ventana grande."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "The electric current that powers the lights and appliances in a building.",
+     "domain": "electricity",
+     "glosses": [
+      "electricity",
+      "power"
+     ],
+     "examples": [
+      "Se ha ido la luz en todo el edificio."
+     ]
+    }
+   ],
+   "passages": 179,
+   "band": "common",
+   "split": "work"
+  },
+  {
+   "word": "manzana",
+   "headword": "la manzana",
+   "pos": "noun",
+   "file": "manzana.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "The round fruit of the apple tree, with crisp flesh and red, green, or yellow skin.",
+     "domain": "fruit",
+     "glosses": [
+      "apple"
+     ],
+     "examples": [
+      "Me gusta comer una manzana verde por la mañana."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "An area of buildings surrounded by four streets in a town or city.",
+     "domain": "city",
+     "glosses": [
+      "block",
+      "city block"
+     ],
+     "examples": [
+      "La panadería está a solo una manzana de aquí."
+     ]
+    }
+   ],
+   "passages": 64,
+   "band": "middle",
+   "split": "work"
+  },
+  {
+   "word": "nariz",
+   "headword": "la nariz",
+   "pos": "noun",
+   "file": "nariz.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "The part of the face used for breathing and smelling.",
+     "domain": "body",
+     "glosses": [
+      "nose"
+     ],
+     "examples": [
+      "Tiene la nariz fría por el viento."
+     ]
+    }
+   ],
+   "passages": 22,
+   "band": "rare",
+   "split": "work"
+  },
+  {
+   "word": "nombre",
+   "headword": "el nombre",
+   "pos": "noun",
+   "file": "nombre.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "A word or set of words by which a person, place, or thing is known.",
+     "domain": "identity",
+     "glosses": [
+      "name",
+      "first name"
+     ],
+     "examples": [
+      "Mi nombre es Ana y vivo en Madrid."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "A word that refers to a person, animal, thing, or idea.",
+     "domain": "grammar",
+     "glosses": [
+      "noun"
+     ],
+     "examples": [
+      "En esta frase, «gato» es un nombre."
+     ]
+    }
+   ],
+   "passages": 337,
+   "band": "common",
+   "split": "work"
+  },
+  {
+   "word": "palillo",
+   "headword": "los palillos",
+   "pos": "noun",
+   "file": "palillo.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "Small thin wooden sticks used to remove food from between the teeth.",
+     "domain": "hygiene",
+     "glosses": [
+      "toothpicks",
+      "toothpick"
+     ],
+     "examples": [
+      "¿Me traes unos palillos, por favor?"
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "A pair of thin sticks used as eating utensils, especially in East Asian cuisine.",
+     "domain": "utensils",
+     "glosses": [
+      "chopsticks"
+     ],
+     "examples": [
+      "Aprendí a comer con palillos en mi viaje a Japón."
+     ]
+    }
+   ],
+   "passages": 11,
+   "band": "rare",
+   "split": "work"
+  },
+  {
+   "word": "papel",
+   "headword": "el papel",
+   "pos": "noun",
+   "file": "papel.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "A thin material made from plant pulp, used for writing, printing, or wrapping.",
+     "domain": "material",
+     "glosses": [
+      "paper"
+     ],
+     "examples": [
+      "Necesito una hoja de papel para apuntar tu número."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "A character played by an actor in a play or film, or the part someone plays in a situation.",
+     "domain": "acting",
+     "glosses": [
+      "role",
+      "part"
+     ],
+     "examples": [
+      "Ella consiguió el papel principal en la película."
+     ]
+    },
+    {
+     "number": 3,
+     "definition": "An official document containing legal, personal, or administrative information, usually in the plural.",
+     "domain": "document",
+     "glosses": [
+      "document",
+      "papers",
+      "paperwork"
+     ],
+     "examples": [
+      "Tienes que firmar estos papeles antes de salir."
+     ]
+    }
+   ],
+   "passages": 64,
+   "band": "middle",
+   "split": "work"
+  },
+  {
+   "word": "pasta",
+   "headword": "la pasta",
+   "pos": "noun",
+   "file": "pasta.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "Food made from flour and water, such as spaghetti or macaroni.",
+     "domain": "food",
+     "glosses": [
+      "pasta"
+     ],
+     "examples": [
+      "Hoy vamos a comer pasta con salsa de tomate."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "A soft mixture made by combining a powder or flour with liquid, such as dough or toothpaste.",
+     "domain": "substance",
+     "glosses": [
+      "paste",
+      "dough"
+     ],
+     "examples": [
+      "Compra un tubo de pasta de dientes en la farmacia."
+     ]
+    },
+    {
+     "number": 3,
+     "definition": "(usually plural) A small sweet biscuit eaten with tea or coffee.",
+     "domain": "bakery",
+     "glosses": [
+      "biscuit",
+      "cookie",
+      "pastry"
+     ],
+     "examples": [
+      "¿Quieres unas pastas con el café?"
+     ]
+    },
+    {
+     "number": 4,
+     "definition": "(informal) Money or cash.",
+     "domain": "money",
+     "glosses": [
+      "money",
+      "cash",
+      "dough"
+     ],
+     "examples": [
+      "Ese coche nuevo cuesta mucha pasta."
+     ]
+    }
+   ],
+   "passages": 39,
+   "band": "middle",
+   "split": "work"
+  },
+  {
+   "word": "plátano",
+   "headword": "el plátano",
+   "pos": "noun",
+   "file": "platano.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "An elongated fruit with yellow skin and soft, sweet pulp.",
+     "domain": "fruit",
+     "glosses": [
+      "banana"
+     ],
+     "examples": [
+      "Me como un plátano antes de ir al gimnasio."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "A large green fruit that must be cooked before being eaten.",
+     "domain": "cooking",
+     "glosses": [
+      "plantain",
+      "cooking banana"
+     ],
+     "examples": [
+      "Vamos a freír unos plátanos para la cena."
+     ]
+    }
+   ],
+   "passages": 16,
+   "band": "rare",
+   "split": "work"
+  },
+  {
+   "word": "pobre",
+   "headword": "pobre",
+   "pos": "adj",
+   "file": "pobre.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "Having little money or few resources to live on.",
+     "domain": "money",
+     "glosses": [
+      "poor",
+      "destitute"
+     ],
+     "examples": [
+      "Ayuda a la gente pobre de su barrio."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "Causing pity or deserving sympathy.",
+     "domain": "sympathy",
+     "glosses": [
+      "poor",
+      "unfortunate",
+      "pitiful"
+     ],
+     "examples": [
+      "El pobre perro está temblando bajo la lluvia."
+     ]
+    }
+   ],
+   "passages": 57,
+   "band": "middle",
+   "split": "work"
+  },
+  {
+   "word": "pájaro",
+   "headword": "el pájaro",
+   "pos": "noun",
+   "file": "pajaro.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "An animal with feathers and wings that usually can fly.",
+     "domain": "animal",
+     "glosses": [
+      "bird"
+     ],
+     "examples": [
+      "Un pequeño pájaro canta en el árbol."
+     ]
+    }
+   ],
+   "passages": 31,
+   "band": "middle",
+   "split": "work"
+  },
+  {
+   "word": "sano",
+   "headword": "sano",
+   "pos": "adj",
+   "file": "sano.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "Of a person, animal, or body part: in good physical or mental condition and free from illness.",
+     "domain": "health",
+     "glosses": [
+      "healthy",
+      "well"
+     ],
+     "examples": [
+      "Es un niño muy sano y fuerte."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "Of food, habits, or a lifestyle: good for your health.",
+     "domain": "lifestyle",
+     "glosses": [
+      "healthy",
+      "wholesome"
+     ],
+     "examples": [
+      "Comer fruta es un hábito muy sano."
+     ]
+    }
+   ],
+   "passages": 23,
+   "band": "rare",
+   "split": "aside"
+  },
+  {
+   "word": "semana",
+   "headword": "la semana",
+   "pos": "noun",
+   "file": "semana.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "A period of seven consecutive days, especially from Monday to Sunday.",
+     "domain": "time",
+     "glosses": [
+      "week"
+     ],
+     "examples": [
+      "Esta semana tengo mucho trabajo."
+     ]
+    }
+   ],
+   "passages": 420,
+   "band": "common",
+   "split": "work"
+  },
+  {
+   "word": "simpático",
+   "headword": "simpático",
+   "pos": "adj",
+   "file": "simpatico.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "Kind, pleasant, and likeable to others.",
+     "domain": "personality",
+     "glosses": [
+      "nice",
+      "likeable",
+      "friendly",
+      "pleasant"
+     ],
+     "examples": [
+      "El profesor nuevo es muy simpático con todos los alumnos."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "Pleasing or appealing in appearance or style.",
+     "domain": "appearance",
+     "glosses": [
+      "cute",
+      "appealing",
+      "nice"
+     ],
+     "examples": [
+      "Me compré un sombrero muy simpático para el verano."
+     ]
+    }
+   ],
+   "passages": 11,
+   "band": "rare",
+   "split": "work"
+  },
+  {
+   "word": "tener hambre",
+   "headword": "tener hambre",
+   "pos": "phrase",
+   "file": "tener-hambre.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "To feel the need to eat.",
+     "domain": "hunger",
+     "glosses": [
+      "be hungry",
+      "feel hungry"
+     ],
+     "examples": [
+      "Siempre tengo hambre después de correr.",
+      "¿Tienes mucha hambre o comemos más tarde?"
+     ]
+    }
+   ],
+   "passages": 12,
+   "band": "rare",
+   "split": "work"
+  },
+  {
+   "word": "tímido",
+   "headword": "tímido",
+   "pos": "adj",
+   "file": "timido.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "Of a person: nervous or uncomfortable around other people.",
+     "domain": "personality",
+     "glosses": [
+      "shy",
+      "timid",
+      "reserved"
+     ],
+     "examples": [
+      "Es un niño muy tímido que no habla con los desconocidos."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "Of an action or gesture: showing a lack of confidence; hesitant or slight.",
+     "domain": "action",
+     "glosses": [
+      "timid",
+      "tentative",
+      "faint"
+     ],
+     "examples": [
+      "Hizo un tímido intento de sonreír."
+     ]
+    }
+   ],
+   "passages": 9,
+   "band": "rare",
+   "split": "work"
+  },
+  {
+   "word": "vaso",
+   "headword": "el vaso",
+   "pos": "noun",
+   "file": "vaso.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "A container without a handle or stem, used for drinking liquids.",
+     "domain": "container",
+     "glosses": [
+      "glass",
+      "drinking glass"
+     ],
+     "examples": [
+      "Limpia el vaso después de beber."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "The amount of liquid that a drinking glass holds.",
+     "domain": "measure",
+     "glosses": [
+      "glass",
+      "glassful"
+     ],
+     "examples": [
+      "Bebo un vaso de agua cada mañana."
+     ]
+    }
+   ],
+   "passages": 56,
+   "band": "middle",
+   "split": "aside"
+  },
+  {
+   "word": "ver",
+   "headword": "ver",
+   "pos": "verb",
+   "file": "ver.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "To perceive someone or something with your eyes.",
+     "domain": "sight",
+     "glosses": [
+      "see",
+      "notice"
+     ],
+     "examples": [
+      "Desde la ventana puedo ver el mar."
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "To look at a screen, show, or match for a period of time.",
+     "domain": "media",
+     "glosses": [
+      "watch",
+      "see"
+     ],
+     "examples": [
+      "Esta noche vamos a ver una película en casa."
+     ]
+    },
+    {
+     "number": 3,
+     "definition": "To meet or spend time with someone, or to visit a professional.",
+     "domain": "social",
+     "glosses": [
+      "see",
+      "meet"
+     ],
+     "examples": [
+      "Mañana voy a ver a mis amigos."
+     ]
+    }
+   ],
+   "passages": 5522,
+   "band": "common",
+   "split": "work"
+  },
+  {
+   "word": "ya",
+   "headword": "ya",
+   "pos": "adv",
+   "file": "ya.yaml",
+   "meanings": [
+    {
+     "number": 1,
+     "definition": "Used to say that something has happened before now, or in questions to ask if it has happened.",
+     "domain": "completion",
+     "glosses": [
+      "already",
+      "yet"
+     ],
+     "examples": [
+      "Ya he terminado los deberes.",
+      "¿Ya estás listo?"
+     ]
+    },
+    {
+     "number": 2,
+     "definition": "At this very moment; used to show urgency or that something is happening now.",
+     "domain": "immediacy",
+     "glosses": [
+      "right now",
+      "now",
+      "immediately"
+     ],
+     "examples": [
+      "¡Ven aquí ya!"
+     ]
+    },
+    {
+     "number": 3,
+     "definition": "Used with 'no' ('ya no') to say that something that used to happen has stopped.",
+     "domain": "cessation",
+     "glosses": [
+      "anymore",
+      "no longer"
+     ],
+     "examples": [
+      "Ya no vivo en Madrid."
+     ]
+    }
+   ],
+   "passages": 3258,
+   "band": "common",
+   "split": "work"
+  }
+ ],
+ "left_out_for_their_content": 0
+}

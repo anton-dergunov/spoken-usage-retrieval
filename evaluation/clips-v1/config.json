@@ -1,0 +1,24 @@
+{
+  "seed": 26,
+  "language": "es",
+  "variety": "es-ES",
+  "words": {
+    "bands": {"common": [100, null], "middle": [30, 99], "rare": [5, 29]},
+    "draw": {
+      "common": {"several": 9, "one": 3},
+      "middle": {"several": 11, "one": 3},
+      "rare": {"several": 10, "one": 4}
+    },
+    "aside": {"several": 3, "one": 1}
+  },
+  "candidates": {"first": 20, "others": 10},
+  "judge": {
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "clips_per_call": 10,
+    "workers": 6
+  },
+  "owner": {"random": 50, "unsure": 30},
+  "trust": {"kappa": 0.5},
+  "corpus": {"target_videos": 1500}
+}

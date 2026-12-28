@@ -146,7 +146,7 @@ select = ["E4", "E7", "E9", "F", "I", "UP"]
 
 [tool.mypy]
 python_version = "3.12"
-files = ["src", "scripts", "tests", "experiments"]
+files = ["src", "scripts", "tests", "experiments", "evaluation"]
 check_untyped_defs = true
 ignore_missing_imports = true
 warn_unused_configs = true

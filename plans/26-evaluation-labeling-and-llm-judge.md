@@ -1,6 +1,6 @@
 # Plan 26: One set of judged clips, for ranking and for Acervo
 
-**Status:** Planned.
+**Status:** In progress. 995 clips are judged by Claude, and the owner's 80 wait in Goldset. Steps 1 to 5 are done.
 
 **Depends on:** nothing open. The [better cuts](../experiments/better-cuts/README.md) are released (0.10.0) and must be indexed on the server: a judgement belongs to one passage, and new cuts make new passages. Each clip is saved with the text around it (`context_before` and `context_after`, since version 0.11.0).
 

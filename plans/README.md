@@ -62,7 +62,7 @@ speech recognition (35) and the job queue (36). The times of Chinese words are e
 
 | Plan | Status | Depends on | Needs the owner | Outcome |
 | --- | --- | --- | --- | --- |
-| [26 · Judged clips](26-evaluation-labeling-and-llm-judge.md) | Planned | — | Yes: about 80 clips, one sitting | One set of judged clips for ranking and for Acervo's choice. |
+| [26 · Judged clips](26-evaluation-labeling-and-llm-judge.md) | In progress | — | Yes: about 80 clips, one sitting | One set of judged clips for ranking and for Acervo's choice. |
 | [27 · Ranking with cheap signals](27-ranking-features-and-diversification.md) | Planned | 26 | No | More good clips in the top 20, with an explainable score. |
 | Acervo's clip prompt (`docs/plans/clip-prompt.md` in its repository) | Planned | 26 | No | Its model chooses better among the 20, or refuses. May run in parallel with 27. |
 | [31 · Release and public evidence](31-release-and-public-evidence.md) | Planned | — | Little | Documentation, licenses and reports ready for the public. |

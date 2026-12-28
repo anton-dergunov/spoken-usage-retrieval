@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="ui/player.css">
+<link rel="stylesheet" href="/lib/theme.css">
+<title>Goldset</title>
+<style>
+  main { max-width: 1180px; }
+  .screen { display: grid; gap: 16px; }
+  #player { width: 100%; max-width: 560px; margin: 0 auto; }
+  @media (min-width: 1000px) {
+    .screen { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+    #player { max-width: none; position: sticky; top: 80px; }
+  }
+  .word { font: 600 24px Georgia, serif; }
+  h3 { font-size: 16px; margin: 12px 0 8px; }
+  h3 small { font-weight: 400; color: var(--muted); }
+  #meanings { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  #meanings button { justify-content: flex-start; text-align: left; border-radius: 12px; min-height: 56px; padding: 8px 14px; }
+  #meanings b { font-size: 19px; font-weight: 600; }
+  #meanings small { display: block; color: var(--muted); font-size: 14px; line-height: 1.3; }
+  #meanings .two { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #meanings .two button { justify-content: center; }
+  #meanings button[aria-pressed=true] { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  #grades button { font-size: 19px; min-height: 60px; min-width: 90px; }
+  #note { min-height: 48px; margin-top: 12px; }
+  #hint { min-height: 1.4em; margin-top: 10px; }
+  .nav { margin-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="screen">
+    <div id="player"></div>
+    <div class="card">
+      <div><span class="word" id="word"></span></div>
+      <h3>Which meaning is it here?</h3>
+      <div id="meanings"></div>
+      <h3>As an example for a learner <small>who hears it once, without anything before it</small></h3>
+      <div id="grades" class="seg"></div>
+      <h3>Why? <small>Optional</small></h3>
+      <div id="flags" class="chips"></div>
+      <textarea id="note" placeholder="Note (optional)" aria-label="Note"></textarea>
+      <div id="hint" class="muted"></div>
+    </div>
+  </div>
+  <div class="row nav">
+    <button id="prev">‹ Prev<kbd>←</kbd></button>
+    <button id="broken">Video does not play</button>
+    <span class="spacer"></span>
+    <button id="next" class="primary">Next<kbd>→</kbd></button>
+  </div>
+</main>
+<script type="module">
+import * as goldset from "/lib/goldset.js";
+import { mount } from "./ui/player.js";
+const { el } = goldset;
+const $ = (id) => document.getElementById(id);
+const GRADES = [["good", "Good", "G"], ["usable", "Usable", "U"], ["bad", "Bad", "B"]];
+const FLAGS = [["hard_to_hear", "Hard to hear"], ["misheard", "Text is misheard"], ["needs_context", "Needs context"],
+  ["cut_badly", "Cut badly"], ["too_long", "Too long"], ["too_short", "Too short"], ["song_or_noise", "Song or noise"],
+  ["example_bad", "The example itself is bad"]];
+
+const t = await goldset.open();
+t.header();
+
+let value = {};        // {meaning: 1…|"none"|"cannot", grade, flags: [], note, broken, plays}
+let shown = null, noteTimer = null;
+const show_clip = mount($("player"), (status) => {
+  if (status !== "playing") return;
+  value.plays = (value.plays || 0) + 1;
+});
+
+const complete = () => value.broken || (value.meaning !== undefined && value.grade);
+function save() {
+  clearTimeout(noteTimer); noteTimer = null;
+  const answer = JSON.parse(JSON.stringify(value));
+  if (complete()) t.save(shown, answer);
+  else if (value.meaning !== undefined || value.grade || value.note || (value.flags || []).length) t.flag(shown, answer);
+  else t.clear(shown);
+}
+function changed() { save(); render(); }
+function choose(name, answer) { delete value.broken; value[name] = value[name] === answer ? undefined : answer; changed(); }
+function toggle(flag) {
+  const had = value.flags || [];
+  value.flags = had.includes(flag) ? had.filter((f) => f !== flag) : [...had, flag];
+  changed();
+}
+const press = (on, run, ...label) => el("button", { type: "button", "aria-pressed": String(on), onclick: run }, ...label);
+
+function render() {
+  const item = t.items[t.current];
+  $("meanings").replaceChildren(
+    ...item.meanings.map((m) => press(value.meaning === m.number, () => choose("meaning", m.number),
+      el("span", {}, el("b", {}, m.label), el("kbd", {}, String(m.number)), el("small", {}, m.definition)))),
+    el("div", { class: "two" },
+      press(value.meaning === "none", () => choose("meaning", "none"), item.meanings.length > 1 ? "None of these" : "Not this", el("kbd", {}, "0")),
+      press(value.meaning === "cannot", () => choose("meaning", "cannot"), "Cannot tell", el("kbd", {}, "?"))));
+  $("grades").replaceChildren(...GRADES.map(([key, label, letter]) =>
+    press(value.grade === key, () => choose("grade", key), label, el("kbd", {}, letter))));
+  $("flags").replaceChildren(...FLAGS.map(([key, label]) => press((value.flags || []).includes(key), () => toggle(key), label)));
+  $("broken").setAttribute("aria-pressed", String(!!value.broken));
+  $("broken").classList.toggle("primary", !!value.broken);
+  $("hint").textContent = value.broken ? "Saved as not playing." : complete() ? "Saved. Add why, or go on with Next." :
+    value.grade ? "Now the meaning." : value.meaning !== undefined ? "Now good, usable or bad." : "";
+}
+function show(id, item, label) {
+  if (noteTimer) save();                  // a note still being typed belongs to the item we leave
+  const moved = shown !== id;
+  shown = id;
+  value = JSON.parse(JSON.stringify((label && label.value) || {}));
+  $("word").textContent = item.word;
+  $("note").value = value.note || "";
+  render();
+  show_clip(item.clip);
+  if (moved) window.scrollTo(0, 0);
+}
+$("note").addEventListener("input", () => {
+  value.note = $("note").value.trim() || undefined;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(save, 700);
+});
+$("note").addEventListener("blur", () => { if (noteTimer) save(); });
+$("prev").onclick = () => t.prev();
+$("next").onclick = () => t.next();
+$("broken").onclick = () => { value.broken = value.broken ? undefined : true; changed(); };
+
+t.onItem(show);
+t.navKeys({
+  ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [String(n), () => {
+    if (t.items[t.current].meanings.some((m) => m.number === n)) choose("meaning", n);
+  }])),
+  0: () => choose("meaning", "none"),
+  "?": () => choose("meaning", "cannot"),
+  g: () => choose("grade", "good"),
+  u: () => choose("grade", "usable"),
+  b: () => choose("grade", "bad"),
+});
+</script>
+</body>
+</html>

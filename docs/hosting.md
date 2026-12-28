@@ -233,7 +233,8 @@ in the update's summary count them, and the build report lists the ones left out
 
 ### Upgrading a host to 0.13.0
 
-- Nothing to do, and the index is not built again.
+- Nothing to do. The first update builds the whole index once more, although passages and `segment_id`s stay the same: a file that counts as
+  indexing code changed. On a small server the last full build took 36 minutes, for 572 videos. Search keeps answering meanwhile.
 - **A status no longer takes seconds after a quiet night.** On a small server, with 740 cached videos and a cold disk, it spent 4 seconds on opening
   files to count audio and 4 more on counting passages, and both grew with every video.
 - An update accepts `target_videos` and `acquisition_limit`, and `GET /api/v1/corpus/updates` lists what each brought. The list
