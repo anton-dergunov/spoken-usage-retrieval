@@ -16,6 +16,7 @@ from .analysis import (
     AnalyzedToken,
     IncompatibleAnalyzerError,
     UnsupportedAnalysisError,
+    check_recorded_version,
     recorded_analyzer,
 )
 from .audio import audio_cache_status
@@ -129,8 +130,12 @@ class Corpus:
             )
         return connection
 
-    def check_ready(self) -> None:
-        """Validate that the index and every recorded query analyzer are usable."""
+    def check_ready(self, *, load: bool = True) -> None:
+        """Validate that the index and every recorded query analyzer are usable.
+
+        With `load=False` only the installed versions are compared: loading the dictionaries of
+        every language takes seconds and memory, which a status must not cost.
+        """
         load_catalogue_directory(self.catalogue_dir)
         with closing(self._connect()) as connection:
             records = connection.execute(
@@ -140,7 +145,11 @@ class Corpus:
             raise IncompatibleIndexError("search index contains no configured analyzers")
         for record in records:
             try:
-                recorded_analyzer(json.loads(record["provenance_json"]), self.models_dir)
+                provenance = json.loads(record["provenance_json"])
+                if load:
+                    recorded_analyzer(provenance, self.models_dir)
+                else:
+                    check_recorded_version(provenance)
             except (UnsupportedAnalysisError, IncompatibleAnalyzerError) as error:
                 raise IncompatibleIndexError(str(error)) from error
 
@@ -796,12 +805,23 @@ class Corpus:
             analyzer_rows = {
                 row["source_language"]: row for row in connection.execute("SELECT * FROM analyzers")
             }
+            # An index of version 0.9 has no totals, and answers until the first new build is done.
+            totalled = "sentence_model" in meta
+            # The passages themselves are counted only where no totals are kept: from a cold disk
+            # that takes seconds, and longer with every video.
+            segments = (
+                """SELECT source_language, 'segments', SUM(segment_count)
+                FROM videos JOIN video_totals USING (video_key) GROUP BY source_language"""
+                if totalled
+                else "SELECT source_language, 'segments', COUNT(*) FROM segments "
+                "GROUP BY source_language"
+            )
             count_rows = connection.execute(
-                """
+                f"""
                 SELECT source_language, 'videos' AS kind, COUNT(*) AS count FROM videos
                 GROUP BY source_language
                 UNION ALL
-                SELECT source_language, 'segments', COUNT(*) FROM segments GROUP BY source_language
+                {segments}
                 UNION ALL
                 SELECT source_language, 'occurrences', occurrence_count FROM language_stats
                 """
@@ -819,8 +839,7 @@ class Corpus:
                 """
             ).fetchall()
             cut_by: Counter[str] = Counter()
-            # An index of version 0.9 has neither, and answers until the first new build is done.
-            if "sentence_model" in meta:
+            if totalled:
                 for row in connection.execute("SELECT cut_by_json FROM video_totals"):
                     cut_by.update(json.loads(row["cut_by_json"]))
         indexed_languages = sorted(

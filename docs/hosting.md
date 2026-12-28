@@ -175,8 +175,8 @@ when the index seems damaged.
 **When YouTube refuses (HTTP 429), the whole update stops**, updates the index from what it has, and reports `successful: false`. The
 next scheduled update goes on from there. Do not retry at once.
 
-Each language in the summary says in `stopped` why it ended: `target`, `limit`, `exhausted` (the channels have no more), `failed` (no
-channel could be listed) or `refused`. Only the last two make the update unsuccessful: a language below its target is not a failure.
+Each language in the summary says in `stopped` why it ended: `target`, `limit`, `exhausted` (the channels have no more), `failed` (for
+example, no channel could be listed) or `refused`. Only the last two make the update unsuccessful: a language below its target is not a failure.
 `GET /api/v1/status` lists the indexed videos of every channel, so a thin or one-sided language is easy to see.
 
 **Run it from the same image that serves.** The index records which analyzer built it and readiness
@@ -195,6 +195,18 @@ operation ran to its end; `successful` says whether every language in it did. An
 active when the service stops is recorded as `interrupted` at the next start, and nothing resumes.
 This is the way to keep the corpus fresh without a shell into the container, and it satisfies the
 same-image rule by construction.
+
+An update can be given its own numbers: `{"target_videos": 1500, "acquisition_limit": 200}` count for that update in place of
+the service's settings, so a host can offer them to its users without a restart. An update that is already running keeps its own.
+
+**What each update brought** is at `GET /api/v1/corpus/updates`, with the same token: one small record per update, newest first, kept for
+a year in `reports/corpus-updates.json`. It says how many videos were new, how many there are, how long it took, why each language
+stopped, and whether YouTube refused. `target_videos` and `acquisition_limit` beside the list are the service's own settings. Only updates
+started over HTTP are in it. `videos` is null for updates before 0.10.0.
+
+**`GET /api/v1/status` is quick, also from a cold disk.** It loads no analyzer and opens no caption files. It compares the installed
+analyzer versions with the ones the index names; `/health/ready` loads them all and is the full check. The audio counts are zero unless `with_audio`
+is on; `speech-retrieval audio-cache status` counts always.
 
 **Disabling a channel takes its clips out of search at the next build.** Both `update` and
 `reindex` leave out cached videos of a channel its catalogue marks `enabled: false`; the captions
@@ -218,6 +230,14 @@ out of the index until an update has fetched its automatic ones. Every update lo
 in addition to the acquisition limit, and asks YouTube about each only once. It also checks older videos whose automatic
 captions may be a machine translation. `captions_switched` and `captions_refused`
 in the update's summary count them, and the build report lists the ones left out under `excluded_unusable_captions`.
+
+### Upgrading a host to 0.13.0
+
+- Nothing to do, and the index is not built again.
+- **A status no longer takes seconds after a quiet night.** On a small server, with 740 cached videos and a cold disk, it spent 4 seconds on opening
+  files to count audio and 4 more on counting passages, and both grew with every video.
+- An update accepts `target_videos` and `acquisition_limit`, and `GET /api/v1/corpus/updates` lists what each brought. The list
+  begins with the updates that `reports/corpus-operations.json` still holds, which are the last 50 operations.
 
 ### Upgrading a host to 0.12.0
 

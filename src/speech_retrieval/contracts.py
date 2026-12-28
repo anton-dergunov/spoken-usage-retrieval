@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class ContractModel(BaseModel):
@@ -654,7 +654,8 @@ class LanguageUpdate(ContractModel):
         default=None,
         description=(
             "Why no more videos were added: the target or this update's limit was reached, the "
-            "channels have no more, none of them could be listed, or YouTube refused requests."
+            "channels have no more, the language failed, for example because none of its channels "
+            "could be listed, or YouTube refused requests."
         ),
     )
     skipped: dict[str, int] = Field(
@@ -711,6 +712,26 @@ CorpusOperationState = Literal["queued", "running", "completed", "failed", "inte
 
 class CorpusOperationRequest(ContractModel):
     operation: CorpusOperationKind = "update"
+    target_videos: int | None = Field(
+        default=None,
+        ge=1,
+        description="Usable videos wanted per language, for this update only. "
+        "Without it, the service's own setting.",
+    )
+    acquisition_limit: int | None = Field(
+        default=None,
+        ge=1,
+        description="New videos this update may add, shared between the languages below the "
+        "target. Without it, the service's own setting.",
+    )
+
+    @model_validator(mode="after")
+    def _numbers_are_for_updates(self) -> CorpusOperationRequest:
+        if self.operation != "update" and (
+            self.target_videos is not None or self.acquisition_limit is not None
+        ):
+            raise ValueError("target_videos and acquisition_limit are for an update")
+        return self
 
 
 class CorpusOperation(ContractModel):
@@ -725,12 +746,58 @@ class CorpusOperation(ContractModel):
     operation: CorpusOperationKind
     status: CorpusOperationState
     successful: bool | None = None
+    target_videos: int | None = Field(
+        default=None, description="Usable videos per language this update aims at."
+    )
+    acquisition_limit: int | None = Field(
+        default=None, description="New videos this update may add."
+    )
     summary: UpdateSummary | None = None
     index: dict[str, Any] | None = None
     error: str | None = None
     created_at: str
     started_at: str | None = None
     completed_at: str | None = None
+
+
+class CorpusUpdateLanguage(ContractModel):
+    source_language: str
+    downloaded: int = Field(description="New videos this update added.")
+    videos: int | None = Field(
+        default=None, description="Usable videos after it. Null for updates before version 0.10."
+    )
+    stopped: UpdateStop | None = Field(
+        default=None, description="Why no more were added. Null when that was not recorded."
+    )
+
+
+class CorpusUpdate(ContractModel):
+    """What one update brought, in the few facts worth keeping for a year."""
+
+    operation_id: str
+    status: Literal["completed", "failed", "interrupted"]
+    started_at: str
+    completed_at: str
+    seconds: float
+    downloaded: int
+    videos: int | None = Field(
+        default=None, description="Usable videos in all languages after it. Null when unknown."
+    )
+    refused: bool = Field(description="YouTube refused requests, so the update stopped early.")
+    languages: list[CorpusUpdateLanguage]
+    target_videos: int | None = Field(default=None, description="What the update aimed at.")
+    acquisition_limit: int | None = Field(
+        default=None, description="How many new videos it could add. Null when not recorded."
+    )
+    error: str | None = Field(default=None, description="Why it failed, if it did.")
+
+
+class CorpusUpdates(ContractModel):
+    target_videos: int = Field(description="What counts for an update started without a number.")
+    acquisition_limit: int = Field(
+        description="What counts for an update started without a number."
+    )
+    updates: list[CorpusUpdate] = Field(description="The last year's, newest first.")
 
 
 class DoctorCheck(ContractModel):

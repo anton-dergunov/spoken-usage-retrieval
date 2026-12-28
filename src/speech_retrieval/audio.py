@@ -1371,7 +1371,13 @@ def audio_cache_status(
     languages: Sequence[str] | None = None,
     summary: AudioStorageSummary | None = None,
 ) -> AudioCacheStatus:
-    """Project the storage scan onto the additive public status contract."""
+    """Project the storage scan onto the additive public status contract.
+
+    The scan opens files of every cached video, so without audio there is none: from a cold disk it
+    took seconds to report on something the host never downloads.
+    """
+    if not enabled and summary is None:
+        return AudioCacheStatus(enabled=False)
     scan = summary if summary is not None else audio_storage(data_dir, languages=languages)
     return AudioCacheStatus(
         enabled=enabled,

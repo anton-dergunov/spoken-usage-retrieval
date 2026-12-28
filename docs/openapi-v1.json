@@ -937,6 +937,18 @@
         "additionalProperties": false,
         "description": "One acquisition-and-index run, or one rebuild of the index, started over HTTP.\n\n`completed` means the operation ran to its end; whether everything in it succeeded is\n`successful`, because an update that fetched four channels and failed on a fifth has still\nrebuilt the index. `interrupted` is an operation the serving process stopped before it ended.",
         "properties": {
+          "acquisition_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "New videos this update may add.",
+            "title": "Acquisition Limit"
+          },
           "completed_at": {
             "anyOf": [
               {
@@ -1029,6 +1041,18 @@
                 "type": "null"
               }
             ]
+          },
+          "target_videos": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Usable videos per language this update aims at.",
+            "title": "Target Videos"
           }
         },
         "required": [
@@ -1043,6 +1067,19 @@
       "CorpusOperationRequest": {
         "additionalProperties": false,
         "properties": {
+          "acquisition_limit": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "New videos this update may add, shared between the languages below the target. Without it, the service's own setting.",
+            "title": "Acquisition Limit"
+          },
           "operation": {
             "default": "update",
             "enum": [
@@ -1051,6 +1088,19 @@
             ],
             "title": "Operation",
             "type": "string"
+          },
+          "target_videos": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Usable videos wanted per language, for this update only. Without it, the service's own setting.",
+            "title": "Target Videos"
           }
         },
         "title": "CorpusOperationRequest",
@@ -1295,6 +1345,194 @@
           "caption_kinds"
         ],
         "title": "CorpusStatus",
+        "type": "object"
+      },
+      "CorpusUpdate": {
+        "additionalProperties": false,
+        "description": "What one update brought, in the few facts worth keeping for a year.",
+        "properties": {
+          "acquisition_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How many new videos it could add. Null when not recorded.",
+            "title": "Acquisition Limit"
+          },
+          "completed_at": {
+            "title": "Completed At",
+            "type": "string"
+          },
+          "downloaded": {
+            "title": "Downloaded",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why it failed, if it did.",
+            "title": "Error"
+          },
+          "languages": {
+            "items": {
+              "$ref": "#/components/schemas/CorpusUpdateLanguage"
+            },
+            "title": "Languages",
+            "type": "array"
+          },
+          "operation_id": {
+            "title": "Operation Id",
+            "type": "string"
+          },
+          "refused": {
+            "description": "YouTube refused requests, so the update stopped early.",
+            "title": "Refused",
+            "type": "boolean"
+          },
+          "seconds": {
+            "title": "Seconds",
+            "type": "number"
+          },
+          "started_at": {
+            "title": "Started At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "failed",
+              "interrupted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target_videos": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the update aimed at.",
+            "title": "Target Videos"
+          },
+          "videos": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Usable videos in all languages after it. Null when unknown.",
+            "title": "Videos"
+          }
+        },
+        "required": [
+          "operation_id",
+          "status",
+          "started_at",
+          "completed_at",
+          "seconds",
+          "downloaded",
+          "refused",
+          "languages"
+        ],
+        "title": "CorpusUpdate",
+        "type": "object"
+      },
+      "CorpusUpdateLanguage": {
+        "additionalProperties": false,
+        "properties": {
+          "downloaded": {
+            "description": "New videos this update added.",
+            "title": "Downloaded",
+            "type": "integer"
+          },
+          "source_language": {
+            "title": "Source Language",
+            "type": "string"
+          },
+          "stopped": {
+            "anyOf": [
+              {
+                "enum": [
+                  "target",
+                  "limit",
+                  "exhausted",
+                  "failed",
+                  "refused"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why no more were added. Null when that was not recorded.",
+            "title": "Stopped"
+          },
+          "videos": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Usable videos after it. Null for updates before version 0.10.",
+            "title": "Videos"
+          }
+        },
+        "required": [
+          "source_language",
+          "downloaded"
+        ],
+        "title": "CorpusUpdateLanguage",
+        "type": "object"
+      },
+      "CorpusUpdates": {
+        "additionalProperties": false,
+        "properties": {
+          "acquisition_limit": {
+            "description": "What counts for an update started without a number.",
+            "title": "Acquisition Limit",
+            "type": "integer"
+          },
+          "target_videos": {
+            "description": "What counts for an update started without a number.",
+            "title": "Target Videos",
+            "type": "integer"
+          },
+          "updates": {
+            "description": "The last year's, newest first.",
+            "items": {
+              "$ref": "#/components/schemas/CorpusUpdate"
+            },
+            "title": "Updates",
+            "type": "array"
+          }
+        },
+        "required": [
+          "target_videos",
+          "acquisition_limit",
+          "updates"
+        ],
+        "title": "CorpusUpdates",
         "type": "object"
       },
       "ErrorDetail": {
@@ -1631,7 +1869,7 @@
                 "type": "null"
               }
             ],
-            "description": "Why no more videos were added: the target or this update's limit was reached, the channels have no more, none of them could be listed, or YouTube refused requests.",
+            "description": "Why no more videos were added: the target or this update's limit was reached, the channels have no more, the language failed, for example because none of its channels could be listed, or YouTube refused requests.",
             "title": "Stopped"
           },
           "target": {
@@ -3341,7 +3579,7 @@
   },
   "info": {
     "title": "Spoken Usage Retrieval API",
-    "version": "0.12.0"
+    "version": "0.13.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -4478,7 +4716,7 @@
         "summary": "List Corpus Operations"
       },
       "post": {
-        "description": "Start an update or a rebuild of the index, or return the one already active.\n\nThe same work as `update --once` and `reindex`, run by the serving process. Follow it with\n`GET /api/v1/corpus/operations/{operation_id}`; the corpus keeps answering throughout.",
+        "description": "Start an update or a rebuild of the index, or return the one already active.\n\nThe same work as `update --once` and `reindex`, run by the serving process. Follow it with\n`GET /api/v1/corpus/operations/{operation_id}`; the corpus keeps answering throughout.\n`target_videos` and `acquisition_limit` count for the update they start: an update that is\nalready running goes on with its own.",
         "operationId": "start_corpus_operation_api_v1_corpus_operations_post",
         "requestBody": {
           "content": {
@@ -4692,6 +4930,100 @@
           }
         ],
         "summary": "Get Corpus Operation"
+      }
+    },
+    "/api/v1/corpus/updates": {
+      "get": {
+        "description": "What each update of the last year brought, one small record each.",
+        "operationId": "list_corpus_updates_api_v1_corpus_updates_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CorpusUpdates"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Content Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Corpus Updates"
       }
     },
     "/api/v1/health/live": {

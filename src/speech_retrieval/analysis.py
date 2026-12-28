@@ -560,7 +560,8 @@ def _cached_analyzer(
         return error
 
 
-def recorded_analyzer(record: dict[str, Any], models_dir: Path) -> TextAnalyzer:
+def check_recorded_version(record: dict[str, Any]) -> None:
+    """Whether the package that built an index is the one installed now. Loads nothing."""
     if record["name"] not in ("unicode", ArabicAnalyzer.name):
         try:
             installed_version = version(record["name"])
@@ -572,6 +573,10 @@ def recorded_analyzer(record: dict[str, Any], models_dir: Path) -> TextAnalyzer:
             raise IncompatibleAnalyzerError(
                 "Analyzer package version changed; rebuild the corpus index"
             )
+
+
+def recorded_analyzer(record: dict[str, Any], models_dir: Path) -> TextAnalyzer:
+    check_recorded_version(record)
     analyzer = get_analyzer(record["language"], record["name"], str(models_dir))
     if analyzer.provenance.identity != record["identity"]:
         raise IncompatibleAnalyzerError(

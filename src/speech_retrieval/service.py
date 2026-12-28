@@ -354,6 +354,7 @@ class Indexer:
                         complete=False,
                         videos=count,
                         target=target,
+                        stopped="failed",
                         audio_complete=not self.settings.with_audio,
                     )
                 )

@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import threading
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
@@ -24,6 +26,7 @@ class FakeIndexer:
     """Stands in for `Indexer`: records what ran, and can be held until a test releases it."""
 
     runs: list[str] = []
+    numbers: list[tuple[int, int]] = []
     gate: threading.Event | None = None
     fail: Exception | None = None
 
@@ -38,6 +41,7 @@ class FakeIndexer:
 
     def update_once(self) -> UpdateSummary:
         FakeIndexer.runs.append("update")
+        FakeIndexer.numbers.append((self.settings.target_videos, self.settings.acquisition_limit))
         self._hold()
         return UpdateSummary(
             started_at="2026-09-17T02:00:00+00:00",
@@ -59,6 +63,7 @@ class FakeIndexer:
 @pytest.fixture(autouse=True)
 def fresh_fake():
     FakeIndexer.runs, FakeIndexer.gate, FakeIndexer.fail = [], None, None
+    FakeIndexer.numbers = []
     yield
     if FakeIndexer.gate is not None:
         FakeIndexer.gate.set()
@@ -184,6 +189,170 @@ def test_an_operation_active_when_the_process_stopped_is_recorded_as_interrupted
     started, fresh = asyncio.run(start())
     assert fresh is True
     assert operations.get(started.operation_id).status == "completed"
+
+
+# ── what is kept of every update ────────────────────────────────────────────
+
+
+def language(name="es", **values):
+    return {
+        "source_language": name,
+        "downloaded": 0,
+        "cached": 0,
+        "failures": 0,
+        "complete": True,
+        **values,
+    }
+
+
+def ended(identifier, *languages, at="2026-12-28T02:00:00+00:00", **values):
+    """An update as `corpus-operations.json` holds it."""
+    return {
+        "operation_id": identifier,
+        "operation": "update",
+        "status": "completed",
+        "successful": True,
+        "created_at": at,
+        "started_at": at,
+        "completed_at": at,
+        "summary": {
+            "started_at": at,
+            "completed_at": at,
+            "successful": True,
+            "downloaded": sum(item["downloaded"] for item in languages),
+            "cached": 0,
+            "failures": 0,
+            "languages": list(languages),
+            "index": {},
+        },
+        **values,
+    }
+
+
+def stored(settings, name, *records):
+    reports = settings.data_dir / "reports"
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / name).write_text(json.dumps(list(records)), encoding="utf-8")
+
+
+def recently(days=1):
+    return (datetime.now(UTC) - timedelta(days=days)).isoformat()
+
+
+def test_an_update_is_done_with_the_numbers_it_was_given(client):
+    started = client.post(
+        "/api/v1/corpus/operations", json={"target_videos": 700, "acquisition_limit": 30}
+    )
+    follow(client, started.json()["operation_id"])
+    follow(client, client.post("/api/v1/corpus/operations", json={}).json()["operation_id"])
+    assert FakeIndexer.numbers == [(700, 30), (500, 100)]
+    body = client.get("/api/v1/corpus/updates").json()
+    assert (body["target_videos"], body["acquisition_limit"]) == (500, 100)
+    assert [(item["target_videos"], item["acquisition_limit"]) for item in body["updates"]] == [
+        (500, 100),
+        (700, 30),
+    ]
+
+
+@pytest.mark.parametrize(
+    "body", [{"acquisition_limit": 0}, {"operation": "reindex", "target_videos": 700}]
+)
+def test_numbers_that_make_no_sense_are_refused(client, body):
+    assert client.post("/api/v1/corpus/operations", json=body).status_code == 422
+    assert FakeIndexer.runs == []
+
+
+def test_the_history_needs_the_operator_token(client):
+    client.headers.pop("Authorization")
+    assert client.get("/api/v1/corpus/updates").status_code == 401
+
+
+def test_only_updates_are_remembered_and_a_failed_one_says_why(client):
+    follow(client, client.post("/api/v1/corpus/operations", json={}).json()["operation_id"])
+    reindex = client.post("/api/v1/corpus/operations", json={"operation": "reindex"})
+    follow(client, reindex.json()["operation_id"])
+    FakeIndexer.fail = RuntimeError("another corpus operation is already running")
+    follow(client, client.post("/api/v1/corpus/operations", json={}).json()["operation_id"])
+    failed, completed = client.get("/api/v1/corpus/updates").json()["updates"]
+    assert (failed["status"], failed["downloaded"]) == ("failed", 0)
+    assert "already running" in failed["error"]
+    assert (completed["status"], completed["downloaded"]) == ("completed", 3)
+
+
+def test_the_history_begins_with_the_updates_still_recorded_in_full(tmp_path):
+    settings = settings_for(tmp_path)
+    stored(
+        settings,
+        "corpus-operations.json",
+        ended(
+            "refused",
+            language(downloaded=11, videos=11, target=1500, stopped="limit"),
+            language("de", downloaded=3, videos=3, target=1500, stopped="refused", complete=False),
+            at=recently(1),
+        ),
+        ended("before-0.10", language(downloaded=1, cached=9), at=recently(30)),
+        ended("nothing-listed", language(complete=False, failures=9), at=recently(31)),
+        ended("too-old", language(downloaded=5), at=recently(400)),
+        ended("rebuilt", at=recently(2), operation="reindex", summary=None),
+    )
+    refused, older, unlisted = CorpusOperations(settings, indexer=FakeIndexer).updates().updates
+    assert (refused.downloaded, refused.videos, refused.refused) == (14, 14, True)
+    assert [(item.source_language, item.stopped) for item in refused.languages] == [
+        ("es", "limit"),
+        ("de", "refused"),
+    ]
+    # Those counts were of the few videos an update looked at, not of the corpus.
+    assert (older.downloaded, older.videos, older.refused) == (1, None, False)
+    assert older.languages[0].stopped is None
+    assert unlisted.languages[0].stopped == "failed"
+    # Starting again adds nothing twice.
+    assert len(CorpusOperations(settings, indexer=FakeIndexer).updates().updates) == 3
+
+
+def test_an_interrupted_update_is_remembered_and_a_year_is_kept(tmp_path):
+    settings = settings_for(tmp_path)
+    stored(settings, "corpus-operations.json", ended("last-year", at=recently(364)))
+    CorpusOperations(settings, indexer=FakeIndexer)
+    kept = json.loads((settings.data_dir / "reports" / "corpus-updates.json").read_text())
+    stored(settings, "corpus-updates.json", *kept, {**kept[0], "completed_at": recently(366)})
+    stored(
+        settings,
+        "corpus-operations.json",
+        ended("cut-off", at=recently(0), status="running", summary=None, completed_at=None),
+    )
+    cut_off, last_year = CorpusOperations(settings, indexer=FakeIndexer).updates().updates
+    assert (cut_off.operation_id, cut_off.status) == ("cut-off", "interrupted")
+    assert "stopped" in (cut_off.error or "")
+    assert last_year.operation_id == "last-year"
+
+
+# ── a status costs nothing ──────────────────────────────────────────────────
+
+
+def test_a_status_loads_no_analyzer_and_scans_no_captions(client, monkeypatch):
+    from speech_retrieval import audio, search
+
+    def loaded(*_args, **_kwargs):
+        raise AssertionError("a status loaded something")
+
+    monkeypatch.setattr(search, "recorded_analyzer", loaded)
+    monkeypatch.setattr(audio, "audio_storage", loaded)
+    status = client.get("/api/v1/status").json()
+    assert (status["ready"], status["error"]) == (True, None)
+    assert status["audio"]["enabled"] is False
+    corpus = Corpus(client.app.state.settings)
+    with contextlib.closing(corpus._connect()) as connection:
+        passages = connection.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
+    assert status["segments"] == passages > 0
+
+
+def test_a_status_still_says_when_an_analyzer_has_changed(client, monkeypatch):
+    from speech_retrieval import analysis
+
+    monkeypatch.setattr(analysis, "version", lambda _name: "0.0.0")
+    status = client.get("/api/v1/status").json()
+    assert status["ready"] is False
+    assert "rebuild" in status["error"]
 
 
 def test_the_history_is_bounded(tmp_path):

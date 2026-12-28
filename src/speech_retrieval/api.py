@@ -39,6 +39,7 @@ from .contracts import (
     CorpusOperationRequest,
     CorpusStatistics,
     CorpusStatus,
+    CorpusUpdates,
     ErrorResponse,
     SearchResponse,
     SuggestionsResponse,
@@ -544,8 +545,14 @@ def create_app(
 
         The same work as `update --once` and `reindex`, run by the serving process. Follow it with
         `GET /api/v1/corpus/operations/{operation_id}`; the corpus keeps answering throughout.
+        `target_videos` and `acquisition_limit` count for the update they start: an update that is
+        already running goes on with its own.
         """
-        operation, started = await service.start(body.operation)
+        operation, started = await service.start(
+            body.operation,
+            target_videos=body.target_videos,
+            acquisition_limit=body.acquisition_limit,
+        )
         if not started:
             response.status_code = 200
         return operation
@@ -557,6 +564,14 @@ def create_app(
         service: CorpusOperations = Depends(operations),
     ) -> list[CorpusOperation]:
         return service.list(limit)
+
+    @app.get("/api/v1/corpus/updates", response_model=CorpusUpdates)
+    def list_corpus_updates(
+        _allowed: None = Depends(management),
+        service: CorpusOperations = Depends(operations),
+    ) -> CorpusUpdates:
+        """What each update of the last year brought, one small record each."""
+        return service.updates()
 
     @app.get("/api/v1/corpus/operations/{operation_id}", response_model=CorpusOperation)
     def get_corpus_operation(
@@ -587,7 +602,7 @@ def create_app(
         value: Corpus = Depends(corpus), service: TranslationService = Depends(translations)
     ) -> CorpusStatus:
         try:
-            value.check_ready()
+            value.check_ready(load=False)
             return value.status().model_copy(update={"translation": service.status()})
         except Exception as error:
             try:
