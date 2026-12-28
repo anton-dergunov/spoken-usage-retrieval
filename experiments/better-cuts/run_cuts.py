@@ -83,7 +83,7 @@ def stage_blocks() -> None:
 
 
 def stage_chinese() -> None:
-    """Whether the larger step cuts Chinese worse. It has no known sentence ends to test on.
+    """Whether the larger step cuts Chinese worse. The pilot's videos have no known sentence ends.
 
     So both steps are compared with a denser reading of 128, which sees every word in more context.
     """

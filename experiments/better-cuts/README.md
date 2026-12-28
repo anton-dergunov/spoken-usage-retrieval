@@ -1,10 +1,10 @@
 # What do the better cuts cost, and should short sentences be joined?
 
-**Status:** steps 1 and 2 of [Plan 38](../../plans/38-ship-better-cuts.md), 28 December 2026. The check of English and Russian (step 5) is still to come.
+**Status:** steps 1 and 2 of [Plan 38](../../plans/38-ship-better-cuts.md), 28 December 2026. The tests that follow from them (the rest of step 2) and the check of English and Russian (step 5) are still to come.
 
 **Decisions**
 
-- **The large model `sat-12l-sm` runs on the server.** It reads in steps of 384 tokens instead of 256, which is about a quarter less work with the same quality in Spanish. Chinese keeps 256.
+- **The large model `sat-12l-sm` runs on the server.** It reads in steps of 384 tokens instead of 256, which is about a quarter less work with the same quality in Spanish. Chinese keeps 256 for now. No other language was tested yet.
 - **The small model `sat-3l-sm` is out.** It is four times as fast but finds sentence ends clearly less well.
 - **Joining short sentences does not ship as tested.** It won by 11 points, but the interval includes zero, and the rule was fixed before judging.
 
@@ -56,7 +56,7 @@ Each was tuned like the pilot, on 24 Spanish videos whose punctuation was remove
 | **`sat-12l-sm`, step 384** | 0.71 | 0.74 | **0.723** | yes |
 | `sat-3l-sm`, step 256 | 0.60 | 0.78 | 0.674 | no |
 
-**Chinese has no punctuated captions to test on**, so both steps were compared with a denser reading of 128, on the pilot's 38 videos. The cuts agree with it at F1 0.886 for step 256 and 0.851 for step 384. The two steps
+**Chinese was compared differently**, because the pilot's channels have no punctuated captions. (The server now has 13 Chinese videos with punctuation, which was noticed only afterwards; Plan 38 tests on them.) Both steps were compared with a denser reading of 128, on the pilot's 38 videos. The cuts agree with it at F1 0.886 for step 256 and 0.851 for step 384. The two steps
 agree with each other at only 0.834, so the step moves about one Chinese cut in six. Nobody has judged whether those cuts are worse. The 80% good passages of the pilot belong to step 256, so Chinese keeps it.
 The dense reading contains the blocks of both steps, and more of those of 256, which favours 256 a little.
 
@@ -90,11 +90,18 @@ In punctuated Spanish 44% of the passages have fewer than 6 words. **The new way
 >
 > *Borderline.* `dice`: "Ari dice que ella pura ensaladita." → "Está super bueno. Ari dice que ella pura ensaladita." Sonnet accepted the longer one once and refused it once.
 
-A short sentence gains from a neighbour, and a complete long one is spoiled by a stray "¿Qué era?". A better rule would join short sentences to each other and leave long ones alone. It needs clips that were not used here.
+A short sentence gains from a neighbour, and a complete long one gains nothing. How much it really loses is less clear than the table looks:
+
+- In two of the four the added sentence belongs to another topic (the television) or quotes somebody else.
+- In a third, "¿Qué era?" stands in front of the answer "Sí, sí, es que también es como …". In the context it is probably the other speaker's question, which the captions do not mark. Sonnet accepted this passage once and refused it once.
+- The fourth is an odd passage either way.
+
+**The owner's view, given after this result:** an extra complete sentence is better than a missing one. The judge was not told so. Plan 38 repeats the test with that in the prompt, on new clips and with a third, gentler way of joining.
 
 ## Limits
 
 - Sonnet judged, not the owner. In the pilot the two agreed in Spanish at kappa 0.66. All 19 clips with a different answer were read by Claude.
+- The larger step was tested against real sentence ends only in Spanish.
 - Clips were drawn only where the ways differ: 231 of 640 (36%). Over all punctuated clips the gain would be about 4 points.
 - Speed was measured on one text and one evening. Building the index itself comes on top (354 seconds for 455 videos).
 
