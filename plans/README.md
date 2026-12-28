@@ -52,7 +52,7 @@ documented negative result; they do not have to justify shipping a model.
 
 In the order of work. Everything serves one path: a video's captions are cut into **passages** (38), more
 videos give more to choose from (every update now adds some), search **ranks** them (27, 33, measured by 26), Acervo's model **chooses** one or none, and the player shows it
-in time with the voice (39). The captions are YouTube's automatic ones, except in Chinese, where they come from the creators:
+in time with the voice. What is said just before and after it comes along as context (39). The captions are YouTube's automatic ones, except in Chinese, where they come from the creators:
 [the experiment behind this](../experiments/caption-sources/README.md).
 
 **Next: Plan 38.**
@@ -63,10 +63,10 @@ speech recognition (35) and the job queue (36). The caption lines of Chinese cre
 | Plan | Status | Depends on | Needs the owner | Outcome |
 | --- | --- | --- | --- | --- |
 | [38 · Ship the better cuts](38-ship-better-cuts.md) | In progress | — | No | Passages that start and end where a sentence does, then three times as many videos. |
-| [26 · Judged clips](26-evaluation-labeling-and-llm-judge.md) | Planned | 38 | Yes: about 80 clips, one sitting | One set of judged clips for ranking and for Acervo's choice. |
+| [39 · Show what is said around a clip](39-hear-more-around-a-clip.md) | Planned | 38 | A short look | A sentence or two before and after each clip, for the learner in the player and for Acervo's model. |
+| [26 · Judged clips](26-evaluation-labeling-and-llm-judge.md) | Planned | 38, 39 | Yes: about 80 clips, one sitting | One set of judged clips for ranking and for Acervo's choice. |
 | [27 · Ranking with cheap signals](27-ranking-features-and-diversification.md) | Planned | 26 | No | More good clips in the top 20, with an explainable score. |
 | Acervo's clip prompt (`docs/plans/clip-prompt.md` in its repository) | Planned | 26 | No | Its model chooses better among the 20, or refuses. May run in parallel with 27. |
-| [39 · Hear more around a clip](39-hear-more-around-a-clip.md) | Planned | — | No | Buttons to play 5 seconds more before or after a clip. Small, at any time. |
 | [31 · Release and public evidence](31-release-and-public-evidence.md) | Planned | — | Little | Documentation, licenses and reports ready for the public. |
 | [33 · Learned reranker](33-learned-multilingual-reranker.md) | Optional | 26, 27 | No | A neural ranker, only if Plan 27 leaves good clips outside the top 20. |
 
@@ -91,6 +91,8 @@ also switched 63 older videos to automatic captions. YouTube refused nothing. Th
 **Cuts before labels.** A passage's ID is made from its times and text, so changing where passages are
 cut discards the labels, features and alignments attached to the old ones. So Plan 38 comes before Plan 26. The
 [comparison of methods](../experiments/passage-extraction/README.md) is done: a small model wins where captions have no punctuation.
+
+**Context before labels.** Plan 26 saves each clip with everything Acervo's model sees. So the text around a clip (39) comes first, or the clips would have to be fetched again.
 
 **One set of labels, two sessions.** Ranking (27) and Acervo's prompt need the same judgement: is this clip a good example of this meaning? So they share Plan 26's clips, and the owner labels once. They are
 tuned separately, each with the other half fixed, because otherwise nobody could tell which one helped. Step 8 of Plan 27 then checks both together.

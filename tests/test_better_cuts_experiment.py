@@ -2,15 +2,17 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 HERE = Path(__file__).resolve().parents[1] / "experiments/better-cuts"
 sys.path.insert(0, str(HERE))
 
+import run_checks as C  # noqa: E402
 import run_tests as T  # noqa: E402
 
-from speech_retrieval.captions import split_by_rules  # noqa: E402
+from speech_retrieval.captions import automatic_units, split_by_rules  # noqa: E402
 from speech_retrieval.models import TimedUnit  # noqa: E402
 
 P = T.P
@@ -104,3 +106,44 @@ def test_the_interval_resamples_videos() -> None:
     one_video = [{"video_id": "a", "x": float(i % 2), "y": 0.0} for i in range(20)]
     found = T.difference(one_video, "x", "y", seed=1)
     assert found == {"difference": 0.5, "low": 0.5, "high": 0.5}
+
+
+def test_a_language_keeps_the_rules_unless_the_model_is_ahead() -> None:
+    assert C.language_decision(0.01, 0.0, True) == "model"
+    assert C.language_decision(0.3, -0.01, True) == "rules"
+    assert C.language_decision(0.0, 0.1, True) == "rules"
+    assert C.language_decision(0.3, 0.3, False) == "undecided"
+
+
+def test_joining_stays_on_unless_it_is_behind() -> None:
+    assert C.joining_decision(0.0, True) == "joined"
+    assert C.joining_decision(-1e-17, True) == "joined"
+    assert C.joining_decision(-0.01, True) == "alone"
+    assert C.joining_decision(0.2, False) == "undecided"
+
+
+def test_a_caption_file_loses_its_marks_but_no_time() -> None:
+    segs = [
+        {"utf8": ">> Hello,"},
+        {"utf8": " Anna.", "tOffsetMs": 400},
+        {"utf8": " ?", "tOffsetMs": 800},
+        {"utf8": " [Music]", "tOffsetMs": 1200},
+    ]
+    payload: dict[str, Any] = {
+        "events": [{"tStartMs": 1000, "dDurationMs": 2000, "segs": segs}, {"tStartMs": 9}]
+    }
+    made = automatic_units(C.bare_payload(payload))
+    assert [(unit.text, unit.start) for unit in made] == [
+        ("hello", 1.0),
+        ("anna", 1.4),
+        ("[music]", 2.2),
+    ]
+    assert payload["events"][0]["segs"][0]["utf8"] == ">> Hello,"  # the original stays
+
+
+def test_a_wrong_cut_begins_and_ends_inside_a_sentence() -> None:
+    made = units(" ".join(f"w{i}" for i in range(60)))
+    ends = {4, 16, 18, 31, 45}
+    # 5-16 ends two words before another end, and 46-59 has no known end.
+    assert C.sentences_to_shift(made, ends, []) == [(19, 31), (32, 45)]
+    assert C.sentences_to_shift(made, ends, [(made[20].start, made[22].end)]) == [(32, 45)]

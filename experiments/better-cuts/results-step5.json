@@ -1,0 +1,681 @@
+{
+ "en": {
+  "sample": {
+   "real": {
+    "videos": 5,
+    "drawn": 300,
+    "differ": 298,
+    "different_passages": 102,
+    "clips": 20,
+    "videos_with_a_clip": 5,
+    "counts": {
+     "new": {
+      "passages": 495,
+      "under_8": 16,
+      "over_25": 29,
+      "forced": 13
+     },
+     "rules": {
+      "passages": 267,
+      "under_8": 18,
+      "over_25": 182,
+      "forced": 161
+     },
+     "before": {
+      "passages": 267,
+      "under_8": 18,
+      "over_25": 182,
+      "forced": 161
+     }
+    }
+   },
+   "bare": {
+    "videos": 20,
+    "drawn": 1200,
+    "differ": 1091,
+    "different_passages": 717,
+    "clips": 20,
+    "videos_with_a_clip": 20,
+    "counts": {
+     "new": {
+      "passages": 5546,
+      "under_8": 541,
+      "over_25": 473,
+      "forced": 382
+     },
+     "rules": {
+      "passages": 3416,
+      "under_8": 418,
+      "over_25": 2084,
+      "forced": 1871
+     },
+     "before": {
+      "passages": 3416,
+      "under_8": 418,
+      "over_25": 2084,
+      "forced": 1871
+     }
+    }
+   }
+  },
+  "clips": 40,
+  "judged": 40,
+  "videos": 25,
+  "score": {
+   "new": 0.75625,
+   "rules": 0.04375,
+   "before": 0.04375
+  },
+  "good": {
+   "new": 0.7375,
+   "rules": 0.0125,
+   "before": 0.0125
+  },
+  "best_of_all_answers": {
+   "new": 72,
+   "rules": 7,
+   "before": 7,
+   "equal": 1
+  },
+  "faults": {
+   "new": {
+    "unclear": 8,
+    "ends_mid": 5,
+    "too_long": 2,
+    "extra": 2,
+    "starts_mid": 9
+   },
+   "rules": {
+    "ends_mid": 68,
+    "extra": 5,
+    "starts_mid": 53,
+    "too_long": 24
+   },
+   "before": {
+    "ends_mid": 68,
+    "extra": 5,
+    "starts_mid": 53,
+    "too_long": 24
+   }
+  },
+  "judge_with_itself": {
+   "cards": 100,
+   "same": 0.94,
+   "kappa": 0.8739495798319327
+  },
+  "wrong_cuts_refused": 10,
+  "trusted": true,
+  "differences": {
+   "new-rules": {
+    "difference": 0.7125,
+    "low": 0.5697674418604651,
+    "high": 0.8629032258064516,
+    "better": 33,
+    "worse": 2
+   },
+   "new-before": {
+    "difference": 0.7125,
+    "low": 0.5697674418604651,
+    "high": 0.8629032258064516,
+    "better": 33,
+    "worse": 2
+   }
+  },
+  "good_differences": {
+   "new-rules": {
+    "difference": 0.725,
+    "low": 0.6029411764705882,
+    "high": 0.8571428571428571,
+    "better": 32,
+    "worse": 0
+   },
+   "new-before": {
+    "difference": 0.725,
+    "low": 0.6029411764705882,
+    "high": 0.8571428571428571,
+    "better": 32,
+    "worse": 0
+   }
+  },
+  "by_ending": {
+   "new": {
+    "forced": {
+     "clips": 2,
+     "score": 0.5
+    },
+    "punctuation": {
+     "clips": 38,
+     "score": 0.7697368421052632
+    }
+   },
+   "rules": {
+    "forced": {
+     "clips": 31,
+     "score": 0.0
+    },
+    "pause": {
+     "clips": 9,
+     "score": 0.19444444444444445
+    }
+   },
+   "before": {
+    "forced": {
+     "clips": 31,
+     "score": 0.0
+    },
+    "pause": {
+     "clips": 9,
+     "score": 0.19444444444444445
+    }
+   }
+  },
+  "halves": {
+   "real": {
+    "clips": 20,
+    "videos": 5,
+    "score": {
+     "new": 0.6125,
+     "rules": 0.05,
+     "before": 0.05
+    },
+    "differences": {
+     "new-rules": {
+      "difference": 0.5625,
+      "low": 0.325,
+      "high": 0.7625,
+      "better": 14,
+      "worse": 2
+     },
+     "new-before": {
+      "difference": 0.5625,
+      "low": 0.325,
+      "high": 0.7625,
+      "better": 14,
+      "worse": 2
+     }
+    }
+   },
+   "bare": {
+    "clips": 20,
+    "videos": 20,
+    "score": {
+     "new": 0.9,
+     "rules": 0.0375,
+     "before": 0.0375
+    },
+    "differences": {
+     "new-rules": {
+      "difference": 0.8625,
+      "low": 0.7375,
+      "high": 0.9625,
+      "better": 19,
+      "worse": 0
+     },
+     "new-before": {
+      "difference": 0.8625,
+      "low": 0.7375,
+      "high": 0.9625,
+      "better": 19,
+      "worse": 0
+     }
+    }
+   }
+  },
+  "decision": "model"
+ },
+ "ru": {
+  "sample": {
+   "real": {
+    "videos": 10,
+    "drawn": 600,
+    "differ": 568,
+    "different_passages": 324,
+    "clips": 20,
+    "videos_with_a_clip": 10,
+    "counts": {
+     "new": {
+      "passages": 1763,
+      "under_8": 287,
+      "over_25": 178,
+      "forced": 285
+     },
+     "rules": {
+      "passages": 1408,
+      "under_8": 408,
+      "over_25": 526,
+      "forced": 463
+     },
+     "before": {
+      "passages": 1461,
+      "under_8": 486,
+      "over_25": 526,
+      "forced": 463
+     }
+    }
+   },
+   "bare": {
+    "videos": 14,
+    "drawn": 840,
+    "differ": 763,
+    "different_passages": 517,
+    "clips": 20,
+    "videos_with_a_clip": 14,
+    "counts": {
+     "new": {
+      "passages": 5249,
+      "under_8": 381,
+      "over_25": 648,
+      "forced": 666
+     },
+     "rules": {
+      "passages": 3552,
+      "under_8": 459,
+      "over_25": 2195,
+      "forced": 1998
+     },
+     "before": {
+      "passages": 3552,
+      "under_8": 459,
+      "over_25": 2195,
+      "forced": 1998
+     }
+    }
+   }
+  },
+  "clips": 40,
+  "judged": 40,
+  "videos": 24,
+  "score": {
+   "new": 0.60625,
+   "rules": 0.1375,
+   "before": 0.1375
+  },
+  "good": {
+   "new": 0.5625,
+   "rules": 0.1125,
+   "before": 0.1125
+  },
+  "best_of_all_answers": {
+   "new": 63,
+   "equal": 5,
+   "rules": 12,
+   "before": 12
+  },
+  "faults": {
+   "new": {
+    "ends_mid": 9,
+    "unclear": 9,
+    "starts_mid": 14,
+    "too_long": 6,
+    "extra": 5
+   },
+   "rules": {
+    "ends_mid": 57,
+    "too_long": 36,
+    "starts_mid": 44,
+    "unclear": 2
+   },
+   "before": {
+    "ends_mid": 57,
+    "too_long": 36,
+    "starts_mid": 44,
+    "unclear": 2
+   }
+  },
+  "judge_with_itself": {
+   "cards": 99,
+   "same": 0.8686868686868687,
+   "kappa": 0.7148238422335477
+  },
+  "wrong_cuts_refused": 9,
+  "trusted": true,
+  "differences": {
+   "new-rules": {
+    "difference": 0.46875,
+    "low": 0.3076923076923077,
+    "high": 0.61875,
+    "better": 26,
+    "worse": 2
+   },
+   "new-before": {
+    "difference": 0.46875,
+    "low": 0.3076923076923077,
+    "high": 0.61875,
+    "better": 26,
+    "worse": 2
+   }
+  },
+  "good_differences": {
+   "new-rules": {
+    "difference": 0.45,
+    "low": 0.2894736842105263,
+    "high": 0.6025641025641025,
+    "better": 24,
+    "worse": 1
+   },
+   "new-before": {
+    "difference": 0.45,
+    "low": 0.2894736842105263,
+    "high": 0.6025641025641025,
+    "better": 24,
+    "worse": 1
+   }
+  },
+  "by_ending": {
+   "new": {
+    "cut through the match": {
+     "clips": 1,
+     "score": 0.0
+    },
+    "forced": {
+     "clips": 4,
+     "score": 0.375
+    },
+    "punctuation": {
+     "clips": 35,
+     "score": 0.65
+    }
+   },
+   "rules": {
+    "forced": {
+     "clips": 23,
+     "score": 0.05434782608695652
+    },
+    "pause": {
+     "clips": 15,
+     "score": 0.15
+    },
+    "punctuation": {
+     "clips": 1,
+     "score": 1.0
+    },
+    "speaker": {
+     "clips": 1,
+     "score": 1.0
+    }
+   },
+   "before": {
+    "forced": {
+     "clips": 23,
+     "score": 0.05434782608695652
+    },
+    "pause": {
+     "clips": 15,
+     "score": 0.15
+    },
+    "punctuation": {
+     "clips": 1,
+     "score": 1.0
+    },
+    "speaker": {
+     "clips": 1,
+     "score": 1.0
+    }
+   }
+  },
+  "halves": {
+   "real": {
+    "clips": 20,
+    "videos": 10,
+    "score": {
+     "new": 0.65,
+     "rules": 0.1375,
+     "before": 0.1375
+    },
+    "differences": {
+     "new-rules": {
+      "difference": 0.5125,
+      "low": 0.3375,
+      "high": 0.7,
+      "better": 12,
+      "worse": 1
+     },
+     "new-before": {
+      "difference": 0.5125,
+      "low": 0.3375,
+      "high": 0.7,
+      "better": 12,
+      "worse": 1
+     }
+    }
+   },
+   "bare": {
+    "clips": 20,
+    "videos": 14,
+    "score": {
+     "new": 0.5625,
+     "rules": 0.1375,
+     "before": 0.1375
+    },
+    "differences": {
+     "new-rules": {
+      "difference": 0.425,
+      "low": 0.175,
+      "high": 0.6447368421052632,
+      "better": 14,
+      "worse": 1
+     },
+     "new-before": {
+      "difference": 0.425,
+      "low": 0.175,
+      "high": 0.6447368421052632,
+      "better": 14,
+      "worse": 1
+     }
+    }
+   }
+  },
+  "decision": "model"
+ },
+ "es": {
+  "sample": {
+   "real": {
+    "videos": 75,
+    "drawn": 11212,
+    "differ": 2117,
+    "different_passages": 772,
+    "clips": 80,
+    "videos_with_a_clip": 70,
+    "counts": {
+     "joined": {
+      "passages": 5746,
+      "under_8": 502,
+      "over_25": 879,
+      "forced": 1251
+     },
+     "alone": {
+      "passages": 7176,
+      "under_8": 2317,
+      "over_25": 879,
+      "forced": 1251
+     }
+    }
+   }
+  },
+  "clips": 80,
+  "judged": 80,
+  "videos": 70,
+  "score": {
+   "joined": 0.634375,
+   "alone": 0.6625
+  },
+  "good": {
+   "joined": 0.61875,
+   "alone": 0.6625
+  },
+  "best_of_all_answers": {
+   "joined": 77,
+   "alone": 68,
+   "equal": 15
+  },
+  "faults": {
+   "joined": {
+    "ends_mid": 36,
+    "starts_mid": 20,
+    "unclear": 5,
+    "extra": 6
+   },
+   "alone": {
+    "unclear": 31,
+    "starts_mid": 15,
+    "ends_mid": 17
+   }
+  },
+  "judge_with_itself": {
+   "cards": 178,
+   "same": 0.9157303370786517,
+   "kappa": 0.8213090617052604
+  },
+  "wrong_cuts_refused": 10,
+  "trusted": true,
+  "differences": {
+   "joined-alone": {
+    "difference": -0.028125,
+    "low": -0.16049382716049382,
+    "high": 0.10759493670886076,
+    "better": 16,
+    "worse": 20
+   }
+  },
+  "good_differences": {
+   "joined-alone": {
+    "difference": -0.04375,
+    "low": -0.1780821917808219,
+    "high": 0.09259259259259259,
+    "better": 16,
+    "worse": 21
+   }
+  },
+  "by_ending": {
+   "joined": {
+    "forced": {
+     "clips": 11,
+     "score": 0.3181818181818182
+    },
+    "punctuation": {
+     "clips": 69,
+     "score": 0.6847826086956522
+    }
+   },
+   "alone": {
+    "cut through the match": {
+     "clips": 2,
+     "score": 0.0
+    },
+    "forced": {
+     "clips": 7,
+     "score": 0.5714285714285714
+    },
+    "punctuation": {
+     "clips": 71,
+     "score": 0.6901408450704225
+    }
+   }
+  },
+  "decision": "alone"
+ },
+ "zh": {
+  "sample": {
+   "real": {
+    "videos": 64,
+    "drawn": 9600,
+    "differ": 558,
+    "different_passages": 192,
+    "clips": 80,
+    "videos_with_a_clip": 55,
+    "counts": {
+     "joined": {
+      "passages": 7560,
+      "under_8": 441,
+      "over_25": 2333,
+      "forced": 3825
+     },
+     "alone": {
+      "passages": 7903,
+      "under_8": 855,
+      "over_25": 2329,
+      "forced": 3825
+     }
+    }
+   }
+  },
+  "clips": 80,
+  "judged": 80,
+  "videos": 55,
+  "score": {
+   "joined": 0.8,
+   "alone": 0.71875
+  },
+  "good": {
+   "joined": 0.74375,
+   "alone": 0.71875
+  },
+  "best_of_all_answers": {
+   "joined": 81,
+   "alone": 64,
+   "equal": 15
+  },
+  "faults": {
+   "joined": {
+    "extra": 17,
+    "too_long": 5,
+    "unclear": 5,
+    "starts_mid": 6,
+    "ends_mid": 14
+   },
+   "alone": {
+    "unclear": 31,
+    "ends_mid": 10,
+    "starts_mid": 6
+   }
+  },
+  "judge_with_itself": {
+   "cards": 180,
+   "same": 0.9,
+   "kappa": 0.7619397501836885
+  },
+  "wrong_cuts_refused": 10,
+  "trusted": true,
+  "differences": {
+   "joined-alone": {
+    "difference": 0.08125,
+    "low": -0.018518518518518517,
+    "high": 0.19155844155844157,
+    "better": 20,
+    "worse": 15
+   }
+  },
+  "good_differences": {
+   "joined-alone": {
+    "difference": 0.025,
+    "low": -0.09036144578313253,
+    "high": 0.14935064935064934,
+    "better": 18,
+    "worse": 15
+   }
+  },
+  "by_ending": {
+   "joined": {
+    "forced": {
+     "clips": 12,
+     "score": 0.6666666666666666
+    },
+    "punctuation": {
+     "clips": 68,
+     "score": 0.8235294117647058
+    }
+   },
+   "alone": {
+    "forced": {
+     "clips": 7,
+     "score": 0.5714285714285714
+    },
+    "punctuation": {
+     "clips": 73,
+     "score": 0.7328767123287672
+    }
+   }
+  },
+  "decision": "joined"
+ }
+}

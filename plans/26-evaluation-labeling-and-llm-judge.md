@@ -2,7 +2,7 @@
 
 **Status:** Planned.
 
-**Depends on:** [Plan 38](38-ship-better-cuts.md), released and indexed on the server. A judgement belongs to one passage, and new cuts make new passages.
+**Depends on:** [Plan 38](38-ship-better-cuts.md), released and indexed on the server: a judgement belongs to one passage, and new cuts make new passages. And [Plan 39](39-hear-more-around-a-clip.md), so that each clip is saved with the text around it.
 
 **Needs the owner:** one sitting with about 80 clips. A guess is 30 to 40 minutes: a screen with up to five passages took 68 seconds, and here each has one.
 
@@ -37,7 +37,7 @@ In the owner's words, after judging 44 screens: *I should hear this, and I basic
 ## Steps
 
 1. **Words.** 40 Spanish words, most with several meanings, common and rare, from Acervo's starter vocabularies with their articles. Nothing from the owner's own vocabulary, because this repository is public.
-2. **Candidates.** For each word the 20 results Acervo would get, and 10 drawn from the rest, or the set cannot show what ranking misses. About 1,200 clips at most. Save them once with everything Acervo sees, so that both sessions work with the same.
+2. **Candidates.** For each word the 20 results Acervo would get, and 10 drawn from the rest, or the set cannot show what ranking misses. About 1,200 clips at most. Save them once with everything Acervo sees, the context around each clip included, so that both sessions work with the same. The clip is judged on its own; the context only helps to see what is missing.
 3. **Judge.** For each clip: which meaning of the article or none, good / usable / bad, and flags (`misheard`, `hard_to_follow`, `needs_context`, `cut_badly`, `too_long`, `too_short`, `song_or_noise`). Reuse `ask_claude` and the two passes from
    `experiments/passage-extraction/`.
 4. **The owner's 80.** 50 at random, to measure the judge, and 30 where its two passes or its meaning are unsure, where a label teaches most. A Goldset task with the packaged player in blind mode, so no audio has to be downloaded. One screen: play, meaning, good / usable / bad,

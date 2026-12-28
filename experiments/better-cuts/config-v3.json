@@ -1,0 +1,44 @@
+{
+  "seed": 383,
+  "tests": {
+    "en": {
+      "kind": "language",
+      "language": "en",
+      "clips_per_half": 20,
+      "bare_videos": 20,
+      "draws_per_video": 60
+    },
+    "ru": {
+      "kind": "language",
+      "language": "ru",
+      "clips_per_half": 20,
+      "bare_videos": 20,
+      "draws_per_video": 60
+    },
+    "es": {
+      "kind": "joining",
+      "language": "es",
+      "clips": 80,
+      "draws_per_video": 150
+    },
+    "zh": {
+      "kind": "joining",
+      "language": "zh",
+      "clips": 80,
+      "draws_per_video": 150
+    }
+  },
+  "rules": {
+    "language": "The model stays if `new` is ahead of `rules` over all clips and not behind on the real ones. Otherwise the language keeps the rules.",
+    "joining": "Joining stays on unless `joined` scores below `alone`. The Spanish result counts for all captions without punctuation, the Chinese one for Chinese.",
+    "judge": "Without 8 of 10 wrong cuts refused in both passes, a test decides nothing."
+  },
+  "controls": 10,
+  "judge_workers": 3,
+  "excluded_videos": {
+    "en": ["79AlsYgomO0", "7iYnIjcu9l8", "RzHlHrz58oA", "YSLWEsv-8MM", "_6WzsNO2Im8", "akFzeIaZbd4", "hrjzF9r4DpQ", "l2SjWowpynY", "vf8O33qLh4c", "wWidJf6XNlc", "zBiG9v7I9W0"],
+    "ru": ["6oEiGrMNEj4", "C-L9CvMKI6w", "Gwg6oGJfP-o", "T8KIMEClJUk", "inQDOFD65ec", "j701Wi_u2kI", "mOxVOjqPAgU", "mjf4Yn_sLyk", "yTTCs8oocfE", "zgYpr2J3P1c"],
+    "es": ["8aLdwsgf9xs", "FOIPy_cmoX4", "_0iNcu6rVf0", "l2eY3xGy0nc"],
+    "zh": []
+  }
+}

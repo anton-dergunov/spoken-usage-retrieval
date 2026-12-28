@@ -1,30 +1,38 @@
-# Plan 39: Hear more around a clip
+# Plan 39: Show what is said around a clip
 
-**Status:** Planned. Small, can be done at any time.
+**Status:** Planned.
 
-**Depends on:** nothing.
+**Depends on:** [Plan 38](38-ship-better-cuts.md), released. It comes before [Plan 26](26-evaluation-labeling-and-llm-judge.md), which saves the context with every clip.
 
-**Needs the owner:** no.
+**Needs the owner:** a short look at the player.
 
 ## Outcome
 
-When a clip is hard to follow, the learner can hear what was said just before and after it, without leaving for YouTube. This also makes a passage that was cut a little too tightly much less of a problem.
+Every clip comes with a sentence or two from before and after it, marked as context. Two readers use the same text:
+
+- **The learner** sees it in the player, dimmed, and can hear it. A clip that was cut a little too tightly is then much less of a problem.
+- **Acervo's model** reads it when it chooses a clip, and no longer has to guess what is missing (`docs/plans/clip-prompt.md` in its repository).
+
+This is also why joining short passages is not studied further: the neighbour is visible either way.
 
 ## Decisions
 
-- **Two buttons in `SpeechClipPlayer`:** 5 seconds earlier and 5 seconds longer. Pressing again adds 5 more, up to the start or the end of the video. Replay plays the longer stretch; one more button returns to the clip.
-- **The text stays that of the passage.** Outside it nothing is highlighted. Showing the neighbouring text would need a new API field; add it only if hearing alone turns out not to be enough.
-- **Nothing is stored.** The next time the clip opens as it was.
-- The link to YouTube stays as the last resort.
+- **Context stays context.** The clip keeps its own text, times and ID, and a match in the context does not count as a match. The owner wants this kept simple (28 December 2026).
+- **What it is:** the neighbouring passages of the same track, whole, up to about 25 words on each side, and at least one if there is one near. Nothing from beyond a long silence; 5 seconds is a first guess. At the start or end of a video a side is empty.
+- **It is looked up when a clip is served**, from the passages already in the index. No new column and no rebuild.
+- **One new optional field on each side** in search results and in `GET /clips/{segment_id}`: the text, its start and end, and its timed parts, as the clip has them.
+- **In the player:** the context stands before and after the clip's text in a quieter colour. One button plays with the context and one returns to the clip. This replaces the buttons for "5 seconds more", which would cut into words.
+- The context is highlighted while it plays, like the clip. It is not translated. Blind mode hides it. Nothing is stored.
 
 ## Steps
 
-1. Make the start and end of playback a state of `packages/react/src/SpeechClipPlayer.tsx`. Today they are `clip.clip_start` and `clip.clip_end` in many places: `finishClip`, the progress bar, `playerVars.end`, priming.
-   Changing them must not load the video again.
-2. Buttons with labels that hosts can translate, keyboard access, and a property to hide them. Blind mode keeps them hidden.
-3. Tests for both directions, the limits, replay, and the return to the clip. Try it on an iPad and a phone: YouTube seeks to the nearest keyframe.
-4. Release the package. In Acervo the player is in `web/src/ClipDialog.tsx`, which gets the buttons with the next version pin.
+1. The lookup and the API fields, with tests: start and end of a video, a long silence, a very long neighbour, Chinese. Measure what it adds to a search with 50 results. Update `docs/openapi-v1.json` and `packages/react/src/types.ts`.
+2. Read the context of 20 clips in each of the four languages, and settle the 25 words and the 5 seconds.
+3. The player: make the start and end of playback a state of `packages/react/src/SpeechClipPlayer.tsx`. Today they are `clip.clip_start` and `clip.clip_end` in many places: `finishClip`, the progress bar, `playerVars.end`, priming. Changing them must not load the video again.
+   Labels that hosts can translate, keyboard access, and a property to hide the context.
+4. Try it on an iPad and a phone: YouTube seeks to the nearest keyframe.
+5. Release. In Acervo the player is in `web/src/ClipDialog.tsx`, which gets this with the next version pin. An older service sends no context, and the player then shows none.
 
 ## Not part of it
 
-Changing the stored passage from the player.
+Changing where the stored clip starts and ends. Acervo's plan says when that would be worth trying.

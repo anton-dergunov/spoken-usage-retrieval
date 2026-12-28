@@ -1,6 +1,6 @@
 # What do the better cuts cost, and should short sentences be joined?
 
-**Status:** steps 1 and 2 of [Plan 38](../../plans/38-ship-better-cuts.md) are complete, 28 December 2026. Sections 1 and 2 are the first round, sections 3 to 6 the three tests that followed from it, and section 7 a fourth one that came out of the third. Section 8 checks the product against what was tested. The check of English and Russian (step 5) is still to come.
+**Status:** complete, 28 December 2026. The release is left ([Plan 38](../../plans/38-ship-better-cuts.md)). Sections 1 and 2 are the first round, sections 3 to 6 the three tests that followed from it, and section 7 a fourth one that came out of the third. Section 8 checks the product against what was tested. Section 9 judges what was still open: English, Russian, and joining where the model cuts.
 
 **Decisions**
 
@@ -9,6 +9,8 @@
 - **Chinese moves to 384 too.** Judged passages were no worse: +2.7 points, interval −4.3 to 9.8. This replaces "Chinese keeps 256" in section 1.
 - **Short sentences are joined up to 25 words ("join all").** With a judge that weighs faults as the owner does it is 7.1 points ahead of today, interval −1.7 to 16.6. This replaces the result of section 2.
 - **The torn-off end of a long sentence is never put in front of another one.** Where this matters it is 46.7 points better, interval 36.3 to 57.1.
+- **English and Russian keep the model.** Judged against the rules it is 71 and 47 points better.
+- **Joining stays on in Chinese and goes off in other captions that the model cuts.** Without written punctuation the neighbour is too often a badly cut piece itself. The difference there is small and unsure (−2.8 points).
 - **The small model `sat-3l-sm` is out.** It is four times as fast but finds sentence ends clearly less well.
 
 The [pilot](../passage-extraction/README.md) chose the method. This experiment measures what it left open. No audio and no request to YouTube: the captions are a copy of the server's cache from 27 December 2026.
@@ -330,6 +332,83 @@ Read by Claude: 34 random passages from those 14 videos.
 
 **Many passages still end at the length limit** and not at a sentence end: 480 of the 1,669 in those 14 videos (29%), against 658 of the 11,130 (6%) in the 57 videos with punctuation. That is the weak spot of captions without punctuation, and step 5 should look at it.
 
+## 9. English and Russian, and joining after the model
+
+**The question:** steps 1 to 4 left two things unjudged. Are the model's cuts better in English and Russian too? And does joining short sentences help where the model cut, in Chinese and in captions without punctuation? These are the four languages that the server collects.
+
+**The rules, fixed in `config-v3.json` before drawing:**
+
+- A language keeps the rules unless `new` is ahead over all 40 clips and not behind on the real ones.
+- Joining is switched off where it scores lower. A tie keeps it. The Spanish result counts for all captions without punctuation, the Chinese one for Chinese.
+- Without 8 of 10 wrong cuts refused in both passes, a test decides nothing.
+
+Prompt, weights and intervals are those of section 3, and the passages come from the product's own code. 72 calls to Sonnet judged 240 clips and 40 controls, each twice.
+
+### English and Russian: the model stays
+
+`new` is the model with joining, `rules` what the product does without the model. Version 0.9.0 scored the same as `rules` in both languages.
+
+| | Clips | Videos | Rules | New | Difference (interval) | Better / worse |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| **English** | 40 | 25 | 4.4 | **75.6** | **+71.3 (57.0 to 86.3)** | 33 / 2 |
+| — real | 20 | 5 | 5.0 | 61.3 | +56.3 (32.5 to 76.3) | 14 / 2 |
+| — punctuation removed | 20 | 20 | 3.8 | 90.0 | +86.3 (73.8 to 96.3) | 19 / 0 |
+| **Russian** | 40 | 24 | 13.8 | **60.6** | **+46.9 (30.8 to 61.9)** | 26 / 2 |
+| — real | 20 | 10 | 13.8 | 65.0 | +51.3 (33.8 to 70.0) | 12 / 1 |
+| — punctuation removed | 20 | 14 | 13.8 | 56.3 | +42.5 (17.5 to 64.5) | 14 / 1 |
+
+- **Half of the clips are a simulation.** The server has no English or Russian captions without punctuation. The real ones are 5 English and 10 Russian videos that earlier experiments left; the others lost their marks, capitals and speaker signs. In English the new cuts score lower on the real ones; those that were read have more misheard words.
+- 10 of 10 wrong cuts were refused in English and 9 of 10 in Russian. The judge agreed with itself on 94% and 87% of the passages (kappa 0.87 and 0.71).
+- **The rules mostly run into a limit:** 31 of 40 English and 23 of 40 Russian passages end there, and score 0 and 5 points.
+- The ways differ for 93% of the words drawn in English and 92% in Russian, so this gain, unlike the others in this report, holds for nearly every passage.
+
+> *A win.* `job`: "~~those workers to carry out the president's agenda because of their significant role in Prosecuting Trump~~ many of the people who were fired by email are longtime civil servants with job protections **that allow them to appeal and Sue over their dismissal**"
+>
+> *A loss.* `part of`: "~~recently i came across a list of more names~~ some i recognized most i did not this list written down typed out submitted to congress part of an initiative within the fbi". The model cut off the start that the rest needs.
+>
+> *Borderline.* `Это`: "это Даже вопрос не к людям Это вопрос к конструкторам самолётов". Accepted once, called unclear once.
+
+### Joining: on in Chinese, off in captions without punctuation
+
+| | Clips | Videos | Alone | Joined | Difference (interval) | Better / worse | Decision |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | --- |
+| Chinese | 80 | 55 | 71.9 | **80.0** | +8.1 (−1.9 to 19.2) | 20 / 15 | **stays on** |
+| Spanish without punctuation | 80 | 70 | **66.3** | 63.4 | −2.8 (−16.0 to 10.8) | 16 / 20 | **goes off** |
+
+- **The Spanish result is a tie, and the rule decided it.** The interval allows a clear gain as well as a clear loss.
+- **What joining does there:** it takes away `unclear` (31 → 5 marks of 160 answers) and brings in `ends_mid` (17 → 36) and `starts_mid` (15 → 20). In 19 of the 20 losses the joined passage was marked as starting or stopping inside a sentence.
+- **Why:** where nothing is written, the neighbour is often itself a badly cut piece. With punctuation, a neighbour is nearly always a whole sentence, and in section 6 joining won.
+- **What it costs:** passages under 8 words stay at 32% in these 75 videos, where joining would leave 9%. The two ways differ for 19% of the words drawn; in Chinese for 6%.
+- All 10 wrong cuts were refused in both tests. The judge agreed with itself on 90% (Chinese) and 92% (Spanish).
+
+> *A win.* `desenchufar`: "desenchufar" → "desenchufar **si desenchufas la lámpara ya no nos electrocutamos vale No hay electricidad**"
+>
+> *A loss.* `seguro`: "seguro que aprender español es tu Hobby" → "**leer** seguro que aprender español es tu Hobby"
+>
+> *A win.* `好点`: "要好点" → "**这个海椒 今年子收成好不好 今年子前头（面）不干啦 （前面天气不干燥）** 要好点"
+>
+> *A loss.* `心意`: "不过不管用什么方式只要心意到了 收到的人都能感受到那份关心" → the same with "**时间过得真快**" after it, which belongs to the next topic.
+
+**An idea, seen only after the result and therefore no evidence:** joining gains most for the shortest passages. A test with a limit of about 3 words would need new clips.
+
+| Passage without joining | Spanish: clips, better / worse | Chinese: clips, better / worse |
+| --- | ---: | ---: |
+| 1 to 3 words | 10, 4 / 2 | 4, 3 / 0 |
+| 4 to 7 words | 25, 6 / 6 | 25, 12 / 2 |
+| 8 words or more | 43, 5 / 12 | 51, 5 / 13 |
+
+(In two Spanish clips the way without joining cut through the searched words.)
+
+### What changed in the product
+
+`Cutter` no longer joins where the model cut captions without punctuation. Chinese, punctuated captions and the rules without a model join as before. `compare_product.py` found no difference from the tested way on all 887 videos, and the counts for punctuated captions are those of section 8.
+
+**So some English and Russian clips were judged with a join that does not ship.** The passage is the same for 22 of the 40 English and 26 of the 40 Russian clips. Even if every other clip scored 0, the model would lead by about 47 to 4 points in English and 40 to 14 in Russian.
+
+**The weak spot stays:** passages that end at the length limit. They are 7% of the model's passages in the English videos of this test, 14% in Russian, 22% in Spanish and 51% in Chinese. Few were judged, but they score lower: 32 points against 68 in Spanish (11 clips) and 67 against 82 in Chinese (12 clips), both with joining.
+
+Read by Claude: all 4 clips that the model lost in English and Russian, 10 wins and all 5 ties of English, 10 wins and 5 ties of Russian, and all 71 clips with different scores in the two tests of joining.
+
 ## Limits
 
 - **Sonnet judged, not the owner.** With the new prompt the two agree in Spanish at kappa 0.63 and 0.59. For Chinese nobody has checked it beyond the wrong cuts. All clips named as "read" were read by Claude, not by a person.
@@ -337,12 +416,15 @@ Read by Claude: 34 random passages from those 14 videos.
 - Clips were drawn only where the ways differ, in section 2 for 231 of 640 words (36%). Over all clips every gain is much smaller.
 - The numbers of section 6 belong to "join all" without the change of section 7.
 - Section 8 compares places, not quality. Its made-up scores say nothing about languages where no real ones exist.
-- **Joining was tested only on punctuated Spanish.** The pilot's 88% and 80%, and section 5, were measured without it. Plan 38 checks it on captions without punctuation and on Chinese in step 5.
+- **Joining was judged only in Spanish and Chinese.** English, Russian and the other languages follow the Spanish result.
+- **Apart from the server's four languages nothing was judged.** The other 14 have only the automatic score of section 4, and Thai has none.
+- **Section 9 has few videos in some places**: 5 real English and 10 real Russian ones. Videos that mention a subject the owner does not want in this repository were left out (`excluded_videos`).
 - Speed was measured on one text and one evening. Building the index itself comes on top (354 seconds for 455 videos).
 
 ## Departures from the plan
 
 - **Section 5 has 206 clips, not 240.** The owner had raised it from 120 to 240, half of them from channels for learners. Those 18 videos gave only 86 different passages, even after 60 draws per video. Nothing was added after judging.
+- **Section 9 has 80 clips for each test of joining, not 40.** Decided before drawing, because 40 could not tell a small effect from chance.
 - Intervals in sections 5 and 6 resample videos, not single clips. Decided before any result, like the weights of the faults and the closed leaks.
 
 ## Found on the way
@@ -356,7 +438,9 @@ Committed, for the first round: `config-v1.json`, `judge-prompt.md` (the pilot's
 
 For the tests of sections 3 to 7: `config-v2.json` (sizes, weights and all rules), `judge-prompt-v2.md`, `results-step2.json`, `clips-step2.jsonl` (every clip with its passages and both answers; the owner's 40 clips only by ID, their text is in the pilot's file; the surrounding text of one clip is left out because of its content), `judge-replies-step2.jsonl` and `run_tests.py`.
 
-The captions and raw outputs are in the ignored `data/experiments/better-cuts/`, those of sections 3 to 7 in `step2/`.
+For section 9: `config-v3.json`, `run_checks.py`, `results-step5.json`, `clips-step5.jsonl` and `judge-replies-step5.jsonl`.
+
+The captions and raw outputs are in the ignored `data/experiments/better-cuts/`, those of sections 3 to 7 in `step2/`, those of section 9 in `step5/`.
 
 ```bash
 P="uv run --no-sync python experiments/passage-extraction/run_passages.py"
@@ -374,9 +458,12 @@ $T torn && $T judge torn && $T result torn                                      
 $T publish
 
 uv run --no-sync python experiments/better-cuts/compare_product.py --every 1     # section 8, about 7 minutes; 1 minute for a sample
+C="uv run --no-sync python experiments/better-cuts/run_checks.py"                # section 9; all four tests can run side by side
+for t in en ru es zh; do $C scores $t && $C draw $t && $C judge $t && $C result $t; done
+$C publish
 U="uv run --no-sync python experiments/incremental-indexing/compare_update.py --output data/experiments/better-cuts/update.json"
 $U && $U --videos 36 --small 12 --added 8 --removed 3 --searches 100 --sentence-model data/experiments/better-cuts/model
 ```
 
 Models: `sat-12l-sm` at `d70c72a9331b2d5a9e82baad00c64964a23a09bb`, `sat-3l-sm` at `137da054051ad9f1eac42025f758db4ac9f22535`, the tokenizer of `facebookAI/xlm-roberta-base` at
-`e73636d4f797dec63c3081bb6ed5c7b0bb3f2089`, `onnxruntime` 1.29.0. Judge: `claude-sonnet-5-6`, medium effort, 8 clips per call, two passes. Sections 3 to 7 took 133 calls.
+`e73636d4f797dec63c3081bb6ed5c7b0bb3f2089`, `onnxruntime` 1.29.0. Judge: `claude-sonnet-5-6`, medium effort, 8 clips per call, two passes. Sections 3 to 7 took 133 calls, section 9 took 72.

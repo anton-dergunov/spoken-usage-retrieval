@@ -210,11 +210,15 @@ class Cutter:
     - `punctuation`: the captions have it, so the rules find the sentences.
     - `model`: they do not, or they are Chinese. The model and the pauses decide.
     - `model_missing`: the same captions without a `score`. The rules do what they can.
+
+    `joins` says whether short passages may take a neighbour. Not where the model cut captions
+    without punctuation: judged there, it helped as often as it brought in a badly cut piece.
     """
 
     def __init__(self, score: Scorer | None = None) -> None:
         self.score = score
         self.cut_by: str | None = None
+        self.joins = True
 
     def __call__(
         self,
@@ -226,6 +230,7 @@ class Cutter:
         hard_tokens: int,
     ) -> Groups:
         punctuated = is_punctuated(units, language, kind)
+        self.joins = True
         if punctuated and trusts_marks(language):
             self.cut_by = "punctuation"
             return split_by_rules(units, language, kind, math.inf, hard_seconds, hard_tokens)
@@ -233,6 +238,7 @@ class Cutter:
             self.cut_by = "model_missing"
             return split_by_rules(units, language, kind, pause_seconds, hard_seconds, hard_tokens)
         self.cut_by = "model"
+        self.joins = not trusts_marks(language)
         tuning = tuning_for(language)
         text, ends = model_text(units, lower=not punctuated)
         scores = fused_scores(

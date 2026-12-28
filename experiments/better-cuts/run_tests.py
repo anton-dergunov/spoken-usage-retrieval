@@ -147,9 +147,9 @@ def owner_answers() -> dict[str, list[bool]]:
     return {row["id"]: row["owner"]["good"] for row in rows if row.get("owner")}
 
 
-def ask_judge(folder: Path, prompt: str) -> None:
+def ask_judge(folder: Path, prompt: str, **changed: Any) -> None:
     pilot.OUTPUT = folder
-    pilot.stage_judge({"judge": {**load_config()["judge"], "prompt": prompt}})
+    pilot.stage_judge({"judge": {**load_config()["judge"], "prompt": prompt, **changed}})
 
 
 def answers_of(folder: Path) -> list[dict[str, dict[str, Any]]]:
@@ -205,9 +205,11 @@ def stage_judge(name: str) -> None:
     ask_judge(OUTPUT / name, pilot.read(OUTPUT / "prompt/result.json")["prompt"])
 
 
-def judged_rows(name: str, ways: Sequence[str]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def judged_rows(
+    name: str, ways: Sequence[str], root: Path = OUTPUT
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """For every clip the mean score of each way over the passes, and what else the judge said."""
-    config, folder = load_config(), OUTPUT / name
+    config, folder = load_config(), root / name
     weighed = pilot.read(OUTPUT / "prompt/result.json")["weighed"]
     small, half = config["small_faults"], config["small_fault_score"]
     passes = answers_of(folder)

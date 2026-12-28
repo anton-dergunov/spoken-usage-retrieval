@@ -1,6 +1,6 @@
 # Plan 38: Ship the better cuts
 
-**Status:** In progress. The method is chosen ([report](../experiments/better-cuts/README.md)) and in the code, not yet released. Next, in a fresh session: step 5, which can still switch parts of it off for some captions.
+**Status:** In progress. The method is chosen, checked ([report](../experiments/better-cuts/README.md)) and in the code, not yet released. Next, in a fresh session: step 6, the release.
 
 **Depends on:** nothing. It comes before Plan 26, because new cuts give passages new IDs and would throw away labels collected earlier.
 
@@ -34,7 +34,7 @@ Passages that start and end where a sentence does, also where captions have no p
   | Any, without the model | Today's rules | none |
 
 - **Short sentences are joined by default**: a passage under 8 words takes a neighbour, up to 25 words together (`join_below=8`). A passage that begins inside a sentence, because a limit cut there, is never put in front of another one (`join_torn=False`).
-  This was tested only on punctuated Spanish. The good numbers for captions without punctuation and for Chinese were measured without it, so step 5 checks the final version, joining included, there too.
+  **Not where the model cut captions without punctuation** (step 5): there the neighbour is often a badly cut piece itself. Chinese keeps the joining.
 - **The model runs only where it is needed**: captions without punctuation, and Chinese. With punctuation its extra gain is open (+6 points, −19 to 31).
 - **Without the model everything still works.** It is an optional extra, downloaded only by an explicit command, like Stanza. Without it the rules run, and the status and build report say so.
 - **Chinese ships on Sonnet's judgement.** The owner decided this on 27 December 2026; the report gives the reasons.
@@ -52,9 +52,10 @@ Passages that start and end where a sentence does, also where captions have no p
    (section 8 of the report): a sound label like `[música]` no longer leads speech that comes after a silence. As tested, 0.8% of the clips would have begun with a label and then silence, at worst 33 seconds of it.
 4. ✅ **SaT's scores are kept** in `derived/sentence_scores.sqlite3`, one row per caption track, valid for the text that was read, the step and the model's version. The index records the model, so adding or removing it causes one full build that names the reason.
    Search goes on during the first long build. After a build the service holds about 60 MB more than before, not the 1.3 GB of the model.
-5. **Check English and Russian with Sonnet**, about 40 clips each, new cuts against today's. The server has no such track without punctuation, but earlier experiments left 6 English and 13 Russian videos without it: look at them first, and use them for
-   half of the clips. Only what they cannot supply comes from tracks whose punctuation was removed, and the report says so. A language where the new cuts are worse keeps the rules.
-   In the same round, about 40 Chinese clips and 40 Spanish ones without punctuation: the new cuts with joining against the new cuts without. Where joining is worse, it stays off for these captions.
+5. ✅ **English, Russian and joining, judged by Sonnet**, 28 December 2026 (section 9 of the report). The rules were fixed before any clip was drawn.
+   - **English and Russian keep the model**: +71.3 points (57.0 to 86.3) and +46.9 (30.8 to 61.9) against the rules, 40 clips each. Half of them are real captions without punctuation, the others had theirs removed.
+   - **Chinese keeps the joining**: +8.1 points (−1.9 to 19.2), 80 clips.
+   - **Joining is off where the model cuts captions without punctuation**: −2.8 points (−16.0 to 10.8) on 80 Spanish clips. This is close to a tie; the rule decided it. 80 clips instead of the planned 40, because the effect is small.
 6. **Update** `docs/design.md` (segmentation), `docs/hosting.md` (the extra, its size, memory and download) and the changelog, and release. Acervo's image needs the extra and the model.
 7. **After the release**, set `SPEECH_RETRIEVAL_TARGET_VIDEOS=1500` on the server (decided by the owner; 500 today). At 100 new videos a night for four languages that is about six weeks. It follows this plan because older videos are the ones without punctuation.
 

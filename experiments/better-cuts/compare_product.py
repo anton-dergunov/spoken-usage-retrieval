@@ -37,7 +37,7 @@ ROOT = HERE.parents[1]
 TESTED = "67adcc5"
 PILOT_SCORES = ROOT / "data/experiments/passage-extraction/sat"
 STEP_SCORES = ROOT / "data/experiments/better-cuts/step2/steps/scores.json"
-BEFORE = ROOT / f"data/experiments/better-cuts/before-{TESTED}.json.gz"
+BEFORE = ROOT / f"data/experiments/better-cuts/before-{TESTED}-step5.json.gz"
 WORKERS = 6
 
 Passages = list[dict[str, Any]]
@@ -97,7 +97,7 @@ def plain(segments: Sequence[Any]) -> Passages:
 
 
 def cut_before(task: tuple[str, str]) -> dict[str, Any]:
-    """Runs on the tested commit: its product, and the way that step 2 settled."""
+    """Runs on the tested commit: its product, and the way that steps 2 and 5 settled."""
     import passages as P  # type: ignore[import-not-found]
     import run_tests as T  # type: ignore[import-not-found]
 
@@ -137,7 +137,8 @@ def cut_before(task: tuple[str, str]) -> dict[str, Any]:
     return {
         "needs_model": needed,
         "before": cut(),
-        "tested": cut(split=split, **settled),
+        # Step 5: no joining where the model cuts captions without punctuation.
+        "tested": cut(split=split, **({} if needed and language != "zh" else settled)),
         "tested without the model": cut(**({} if needed else {"split": split}), **settled),
     }
 

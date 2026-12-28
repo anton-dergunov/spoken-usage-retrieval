@@ -471,7 +471,8 @@ def segment_payload(
 
     groups = split(units, source_language, caption_kind, pause_seconds, hard_seconds, hard_tokens)
     groups = _merge_short_segments(groups, caption_kind, pause_seconds, hard_seconds, hard_tokens)
-    if join_below:
+    # `Cutter` says no where a neighbour is too often a badly cut piece itself.
+    if join_below and getattr(split, "joins", True):
         groups = _join_short_sentences(
             groups, caption_kind, pause_seconds, hard_seconds, join_below, joined_words, join_torn
         )

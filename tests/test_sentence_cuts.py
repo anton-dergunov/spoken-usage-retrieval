@@ -4,6 +4,7 @@ import json
 import random
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -161,24 +162,43 @@ def test_a_label_and_a_silence_are_no_beginning():
         assert without_silent_start([(track(text), "end")]) == [(track(text), "end")]
 
 
-def test_short_passages_are_joined_after_the_model_too():
+def passages(words: list[str], language: str, split: Any, **options: Any) -> list[str]:
     events = [
         {"tStartMs": i * 400, "dDurationMs": 400, "segs": [{"utf8": word}]}
-        for i, word in enumerate("hoy hace frío mañana vamos al cine".split())
+        for i, word in enumerate(words)
+    ]
+    return [
+        segment.text
+        for segment in segment_payload(
+            {"events": events},
+            video_id="v",
+            source_language=language,
+            caption_kind="manual" if language == "zh" else "automatic",
+            split=split,
+            **options,
+        )
     ]
 
-    def passages(**options):
-        return [
-            segment.text
-            for segment in segment_payload(
-                {"events": events},
-                video_id="v",
-                source_language="es",
-                caption_kind="automatic",
-                split=Cutter(ends_at("frío")),
-                **options,
-            )
-        ]
 
-    assert passages() == ["hoy hace frío mañana vamos al cine"]
-    assert passages(join_below=0) == ["hoy hace frío", "mañana vamos al cine"]
+def test_the_model_s_cuts_are_joined_only_in_chinese() -> None:
+    spanish = "hoy hace frío mañana vamos al cine".split()
+    apart = ["hoy hace frío", "mañana vamos al cine"]
+    cutter = Cutter(ends_at("frío"))
+    assert passages(spanish, "es", cutter) == apart
+    assert not cutter.joins
+    # A split that says nothing about it is joined.
+    assert passages(spanish, "es", lambda *args: cutter(*args)) == [" ".join(apart)]
+
+    chinese = ["今天很冷", "明天去看电影"]
+    assert passages(chinese, "zh", Cutter(ends_at("很冷"))) == [" ".join(chinese)]
+    assert passages(chinese, "zh", Cutter(ends_at("很冷")), join_below=0) == chinese
+
+
+def test_punctuated_captions_are_joined_and_one_cutter_can_do_both() -> None:
+    cutter = Cutter(ends_at("frío"))
+    assert passages("hoy hace frío mañana vamos al cine".split(), "es", cutter) != []
+    assert not cutter.joins
+    assert passages("Hoy hace frío. Mañana vamos al cine.".split(), "es", cutter) == [
+        "Hoy hace frío. Mañana vamos al cine."
+    ]
+    assert cutter.joins
