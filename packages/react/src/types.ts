@@ -361,6 +361,17 @@ export interface LanguageStatus {
   morphology_available: boolean;
 }
 
+/** The optional model that finds sentence ends in captions without punctuation. */
+export interface SentenceModelStatus {
+  name: string;
+  installed: boolean;
+  unavailable_reason: string | null;
+  /** Whether the current index was built with it. */
+  used_by_index: boolean;
+  /** Indexed caption tracks by what decided where they are cut. */
+  cut_by: Record<string, number>;
+}
+
 export interface CorpusStatus {
   ready: boolean;
   error: string | null;
@@ -382,6 +393,8 @@ export interface CorpusStatus {
   translation: TranslationServiceStatus;
   /** Absent when the service predates the optional audio cache. */
   audio?: AudioCacheStatus;
+  /** Absent when the service predates the sentence model. */
+  sentence_model?: SentenceModelStatus;
 }
 
 export interface ChannelRecord {

@@ -48,7 +48,7 @@ from .contracts import (
     TranslationRequest,
 )
 from .operations import CorpusOperations
-from .search import Corpus, IncompatibleIndexError, SearchError
+from .search import Corpus, IncompatibleIndexError, SearchError, sentence_model_status
 from .service import CorpusBusyError, Indexer
 from .settings import Settings
 from .translations import TranslationProvider, TranslationService, WordAlignmentProvider
@@ -593,6 +593,7 @@ def create_app(
                 channel_mutations_enabled=settings.enable_channel_mutations,
                 translation=service.status(),
                 audio=audio_cache_status(settings.data_dir, enabled=settings.with_audio),
+                sentence_model=sentence_model_status(settings),
             )
 
     @app.get("/api/v1/health/live")

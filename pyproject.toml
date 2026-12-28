@@ -60,6 +60,11 @@ languages = [
 nlp = [
   "stanza>=1.11,<2",
 ]
+# Runs the model that cuts captions without punctuation. It is downloaded by its own command.
+sentences = [
+  "tokenizers>=0.20,<1", # wtpsplit-lite does not start with 1.0
+  "wtpsplit-lite>=0.2,<1",
+]
 test = [
   "httpx>=0.28,<1",
   "pytest>=8.4,<10",
@@ -84,6 +89,7 @@ audio-experiments = [
 passage-experiments = [
   "google-auth>=2.40,<3",
   "scikit-learn>=1.10,<2",
+  "tokenizers>=0.20,<1",
   "wtpsplit-lite>=0.2,<1",
 ]
 speech-span-experiments = [

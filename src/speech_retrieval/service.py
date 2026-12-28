@@ -142,6 +142,8 @@ class Indexer:
             models_dir=self.settings.resolved_models_dir,
             catalogue_dir=self.settings.catalogue_dir,
             incremental=incremental,
+            sentence_model_dir=self.settings.resolved_sentence_model_dir,
+            sentence_model_threads=self.settings.sentence_model_threads,
         )
 
     def reindex(self) -> dict[str, Any]:

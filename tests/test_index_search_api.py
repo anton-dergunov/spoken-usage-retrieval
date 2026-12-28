@@ -127,8 +127,8 @@ def test_a_word_inside_a_label_is_not_found(tmp_path):
     raw = next(data_dir.glob("raw/corpora/en/*/*/subtitles.raw.json3"))
     texts = ["[upbeat techno music]", "Ah, I [soft laughter] see.", "She was very upbeat today."]
     events = [
-        {"tStartMs": index * 1000, "dDurationMs": 900, "segs": [{"utf8": text}]}
-        for index, text in enumerate(texts)
+        {"tStartMs": start, "dDurationMs": 900, "segs": [{"utf8": text}]}
+        for start, text in zip((0, 1000, 4000), texts, strict=True)
     ]
     raw.write_text(json.dumps({"events": events}))
     metadata = json.loads(raw.with_name("metadata.json").read_text())

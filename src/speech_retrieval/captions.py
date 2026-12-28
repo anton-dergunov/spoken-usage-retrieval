@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import json
+import math
 import re
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -33,8 +34,12 @@ ROMANIZED_SHARE = 0.2
 # they come from automatic ones, which time every word (`experiments/caption-sources`).
 CREATOR_CAPTION_LANGUAGES = frozenset({"zh"})
 SHORT_WORDS = 4
-# Where short sentences are joined, they are not joined to more than this many words.
+# A passage under 8 words takes a neighbour, up to 25 words together (`experiments/better-cuts`).
+JOIN_BELOW = 8
 JOINED_WORDS = 25
+# A share of passages that end with a sentence mark from which a track counts as punctuated.
+PUNCTUATED = 0.3
+PAUSE_SECONDS, HARD_SECONDS, HARD_TOKENS = 0.9, 15.0, 32
 CONFIDENCE = {
     "punctuation": 1.0,
     "speaker": 0.9,
@@ -324,9 +329,9 @@ def _join_short_sentences(
 ) -> list[tuple[list[TimedUnit], str]]:
     """Passages of fewer than `minimum` words together with the next sentence, or the previous one.
 
-    Never to more than `most` words, and never over a silence or a change of speaker, except between a question and its answer.
-    Without `join_torn`, a passage that begins inside a sentence, because a limit cut there, is not
-    put in front of another one.
+    Never to more than `most` words, and never over a silence or a change of speaker, except between
+    a question and its answer. Without `join_torn`, a passage that begins inside a sentence, because
+    a limit cut there, is not put in front of another one.
     """
 
     def joinable(units: list[TimedUnit], following: list[TimedUnit]) -> bool:
@@ -369,6 +374,8 @@ def _sentence_end(text: str, language: str, following: str) -> str | None:
 
 
 Groups = list[tuple[list[TimedUnit], str]]
+# From the units, the language, the caption kind and the three limits: pause, seconds and words.
+Split = Callable[[list[TimedUnit], str, str, float, float, int], Groups]
 
 
 def split_by_rules(
@@ -398,7 +405,10 @@ def split_by_rules(
             reason = "end"
         elif _starts_turn(next_unit, caption_kind) and not _goes_on(next_unit):
             reason = "speaker"
-        elif next_unit.start - unit.end >= pause_seconds:
+        elif (silence := next_unit.start - unit.end) >= pause_seconds or (
+            # A label never leads speech that comes long after it, also where a pause does not cut.
+            silence >= PAUSE_SECONDS and not spoken_word_count(text)
+        ):
             reason = "pause"
         elif unit.end - current[0].start >= hard_seconds or spoken_word_count(text) >= hard_tokens:
             reason = "forced"
@@ -407,6 +417,35 @@ def split_by_rules(
             current = []
             text = ""
     return groups
+
+
+def is_punctuated(units: Sequence[TimedUnit], source_language: str, caption_kind: str) -> bool:
+    groups = split_by_rules(
+        list(units), source_language, caption_kind, PAUSE_SECONDS, HARD_SECONDS, HARD_TOKENS
+    )
+    ended = sum(reason in ("punctuation", "ellipsis") for _, reason in groups)
+    return ended > PUNCTUATED * max(1, len(groups))
+
+
+def trusts_marks(source_language: str) -> bool:
+    """Not in Chinese, where creators set marks as they like, if they set any."""
+    return source_language.split("-")[0] != "zh"
+
+
+def split_without_model(
+    units: list[TimedUnit],
+    source_language: str,
+    caption_kind: str,
+    pause_seconds: float,
+    hard_seconds: float,
+    hard_tokens: int,
+) -> Groups:
+    """The rules. Where the captions have punctuation, a pause inside a sentence does not cut it."""
+    if trusts_marks(source_language) and is_punctuated(units, source_language, caption_kind):
+        pause_seconds = math.inf
+    return split_by_rules(
+        units, source_language, caption_kind, pause_seconds, hard_seconds, hard_tokens
+    )
 
 
 def segment_payload(
@@ -418,13 +457,13 @@ def segment_payload(
     track_id: str = "unknown",
     caption_kind: str,
     video_duration: float | None = None,
-    pause_seconds: float = 0.9,
-    hard_seconds: float = 15.0,
-    hard_tokens: int = 32,
-    split: Callable[..., Groups] = split_by_rules,
-    join_below: int = 0,
+    pause_seconds: float = PAUSE_SECONDS,
+    hard_seconds: float = HARD_SECONDS,
+    hard_tokens: int = HARD_TOKENS,
+    split: Split = split_without_model,
+    join_below: int = JOIN_BELOW,
     joined_words: int = JOINED_WORDS,
-    join_torn: bool = True,
+    join_torn: bool = False,
 ) -> list[Segment]:
     units = manual_units(payload) if caption_kind == "manual" else automatic_units(payload)
     if not units:
@@ -452,7 +491,9 @@ def segment_payload(
     return [segment for segment in segments if segment.token_count > 0 and segment.text]
 
 
-def segments_from_files(metadata_path: Path, captions_path: Path) -> list[Segment]:
+def segments_from_files(
+    metadata_path: Path, captions_path: Path, split: Split = split_without_model
+) -> list[Segment]:
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     payload = json.loads(captions_path.read_text(encoding="utf-8"))
     return segment_payload(
@@ -463,4 +504,5 @@ def segments_from_files(metadata_path: Path, captions_path: Path) -> list[Segmen
         track_id=metadata["track_id"],
         caption_kind=metadata["caption_kind"],
         video_duration=metadata.get("duration"),
+        split=split,
     )

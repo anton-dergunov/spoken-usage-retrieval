@@ -7,33 +7,40 @@ Only functions of their arguments: no files, no network and no model. A method i
 from __future__ import annotations
 
 import hashlib
-import math
 import random
 import re
 from bisect import bisect_right
 from collections import Counter, defaultdict
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from itertools import accumulate
 from typing import Any
 
-from speech_retrieval.captions import (
-    SPEAKER_RE,
-    Groups,
-    _goes_on,
-    _sentence_end,
-    _starts_turn,
-    split_by_rules,
-)
+from speech_retrieval.captions import Groups, Split, is_punctuated, split_by_rules
 from speech_retrieval.models import Segment, TimedUnit
-from speech_retrieval.stopwords import stopwords
-from speech_retrieval.text import (
-    has_unspaced_script,
-    join_text,
-    label_spans,
-    spoken_word_count,
-    tokens_with_spans,
+from speech_retrieval.sentence_cuts import (
+    cut_by_scores,
+    fused_scores,
+    logit,
+    model_text,
+    pause_strength,
+    required_cuts,
+    score_split,
 )
+from speech_retrieval.stopwords import stopwords
+from speech_retrieval.text import has_unspaced_script, label_spans, tokens_with_spans
+
+# The product took these over with Plan 38. The other files of the experiments find them here.
+__all__ = [
+    "cut_by_scores",
+    "fused_scores",
+    "is_punctuated",
+    "logit",
+    "model_text",
+    "pause_strength",
+    "required_cuts",
+    "score_split",
+]
 
 RULES, PAUSE, SAT, SAT_PAUSE, CEILING = "rules", "pause", "sat", "sat-pause", "gemini"
 #: In the order of the plan: A0, A1, A3, A4, A7.
@@ -41,21 +48,10 @@ METHODS = (RULES, PAUSE, SAT, SAT_PAUSE, CEILING)
 LOCAL = METHODS[:-1]
 NEVER = 1e9
 MARKS_RE = re.compile(r"[.,;:!?¿¡…。，、；：！？｡．،؛؟۔।॥\u037e]+")
-#: A share of cuts at sentence ends from which a track counts as punctuated.
-PUNCTUATED = 0.3
-#: How long an ordinary spoken word takes, where only whole lines are timed.
-WORD_SECONDS = 0.3
-
-Split = Callable[..., Groups]
 
 
 def digest(*parts: Any) -> str:
     return hashlib.sha256("\0".join(map(str, parts)).encode()).hexdigest()
-
-
-def logit(value: float) -> float:
-    value = min(max(value, 1e-6), 1 - 1e-6)
-    return math.log(value / (1 - value))
 
 
 # ---------- what the models see ----------------------------------------------------------------
@@ -70,38 +66,6 @@ def without_marks(units: Sequence[TimedUnit]) -> list[TimedUnit]:
     ]
 
 
-def model_text(units: Sequence[TimedUnit], *, lower: bool) -> tuple[str, list[int]]:
-    """The text for SaT, and for each unit the place of its last character."""
-    parts: list[str] = []
-    ends: list[int] = []
-    size = 0
-    for unit in units:
-        text = SPEAKER_RE.sub("", unit.text).strip() or "-"
-        text = text.lower() if lower else text
-        glued = parts and has_unspaced_script(parts[-1][-1]) and has_unspaced_script(text[0])
-        if parts and not glued:
-            parts.append(" ")
-            size += 1
-        parts.append(text)
-        size += len(text)
-        ends.append(size - 1)
-    return "".join(parts), ends
-
-
-def pause_strength(units: Sequence[TimedUnit], caption_kind: str) -> list[float]:
-    """How long each unit is followed by nothing, against this speaker's usual word: 0 is no pause.
-
-    Automatic captions time only the start of a word, so there the step to the next start is
-    compared with the usual step. Creator lines have an end.
-    """
-    if caption_kind == "manual":
-        gaps = [b.start - a.end for a, b in zip(units, units[1:], strict=False)]
-        return [math.log1p(min(max(gap, 0.0), 5.0) / WORD_SECONDS) for gap in gaps] + [3.0]
-    steps = [b.start - a.start for a, b in zip(units, units[1:], strict=False)]
-    usual = max(sorted(steps)[len(steps) // 2], 0.05) if steps else WORD_SECONDS
-    return [math.log(max(min(step, 5.0), 0.05) / usual) for step in steps] + [3.0]
-
-
 def pause_at(units: Sequence[TimedUnit], percentile: float) -> float:
     """A percentile of the silences in this video."""
     gaps = sorted(b.start - a.end for a, b in zip(units, units[1:], strict=False))
@@ -110,78 +74,7 @@ def pause_at(units: Sequence[TimedUnit], percentile: float) -> float:
     return max(0.2, gaps[min(len(gaps) - 1, int(len(gaps) * percentile / 100))])
 
 
-def is_punctuated(units: Sequence[TimedUnit], language: str, caption_kind: str) -> bool:
-    groups = split_by_rules(list(units), language, caption_kind, 0.9, 15.0, 32)
-    ended = sum(reason in ("punctuation", "ellipsis") for _, reason in groups)
-    return ended > PUNCTUATED * max(1, len(groups))
-
-
 # ---------- the cuts ---------------------------------------------------------------------------
-
-
-def cut_by_scores(
-    units: Sequence[TimedUnit],
-    scores: Sequence[float],
-    required: Mapping[int, str],
-    hard_seconds: float,
-    hard_tokens: int,
-) -> Groups:
-    """The cuts with the highest sum of scores, where no group is longer than the limits.
-
-    `scores[i]` belongs to a cut after unit i. Above 0 a cut is wanted; below 0 it is made only
-    where a group would become too long. `required` cuts are always made.
-    """
-    joined = any(has_unspaced_script(unit.text) for unit in units)
-    counts = list(accumulate((spoken_word_count(unit.text) for unit in units), initial=0))
-    best = [0.0] + [-math.inf] * len(units)
-    previous = [0] * (len(units) + 1)
-    for end in range(1, len(units) + 1):
-        gain = 0.0 if end == len(units) or end - 1 in required else scores[end - 1]
-        for start in range(end - 1, -1, -1):
-            if start < end - 1:
-                if start in required:
-                    break
-                words = (
-                    spoken_word_count(" ".join(unit.text for unit in units[start:end]))
-                    if joined
-                    else counts[end] - counts[start]
-                )
-                if units[end - 1].end - units[start].start > hard_seconds or words > hard_tokens:
-                    break
-            if best[start] + gain > best[end]:
-                best[end], previous[end] = best[start] + gain, start
-    cuts = []
-    end = len(units)
-    while end:
-        cuts.append((previous[end], end))
-        end = previous[end]
-    return [
-        (
-            list(units[start:end]),
-            required.get(end - 1)
-            or ("end" if end == len(units) else "punctuation" if scores[end - 1] > 0 else "forced"),
-        )
-        for start, end in reversed(cuts)
-    ]
-
-
-def required_cuts(
-    units: Sequence[TimedUnit], language: str, caption_kind: str, *, punctuation: bool
-) -> dict[int, str]:
-    """Changes of speaker, and with `punctuation` also the written sentence ends."""
-    cuts: dict[int, str] = {}
-    text = ""
-    for index, (unit, following) in enumerate(zip(units, units[1:], strict=False)):
-        reason = None
-        if punctuation:
-            text = join_text(text[-80:], unit.text, pieces=caption_kind != "manual")
-            reason = _sentence_end(text, language, following.text)
-        if reason is None and _starts_turn(following, caption_kind) and not _goes_on(following):
-            reason = "speaker"
-        if reason:
-            cuts[index] = reason
-            text = ""
-    return cuts
 
 
 def pause_split(percentile: float | None) -> Split:
@@ -192,18 +85,6 @@ def pause_split(percentile: float | None) -> Split:
     ) -> Groups:
         pause = NEVER if percentile is None else pause_at(units, percentile)
         return split_by_rules(units, language, kind, pause, seconds, words)
-
-    return split
-
-
-def score_split(scores: Sequence[float], *, punctuation: bool) -> Split:
-    """A3, A4 and A7: the best cuts for given scores."""
-
-    def split(
-        units: list[TimedUnit], language: str, kind: str, _pause: float, seconds: float, words: int
-    ) -> Groups:
-        required = required_cuts(units, language, kind, punctuation=punctuation)
-        return cut_by_scores(units, scores, required, seconds, words)
 
     return split
 
@@ -222,15 +103,6 @@ class Settings:
 
 def sat_scores(probabilities: Sequence[float], threshold: float) -> list[float]:
     return [logit(value) - logit(threshold) for value in probabilities]
-
-
-def fused_scores(
-    probabilities: Sequence[float], pauses: Sequence[float], offset: float, sat: float, pause: float
-) -> list[float]:
-    return [
-        offset + sat * logit(value) + pause * strength
-        for value, strength in zip(probabilities, pauses, strict=True)
-    ]
 
 
 def local_splits(

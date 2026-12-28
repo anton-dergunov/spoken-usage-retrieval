@@ -35,6 +35,7 @@ from .contracts import ChannelCreate, ChannelUpdate, DoctorCheck, DoctorReport
 from .identity import CACHE_SCHEMA_VERSION, track_id, video_key
 from .indexing import build_index
 from .search import Corpus
+from .sentence_model import MODEL, download_model, unavailable_reason
 from .service import Indexer, activity_is_alive, read_update_state
 from .settings import Settings
 from .translation_store import TranslationStore
@@ -251,9 +252,15 @@ def _models_download(args: argparse.Namespace) -> int:
     return 0
 
 
+def _models_download_sentences(args: argparse.Namespace) -> int:
+    _emit(download_model(_settings(args).resolved_sentence_model_dir), args.json)
+    return 0
+
+
 def _models_list(args: argparse.Namespace) -> int:
     settings = _settings(args)
     models = list_models(settings.resolved_models_dir)
+    reason = unavailable_reason(settings.resolved_sentence_model_dir)
     if args.json:
         _emit(models, True)
     else:
@@ -263,6 +270,7 @@ def _models_list(args: argparse.Namespace) -> int:
             print(f"{model['language']}\t{state}\t{processors}")
         if not models:
             print(f"No local Stanza models under {settings.resolved_models_dir}")
+        print(f"sentences\t{'installed' if reason is None else reason}\t{MODEL}")
     return 0
 
 
@@ -344,6 +352,16 @@ def _doctor(args: argparse.Namespace) -> int:
             name="models",
             status="ok" if models else "warning",
             message=f"{len(models)} local Stanza model set(s)",
+        )
+    )
+    reason = unavailable_reason(settings.resolved_sentence_model_dir)
+    checks.append(
+        DoctorCheck(
+            name="sentence_model",
+            status="warning" if reason else "ok",
+            message=f"{reason}; captions without punctuation are cut by simpler rules"
+            if reason
+            else f"{MODEL} is installed",
         )
     )
     ytdlp_available = importlib.util.find_spec("yt_dlp") is not None
@@ -620,13 +638,20 @@ def _parser() -> argparse.ArgumentParser:
     reindex.add_argument("--json", action="store_true")
     reindex.set_defaults(handler=_reindex)
 
-    models = commands.add_parser("models", help="Manage optional local Stanza models.")
+    models = commands.add_parser("models", help="Manage optional local models.")
     model_commands = models.add_subparsers(dest="model_command", required=True)
     model_download = model_commands.add_parser("download")
     _common(model_download)
     model_download.add_argument("language")
     model_download.add_argument("--json", action="store_true")
     model_download.set_defaults(handler=_models_download)
+    model_sentences = model_commands.add_parser(
+        "download-sentences",
+        help="Download the model that cuts captions without punctuation (about 570 MB).",
+    )
+    _common(model_sentences)
+    model_sentences.add_argument("--json", action="store_true")
+    model_sentences.set_defaults(handler=_models_download_sentences)
     model_list = model_commands.add_parser("list")
     _common(model_list)
     model_list.add_argument("--json", action="store_true")

@@ -36,6 +36,8 @@ from .identity import (
     REPORT_SCHEMA_VERSION,
 )
 from .packing import pack, unpack
+from .sentence_cuts import Cutter
+from .sentence_model import SentenceScores
 from .text import has_unspaced_script, label_spans, tokens_with_spans, without_gaps
 
 SCHEMA = """
@@ -156,12 +158,24 @@ CREATE TABLE video_totals (
     video_key TEXT PRIMARY KEY REFERENCES videos(video_key),
     segment_count INTEGER NOT NULL,
     occurrence_count INTEGER NOT NULL,
-    boundaries_json TEXT NOT NULL
+    boundaries_json TEXT NOT NULL,
+    -- Its caption tracks by what decided where they are cut (`Cutter.cut_by`).
+    cut_by_json TEXT NOT NULL
 );
 """
 
 # The modules that decide what the index holds for given captions.
-INDEXING_MODULES = ("analysis", "captions", "identity", "indexing", "models", "packing", "text")
+INDEXING_MODULES = (
+    "analysis",
+    "captions",
+    "identity",
+    "indexing",
+    "models",
+    "packing",
+    "sentence_cuts",
+    "sentence_model",
+    "text",
+)
 
 
 def indexing_code() -> str:
@@ -540,17 +554,26 @@ def _check_captions(video: _Video) -> None:
 
 
 def _insert_video(
-    connection: sqlite3.Connection, video: _Video, analyzer: TextAnalyzer, max_ngram: int
+    connection: sqlite3.Connection,
+    video: _Video,
+    analyzer: TextAnalyzer,
+    sentences: SentenceScores,
+    max_ngram: int,
 ) -> None:
     language, video_key = video.language, video.row[0]
     connection.execute(
         "INSERT INTO videos VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", video.row
     )
     boundaries: Counter[str] = Counter()
+    cut_by: Counter[str] = Counter()
     occurrences = 0
     for track, files in zip(video.tracks, video.files, strict=True):
         connection.execute("INSERT INTO transcripts VALUES (?, ?, ?, ?, ?, ?, ?, ?)", track)
-        for segment in segments_from_files(*files):
+        cutter = Cutter(sentences.scorer(track[0]))
+        segments = segments_from_files(*files, cutter)
+        if cutter.cut_by:
+            cut_by[cutter.cut_by] += 1
+        for segment in segments:
             analysis = analyzer.analyze(segment.text).validate(segment.text)
             connection.execute(
                 """
@@ -589,8 +612,14 @@ def _insert_video(
                 connection, video_key, language, segment.text, analysis.tokens, max_ngram, 1
             )
     connection.execute(
-        "INSERT INTO video_totals VALUES (?, ?, ?, ?)",
-        (video_key, boundaries.total(), occurrences, json.dumps(boundaries, sort_keys=True)),
+        "INSERT INTO video_totals VALUES (?, ?, ?, ?, ?)",
+        (
+            video_key,
+            boundaries.total(),
+            occurrences,
+            json.dumps(boundaries, sort_keys=True),
+            json.dumps(cut_by, sort_keys=True),
+        ),
     )
 
 
@@ -638,6 +667,7 @@ def _write_index(
     wanted: dict[str, _Video],
     changes: _Changes,
     analyzers: dict[str, TextAnalyzer],
+    sentences: SentenceScores,
     meta: dict[str, str],
     max_ngram: int,
 ) -> None:
@@ -693,7 +723,7 @@ def _write_index(
         )
     for key in (*changes.replace, *changes.add):
         video = wanted[key]
-        _insert_video(connection, video, analyzers[video.language], max_ngram)
+        _insert_video(connection, video, analyzers[video.language], sentences, max_ngram)
     _apply_observations(connection)
     connection.execute(
         """
@@ -708,18 +738,28 @@ def _write_index(
 
 
 def _totals(database: Path) -> dict[str, Counter[str]]:
-    """Per language, the number of passages, of occurrences, and of each boundary reason."""
+    """Per language, how many passages, occurrences, boundary reasons and ways to cut there are."""
     totals: dict[str, Counter[str]] = {}
     with closing(sqlite3.connect(f"file:{database}?mode=ro", uri=True)) as connection:
-        for language, segments, occurrences, boundaries in connection.execute(
-            """SELECT source_language, segment_count, occurrence_count, boundaries_json
+        for language, segments, occurrences, boundaries, cut_by in connection.execute(
+            """SELECT source_language, segment_count, occurrence_count, boundaries_json, cut_by_json
             FROM videos JOIN video_totals USING (video_key)"""
         ):
             counts = totals.setdefault(language, Counter())
             counts.update(segments=segments, occurrences=occurrences)
             for reason, count in json.loads(boundaries).items():
                 counts[f"boundary:{reason}"] += count
+            for way, count in json.loads(cut_by).items():
+                counts[f"cut_by:{way}"] += count
     return totals
+
+
+def _named(counts: Counter[str], kind: str) -> dict[str, int]:
+    return {
+        key.removeprefix(f"{kind}:"): count
+        for key, count in sorted(counts.items())
+        if key.startswith(f"{kind}:")
+    }
 
 
 def _delete_old_dumps(data_dir: Path) -> None:
@@ -736,6 +776,8 @@ def build_index(
     models_dir: Path | None = None,
     catalogue_dir: Path | None = None,
     incremental: bool = False,
+    sentence_model_dir: Path | None = None,
+    sentence_model_threads: int = 2,
 ) -> dict[str, Any]:
     """Build the index from the caption cache.
 
@@ -750,6 +792,10 @@ def build_index(
     explicit `enabled: false` excludes: a channel a catalogue no longer lists at all keeps its
     cached videos, because removing a line from a file is not a decision about what was already
     fetched. A listed channel's varieties, regions and speech style are also read from its catalogue.
+
+    Captions without punctuation, and Chinese ones, are cut with the sentence model where it is
+    installed (`sentence_model.py`), by default under `models/sentences`. Without it the rules cut
+    them, and the report says so. Installing or removing it causes a full build.
 
     A blocked channel (`blocking.py`) is always left out, listed or not. So is a video that still
     has creator captions in a language whose clips come from automatic ones, which an update switches,
@@ -801,11 +847,13 @@ def build_index(
         video.files.append((metadata_path, captions_path))
 
     database = data_dir / "index" / "corpus.sqlite3"
+    sentences = SentenceScores(data_dir, sentence_model_dir, threads=sentence_model_threads)
     recorded = {
         "schema_version": str(DATABASE_SCHEMA_VERSION),
         "max_ngram": str(max_ngram),
         "analyzer_selection": analyzer,
         "indexing_code": indexing_code(),
+        "sentence_model": sentences.identity or "none",
     }
     index, rebuild_reason = (
         _read_index(database, recorded) if incremental else (None, "it was asked for")
@@ -825,13 +873,14 @@ def build_index(
         try:
             if index is not None:
                 shutil.copyfile(database, temporary_db)
-            with closing(sqlite3.connect(temporary_db)) as connection:
+            with sentences, closing(sqlite3.connect(temporary_db)) as connection:
                 _write_index(
                     connection,
                     index=index,
                     wanted=wanted,
                     changes=changes,
                     analyzers=analyzers,
+                    sentences=sentences,
                     meta={
                         **recorded,
                         "package_version": __version__,
@@ -845,6 +894,8 @@ def build_index(
             temporary_db.unlink(missing_ok=True)
             raise
     _delete_old_dumps(data_dir)
+    with sentences:
+        sentences.keep_only({row[2]["track_id"] for row in all_rows})
 
     totals = _totals(database)
     languages: dict[str, Any] = {}
@@ -863,6 +914,7 @@ def build_index(
             "analyzer_id": analyzer_ids[language],
             "analyzer": item.provenance.as_dict(),
             "morphology_available": item.morphology_available,
+            "cut_by": _named(totals[language], "cut_by"),
         }
     combined = sum(totals.values(), Counter[str]())
     report = {
@@ -892,11 +944,10 @@ def build_index(
         "excluded_blocked_videos": excluded["blocked"],
         "excluded_unusable_captions": left_out("captions"),
         "excluded_unavailable_videos": left_out("unavailable"),
-        "boundaries": {
-            key.removeprefix("boundary:"): count
-            for key, count in sorted(combined.items())
-            if key.startswith("boundary:")
-        },
+        "boundaries": _named(combined, "boundary"),
+        "sentence_model": sentences.identity,
+        "sentence_model_unavailable_reason": sentences.unavailable_reason,
+        "cut_by": _named(combined, "cut_by"),
         "languages": languages,
         "database": str(database),
     }

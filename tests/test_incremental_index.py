@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 from test_corpus_operations import catalogue_with
 from test_index_search_api import add_video
+from test_sentence_model import FakeModel, install, model  # noqa: F401 - `model` is a fixture
 
 from speech_retrieval import indexing
 from speech_retrieval import service as service_module
@@ -332,12 +333,15 @@ def test_an_index_of_version_0_8_is_searched_until_it_is_built_again(site):
     answers = site.answers()
     with closing(sqlite3.connect(site.database)) as connection:
         connection.execute("DROP TABLE video_totals")
-        connection.execute("DELETE FROM meta WHERE key = 'indexing_code'")
+        connection.execute("DELETE FROM meta WHERE key IN ('indexing_code', 'sentence_model')")
         connection.commit()
     dump = site.data / "derived" / "corpora" / "es" / "segments.jsonl.gz"
     dump.parent.mkdir(parents=True)
     dump.write_bytes(b"")
-    assert site.answers() == answers
+    old = site.answers()
+    assert old[0]["sentence_model"].pop("cut_by") == {}
+    assert answers[0]["sentence_model"]["cut_by"] == {"punctuation": 2}
+    assert old[1:] == answers[1:]
     assert site.update()["rebuild_reason"] == "indexing_code changed"
     assert site.answers() == answers
     assert not dump.exists()
@@ -361,6 +365,92 @@ def test_another_analyzer_touches_only_its_language(site, monkeypatch):
     finally:
         monkeypatch.undo()
         clear_analyzer_cache()
+
+
+# ── with the sentence model ──────────────────────────────────────────────────
+
+BARE = ["hoy hace mucho frío en la calle", "la verdad es que mi perro no corre por la calle"]
+
+
+@pytest.fixture
+def bare(site, model):  # noqa: F811
+    """A corpus with captions the model is needed for, before it is installed."""
+    site.add("bare", BARE)
+    site.write("bare", [" ".join(BARE)])
+    site.build()
+    return site
+
+
+def sentences(site: Site) -> list[str]:
+    with closing(sqlite3.connect(site.database)) as connection:
+        rows = connection.execute(
+            "SELECT text FROM segments JOIN videos USING (video_key) WHERE video_id = 'bare'"
+        )
+        return [row[0] for row in rows]
+
+
+def test_the_model_comes_and_goes_with_a_full_build(bare, monkeypatch):
+    without = bare.contents()
+    report = bare.update()
+    assert (report["mode"], report["sentence_model"]) == ("incremental", None)
+    assert report["cut_by"] == {"model_missing": 1, "punctuation": 2}
+    assert "not downloaded" in report["sentence_model_unavailable_reason"]
+
+    install(bare.data / "models" / "sentences")
+    report = bare.update()
+    assert (report["mode"], report["rebuild_reason"]) == ("full", "sentence_model changed")
+    assert report["languages"]["es"]["cut_by"] == {"model": 1, "punctuation": 2}
+    status = Corpus(bare.data, bare.catalogues).status().sentence_model
+    assert (status.installed, status.used_by_index) == (True, True)
+    assert status.cut_by == {"model": 1, "punctuation": 2}
+    assert FakeModel.open == 0
+
+    (bare.data / "models" / "sentences" / "model.json").unlink()
+    assert bare.update()["rebuild_reason"] == "sentence_model changed"
+    assert bare.contents() == without
+
+
+def test_an_update_with_the_model_is_like_a_full_build(bare):
+    install(bare.data / "models" / "sentences")
+    bare.build()
+    read = len(FakeModel.read)
+    assert read == 1
+    bare.add("more", ["una casa vieja en la calle mi gato duerme mucho"])
+    bare.remove("casas")
+    assert updated_like_rebuilt(bare, spelling=False) == ("incremental", 1, 0, 1, 2)
+    assert len(FakeModel.read) == read + 1, "only the new captions were read, and only once"
+    bare.remove("bare")
+    bare.update()
+    with closing(sqlite3.connect(bare.data / "derived" / "sentence_scores.sqlite3")) as store:
+        assert store.execute("SELECT COUNT(*) FROM sentence_scores").fetchone() == (1,)
+
+
+def test_the_model_decides_the_passages(bare, monkeypatch):
+    install(bare.data / "models" / "sentences")
+    long = "hoy hace mucho mucho frío en la calle"
+    bare.write("bare", [f"{long} la verdad es que mi perro no corre"])
+    for track in bare.tracks("bare"):
+        path = track / "subtitles.raw.json3"
+        words = f"{long} la verdad es que mi perro no corre".split()
+        events = [
+            {"tStartMs": i * 400, "dDurationMs": 400, "segs": [{"utf8": word}]}
+            for i, word in enumerate(words)
+        ]
+        path.write_text(json.dumps({"events": events}))
+        bare.relabel(track, content_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    bare.build()
+    assert sorted(sentences(bare)) == [long, "la verdad es que mi perro no corre"]
+
+
+def test_a_model_that_fails_changes_nothing(bare, monkeypatch):
+    before = bare.database.read_bytes()
+    install(bare.data / "models" / "sentences")
+    monkeypatch.setattr(FakeModel, "fails_on", "calle")
+    with pytest.raises(RuntimeError):
+        bare.update()
+    assert bare.database.read_bytes() == before
+    assert list(bare.database.parent.iterdir()) == [bare.database]
+    assert FakeModel.open == 0
 
 
 # ── through the indexer ──────────────────────────────────────────────────────

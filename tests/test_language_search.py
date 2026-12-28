@@ -180,6 +180,7 @@ def test_full_width_punctuation_ends_a_passage(ending):
         video_id="v",
         source_language="zh",
         caption_kind="automatic",
+        join_below=0,
     )
     assert [segment.boundary_reason for segment in segments] == ["punctuation", "punctuation"]
 

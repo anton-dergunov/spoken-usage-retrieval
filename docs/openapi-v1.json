@@ -1196,6 +1196,9 @@
             "title": "Segments",
             "type": "integer"
           },
+          "sentence_model": {
+            "$ref": "#/components/schemas/SentenceModelStatus"
+          },
           "translation": {
             "$ref": "#/components/schemas/TranslationServiceStatus"
           },
@@ -2003,6 +2006,49 @@
           "target_ranges"
         ],
         "title": "SemanticAlignmentGroup",
+        "type": "object"
+      },
+      "SentenceModelStatus": {
+        "additionalProperties": false,
+        "description": "The optional model that finds sentence ends in captions without punctuation.",
+        "properties": {
+          "cut_by": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Indexed caption tracks by what decided where they are cut: their `punctuation`, the `model`, or simpler rules because the model was missing (`model_missing`). Empty for an index built before version 0.10.",
+            "title": "Cut By",
+            "type": "object"
+          },
+          "installed": {
+            "default": false,
+            "title": "Installed",
+            "type": "boolean"
+          },
+          "name": {
+            "default": "",
+            "title": "Name",
+            "type": "string"
+          },
+          "unavailable_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailable Reason"
+          },
+          "used_by_index": {
+            "default": false,
+            "description": "Whether the current index was built with it.",
+            "title": "Used By Index",
+            "type": "boolean"
+          }
+        },
+        "title": "SentenceModelStatus",
         "type": "object"
       },
       "Suggestion": {

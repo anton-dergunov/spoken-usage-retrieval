@@ -5,6 +5,9 @@ It works in a temporary directory that links to the cached captions, so `data/` 
     uv run python experiments/incremental-indexing/compare_update.py
 
 The two starting indexes are built side by side. Everything that is timed runs alone.
+
+With `--sentence-model` the captions without punctuation are cut by the model. `--scores` takes the
+`sentence_scores.sqlite3` of an earlier build, so that it does not read everything again.
 """
 
 from __future__ import annotations
@@ -58,8 +61,8 @@ def unlink(data: Path, videos: list[Path]) -> None:
         (data / "raw" / "corpora" / video.parent.name / video.name).unlink()
 
 
-def build(data: Path) -> dict[str, Any]:
-    return build_index(data_dir=data)
+def build(data: Path, model: Path | None = None, *, incremental: bool = False) -> dict[str, Any]:
+    return build_index(data_dir=data, sentence_model_dir=model, incremental=incremental)
 
 
 def differences(updated: Path, rebuilt: Path) -> dict[str, int]:
@@ -115,7 +118,7 @@ def answers(data: Path, asked: list[tuple[str, str]]) -> tuple[list[Any], float]
 
 
 def short(report: dict[str, Any]) -> dict[str, Any]:
-    names = ("mode", "seconds", "videos_added", "videos_removed", "videos_unchanged")
+    names = ("mode", "seconds", "videos_added", "videos_removed", "videos_unchanged", "cut_by")
     return {name: report[name] for name in (*names, "video_count", "segment_count")}
 
 
@@ -127,6 +130,9 @@ def main() -> None:
     parser.add_argument("--small", type=int, default=50, help="videos in the small index")
     parser.add_argument("--searches", type=int, default=300)
     parser.add_argument("--seed", type=int, default=32)
+    parser.add_argument("--videos", type=int, help="only so many videos of the corpus")
+    parser.add_argument("--sentence-model", type=Path, help="the folder of the model")
+    parser.add_argument("--scores", type=Path)
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("results.json"))
     args = parser.parse_args()
 
@@ -137,6 +143,8 @@ def main() -> None:
         if video.exclusion in (None, "disabled")
     )
     random.Random(args.seed).shuffle(videos)
+    videos = videos[: args.videos]
+    model = args.sentence_model and args.sentence_model.resolve()
     added, others = videos[: args.added], videos[args.added :]
     removed = others[: args.removed]
 
@@ -144,8 +152,12 @@ def main() -> None:
         small, large = Path(directory, "small"), Path(directory, "large")
         link(small, others[: args.small])
         link(large, others)
+        for data in (small, large):
+            if args.scores:
+                (data / "derived").mkdir()
+                shutil.copyfile(args.scores, data / "derived" / "sentence_scores.sqlite3")
         with ProcessPoolExecutor(2) as pool:
-            list(pool.map(build, (small, large)))
+            list(pool.map(build, (small, large), (model, model)))
 
         results: dict[str, Any] = {
             "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -157,19 +169,17 @@ def main() -> None:
             before = (data / "index" / "corpus.sqlite3").stat().st_size
             link(data, added)
             results[f"add to the {name} index"] = {
-                **short(build_index(data_dir=data, incremental=True)),
+                **short(build(data, model, incremental=True)),
                 "index_mb_before": round(before / 1e6, 1),
             }
         unlink(large, removed)
-        results["remove from the large index"] = short(
-            build_index(data_dir=large, incremental=True)
-        )
-        results["nothing to do"] = short(build_index(data_dir=large, incremental=True))
+        results["remove from the large index"] = short(build(large, model, incremental=True))
+        results["nothing to do"] = short(build(large, model, incremental=True))
 
         updated = Path(directory, "updated")
         (updated / "index").mkdir(parents=True)
         shutil.copyfile(large / "index/corpus.sqlite3", updated / "index/corpus.sqlite3")
-        results["full rebuild"] = short(build(large))
+        results["full rebuild"] = short(build(large, model))
         one, other = updated / "index/corpus.sqlite3", large / "index/corpus.sqlite3"
         results["index_mb"] = {
             "updated": round(one.stat().st_size / 1e6, 1),

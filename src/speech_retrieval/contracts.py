@@ -465,6 +465,25 @@ class LanguageStatus(ContractModel):
     morphology_available: bool
 
 
+class SentenceModelStatus(ContractModel):
+    """The optional model that finds sentence ends in captions without punctuation."""
+
+    name: str = ""
+    installed: bool = False
+    unavailable_reason: str | None = None
+    used_by_index: bool = Field(
+        default=False, description="Whether the current index was built with it."
+    )
+    cut_by: dict[str, int] = Field(
+        default_factory=dict,
+        description=(
+            "Indexed caption tracks by what decided where they are cut: their `punctuation`, the "
+            "`model`, or simpler rules because the model was missing (`model_missing`). Empty for "
+            "an index built before version 0.10."
+        ),
+    )
+
+
 class CorpusStatus(ContractModel):
     ready: bool
     error: str | None = None
@@ -485,6 +504,7 @@ class CorpusStatus(ContractModel):
     channel_mutations_enabled: bool = False
     translation: TranslationServiceStatus = Field(default_factory=TranslationServiceStatus)
     audio: AudioCacheStatus = Field(default_factory=AudioCacheStatus)
+    sentence_model: SentenceModelStatus = Field(default_factory=SentenceModelStatus)
 
 
 class ChannelRecord(ContractModel):

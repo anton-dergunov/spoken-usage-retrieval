@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from .alignment import ALIGNMENT_PROFILES
+from .sentence_model import default_folder
 
 
 def _boolean(value: str) -> bool:
@@ -67,12 +68,21 @@ class Settings:
     alignment_device: str = ""
     #: Cap the thread count when aligning, so background work leaves the machine usable.
     alignment_threads: int = 0
+    #: The model that cuts captions without punctuation. By default `models/sentences` under
+    #: `data_dir`; an image that carries the model needs a folder outside its data volume.
+    sentence_model_dir: Path | None = None
+    #: More threads make a build faster and search during it slower.
+    sentence_model_threads: int = 2
 
     def __post_init__(self) -> None:
         for name in ("data_dir", "catalogue_dir"):
             object.__setattr__(self, name, Path(getattr(self, name)))
         if self.models_dir is not None:
             object.__setattr__(self, "models_dir", Path(self.models_dir))
+        if self.sentence_model_dir is not None:
+            object.__setattr__(self, "sentence_model_dir", Path(self.sentence_model_dir))
+        if self.sentence_model_threads < 1:
+            raise ValueError("sentence_model_threads must be at least 1")
         if self.web_dist is not None:
             object.__setattr__(self, "web_dist", Path(self.web_dist))
         if not 1 <= self.port <= 65_535:
@@ -116,6 +126,10 @@ class Settings:
     def resolved_models_dir(self) -> Path:
         return Path(self.models_dir or self.data_dir / "models" / "stanza").resolve()
 
+    @property
+    def resolved_sentence_model_dir(self) -> Path:
+        return Path(self.sentence_model_dir or default_folder(self.data_dir)).resolve()
+
     @classmethod
     def from_env(cls, prefix: str = "SPEECH_RETRIEVAL_") -> Settings:
         converters: dict[str, Any] = {
@@ -155,6 +169,8 @@ class Settings:
             "alignment_allow_non_commercial": _boolean,
             "alignment_device": str,
             "alignment_threads": int,
+            "sentence_model_dir": Path,
+            "sentence_model_threads": int,
         }
         values: dict[str, Any] = {}
         for item in fields(cls):
@@ -162,7 +178,7 @@ class Settings:
             if variable not in os.environ:
                 continue
             raw = os.environ[variable]
-            if item.name in {"models_dir", "web_dist"} and not raw.strip():
+            if item.name in {"models_dir", "sentence_model_dir", "web_dist"} and not raw.strip():
                 values[item.name] = None
             else:
                 try:

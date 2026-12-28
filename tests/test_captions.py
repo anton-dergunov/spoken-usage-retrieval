@@ -86,8 +86,13 @@ def words(text, *, start=0.0, step=0.3):
 
 
 def cut(text, language="es", kind="automatic", **options):
+    """The passages, with every sentence alone unless a test asks for something else."""
     segments = segment_payload(
-        words(text), video_id="v", source_language=language, caption_kind=kind, **options
+        words(text),
+        video_id="v",
+        source_language=language,
+        caption_kind=kind,
+        **{"join_below": 0, **options},
     )
     return [segment.text for segment in segments]
 
@@ -161,7 +166,39 @@ def test_a_question_and_its_short_answer_stay_together():
     assert len(cut("How are you doing today? | >> Good.", "en")) == 2
 
 
-def test_short_sentences_are_joined_only_where_it_is_asked_for():
+def passages(text, language="es"):
+    """What the product makes of captions, without the model."""
+    segments = segment_payload(
+        words(text), video_id="v", source_language=language, caption_kind="automatic"
+    )
+    return [segment.text for segment in segments]
+
+
+def test_the_product_joins_short_sentences_and_leaves_torn_off_ends_alone():
+    assert passages("Hola. Me llamo Ana.") == ["Hola. Me llamo Ana."]
+    long = "Vivo en una casa muy vieja con mi hermana."
+    assert passages(f"{long} {long}") == [long, long]
+    assert passages("palabra " * 32 + "y ya. Hola, buenos días.")[1:] == [
+        "y ya.",
+        "Hola, buenos días.",
+    ]
+
+
+def test_a_pause_inside_a_sentence_cuts_only_captions_without_punctuation():
+    text = "Aquí en esta foto | estaba en el campo con mis abuelos"
+    assert passages(text) == ["Aquí en esta foto", "estaba en el campo con mis abuelos"]
+    assert passages(f"{text}.") == [f"{text}.".replace("| ", "")]
+    # Creators of Chinese captions set marks as they like, so there a pause still counts.
+    assert len(passages("我们明天去学校 | 旁边的图书馆。", "zh")) == 2
+
+
+def test_a_silence_after_a_label_counts_also_where_pauses_do_not_cut():
+    assert passages("[música] | Hola a todos mis amigos.") == ["Hola a todos mis amigos."]
+    # The label does not hide the silence between two sentences either.
+    assert passages("Muy bien. [música] | Hola a todos.") == ["Muy bien.", "Hola a todos."]
+
+
+def test_short_sentences_are_joined_until_there_are_enough_words():
     text = "Hola. Me llamo Ana. Vivo en una casa muy vieja. Vale."
     assert cut(text) == ["Hola.", "Me llamo Ana.", "Vivo en una casa muy vieja.", "Vale."]
     # On to the next sentence until there are enough words, and the last one goes back.
@@ -179,15 +216,15 @@ def test_joining_stops_at_the_given_number_of_words():
     assert len(cut(text, join_below=8, joined_words=16)) == 2
 
 
-def test_the_torn_off_end_of_a_sentence_can_be_kept_out_of_the_next_passage():
+def test_the_torn_off_end_of_a_sentence_is_kept_out_of_the_next_passage():
     torn = "palabra " * 32 + "y ya. Hola, buenos días. Me llamo Ana."
-    assert cut(torn, join_below=8)[1:] == ["y ya. Hola, buenos días. Me llamo Ana."]
-    assert cut(torn, join_below=8, join_torn=False)[1:] == [
+    assert cut(torn, join_below=8, join_torn=True)[1:] == ["y ya. Hola, buenos días. Me llamo Ana."]
+    assert cut(torn, join_below=8)[1:] == [
         "y ya.",
         "Hola, buenos días. Me llamo Ana.",
     ]
     whole = "Hola. Me llamo Ana."
-    assert cut(whole, join_below=8, join_torn=False) == [whole]
+    assert cut(whole, join_below=8) == [whole]
 
 
 def test_short_sentences_are_not_joined_over_a_silence_or_another_speaker():
@@ -259,13 +296,14 @@ def test_an_ellipsis_is_a_weak_end():
         lines("Ich weiß wirklich nicht mehr...", "Aber morgen wird es besser sein."),
         video_id="v",
         caption_kind="manual",
+        join_below=0,
     )
     assert [segment.boundary_reason for segment in segments] == ["ellipsis", "punctuation"]
     assert segments[0].boundary_confidence < 0.6
 
 
 def creator(*events):
-    """The passages of creator captions, given as (start, end, text) in seconds."""
+    """The sentences of creator captions, given as (start, end, text) in seconds."""
     payload = {
         "events": [
             {
@@ -276,7 +314,9 @@ def creator(*events):
             for start, end, text in events
         ]
     }
-    segments = segment_payload(payload, video_id="v", source_language="zh", caption_kind="manual")
+    segments = segment_payload(
+        payload, video_id="v", source_language="zh", caption_kind="manual", join_below=0
+    )
     for segment in segments:
         for part in segment.segments:
             assert segment.text[part.char_start : part.char_end] == part.text

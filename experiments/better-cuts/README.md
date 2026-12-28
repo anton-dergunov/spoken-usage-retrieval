@@ -1,6 +1,6 @@
 # What do the better cuts cost, and should short sentences be joined?
 
-**Status:** steps 1 and 2 of [Plan 38](../../plans/38-ship-better-cuts.md) are complete, 28 December 2026. Sections 1 and 2 are the first round, sections 3 to 6 the three tests that followed from it, and section 7 a fourth one that came out of the third. The check of English and Russian (step 5) is still to come.
+**Status:** steps 1 and 2 of [Plan 38](../../plans/38-ship-better-cuts.md) are complete, 28 December 2026. Sections 1 and 2 are the first round, sections 3 to 6 the three tests that followed from it, and section 7 a fourth one that came out of the third. Section 8 checks the product against what was tested. The check of English and Russian (step 5) is still to come.
 
 **Decisions**
 
@@ -274,12 +274,69 @@ Read by Claude: 20 of the 69 clips with different scores, among them all 5 losse
 >
 > *No difference.* `deliciosa`: "deliciosa." is unclear alone, and also with "No, me quedo en México sin problemas." after it.
 
+## 8. The product cuts as it was tested
+
+**The question:** steps 3 and 4 moved the method from the experiments into `src/speech_retrieval/`. Does it still cut in the same places, and what changes for captions with punctuation?
+
+**The rule, fixed before running:** no passage may differ from the tested way, and captions with punctuation may change only where a pause used to cut or a short sentence was joined. Every difference had to be explained.
+
+`compare_product.py` cut all 887 cached videos (19 languages, 278 of them without punctuation or Chinese) with the product, and with the tested code from commit `67adcc5`. The model did not run: both sides got the same scores, those of the experiments where there are any
+and made-up ones elsewhere. That proves the cuts are equal, and says nothing about their quality.
+
+**One difference was found, and it is on purpose.** "A pause never cuts" had a side effect that no test had shown: a sound label led speech that came long after it. In a sample of 208 videos 365 of 44,640 passages with punctuation (0.8%) began with a label and a silence.
+Half of them had more than 2.7 seconds before the first word, the worst one 33.7. Now a silence after a label always separates, as it did before Plan 38. The same silence is also seen inside a passage, so sentences are no longer joined over it.
+
+> *Before.* `[music]`, a silence, "Hell yeah. Mm." was joined to "Oh, shrimp." → *now* two passages, and the second starts with the speech.
+
+| | |
+| --- | ---: |
+| Videos where another way was chosen | 0 |
+| Differences from the tested way, other than this repair | 0, with and without the model |
+| Places that this repair changed | 1,827 |
+| Videos where a word was lost or moved (labels aside) | 0 |
+
+**What changes for captions with punctuation**, counted in stretches between two cuts that both versions have:
+
+| | Stretches |
+| --- | ---: |
+| The same | 99,520 (62%) |
+| A short sentence was joined | 52,402 (32%) |
+| A pause used to cut a sentence | 9,840 (6%) |
+| Something else | 13 |
+
+All 13 were read. In most of them a label inside a sentence was dropped before and stays now; in the others short pieces are grouped another way.
+
+**The real model through the product**, on six videos (three Spanish, three Chinese) with scores from the experiments: the largest difference between two scores is 0.010, and all 223 passages are the same.
+
+**An update gives the same index as a full build**: no row differs, except the known spelling of some suggestions, and all searches agree. Checked without the model on 309 videos (300 searches), and with it on 33 videos (96 searches).
+
+| What it costs | |
+| --- | ---: |
+| Full build of 71 videos, 14 of them with the model (4 threads, this Mac) | 157 s |
+| The same build again, with stored scores | 28 s |
+| Memory of the serving process before, during and after (Linux container) | 49, 1,275 and 107 MB |
+| Cutting one Spanish video, without the model (this Mac) | 0.20 s, before 0.11 s |
+
+- **Without one extra call the process would have kept 550 MB**, because the C library holds on to freed memory. 107 MB stayed the same over three builds in a row; about 40 MB of it are the libraries.
+- `onnxruntime` can send usage data. The product switches that off before it loads the model.
+
+Read by Claude: 34 random passages from those 14 videos.
+
+> *Good.* "pues como la tienda de campaña tenía agujeros empezó a entrar el agua dentro de la tienda y nos empezamos a mojar"
+>
+> *Borderline.* "a que se secaran en el baño y nos fuimos a la playa": clear, but it begins inside a sentence.
+>
+> *Bad.* "efectivamente había vaciado por completo la batería del coche y no quedaba batería entonces me bajé del coche": the length limit ended it, and a sentence end inside was missed.
+
+**Many passages still end at the length limit** and not at a sentence end: 480 of the 1,669 in those 14 videos (29%), against 658 of the 11,130 (6%) in the 57 videos with punctuation. That is the weak spot of captions without punctuation, and step 5 should look at it.
+
 ## Limits
 
 - **Sonnet judged, not the owner.** With the new prompt the two agree in Spanish at kappa 0.63 and 0.59. For Chinese nobody has checked it beyond the wrong cuts. All clips named as "read" were read by Claude, not by a person.
 - **Removed punctuation is a stand-in** for captions that never had any. Section 4 has 6 to 10 videos for most languages.
 - Clips were drawn only where the ways differ, in section 2 for 231 of 640 words (36%). Over all clips every gain is much smaller.
 - The numbers of section 6 belong to "join all" without the change of section 7.
+- Section 8 compares places, not quality. Its made-up scores say nothing about languages where no real ones exist.
 - **Joining was tested only on punctuated Spanish.** The pilot's 88% and 80%, and section 5, were measured without it. Plan 38 checks it on captions without punctuation and on Chinese in step 5.
 - Speed was measured on one text and one evening. Building the index itself comes on top (354 seconds for 455 videos).
 
@@ -291,7 +348,7 @@ Read by Claude: 20 of the 69 clips with different scores, among them all 5 losse
 ## Found on the way
 
 - **`wtpsplit-lite` 0.2.0 does not work with `tokenizers` 1.0**, which a fresh install picks. The product's extra must ask for `tokenizers<1`; 0.23.2 works.
-- `onnxruntime` 1.32 left a device ID in `~/.cache/Microsoft/DeveloperTools/.onnxruntime`. Before the release, check whether it sends usage data and switch that off.
+- `onnxruntime` 1.32 left a device ID in `~/.cache/Microsoft/DeveloperTools/.onnxruntime`. It can send usage data; the product switches that off (section 8).
 
 ## Files and commands
 
@@ -315,6 +372,10 @@ $T steps && $T judge steps && $T result steps                                   
 $T joining && $T judge joining && $T result joining                              # section 6
 $T torn && $T judge torn && $T result torn                                       # section 7
 $T publish
+
+uv run --no-sync python experiments/better-cuts/compare_product.py --every 1     # section 8, about 7 minutes; 1 minute for a sample
+U="uv run --no-sync python experiments/incremental-indexing/compare_update.py --output data/experiments/better-cuts/update.json"
+$U && $U --videos 36 --small 12 --added 8 --removed 3 --searches 100 --sentence-model data/experiments/better-cuts/model
 ```
 
 Models: `sat-12l-sm` at `d70c72a9331b2d5a9e82baad00c64964a23a09bb`, `sat-3l-sm` at `137da054051ad9f1eac42025f758db4ac9f22535`, the tokenizer of `facebookAI/xlm-roberta-base` at

@@ -1,6 +1,6 @@
 # Plan 38: Ship the better cuts
 
-**Status:** In progress. Speed and the tests are done ([report](../experiments/better-cuts/README.md)), so every choice that changes passage IDs is made. Next, in a fresh session: steps 3 and 4.
+**Status:** In progress. The method is chosen ([report](../experiments/better-cuts/README.md)) and in the code, not yet released. Next, in a fresh session: step 5, which can still switch parts of it off for some captions.
 
 **Depends on:** nothing. It comes before Plan 26, because new cuts give passages new IDs and would throw away labels collected earlier.
 
@@ -48,11 +48,10 @@ Passages that start and end where a sentence does, also where captions have no p
    - **b. The larger step in Chinese.** +2.7 points for 384, interval −4.3 to 9.8, on 206 clips. The limit was −10, so Chinese moves to 384.
    - **c. Short sentences.** "Join all" is 7.1 points ahead of today, interval −1.7 to 16.6. The limit was −5, so it ships. "Join gently" (up to 15 words) was not 10 points better.
    - **d. Torn-off ends**, an idea from test c, tested on 120 clips from other videos. Not putting the end of a cut sentence in front of the next one is 46.7 points better where it matters (interval 36.3 to 57.1), which is for 2.8% of the words. It ships.
-3. **Move the method into the product.** `cut_by_scores`, `required_cuts`, `pause_strength`, `fused_scores`, `model_text` and `is_punctuated` go from `experiments/passage-extraction/passages.py` to `src/speech_retrieval/`; the experiment
-   imports them from there. `segment_payload` already takes a `split`. The table above says which settings belong to which captions. Joining becomes the default.
-   The extra must ask for `tokenizers<1`, or `wtpsplit-lite` does not start.
-4. **Keep SaT's scores.** Store them per caption track in `derived/`, under the checksum of the captions and the model's version. Otherwise each full rebuild, which every change of the indexing code causes, runs the model over the whole corpus.
-   Add the new module to `INDEXING_MODULES`, and record the method in the index.
+3. ✅ **The method is in the product**, 28 December 2026: `sentence_cuts.py` holds the cuts and the tuned numbers, `sentence_model.py` runs the model. On 887 videos in 19 languages the product cuts exactly as tested, with one repair
+   (section 8 of the report): a sound label like `[música]` no longer leads speech that comes after a silence. As tested, 0.8% of the clips would have begun with a label and then silence, at worst 33 seconds of it.
+4. ✅ **SaT's scores are kept** in `derived/sentence_scores.sqlite3`, one row per caption track, valid for the text that was read, the step and the model's version. The index records the model, so adding or removing it causes one full build that names the reason.
+   Search goes on during the first long build. After a build the service holds about 60 MB more than before, not the 1.3 GB of the model.
 5. **Check English and Russian with Sonnet**, about 40 clips each, new cuts against today's. The server has no such track without punctuation, but earlier experiments left 6 English and 13 Russian videos without it: look at them first, and use them for
    half of the clips. Only what they cannot supply comes from tracks whose punctuation was removed, and the report says so. A language where the new cuts are worse keeps the rules.
    In the same round, about 40 Chinese clips and 40 Spanish ones without punctuation: the new cuts with joining against the new cuts without. Where joining is worse, it stays off for these captions.

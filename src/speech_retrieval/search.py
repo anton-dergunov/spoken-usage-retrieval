@@ -5,6 +5,7 @@ import json
 import math
 import secrets
 import sqlite3
+from collections import Counter
 from contextlib import closing
 from dataclasses import asdict
 from datetime import UTC, datetime
@@ -24,10 +25,12 @@ from .contracts import (
     CorpusStatistics,
     CorpusStatus,
     SearchResponse,
+    SentenceModelStatus,
     Suggestion,
 )
 from .identity import DATABASE_SCHEMA_VERSION
 from .packing import unpack
+from .sentence_model import MODEL, unavailable_reason
 from .service import activity_is_alive, read_update_state
 from .settings import Settings
 from .stopwords import stopwords
@@ -47,6 +50,14 @@ class SearchError(ValueError):
 
 class IncompatibleIndexError(RuntimeError):
     pass
+
+
+def sentence_model_status(settings: Settings, **index: Any) -> SentenceModelStatus:
+    """Whether the sentence model is there now, and what the index says about it, if there is one."""
+    reason = unavailable_reason(settings.resolved_sentence_model_dir)
+    return SentenceModelStatus(
+        name=MODEL, installed=reason is None, unavailable_reason=reason, **index
+    )
 
 
 class Corpus:
@@ -778,6 +789,11 @@ class Corpus:
                 FROM videos GROUP BY source_language, channel_config_id
                 """
             ).fetchall()
+            cut_by: Counter[str] = Counter()
+            # An index of version 0.9 has neither, and answers until the first new build is done.
+            if "sentence_model" in meta:
+                for row in connection.execute("SELECT cut_by_json FROM video_totals"):
+                    cut_by.update(json.loads(row["cut_by_json"]))
         indexed_languages = sorted(
             {row["source_language"] for row in count_rows if row["kind"] == "videos"}
         )
@@ -852,6 +868,11 @@ class Corpus:
                 "channel_mutations_enabled": self.settings.enable_channel_mutations,
                 "audio": audio_cache_status(
                     self.settings.data_dir, enabled=self.settings.with_audio
+                ).model_dump(mode="json"),
+                "sentence_model": sentence_model_status(
+                    self.settings,
+                    used_by_index=meta.get("sentence_model", "none") != "none",
+                    cut_by=dict(sorted(cut_by.items())),
                 ).model_dump(mode="json"),
             }
         )

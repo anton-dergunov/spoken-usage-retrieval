@@ -128,7 +128,7 @@ def match(text: str, first: int, last: int, units: list[TimedUnit]) -> P.Match:
 
 def test_the_match_is_found_in_the_passage_and_a_cut_inside_it_is_a_failure() -> None:
     units = words(">> Vivo en Madrid. Me gusta mucho Madrid y su gente.")
-    made = segment_payload(payload(units), video_id="v", caption_kind="automatic")
+    made = segment_payload(payload(units), video_id="v", caption_kind="automatic", join_below=0)
     found = P.passage_for(made, units, match("Madrid.", 3, 3, units))
     assert found is not None
     segment, (start, end) = found
@@ -140,7 +140,7 @@ def test_the_match_is_found_in_the_passage_and_a_cut_inside_it_is_a_failure() ->
 
 def test_equal_passages_become_one_card_with_all_their_methods() -> None:
     units = words("Vivo en Madrid. Me gusta mucho Madrid y su gente.")
-    made = segment_payload(payload(units), video_id="v", caption_kind="automatic")
+    made = segment_payload(payload(units), video_id="v", caption_kind="automatic", join_below=0)
     one = P.passage_for(made, units, match("gusta", 4, 4, units))
     other = P.passage_for(made, units, match("en", 1, 1, units))
     cards = P.cards({"rules": one, "sat": one, "gemini": other, "pause": None})
