@@ -247,6 +247,47 @@
 }
 .sur-player__range:focus-visible { outline: 2px solid var(--sur-player-accent); outline-offset: 3px; border-radius: 3px; }
 
+/* The three parts of the timeline while the surroundings are open. They lie under the slider, whose
+   own track then draws only what has been played. The insets are half the slider's thumb: a native
+   slider keeps its thumb inside, so its first and last position are that far from the edge. */
+.sur-player__timeline--sections { position: relative; padding-top: 15px; }
+.sur-player__sections {
+  position: absolute;
+  inset: 0 6.5px;
+  display: flex;
+  gap: 2px;
+}
+.sur-player__section {
+  position: relative;
+  flex: 0 1 0;
+  min-width: 0;
+  color: var(--sur-player-text-subtle);
+  font: 10px/13px var(--sur-player-sans);
+  text-align: center;
+  white-space: nowrap;
+}
+.sur-player__section::after {
+  content: "";
+  position: absolute;
+  top: 22.5px;
+  right: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--sur-player-border);
+}
+.sur-player__section--clip { color: var(--sur-player-accent); font-weight: 600; }
+.sur-player__section--clip::after {
+  top: 20px;
+  height: 8px;
+  background: color-mix(in srgb, var(--sur-player-accent) 34%, var(--sur-player-surface));
+}
+.sur-player__timeline--sections .sur-player__range { position: relative; }
+.sur-player__timeline--sections .sur-player__range::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--sur-player-accent) var(--sur-player-progress), transparent var(--sur-player-progress));
+}
+.sur-player__timeline--sections .sur-player__range::-moz-range-track { background: transparent; }
+
 .sur-player__time-row {
   display: flex;
   flex: 0 0 auto;
@@ -333,6 +374,65 @@
   color: var(--sur-player-text);
   font: 400 clamp(18px, 2vw, 23px)/1.52 var(--sur-player-serif);
   letter-spacing: -.015em;
+}
+
+/* The surroundings, opened. The clip keeps its size and gets an edge in the accent colour; what is
+   said before and after it is smaller and quieter, so that which is which needs no reading. */
+.sur-player__clip-text--section {
+  margin: 0 0 16px -24px;
+  padding: 2px 0 2px 21px;
+  border-left: 3px solid var(--sur-player-accent);
+}
+.sur-player__clip-text--section > :last-child { margin-bottom: 0; }
+.sur-player__context { margin: 0 0 16px; }
+.sur-player__context-text {
+  margin: 0;
+  color: var(--sur-player-text-muted);
+  font: 400 clamp(15px, 1.5vw, 17px)/1.5 var(--sur-player-serif);
+}
+.sur-player__context .sur-player__timed-fragment--spoken { color: var(--sur-player-text); }
+.sur-player .sur-player__section-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  margin: 0 0 2px -3px;
+  border: 0;
+  border-radius: 4px;
+  padding: 0 6px 0 0;
+  background: transparent;
+  color: var(--sur-player-text-subtle);
+  font: 600 11px var(--sur-player-sans);
+  cursor: pointer;
+}
+.sur-player .sur-player__section-name:disabled { cursor: default; }
+.sur-player .sur-player__section-name svg { width: 15px; height: 15px; }
+.sur-player .sur-player__section-name:hover:not(:disabled),
+.sur-player .sur-player__clip-text--section > .sur-player__section-name { color: var(--sur-player-accent); }
+
+.sur-player .sur-player__context-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  margin: 0 0 16px;
+  border: 1px solid var(--sur-player-border);
+  border-radius: 17px;
+  padding: 0 14px 0 11px;
+  background: transparent;
+  color: var(--sur-player-text-muted);
+  font: 13px var(--sur-player-sans);
+  cursor: pointer;
+}
+.sur-player .sur-player__context-toggle:hover {
+  border-color: var(--sur-player-accent);
+  color: var(--sur-player-accent);
+}
+.sur-player .sur-player__context-icon { width: 18px; height: 18px; fill: none; }
+.sur-player__section-name:focus-visible,
+.sur-player__context-toggle:focus-visible {
+  outline: 2px solid var(--sur-player-accent);
+  outline-offset: 2px;
 }
 
 .sur-player__translation {
@@ -529,6 +629,8 @@
      sentence is the point of this player — it stays the largest thing on the page. */
   .sur-player__source-text { font-size: 17px; }
   .sur-player__target-text { font-size: 15px; }
+  .sur-player__context-text { font-size: 15px; }
+  .sur-player__clip-text--section { margin-left: -16px; padding-left: 13px; }
   /* On the row with the channel and hard right, exactly as at every other width. The link used to
      take a line of its own here, which is a whole row spent on six words. */
   .sur-player__source-line { flex-wrap: nowrap; gap: 7px 10px; }

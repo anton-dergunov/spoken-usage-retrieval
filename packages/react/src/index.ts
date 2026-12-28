@@ -8,6 +8,7 @@ export {
   isPlaybackRate,
   PLAYBACK_RATES,
   type PlaybackRate,
+  type ContextLabels,
   type SpeechClipPlayerError,
   type SpeechClipPlayerProps,
   type SpeechClipPlayerStatus,
@@ -15,6 +16,7 @@ export {
 export {
   createSpeechRetrievalClient,
   SpeechRetrievalApiError,
+  type ClipAtOptions,
   type RequestOptions,
   type SearchOptions,
   type SpeechRetrievalClient,

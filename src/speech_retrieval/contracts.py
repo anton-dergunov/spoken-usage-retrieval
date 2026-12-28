@@ -105,6 +105,24 @@ class VideoInfo(ContractModel):
     caption_is_source: bool = True
 
 
+class ClipContext(ContractModel):
+    """What is said just before or just after a clip. It is not part of the clip."""
+
+    text: str
+    start: float = Field(description="When its first word is said.")
+    end: float = Field(description="When its last word ends.")
+    clip_start: float = Field(description="Where to start playing to hear it from its first word.")
+    clip_end: float = Field(description="Where to stop playing to hear its last word.")
+    segments: list[TimedText] = Field(description="The timed parts of this text, as a clip's.")
+
+
+CONTEXT_BEFORE = (
+    "The neighbouring passages before the clip, about 25 words, to understand it by. Null at the "
+    "start of the video or after a long silence. A match in it is not counted or marked."
+)
+CONTEXT_AFTER = "The same after the clip."
+
+
 class SearchResult(ContractModel):
     occurrence_id: str
     segment_id: str
@@ -121,6 +139,8 @@ class SearchResult(ContractModel):
     clip_start: float
     clip_end: float
     segments: list[TimedText] = Field(description=SEGMENTS)
+    context_before: ClipContext | None = Field(default=None, description=CONTEXT_BEFORE)
+    context_after: ClipContext | None = Field(default=None, description=CONTEXT_AFTER)
     boundary: BoundaryInfo
     quality_score: float
     score: float
@@ -180,6 +200,8 @@ class Clip(ContractModel):
     clip_start: float
     clip_end: float
     segments: list[TimedText] = Field(description=SEGMENTS)
+    context_before: ClipContext | None = Field(default=None, description=CONTEXT_BEFORE)
+    context_after: ClipContext | None = Field(default=None, description=CONTEXT_AFTER)
     boundary: BoundaryInfo
     quality_score: float
     analyzer: AnalyzerInfo

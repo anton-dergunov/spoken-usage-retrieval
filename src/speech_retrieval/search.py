@@ -34,6 +34,17 @@ from .sentence_model import MODEL, unavailable_reason
 from .service import activity_is_alive, read_update_state
 from .settings import Settings
 from .stopwords import stopwords
+from .surroundings import (
+    LONGEST_CUT,
+    Cut,
+    context_of,
+    find_clip,
+    joined,
+    parse_cut,
+    passages_of_cut,
+    piece_of,
+    played,
+)
 from .text import (
     accent_key,
     has_accents,
@@ -595,6 +606,18 @@ class Corpus:
                 """,
                 (json.dumps(selected_segment_ids),),
             ).fetchall()
+            contexts = {
+                row["segment_id"]: context_of(
+                    connection,
+                    source_language=source_language,
+                    video_key=row["video_key"],
+                    track_id=row["track_id"],
+                    caption_kind=row["caption_kind"],
+                    duration=row["duration"],
+                    segments=unpack(row["segments_packed"]),
+                )
+                for row in full_rows
+            }
         full_by_segment = {row["segment_id"]: row for row in full_rows}
         results: list[dict[str, Any]] = []
         for candidate in selected:
@@ -632,6 +655,7 @@ class Corpus:
                     "clip_start": row["clip_start"],
                     "clip_end": row["clip_end"],
                     "segments": unpack(row["segments_packed"]),
+                    **contexts[row["segment_id"]],
                     "boundary": {
                         "reason": row["boundary_reason"],
                         "confidence": row["boundary_confidence"],
@@ -878,28 +902,97 @@ class Corpus:
         )
 
     def clip(self, segment_id: str) -> Clip:
+        """A passage by its ID, or the words `clip_at` found where no passage has exactly them."""
         if not segment_id or len(segment_id) > 200:
             raise SearchError("invalid segment ID")
         with closing(self._connect()) as connection:
-            row = connection.execute(
-                """
-                SELECT
-                    s.segment_id, s.source_language, s.text, s.start, s.end,
-                    s.clip_start, s.clip_end, s.segments_packed, s.analysis_packed,
-                    s.boundary_reason, s.boundary_confidence, s.quality_score, s.track_id,
-                    v.video_key, v.provider, v.video_id, v.url, v.title, v.channel_id,
-                    v.channel, v.varieties_json, v.regions_json, v.speech_style_json, v.duration, v.thumbnail,
-                    t.caption_kind, t.caption_language
-                FROM segments s
-                JOIN transcripts t ON t.track_id = s.track_id
-                JOIN videos v ON v.video_key = s.video_key
-                WHERE s.segment_id = ?
-                """,
-                (segment_id,),
-            ).fetchone()
+            cut = parse_cut(segment_id)
+            if cut is not None:
+                return self._cut_clip(connection, cut)
+            row = self._passage(connection, segment_id)
+            if row is None:
+                raise KeyError(segment_id)
+            return self._clip(connection, row)
+
+    def clip_at(self, *, video_url: str, start: float, end: float, text: str = "") -> Clip:
+        """The clip somebody saved earlier, found by its place in the video and its text.
+
+        For a clip whose passage is cut differently now, so that its ID leads nowhere. The ID of the
+        clip returned works like any other, and keeps working when the cuts change again.
+        """
+        if not 0 <= start < end:
+            raise SearchError("end must be after start")
+        if end - start > LONGEST_CUT:
+            raise SearchError(f"a clip is at most {LONGEST_CUT:.0f} seconds long")
+        with closing(self._connect()) as connection:
+            clip_id = find_clip(connection, video_url=video_url, start=start, end=end, text=text)
+        if clip_id is None:
+            raise KeyError(video_url)
+        return self.clip(clip_id)
+
+    @staticmethod
+    def _passage(connection: sqlite3.Connection, segment_id: str) -> dict[str, Any] | None:
+        row = connection.execute(
+            """
+            SELECT
+                s.segment_id, s.source_language, s.text, s.start, s.end,
+                s.clip_start, s.clip_end, s.segments_packed, s.analysis_packed,
+                s.boundary_reason, s.boundary_confidence, s.quality_score, s.track_id,
+                v.video_key, v.provider, v.video_id, v.url, v.title, v.channel_id,
+                v.channel, v.varieties_json, v.regions_json, v.speech_style_json, v.duration,
+                v.thumbnail, t.caption_kind, t.caption_language
+            FROM segments s
+            JOIN transcripts t ON t.track_id = s.track_id
+            JOIN videos v ON v.video_key = s.video_key
+            WHERE s.segment_id = ?
+            """,
+            (segment_id,),
+        ).fetchone()
         if row is None:
-            raise KeyError(segment_id)
-        analysis = unpack(row["analysis_packed"])
+            return None
+        passage = dict(row)
+        passage["segments"] = unpack(passage.pop("segments_packed"))
+        passage["analysis"] = unpack(passage.pop("analysis_packed"))
+        return passage
+
+    def _cut_clip(self, connection: sqlite3.Connection, cut: Cut) -> Clip:
+        """Words of one track as a clip, put together from the passages that hold them now."""
+        passages = []
+        pieces = []
+        tokens: list[dict[str, Any]] = []
+        for segment_id, part in passages_of_cut(connection, cut):
+            passage = self._passage(connection, segment_id)
+            assert passage is not None
+            first, last = part.segments[0]["char_start"], part.segments[-1]["char_end"]
+            piece = piece_of(passage["text"], part.segments)
+            pieces.append(piece)
+            offset = len(joined(pieces, passage["caption_kind"]).text) - len(piece.text) - first
+            tokens += [
+                {**token, "start": token["start"] + offset, "end": token["end"] + offset}
+                for token in passage["analysis"]["tokens"]
+                if token["start"] >= first and token["end"] <= last
+            ]
+            passages.append(passage)
+        if not passages:
+            raise KeyError(cut.id)
+        whole = joined(pieces, passages[0]["caption_kind"])
+        return self._clip(
+            connection,
+            {
+                **passages[0],
+                **played(whole, passages[0]["duration"]),
+                "segment_id": cut.id,
+                "text": whole.text,
+                "segments": whole.segments,
+                "analysis": {**passages[0]["analysis"], "tokens": tokens},
+                "boundary_reason": "saved_clip",
+                "boundary_confidence": min(item["boundary_confidence"] for item in passages),
+                "quality_score": min(item["quality_score"] for item in passages),
+            },
+        )
+
+    def _clip(self, connection: sqlite3.Connection, row: dict[str, Any]) -> Clip:
+        analysis = row["analysis"]
         return Clip.model_validate(
             {
                 "segment_id": row["segment_id"],
@@ -909,7 +1002,16 @@ class Corpus:
                 "sentence_end": row["end"],
                 "clip_start": row["clip_start"],
                 "clip_end": row["clip_end"],
-                "segments": unpack(row["segments_packed"]),
+                "segments": row["segments"],
+                **context_of(
+                    connection,
+                    source_language=row["source_language"],
+                    video_key=row["video_key"],
+                    track_id=row["track_id"],
+                    caption_kind=row["caption_kind"],
+                    duration=row["duration"],
+                    segments=row["segments"],
+                ),
                 "boundary": {
                     "reason": row["boundary_reason"],
                     "confidence": row["boundary_confidence"],
@@ -941,7 +1043,7 @@ class Corpus:
                     "caption_is_source": True,
                 },
                 **self._alignment_fields(
-                    segment_id,
+                    row["segment_id"],
                     row["source_language"],
                     row["text"],
                     row["clip_start"],

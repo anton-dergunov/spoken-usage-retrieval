@@ -32,6 +32,17 @@ describe("createSpeechRetrievalClient", () => {
     expect(urls[1]).toContain("variety=es-MX&variety_mode=only");
   });
 
+  it("asks for a saved clip by its place in the video", async () => {
+    const fetchImplementation = vi.fn((_url: string) => Promise.resolve(json({ segment_id: "cut_1" })));
+    const client = createSpeechRetrievalClient({ baseUrl: "/api/v1", fetch: fetchImplementation as typeof fetch });
+    await client.clipAt({ videoUrl: "https://youtube.test/watch?v=a&b", start: 15, end: 20, text: "¿Qué tal?" });
+    const url = new URL(String(fetchImplementation.mock.calls[0][0]), "https://host.test");
+    expect(url.pathname).toBe("/api/v1/clips");
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      video_url: "https://youtube.test/watch?v=a&b", start: "15", end: "20", text: "¿Qué tal?",
+    });
+  });
+
   it("sends the operator token only on management mutations", async () => {
     const fetchImplementation = vi.fn(() => Promise.resolve(json({ id: "channel" })));
     const client = createSpeechRetrievalClient({ baseUrl: "/api/v1", fetch: fetchImplementation, operatorToken: "secret" });

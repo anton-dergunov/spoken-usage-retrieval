@@ -61,8 +61,20 @@ modal state:
 </dialog>
 ```
 
-`blind` omits rank and score for evaluation sessions. `showReplayControl` and `onReplay` support
-keyboard-first labeling flows. Space or K toggles playback, R replays from the start, and the arrow
+When the clip carries `context_before` or `context_after`, a button under its text shows what is said before and after, in
+sections of their own, and plays from the start of the part before. The timeline shows the same parts, and each section's name
+plays from there. The button then leads back to the clip alone. The video is not loaded again, and a new clip starts closed.
+`showContext={false}` leaves the button out. `contextLabels` replaces its wording, all or part of it:
+
+```tsx
+<SpeechClipPlayer
+  clip={clip}
+  contextLabels={{ open: "Más contexto", close: "Volver al clip", before: "Antes", after: "Después" }}
+/>
+```
+
+`blind` omits rank and score for evaluation sessions, and the context unless `showContext` is set. `showReplayControl` and `onReplay` support
+keyboard-first labeling flows. Space or K toggles playback, R replays from the start, C opens and closes the context, and the arrow
 keys seek by one second when the player itself is focused. Buttons and the range input retain their
 native keyboard behavior. Status changes are announced through a polite live region, errors use an
 alert, and package motion is effectively disabled when the user requests reduced motion.
@@ -119,6 +131,9 @@ const speech = createSpeechRetrievalClient({
 
 const results = await speech.search({ query: "la verdad", language: "es" });
 const clip = await speech.clip(results.results[0].segment_id);
+
+// A clip saved earlier whose segment_id is no longer known (404): by its video, time and text.
+const found = await speech.clipAt({ videoUrl: saved.url, start: saved.start, end: saved.end, text: saved.text });
 ```
 
 The client exposes search, suggestions, clip lookup, status, statistics, health, channel listing,

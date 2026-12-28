@@ -302,6 +302,29 @@ def create_app(
         except Exception as error:
             raise translate_domain_error(error) from error
 
+    @app.get("/api/v1/clips", response_model=Clip)
+    def clip_at(
+        video_url: str = Query(
+            min_length=1, max_length=500, description="The `video.url` that came with the clip."
+        ),
+        start: float = Query(ge=0, description="Where the clip started, in seconds."),
+        end: float = Query(gt=0, description="Where it ended. Both may be rounded outwards."),
+        text: str = Query(
+            "",
+            max_length=2000,
+            description="Its text, which finds the exact first and last word. Not found if most of "
+            "it is not said there. Without it, the clip is whatever is said between the times.",
+        ),
+        value: Corpus = Depends(corpus),
+    ) -> Clip:
+        """A clip saved earlier, by its place in the video, for when its ID is not known any more."""
+        try:
+            return value.clip_at(video_url=video_url, start=start, end=end, text=text)
+        except KeyError as error:
+            raise ServiceError(404, "clip_not_found", "The clip was not found there") from error
+        except Exception as error:
+            raise translate_domain_error(error) from error
+
     @app.get("/api/v1/clips/{segment_id}", response_model=Clip)
     def clip(segment_id: str, value: Corpus = Depends(corpus)) -> Clip:
         try:

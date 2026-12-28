@@ -219,12 +219,20 @@ in addition to the acquisition limit, and asks YouTube about each only once. It 
 captions may be a machine translation. `captions_switched` and `captions_refused`
 in the update's summary count them, and the build report lists the ones left out under `excluded_unusable_captions`.
 
+### Upgrading a host to 0.11.0
+
+- Nothing to do, and the index is not built again.
+- **Clips that a host saved before a change of the cuts can be opened again**: when a saved `segment_id` is unknown, ask [by video and time](#opening-a-saved-clip).
+- The player has a new button that shows and plays what is said before and after a clip. `showContext={false}` leaves it out, and `contextLabels` translates its wording. It appears only with a service of this version.
+- Search answers are about twice as large, because each result carries the text around it.
+
 ### Upgrading a host to 0.10.0
 
 - **Install the `sentences` extra and its model** (see [the sentence model](#the-sentence-model)). Without them everything works, but captions without punctuation are cut as badly as before.
 - **The first update builds the whole index, and takes hours**, because the model reads every track that needs it: about 1.7 hours for 450 videos on a small server, on top of the build itself. Search keeps working with the old index
   meanwhile. What the model has read is stored, so an interrupted build does not start over.
-- **Most `segment_id`s change.** Passages follow sentences, and short sentences are joined to a neighbour. A host that stored an ID should fall back to the video and the time that it saved with it.
+- **Most `segment_id`s change.** Passages follow sentences, and short sentences are joined to a neighbour. A host that stored an ID should fall back to the video and the time that it saved with it
+  ([since 0.11.0](#opening-a-saved-clip)).
 - **An upgrade never switches on channels in a catalogue the host already has.** A host that got its catalogues before 0.7.0 has most languages without an enabled channel. To add them, enable the
   [starter channels](channel-catalogues.md#which-languages) there.
 - In Russian the packaged starter channels are others than before, and one channel is gone. A host's own catalogue does not change.
@@ -311,8 +319,18 @@ which means the right thing to send is the **lemma**, not a surface form.
 
 Each result carries a stable `segment_id`, the sentence, the matched surface with code-point offsets
 into that sentence, clip and sentence timing, the video and channel, caption provenance, and rank
-and score. A host that stores a selection should store `segment_id`: it is content-derived and
-stable, and `GET /api/v1/clips/{segment_id}` returns current timing for playback.
+and score. `context_before` and `context_after` hold what is said around it, with its own timing, or null. They help
+to judge or understand the sentence, and are not part of it.
+
+### Opening a saved clip
+
+A host that stores a selection should store the `segment_id`, the video's `url`, the start and end, and the text.
+`GET /api/v1/clips/{segment_id}` returns current timing for playback. The ID is stable as long as the passage is cut the same way; an upgrade can change that. When the answer is a 404, ask for the same words by their place:
+
+`GET /api/v1/clips?video_url=<url>&start=<seconds>&end=<seconds>&text=<saved text>`
+
+It answers with an ordinary clip, whose `segment_id` works in every other route, or with a 404 and the code `clip_not_found`. Rounded seconds are fine. Send the text: without it the clip also takes in words of its neighbours.
+The saved text and its translation can stay as they are.
 
 Bound the candidate set. Ranking is deterministic, and asking for far more than you will use costs
 the caller nothing here but usually makes whatever consumes the results worse.

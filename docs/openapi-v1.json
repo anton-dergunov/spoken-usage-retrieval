@@ -766,6 +766,28 @@
             "title": "Clip Start",
             "type": "number"
           },
+          "context_after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClipContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The same after the clip."
+          },
+          "context_before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClipContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The neighbouring passages before the clip, about 25 words, to understand it by. Null at the start of the video or after a long silence. A match in it is not counted or marked."
+          },
           "quality_score": {
             "title": "Quality Score",
             "type": "number"
@@ -861,6 +883,54 @@
           "video"
         ],
         "title": "Clip",
+        "type": "object"
+      },
+      "ClipContext": {
+        "additionalProperties": false,
+        "description": "What is said just before or just after a clip. It is not part of the clip.",
+        "properties": {
+          "clip_end": {
+            "description": "Where to stop playing to hear its last word.",
+            "title": "Clip End",
+            "type": "number"
+          },
+          "clip_start": {
+            "description": "Where to start playing to hear it from its first word.",
+            "title": "Clip Start",
+            "type": "number"
+          },
+          "end": {
+            "description": "When its last word ends.",
+            "title": "End",
+            "type": "number"
+          },
+          "segments": {
+            "description": "The timed parts of this text, as a clip's.",
+            "items": {
+              "$ref": "#/components/schemas/TimedText"
+            },
+            "title": "Segments",
+            "type": "array"
+          },
+          "start": {
+            "description": "When its first word is said.",
+            "title": "Start",
+            "type": "number"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "start",
+          "end",
+          "clip_start",
+          "clip_end",
+          "segments"
+        ],
+        "title": "ClipContext",
         "type": "object"
       },
       "CorpusOperation": {
@@ -1870,6 +1940,28 @@
           "clip_start": {
             "title": "Clip Start",
             "type": "number"
+          },
+          "context_after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClipContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The same after the clip."
+          },
+          "context_before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClipContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The neighbouring passages before the clip, about 25 words, to understand it by. Null at the start of the video or after a long silence. A match in it is not counted or marked."
           },
           "match": {
             "$ref": "#/components/schemas/MatchSpan"
@@ -3249,7 +3341,7 @@
   },
   "info": {
     "title": "Spoken Usage Retrieval API",
-    "version": "0.10.0"
+    "version": "0.11.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -3924,6 +4016,147 @@
           }
         ],
         "summary": "Enable Channel"
+      }
+    },
+    "/api/v1/clips": {
+      "get": {
+        "description": "A clip saved earlier, by its place in the video, for when its ID is not known any more.",
+        "operationId": "clip_at_api_v1_clips_get",
+        "parameters": [
+          {
+            "description": "The `video.url` that came with the clip.",
+            "in": "query",
+            "name": "video_url",
+            "required": true,
+            "schema": {
+              "description": "The `video.url` that came with the clip.",
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Video Url",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Where the clip started, in seconds.",
+            "in": "query",
+            "name": "start",
+            "required": true,
+            "schema": {
+              "description": "Where the clip started, in seconds.",
+              "minimum": 0,
+              "title": "Start",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Where it ended. Both may be rounded outwards.",
+            "in": "query",
+            "name": "end",
+            "required": true,
+            "schema": {
+              "description": "Where it ended. Both may be rounded outwards.",
+              "exclusiveMinimum": 0,
+              "title": "End",
+              "type": "number"
+            }
+          },
+          {
+            "description": "Its text, which finds the exact first and last word. Not found if most of it is not said there. Without it, the clip is whatever is said between the times.",
+            "in": "query",
+            "name": "text",
+            "required": false,
+            "schema": {
+              "default": "",
+              "description": "Its text, which finds the exact first and last word. Not found if most of it is not said there. Without it, the clip is whatever is said between the times.",
+              "maxLength": 2000,
+              "title": "Text",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Clip"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Content Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Clip At"
       }
     },
     "/api/v1/clips/{segment_id}": {

@@ -11,6 +11,7 @@ import {
 import type {
   AlignmentGroup,
   AlignmentToken,
+  ClipContext,
   MatchSpan,
   SpeechClipPlayerClip,
   TimedText,
@@ -81,13 +82,48 @@ export interface SpeechClipPlayerProps {
   onTranslationRequest?: (targetLanguage: string) => void;
   onTranslationRetry?: (targetLanguage: string) => void;
   onTranslationCancel?: () => void;
+  /**
+   * Whether to offer what is said before and after the clip, where the clip carries it. It opens on
+   * the learner's request. By default yes, except in blind mode, where a judge sees only the clip.
+   */
+  showContext?: boolean;
+  /** The words of that part of the player, for a host in another language. */
+  contextLabels?: Partial<ContextLabels>;
   accessibleName?: string;
   youtubeApiLoader?: YouTubeApiLoader;
 }
 
+export interface ContextLabels {
+  /** The button that shows and plays the surroundings, and the one that leaves them again. */
+  open: string;
+  close: string;
+  before: string;
+  clip: string;
+  after: string;
+  /** Read out after a section's name, whose button plays from its start. */
+  playFrom: string;
+}
+
+const CONTEXT_LABELS: ContextLabels = {
+  open: "Hear more around it",
+  close: "Back to the clip",
+  before: "Before",
+  clip: "Clip",
+  after: "After",
+  playFrom: "play from here",
+};
+
 type InternalPause = "prime" | "awaiting" | "finish" | "restart" | null;
 
 const PRIME_TIMEOUT_MS = 2500;
+/** How long YouTube may still report the old position after a seek. */
+const SEEK_SETTLES_MS = 1500;
+/** Below these shares of the timeline a section's name does not fit over it on a phone. */
+const NAME_FITS = { before: .16, clip: .11, after: .16 };
+
+/** What is played, in seconds of the video. */
+interface PlayedRange { start: number; end: number }
+type SectionName = "before" | "clip" | "after";
 
 export function formatClock(seconds: number): string {
   const whole = Math.max(0, Math.floor(seconds));
@@ -126,6 +162,22 @@ function PlayIcon({ pause = false }: { pause?: boolean }) {
   return pause
     ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z" /></svg>
     : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" /></svg>;
+}
+
+function ContextIcon() {
+  return <svg className="sur-player__context-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 7v10M15 7v10M6 9l-3 3 3 3M18 9l3 3-3 3" />
+  </svg>;
+}
+
+function SectionHeading({ name, playFrom, disabled, onPlay }: {
+  name: string;
+  playFrom: string;
+  disabled: boolean;
+  onPlay: () => void;
+}) {
+  return <button type="button" className="sur-player__section-name" disabled={disabled}
+    onClick={onPlay} aria-label={`${name}: ${playFrom}`}><PlayIcon />{name}</button>;
 }
 
 function RepeatIcon() {
@@ -209,6 +261,23 @@ export function ProgressiveSourceText({
       {renderRange(end, characters.length)}
     </> : renderRange(0, characters.length)}
   </span>;
+}
+
+/** What is said before or after the clip. It is quieter than the clip and is not translated. */
+function ContextSection({ context, name, playFrom, currentTime, disabled, onPlay }: {
+  context: ClipContext;
+  name: string;
+  playFrom: string;
+  currentTime: number;
+  disabled: boolean;
+  onPlay: () => void;
+}) {
+  return <section className="sur-player__context" aria-label={name}>
+    <SectionHeading name={name} playFrom={playFrom} disabled={disabled} onPlay={onPlay} />
+    <p className="sur-player__context-text">
+      <ProgressiveSourceText text={context.text} timing={context.segments} currentTime={currentTime} />
+    </p>
+  </section>;
 }
 
 export function ProgressiveTargetText({
@@ -356,6 +425,8 @@ export function SpeechClipPlayer({
   onTranslationRequest,
   onTranslationRetry,
   onTranslationCancel,
+  showContext = !blind,
+  contextLabels,
 }: SpeechClipPlayerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
@@ -382,7 +453,23 @@ export function SpeechClipPlayer({
   const text = clipText(clip);
   const match = clipMatch(clip, matchSpan);
   const timing = sourceTiming ?? clip.segments;
-  const duration = Math.max(0.1, clip.clip_end - clip.clip_start);
+  const labels = { ...CONTEXT_LABELS, ...contextLabels };
+  const before: ClipContext | null = (showContext && clip.context_before) || null;
+  const after: ClipContext | null = (showContext && clip.context_after) || null;
+  const hasContext = before !== null || after !== null;
+  const widestStart = Math.min(clip.clip_start, before?.clip_start ?? clip.clip_start);
+  const widestEnd = Math.max(clip.clip_end, after?.clip_end ?? clip.clip_end);
+  // Which clip is open rather than whether one is, so that the next clip never flashes up open.
+  const [openedClip, setOpenedClip] = useState<string | null>(null);
+  const open = hasContext && openedClip === clip.segment_id;
+  const range: PlayedRange = open
+    ? { start: widestStart, end: widestEnd }
+    : { start: clip.clip_start, end: clip.clip_end };
+  // The callbacks read the range here, so that changing it never builds a new YouTube player.
+  const rangeRef = useRef(range);
+  rangeRef.current = range;
+  const seekSettlesAtRef = useRef(0);
+  const duration = Math.max(0.1, range.end - range.start);
   const sourceUrl = useMemo(() => directSourceUrl(clip), [clip]);
   const selectedAlignment = pinnedAlignment ?? hoveredAlignment;
   const graphSelection = useMemo(() => {
@@ -461,10 +548,17 @@ export function SpeechClipPlayer({
     internalPauseRef.current = "finish";
     const frameTime = playerInstance.getCurrentTime();
     playerInstance.pauseVideo();
-    setCurrent(Math.min(clip.clip_end, Math.max(clip.clip_start, frameTime)));
+    const { start, end } = rangeRef.current;
+    setCurrent(Math.min(end, Math.max(start, frameTime)));
     setStatus("ended");
     onPlayingChangeRef.current?.(false);
-  }, [clip.clip_end, clip.clip_start]);
+  }, []);
+
+  const seekPlayer = useCallback((seconds: number) => {
+    seekSettlesAtRef.current = Date.now() + SEEK_SETTLES_MS;
+    playerRef.current?.seekTo(seconds, true);
+    setCurrent(seconds);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -474,6 +568,8 @@ export function SpeechClipPlayer({
     setPlayerError(null);
     setHoveredAlignment(null);
     setPinnedAlignment(null);
+    setOpenedClip(null);
+    rangeRef.current = { start: clip.clip_start, end: clip.clip_end };
     setCurrent(clip.clip_start);
     setAvailablePlaybackRates(PLAYBACK_RATES);
     setEffectivePlaybackRate(requestedPlaybackRateRef.current);
@@ -514,7 +610,8 @@ export function SpeechClipPlayer({
           playsinline: 1,
           rel: 0,
           start: Math.floor(clip.clip_start),
-          end: Math.ceil(clip.clip_end),
+          // YouTube's own stop, behind ours. Set once, so it has to leave room for the context.
+          end: Math.ceil(widestEnd),
           origin: window.location.origin,
         },
         events: {
@@ -632,6 +729,7 @@ export function SpeechClipPlayer({
     sourceUrl,
     youtubeApiLoader,
     applyPlaybackRate,
+    widestEnd,
   ]);
 
   useEffect(() => {
@@ -645,43 +743,51 @@ export function SpeechClipPlayer({
     const interval = window.setInterval(() => {
       const time = playerRef.current?.getCurrentTime();
       if (typeof time !== "number") return;
-      if (time >= clip.clip_end - 0.05) {
-        finishClip();
-      } else if (time < clip.clip_start - 0.5) {
-        playerRef.current?.seekTo(clip.clip_start, true);
-        setCurrent(clip.clip_start);
+      const { start, end } = rangeRef.current;
+      if (time >= end - 0.05) {
+        // Right after a seek this may be where the player was before it.
+        if (Date.now() >= seekSettlesAtRef.current) finishClip();
+      } else if (time < start - 0.5) {
+        seekPlayer(start);
       } else {
-        setCurrent(Math.max(clip.clip_start, time));
+        seekSettlesAtRef.current = 0;
+        setCurrent(Math.max(start, time));
       }
     }, 100);
     return () => window.clearInterval(interval);
-  }, [clip.clip_end, clip.clip_start, finishClip, status]);
+  }, [finishClip, seekPlayer, status]);
 
-  const requestPlayback = useCallback((shouldPlay: boolean) => {
+  /** Play on from where it is, or from a place given. False if the player is not ready for it. */
+  const play = useCallback((from?: number): boolean => {
     const playerInstance = playerRef.current;
-    if (!playerInstance || status === "connecting" || status === "priming" || status === "starting" || status === "error") return;
-    if (!shouldPlay) {
-      if (status === "playing" || status === "buffering") playerInstance.pauseVideo();
-      return;
-    }
+    if (!playerInstance || disabledPlayerStatus(status)) return false;
     playerInstance.unMute();
     if (status === "awaiting-interaction") {
+      const start = from ?? rangeRef.current.start;
       awaitingInteractionRef.current = false;
       replayRef.current = false;
       startingRef.current = true;
-      setCurrent(clip.clip_start);
+      setCurrent(start);
       setStatus("starting");
-      playerInstance.loadVideoById({ videoId: clip.video.id, startSeconds: clip.clip_start });
-      return;
+      playerInstance.loadVideoById({ videoId: clip.video.id, startSeconds: start });
+      return true;
     }
-    if (replayRef.current || status === "ended") {
+    if (from !== undefined) {
       replayRef.current = false;
-      playerInstance.seekTo(clip.clip_start, true);
-      setCurrent(clip.clip_start);
+      seekPlayer(from);
+    } else if (replayRef.current || status === "ended") {
+      replayRef.current = false;
+      seekPlayer(rangeRef.current.start);
       onReplay?.();
     }
     playerInstance.playVideo();
-  }, [clip.clip_start, clip.video.id, onReplay, status]);
+    return true;
+  }, [clip.video.id, onReplay, seekPlayer, status]);
+
+  const requestPlayback = useCallback((shouldPlay: boolean) => {
+    if (shouldPlay) play();
+    else if (status === "playing" || status === "buffering") playerRef.current?.pauseVideo();
+  }, [play, status]);
 
   const togglePlayback = useCallback(() => {
     const active = status === "playing" || status === "buffering";
@@ -705,20 +811,44 @@ export function SpeechClipPlayer({
     replayRef.current = false;
     internalPauseRef.current = "restart";
     playerInstance.pauseVideo();
-    playerInstance.seekTo(clip.clip_start, true);
-    setCurrent(clip.clip_start);
+    seekPlayer(rangeRef.current.start);
     setStatus("ready");
     onPlayingChange?.(false);
     onReplay?.();
-  }, [clip.clip_start, onPlayingChange, onReplay]);
+  }, [onPlayingChange, onReplay, seekPlayer]);
 
   const seek = useCallback((relativeSeconds: number) => {
-    const absolute = Math.min(clip.clip_end, Math.max(clip.clip_start, clip.clip_start + relativeSeconds));
+    const { start, end } = rangeRef.current;
     replayRef.current = false;
-    playerRef.current?.seekTo(absolute, true);
-    setCurrent(absolute);
+    seekPlayer(Math.min(end, Math.max(start, start + relativeSeconds)));
     if (status === "ended") setStatus("paused");
-  }, [clip.clip_end, clip.clip_start, status]);
+  }, [seekPlayer, status]);
+
+  const playSection = (section: SectionName) => {
+    const from = { before: before?.clip_start, clip: clip.clip_start, after: after?.clip_start }[section];
+    if (from !== undefined && play(from)) onPlayingChange?.(true);
+  };
+
+  /** Show what is around the clip and play it all, or go back to the clip alone. */
+  const toggleContext = () => {
+    if (!open) {
+      rangeRef.current = { start: widestStart, end: widestEnd };
+      setOpenedClip(clip.segment_id);
+      if (play(widestStart)) onPlayingChange?.(true);
+      return;
+    }
+    rangeRef.current = { start: clip.clip_start, end: clip.clip_end };
+    setOpenedClip(null);
+    const inside = current >= clip.clip_start && current < clip.clip_end - 0.05;
+    if (inside || disabledPlayerStatus(status) || status === "awaiting-interaction") {
+      setCurrent((time) => Math.min(clip.clip_end, Math.max(clip.clip_start, time)));
+      return;
+    }
+    // Playing goes on, with the clip from its start. Otherwise it waits there.
+    replayRef.current = false;
+    seekPlayer(clip.clip_start);
+    if (status === "ended") setStatus("ready");
+  };
 
   const choosePlaybackRate = useCallback((rate: PlaybackRate) => {
     requestedPlaybackRateRef.current = rate;
@@ -734,7 +864,8 @@ export function SpeechClipPlayer({
       setPinnedAlignment(null);
       return;
     }
-    if (event.target !== event.currentTarget) return;
+    // With a modifier it is the browser's: Command-C copies and Command-R reloads.
+    if (event.target !== event.currentTarget || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.code === "Space" || event.key.toLowerCase() === "k") {
       event.preventDefault();
       togglePlayback();
@@ -743,11 +874,23 @@ export function SpeechClipPlayer({
       replay();
     } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
-      seek(current - clip.clip_start + (event.key === "ArrowLeft" ? -1 : 1));
+      seek(current - range.start + (event.key === "ArrowLeft" ? -1 : 1));
+    } else if (event.key.toLowerCase() === "c" && hasContext) {
+      event.preventDefault();
+      toggleContext();
     }
   };
 
-  const relativeCurrent = Math.min(duration, Math.max(0, current - clip.clip_start));
+  const relativeCurrent = Math.min(duration, Math.max(0, current - range.start));
+  const shares = {
+    before: Math.max(0, clip.clip_start - range.start) / duration,
+    after: Math.max(0, range.end - clip.clip_end) / duration,
+  };
+  const sections: Array<{ name: SectionName; share: number }> = [
+    { name: "before", share: shares.before },
+    { name: "clip", share: 1 - shares.before - shares.after },
+    { name: "after", share: shares.after },
+  ];
   const progress = `${(relativeCurrent / duration) * 100}%`;
   const disabled = status === "connecting" || status === "priming" || status === "starting" || status === "error";
   const navigationDisabled = disabled || status === "awaiting-interaction";
@@ -797,7 +940,13 @@ export function SpeechClipPlayer({
         disabled={navigationDisabled} aria-label="Replay from excerpt start">
         <RepeatIcon />
       </button>}
-      <div className="sur-player__timeline">
+      <div className={`sur-player__timeline${open ? " sur-player__timeline--sections" : ""}`}>
+        {open && <div className="sur-player__sections" aria-hidden="true">
+          {sections.filter(({ share }) => share > 0).map(({ name, share }) => <span
+            key={name} className={`sur-player__section sur-player__section--${name}`}
+            style={{ flexGrow: share }}
+          >{share >= NAME_FITS[name] && <span>{labels[name]}</span>}</span>)}
+        </div>}
         <input className="sur-player__range" type="range" min="0" max={duration} step="0.1"
           value={relativeCurrent} onChange={(event) => seek(Number(event.target.value))}
           disabled={navigationDisabled} aria-label="Excerpt position"
@@ -835,49 +984,59 @@ export function SpeechClipPlayer({
     </div>
 
     <div className="sur-player__copy" onClick={() => setPinnedAlignment(null)}>
-      <p className="sur-player__source-text">
-        {alignmentGraph ? <GraphLine
-          text={text} tokens={alignmentGraph.source_tokens} side="source"
-          selected={graphSelection.source} playback={new Set()} timing={timing}
-          currentTime={current} match={match}
-          onEnter={(side, id) => setHoveredAlignment({ side, id })}
-          onLeave={() => setHoveredAlignment(null)}
-          onPin={(side, id) => setPinnedAlignment((value) => value?.side === side && value.id === id ? null : { side, id })}
-        /> : <ProgressiveSourceText text={text} match={match} timing={timing} currentTime={current} />}
-      </p>
-      {targetLanguage && (targetText || translationStatus !== "not_requested") && <div
-        className="sur-player__translation"
-        lang={targetLanguage}
-        aria-live="polite"
-        data-provenance={translationProvenance || undefined}
-      >
-        {targetText ? <p className="sur-player__target-text">
-          {translationProvenance !== "authored_track" && alignmentGraph
-            ? <GraphLine
-              text={targetText} tokens={alignmentGraph.target_tokens} side="target"
-              selected={graphSelection.target} playback={playbackTargetIds} timing={timing}
-              currentTime={current} onEnter={(side, id) => setHoveredAlignment({ side, id })}
-              onLeave={() => setHoveredAlignment(null)}
-              onPin={(side, id) => setPinnedAlignment((value) => value?.side === side && value.id === id ? null : { side, id })}
-            />
-            : translationProvenance !== "authored_track" && alignmentGroups?.length
-              ? <ProgressiveTargetText sourceText={text} text={targetText} groups={alignmentGroups} timing={timing} currentTime={current} />
-              : targetText}
-          {translationStatus === "complete" && alignmentStatus === "failed" && onTranslationRetry && !alignmentGraph && translationProvenance !== "authored_track" && <button
-            type="button" className="sur-player__translation-retry"
-            onClick={(event) => { event.stopPropagation(); onTranslationRetry(targetLanguage); }}
-            aria-label="Retry translation links"
-          ><RepeatIcon /></button>}
-        </p> : (translationStatus === "queued" || translationStatus === "running") ? <p className="sur-player__translation-status">
-          Translating… {onTranslationCancel && <button type="button" onClick={onTranslationCancel}>Cancel</button>}
-        </p> : <p className="sur-player__translation-status">
-          {translationStatus === "unavailable" ? "Translation is unavailable." : "Translation could not be loaded."}
-          {translationStatus === "failed" && onTranslationRetry && <button
-            type="button" className="sur-player__translation-retry"
-            onClick={() => onTranslationRetry(targetLanguage)} aria-label="Retry translation"
-          ><RepeatIcon /></button>}
-        </p>}
-      </div>}
+      {open && before && <ContextSection context={before} name={labels.before} playFrom={labels.playFrom}
+        currentTime={current} disabled={disabled} onPlay={() => playSection("before")} />}
+      <div className={`sur-player__clip-text${open ? " sur-player__clip-text--section" : ""}`}>
+        {open && <SectionHeading name={labels.clip} playFrom={labels.playFrom} disabled={disabled}
+          onPlay={() => playSection("clip")} />}
+        <p className="sur-player__source-text">
+          {alignmentGraph ? <GraphLine
+            text={text} tokens={alignmentGraph.source_tokens} side="source"
+            selected={graphSelection.source} playback={new Set()} timing={timing}
+            currentTime={current} match={match}
+            onEnter={(side, id) => setHoveredAlignment({ side, id })}
+            onLeave={() => setHoveredAlignment(null)}
+            onPin={(side, id) => setPinnedAlignment((value) => value?.side === side && value.id === id ? null : { side, id })}
+          /> : <ProgressiveSourceText text={text} match={match} timing={timing} currentTime={current} />}
+        </p>
+        {targetLanguage && (targetText || translationStatus !== "not_requested") && <div
+          className="sur-player__translation"
+          lang={targetLanguage}
+          aria-live="polite"
+          data-provenance={translationProvenance || undefined}
+        >
+          {targetText ? <p className="sur-player__target-text">
+            {translationProvenance !== "authored_track" && alignmentGraph
+              ? <GraphLine
+                text={targetText} tokens={alignmentGraph.target_tokens} side="target"
+                selected={graphSelection.target} playback={playbackTargetIds} timing={timing}
+                currentTime={current} onEnter={(side, id) => setHoveredAlignment({ side, id })}
+                onLeave={() => setHoveredAlignment(null)}
+                onPin={(side, id) => setPinnedAlignment((value) => value?.side === side && value.id === id ? null : { side, id })}
+              />
+              : translationProvenance !== "authored_track" && alignmentGroups?.length
+                ? <ProgressiveTargetText sourceText={text} text={targetText} groups={alignmentGroups} timing={timing} currentTime={current} />
+                : targetText}
+            {translationStatus === "complete" && alignmentStatus === "failed" && onTranslationRetry && !alignmentGraph && translationProvenance !== "authored_track" && <button
+              type="button" className="sur-player__translation-retry"
+              onClick={(event) => { event.stopPropagation(); onTranslationRetry(targetLanguage); }}
+              aria-label="Retry translation links"
+            ><RepeatIcon /></button>}
+          </p> : (translationStatus === "queued" || translationStatus === "running") ? <p className="sur-player__translation-status">
+            Translating… {onTranslationCancel && <button type="button" onClick={onTranslationCancel}>Cancel</button>}
+          </p> : <p className="sur-player__translation-status">
+            {translationStatus === "unavailable" ? "Translation is unavailable." : "Translation could not be loaded."}
+            {translationStatus === "failed" && onTranslationRetry && <button
+              type="button" className="sur-player__translation-retry"
+              onClick={() => onTranslationRetry(targetLanguage)} aria-label="Retry translation"
+            ><RepeatIcon /></button>}
+          </p>}
+        </div>}
+      </div>
+      {open && after && <ContextSection context={after} name={labels.after} playFrom={labels.playFrom}
+        currentTime={current} disabled={disabled} onPlay={() => playSection("after")} />}
+      {hasContext && <button type="button" className="sur-player__context-toggle" onClick={toggleContext}
+        aria-expanded={open} aria-keyshortcuts="C"><ContextIcon />{open ? labels.close : labels.open}</button>}
       <div className="sur-player__source-line">
         <span>{clip.video.channel}</span>
         {!blind && "rank" in clip && <span className="sur-player__evaluation-meta">Rank {clip.rank} · Score {clip.score.toFixed(3)}</span>}

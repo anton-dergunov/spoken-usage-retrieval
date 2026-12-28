@@ -263,6 +263,25 @@ expanded word strings never replace displayed source text.
 Discontinuous forms such as `estaba ya podrida de` still require later work on bounded gaps or
 syntactic patterns. Embedding retrieval and learned reranking also remain research.
 
+### What is said around a passage
+
+Every search result and clip carries `context_before` and `context_after`: the neighbouring passages of the same track, whole, up to about 25 words on each side (`surroundings.py`). The nearest one always comes whole,
+however long. Nothing comes from beyond 5 seconds of silence, and at the start or end of a video a side is null. Both numbers were first guesses; reading 20 clips each in Spanish, English, Russian and Chinese gave no reason to change them.
+
+It is there to understand the passage, for a learner or for a model that chooses, and it is not part of it: the clip keeps its own text, times and ID, and a match in the context is not a match. It is looked up when a clip is served, so it needs no
+column and no rebuild. A search with 50 results grows from about 140 KB to about 300 KB, and still takes well under a quarter of a second.
+
+### Finding a passage that was cut differently
+
+A passage's ID comes from its times and text, so new cutting rules give most passages a new one. A host that saved a clip can ask for it by the video, the saved start and end, and the saved text (`GET /api/v1/clips`, `Corpus.clip_at`).
+
+- **The text finds the exact words; the times only say where to look.** Saved times are often rounded, and alone they take in three or four words of the neighbours. The wording may differ, because a video can have other captions now. If less than half of the
+  saved text is there, the answer is that the clip was not found, never whatever else is said at that moment. Without a text, the times decide.
+- **Words that are exactly a passage of today are that passage.** Any others get the ID `cut_<track>_<start ms>_<end ms>`, which can always be opened again: it names a place in a track, whatever passages hold those words now. So translations and word
+  links work for it like for any other clip.
+- **Measured on 28 December 2026** on the 425 clips that Acervo had stored: 406 open again, 377 of them with exactly the saved words. By their IDs alone it was 97. Of the 19 others, 5 are from videos outside the index, 5 had wrong times from the creator's
+  captions, and the rest say something that the automatic captions do not have.
+
 ### Ranking
 
 Finding an occurrence is candidate generation. Deciding which occurrence to show is the actual
@@ -434,7 +453,7 @@ not a side effect of a feature.
   order, not a score: all its clips come first, and each part is ranked and diversified as usual. Exact
   search works without external models; `auto` adds morphology when it is available. Results expose
   the stable segment ID, matched surface and offsets, match type, source provenance, video/channel
-  metadata, timing, and ranking details.
+  metadata, timing, ranking details, and what is said just before and after.
 - **Small public Python surface.** `Corpus`, `Indexer`, `ChannelRepository`, settings, result types,
   and `create_app(settings)`. Other modules are implementation details.
 - **Foreground processes.** `serve`, `update --once`, `search`, `channels`, `status`, `reindex`,
@@ -457,7 +476,9 @@ not a side effect of a feature.
 - **Player.** `@spoken-usage-retrieval/react` exports a player, a typed client, and one prefixed
   stylesheet, with React as a peer dependency. It owns playback, not a modal: the host owns the
   modal, navigation, and persistence. Optional target-language and alignment props render
-  source-only when absent, and a blind mode (no rank or score) serves the labeling tool.
+  source-only when absent, and a blind mode (no rank, score or context) serves the labeling tool.
+  What is said around a clip stays closed until the user asks for it. Opening it changes the range that
+  is played, never the loaded video.
 - **Honest degradation.** Missing model, missing audio, missing key, and missing alignment each have
   a documented visible state, never a silently fabricated value.
 - **Evaluation evidence.** A language model may judge, but only after its agreement with a person was measured on the same

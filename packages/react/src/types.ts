@@ -38,6 +38,20 @@ export interface TimedText {
   char_end: number;
 }
 
+/**
+ * What is said just before or just after a clip, for understanding it. Not part of the clip: a match
+ * in it is neither counted nor marked.
+ */
+export interface ClipContext {
+  text: string;
+  start: number;
+  end: number;
+  /** Where to start and stop playing, to hear it from its first word to its last. */
+  clip_start: number;
+  clip_end: number;
+  segments: TimedText[];
+}
+
 export interface VideoSource {
   video_key: string;
   provider: "youtube" | string;
@@ -81,6 +95,9 @@ export interface SearchResult {
    * "manual", as in Chinese) one part per caption line, whose words have no times of their own.
    */
   segments: TimedText[];
+  /** Null where nothing is said nearby. Absent when the service predates it. */
+  context_before?: ClipContext | null;
+  context_after?: ClipContext | null;
   boundary: { reason: string; confidence: number };
   quality_score: number;
   score: number;
@@ -101,6 +118,9 @@ export interface SpeechClip {
    * "manual", as in Chinese) one part per caption line, whose words have no times of their own.
    */
   segments: TimedText[];
+  /** Null where nothing is said nearby. Absent when the service predates it. */
+  context_before?: ClipContext | null;
+  context_after?: ClipContext | null;
   boundary: { reason: string; confidence: number };
   quality_score: number;
   analyzer: AnalyzerProvenance;

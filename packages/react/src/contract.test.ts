@@ -115,6 +115,18 @@ const timedText = (prefix: string): Array<[string, Expectation]> => [
   [`${prefix}.char_end`, { type: "integer" }],
 ];
 
+const context = (prefix: string): Array<[string, Expectation]> => ["context_before", "context_after"]
+  .map((name) => `${prefix}${name}`)
+  .flatMap((name): Array<[string, Expectation]> => [
+    [name, { type: "object", nullable: true, optional: true }],
+    [`${name}.text`, { type: "string" }],
+    [`${name}.start`, { type: "number" }],
+    [`${name}.end`, { type: "number" }],
+    [`${name}.clip_start`, { type: "number" }],
+    [`${name}.clip_end`, { type: "number" }],
+    ...timedText(`${name}.segments[]`),
+  ]);
+
 const video = (prefix: string): Array<[string, Expectation]> => [
   [`${prefix}.provider`, { type: "string" }],
   [`${prefix}.id`, { type: "string" }],
@@ -149,6 +161,7 @@ const searchFields: Array<[string, Expectation]> = [
   ["results[].match.char_end", { type: "integer" }],
   ["results[].segments", { type: "array" }],
   ...timedText("results[].segments[]"),
+  ...context("results[]."),
   ...video("results[].video"),
 ];
 
@@ -162,6 +175,7 @@ const clipFields: Array<[string, Expectation]> = [
   ["clip_end", { type: "number" }],
   ["segments", { type: "array" }],
   ...timedText("segments[]"),
+  ...context(""),
   ...video("video"),
   ["target_text", { type: "string", nullable: true, optional: true }],
   [
@@ -177,6 +191,7 @@ describe("HTTP contract", () => {
     ["get", "/api/v1/search"],
     ["get", "/api/v1/suggestions"],
     ["get", "/api/v1/clips/{segment_id}"],
+    ["get", "/api/v1/clips"],
     ["post", "/api/v1/clips/{segment_id}/translations"],
     ["get", "/api/v1/translations/{job_id}"],
     ["delete", "/api/v1/translations/{job_id}"],

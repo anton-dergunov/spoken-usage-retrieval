@@ -45,6 +45,16 @@ export interface SuggestionOptions extends RequestOptions {
   limit?: number;
 }
 
+export interface ClipAtOptions extends RequestOptions {
+  /** The `video.url` that came with the clip. */
+  videoUrl: string;
+  /** When the clip was played, in seconds. Both may be rounded outwards to whole seconds. */
+  start: number;
+  end: number;
+  /** The clip's text, which finds its exact first and last word. */
+  text?: string;
+}
+
 export interface TranslationRequestOptions extends RequestOptions {
   targetLanguage: string;
   retryFailed?: boolean;
@@ -83,6 +93,8 @@ export interface SpeechRetrievalClient {
   search(options: SearchOptions): Promise<SearchResponse>;
   suggestions(options: SuggestionOptions): Promise<Suggestion[]>;
   clip(segmentId: string, options?: RequestOptions): Promise<SpeechClip>;
+  /** A clip saved earlier whose ID is not known any more, by its place in the video. */
+  clipAt(options: ClipAtOptions): Promise<SpeechClip>;
   requestTranslation(segmentId: string, options: TranslationRequestOptions): Promise<TranslationJob>;
   translation(jobId: string, options?: RequestOptions): Promise<TranslationJob>;
   cancelTranslation(jobId: string, options?: RequestOptions): Promise<TranslationJob>;
@@ -156,6 +168,9 @@ export function createSpeechRetrievalClient(options: SpeechRetrievalClientOption
     },
     clip(segmentId, requestOptions) {
       return request<SpeechClip>(`/clips/${part(segmentId)}`, { signal: requestOptions?.signal });
+    },
+    clipAt({ videoUrl, start, end, text, signal }) {
+      return request<SpeechClip>(`/clips?${query({ video_url: videoUrl, start, end, text })}`, { signal });
     },
     requestTranslation(segmentId, { targetLanguage, retryFailed = false, targetText, signal }) {
       return request<TranslationJob>(`/clips/${part(segmentId)}/translations`, {

@@ -332,6 +332,7 @@ export default function App() {
             key={selected.occurrence_id}
             clip={selected}
             blind
+            showContext
             playbackRate={playbackRate}
             onPlaybackRateChange={(rate) => {
               setPlaybackRate(rate);
