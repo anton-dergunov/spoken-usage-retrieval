@@ -319,10 +319,14 @@ def _join_short_sentences(
     pause_seconds: float,
     hard_seconds: float,
     minimum: int,
+    most: int,
+    join_torn: bool,
 ) -> list[tuple[list[TimedUnit], str]]:
     """Passages of fewer than `minimum` words together with the next sentence, or the previous one.
 
-    Never over a silence or a change of speaker, except between a question and its answer.
+    Never to more than `most` words, and never over a silence or a change of speaker, except between a question and its answer.
+    Without `join_torn`, a passage that begins inside a sentence, because a limit cut there, is not
+    put in front of another one.
     """
 
     def joinable(units: list[TimedUnit], following: list[TimedUnit]) -> bool:
@@ -330,23 +334,31 @@ def _join_short_sentences(
         answered = units[-1].text.rstrip("\"'»”’)").endswith(("?", "？", "؟"))
         return (
             all(words)
-            and sum(words) <= JOINED_WORDS
+            and sum(words) <= most
             and following[0].start - units[-1].end < pause_seconds
             and following[-1].end - units[0].start <= hard_seconds
             and (answered or not _starts_turn(following[0], caption_kind))
         )
 
     joined: list[tuple[list[TimedUnit], str]] = []
+    leads: list[bool] = []  # whether each joined passage may stand in front of another sentence
     index = 0
     while index < len(groups):
         units, reason = groups[index]
+        lead = join_torn or index == 0 or groups[index - 1][1] != "forced"
         index += 1
-        while _words(units) < minimum and index < len(groups) and joinable(units, groups[index][0]):
+        while (
+            lead
+            and _words(units) < minimum
+            and index < len(groups)
+            and joinable(units, groups[index][0])
+        ):
             units, reason = units + groups[index][0], groups[index][1]
             index += 1
-        if _words(units) < minimum and joined and joinable(joined[-1][0], units):
-            units = joined.pop()[0] + units
+        if _words(units) < minimum and joined and leads[-1] and joinable(joined[-1][0], units):
+            units, lead = joined.pop()[0] + units, leads.pop()
         joined.append((units, reason))
+        leads.append(lead)
     return joined
 
 
@@ -411,6 +423,8 @@ def segment_payload(
     hard_tokens: int = 32,
     split: Callable[..., Groups] = split_by_rules,
     join_below: int = 0,
+    joined_words: int = JOINED_WORDS,
+    join_torn: bool = True,
 ) -> list[Segment]:
     units = manual_units(payload) if caption_kind == "manual" else automatic_units(payload)
     if not units:
@@ -420,7 +434,7 @@ def segment_payload(
     groups = _merge_short_segments(groups, caption_kind, pause_seconds, hard_seconds, hard_tokens)
     if join_below:
         groups = _join_short_sentences(
-            groups, caption_kind, pause_seconds, hard_seconds, join_below
+            groups, caption_kind, pause_seconds, hard_seconds, join_below, joined_words, join_torn
         )
     segments = [
         _segment_from_units(

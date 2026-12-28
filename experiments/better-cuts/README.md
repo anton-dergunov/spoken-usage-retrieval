@@ -1,12 +1,15 @@
 # What do the better cuts cost, and should short sentences be joined?
 
-**Status:** steps 1 and 2 of [Plan 38](../../plans/38-ship-better-cuts.md), 28 December 2026. The tests that follow from them (the rest of step 2) and the check of English and Russian (step 5) are still to come.
+**Status:** steps 1 and 2 of [Plan 38](../../plans/38-ship-better-cuts.md) are complete, 28 December 2026. Sections 1 and 2 are the first round, sections 3 to 6 the three tests that followed from it, and section 7 a fourth one that came out of the third. The check of English and Russian (step 5) is still to come.
 
 **Decisions**
 
-- **The large model `sat-12l-sm` runs on the server.** It reads in steps of 384 tokens instead of 256, which is about a quarter less work with the same quality in Spanish. Chinese keeps 256 for now. No other language was tested yet.
+- **The large model `sat-12l-sm` runs on the server, in steps of 384 tokens.** That is about a quarter less work than 256. Only Arabic and Thai keep 256.
+- **The model beats today's rules in all 18 languages that could be tested**, so no language keeps the rules.
+- **Chinese moves to 384 too.** Judged passages were no worse: +2.7 points, interval −4.3 to 9.8. This replaces "Chinese keeps 256" in section 1.
+- **Short sentences are joined up to 25 words ("join all").** With a judge that weighs faults as the owner does it is 7.1 points ahead of today, interval −1.7 to 16.6. This replaces the result of section 2.
+- **The torn-off end of a long sentence is never put in front of another one.** Where this matters it is 46.7 points better, interval 36.3 to 57.1.
 - **The small model `sat-3l-sm` is out.** It is four times as fast but finds sentence ends clearly less well.
-- **Joining short sentences does not ship as tested.** It won by 11 points, but the interval includes zero, and the rule was fixed before judging.
 
 The [pilot](../passage-extraction/README.md) chose the method. This experiment measures what it left open. No audio and no request to YouTube: the captions are a copy of the server's cache from 27 December 2026.
 
@@ -98,12 +101,192 @@ A short sentence gains from a neighbour, and a complete long one gains nothing. 
 
 **The owner's view, given after this result:** an extra complete sentence is better than a missing one. The judge was not told so. Plan 38 repeats the test with that in the prompt, on new clips and with a third, gentler way of joining.
 
+## 3. A judge that weighs faults
+
+The first prompt treated every fault alike. The owner corrected this on 28 December 2026: a passage that is unclear or too short should cost about twice as much as one with too much in it, and a short extra sentence on the same subject is no fault.
+
+| Passage | Score |
+| --- | ---: |
+| No fault | 1 |
+| Only small faults: an extra sentence that is long or about something else (`extra`), or more than about 25 words (`too_long`) | 0.5 |
+| A serious fault: `unclear`, `starts_mid`, `ends_mid`, `other` | 0 |
+
+**The rule, fixed before asking:** use `judge-prompt-v2.md` if it agrees with the owner at kappa 0.6 or more in the first pass and refuses at least 8 of 10 wrong cuts in both passes. It was written once and not adjusted.
+
+| On the 40 clips that the owner judged (131 passages) | First pass | Second pass |
+| --- | ---: | ---: |
+| Same answer as the owner, good or not | 82% | 79% |
+| Kappa with the owner | **0.63** | 0.59 |
+
+It refused 10 of 10 wrong cuts, so it is used. **It passed narrowly:** the second pass alone would have failed, and the pilot's prompt had 0.66. The judge is still stricter than the owner.
+Of 130 answers about passages the owner accepted, 34 got 0 points. Of 132 about passages the owner refused, 10 got 1 point.
+
+In sections 5 and 6, "points" are the mean of this score times 100. Every clip was judged twice. The intervals are 95% bootstrap intervals that resample whole videos, because clips of one video resemble each other.
+
+## 4. The larger step in every language
+
+**Method.** Captions with punctuation lost it, and their own sentence ends were the answer to find. Up to 10 videos per language, spread over channels; for Spanish the pilot's 24 test videos. F1 counts how well the cuts match, 1.0 is perfect.
+
+**The rule, fixed before measuring:** a language keeps 256 if F1 falls by more than 0.02. It keeps the rules if the model does not beat them.
+
+| Language | Videos | Sentence ends | Rules | Step 256 | Step 384 | 384 − 256 (interval) | Chosen |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| Arabic | 6 | 941 | 0.17 | 0.356 | 0.329 | −0.027 (−0.035 to +0.015) | **256** |
+| Chinese | 10 | 1,059 | 0.36 | 0.549 | 0.549 | −0.001 (−0.011 to +0.008) | 384 |
+| Dutch | 9 | 2,644 | 0.19 | 0.718 | 0.714 | −0.004 (−0.011 to +0.003) | 384 |
+| English | 10 | 6,339 | 0.30 | 0.803 | 0.801 | −0.002 (−0.006 to +0.002) | 384 |
+| French | 9 | 2,157 | 0.17 | 0.683 | 0.685 | +0.001 (−0.008 to +0.010) | 384 |
+| German | 10 | 3,405 | 0.24 | 0.672 | 0.666 | −0.006 (−0.014 to −0.001) | 384 |
+| Greek | 8 | 2,572 | 0.25 | 0.666 | 0.654 | −0.012 (−0.017 to −0.006) | 384 |
+| Hindi | 7 | 1,751 | 0.18 | 0.615 | 0.618 | +0.004 (−0.009 to +0.008) | 384 |
+| Indonesian | 6 | 1,376 | 0.39 | 0.539 | 0.542 | +0.003 (−0.007 to +0.018) | 384 |
+| Italian | 6 | 752 | 0.24 | 0.729 | 0.717 | −0.012 (−0.021 to +0.008) | 384 |
+| Japanese | 7 | 2,331 | 0.41 | 0.574 | 0.576 | +0.002 (−0.006 to +0.010) | 384 |
+| Korean | 7 | 2,322 | 0.40 | 0.696 | 0.701 | +0.005 (−0.005 to +0.013) | 384 |
+| Polish | 8 | 2,127 | 0.18 | 0.612 | 0.613 | +0.000 (−0.015 to +0.020) | 384 |
+| Portuguese | 7 | 1,184 | 0.24 | 0.660 | 0.661 | +0.001 (−0.010 to +0.010) | 384 |
+| Russian | 10 | 5,237 | 0.16 | 0.663 | 0.661 | −0.002 (−0.010 to +0.003) | 384 |
+| Spanish | 24 | 3,953 | 0.42 | 0.724 | 0.723 | −0.001 (−0.005 to +0.004) | 384 |
+| Turkish | 9 | 3,188 | 0.25 | 0.717 | 0.716 | −0.001 (−0.011 to +0.005) | 384 |
+| Vietnamese | 10 | 2,985 | 0.20 | 0.632 | 0.625 | −0.007 (−0.012 to −0.000) | 384 |
+| Thai | 0 | — | — | — | — | — | 256, untested |
+
+- **The model finds far more sentence ends than the rules everywhere.** The interval of that difference is above zero in all 18 languages. It is smallest in Indonesian (+0.15, from 0.03 to 0.34).
+- **The step hardly matters**, except perhaps in Arabic. There the interval includes zero, but the rule goes by the value itself.
+- **Arabic is the weakest** (0.36): the model finds only a quarter of the ends. Six videos are too few to say more.
+- **Thai** has no captions with punctuation, so neither the step nor the model was tested there.
+- **The Chinese answers are poor.** Creators set marks as they like. In the video that was read (`jiayou-chinese`) only the questions have one, so many right cuts count as wrong. The comparison of the two steps is fair, the height of the number is not.
+
+Read by Claude: the same stretch of one video in each of the 17 languages other than Spanish, with the true ends and all three ways.
+
+> *Good*, Greek. Both steps cut before "το ένα …", where the rules ran on.
+>
+> *Borderline*, English: "there have been many acts of cruelty | some of them on an even larger scale". The captions have no end there, but the cut does little harm.
+>
+> *Bad*, Russian, step 384: "это кися | а не собака такая красивая зара". It cuts inside a sentence and then runs into the next. Step 256 only runs on.
+
+### Three leaks that were closed first
+
+The pilot's way of removing punctuation was made for Spanish. Elsewhere part of the answer stayed in the text:
+
+- Arabic `، ؛ ؟` and Hindi `।` were not removed.
+- In Japanese (986 places) and French (166) a mark stood alone as its own word and was kept. It now belongs to the word before it.
+- `>>` for a new speaker was left. Real captions without punctuation have none in Spanish and English, and 90 in 30,569 words in Russian. A change of speaker still counts as a sentence end in the answers.
+
+For Spanish the old way was run as well and gave exactly the known values again (0.7242 and 0.7230).
+
+## 5. The larger step in Chinese, judged
+
+**The rule, fixed before judging:** Chinese moves to 384 if the interval of the difference stays above −10 points, the judge refuses at least 8 of 10 wrong cuts, and section 4 does not speak against it.
+
+Clips come only from videos on the server without punctuation that the pilot did not have, and only where the two steps give different passages. Never two clips from one passage. Both steps use the pilot's settings.
+
+| | Clips | Videos | Step 256 | Step 384 | Difference (interval) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Channels for learners | 86 | 15 | 68.6 | 73.0 | +4.4 (−6.5 to 16.2) |
+| Other channels | 120 | 41 | 67.9 | 69.4 | +1.5 (−7.1 to 9.9) |
+| **All** | **206** | **56** | **68.2** | **70.9** | **+2.7 (−4.3 to 9.8)** |
+
+- 10 of 10 wrong cuts were refused. The judge agreed with itself on 88% of 432 passages (kappa 0.74).
+- By the plain share of passages without a fault: 56% → 61%, +5.3 points (−3.9 to 14.3).
+- **The two steps give another passage for only 17% of the words drawn** (669 of 3,840), so over all Chinese passages the step changes almost nothing.
+- **What it saves:** 29 minutes per 100 new Chinese videos (101 → 72) and half an hour of the first full build (2.2 → **1.7 hours** for the model). Calculated from section 1, not measured.
+- **"Too long" was the most common fault, marked in 24% of all answers.** The prompt says about 40 characters, a number of ours that nobody checked. If that fault is left out, the difference is +2.1 (−4.6 to 9.0), so the decision does not depend on it.
+
+Read by Claude: 33 of the 125 clips with different scores (66 better with 384, 59 worse). Neither step has a fault of its own; they fail in the same ways at different places.
+
+> *A win for 384.* `口味`: "…尝一下味道 根据味道来调口味 | ~~咸味不够 特别是那个盐~~". Step 256 runs into the next sentence and stops inside it.
+>
+> *A loss.* `本来`: 384 ends on "话虽这么说" ("having said that"), the start of the next thought.
+>
+> *Borderline.* `三观`: 384 leaves out the first line, "连吃东西的口味都很像". The judge accepted that once and called it unclear once.
+
+## 6. Short sentences, again
+
+Three ways, on 120 clips from 104 punctuated Spanish videos that neither round 1 nor the owner's clips had used:
+
+- **today:** no joining;
+- **join all:** a passage under 8 words takes a neighbour, up to 25 words together (as in section 2);
+- **join gently:** the same, but only up to 15 words together, so that long sentences stay alone.
+
+**The rule, fixed before judging:** "join all" ships if it is ahead of today and the interval stays above −5 points. "Join gently" replaces it only if it is 10 points better than "join all" with an interval above zero.
+
+| | Today | Join all | Join gently |
+| --- | ---: | ---: | ---: |
+| Points | 71.3 | **78.3** | 80.2 |
+| Passages without a fault | 71% | 75% | 78% |
+| Marked `unclear`, of 240 answers | 56 | 11 | 18 |
+| Marked `starts_mid` or `ends_mid` | 17 | 32 | 22 |
+| Marked `extra` | 0 | 16 | 15 |
+
+| Difference | Points (interval) |
+| --- | --- |
+| **Join all − today** | **+7.1 (−1.7 to 16.6)** |
+| Join gently − today | +9.0 (1.3 to 16.9) |
+| Join gently − join all | +1.9 (−4.4 to 8.2) |
+
+**So "join all" ships.** The gentle way is a little ahead, but far from the 10 points the rule asks for. 10 of 10 wrong cuts were refused, and the judge agreed with itself on 92% of 273 passages (kappa 0.79).
+
+- **By the plain share without a fault the gain is unclear**: +4.2 points (−5.3 to 14.3). The weights of section 3 matter here.
+- The ways differ for 35% of the words drawn (166 of 478), so over all punctuated clips the gain is about 2 to 3 points.
+- **What it changes** in these 239 videos: 82,970 passages become 52,287, and those under 6 words fall from 43% to 6%. (Join gently: 57,713, and 10%.) No passage grows beyond 25 words by joining.
+
+Claude read all 46 clips where "join all" and today scored differently (26 better, 20 worse):
+
+> *A win.* `aquí`: "Ellos también hacen aquí jardinería." → "**Y aquí detrás mío tenemos el jardín y la huerta de los vecinos de este barrio.** Ellos también hacen aquí jardinería."
+>
+> *A loss.* `prueba`: "No, no dijo que los que faltaron van a tener prueba sorpresa cada do días." → "**tomar ninguna prueba más. Bueno, probamos.** No, no dijo que …"
+>
+> *Borderline.* `manzana`: "**Están podridas.** Este árbol es un manzano y tiene una manzana." Accepted once, marked `extra` once.
+
+**Where it still loses.** This was looked at only after the result, so by itself it is an idea and no evidence. In six clips the sentence put in front was itself the torn-off end of a long one, because the length limit had cut there. **All six were worse** (as in `prueba`).
+Where the sentence in front began properly, 15 clips were better, 10 worse and 41 the same. So the idea got a test of its own, on other videos.
+
+## 7. Torn-off ends stay out of the next passage
+
+When a sentence reaches the limit of 15 seconds or 32 words, it is cut anywhere, and its end begins a new passage. If that end is short, "join all" puts it in front of the next sentence. **The new way ("whole") never does that.** Everything else is "join all".
+
+**The rule, fixed before drawing:** it ships only if it is ahead of "join all" with an interval above zero and the judge refuses at least 8 of 10 wrong cuts. It joins less, and the owner prefers too much over too little, so a tie would have changed nothing.
+
+120 clips where the two ways differ, from 102 of 135 punctuated Spanish videos that no earlier test had used, with the prompt and weights of section 3:
+
+| | Join all | Whole |
+| --- | ---: | ---: |
+| Points | 13.3 | **60.0** |
+| Marked `starts_mid`, of 240 answers | 203 | 81 |
+| Marked `unclear` | 11 | 61 |
+
+**Difference: +46.7 points (36.3 to 57.1).** 64 clips better, 5 worse, 51 the same. 10 of 10 wrong cuts were refused, and the judge agreed with itself on 96% of 260 passages (kappa 0.91). **So it ships.**
+
+| The searched word is … | Better | Worse | Same |
+| --- | ---: | ---: | ---: |
+| in the sentence after the torn-off end | 64 | 3 | 14 |
+| in the torn-off end itself | 0 | 2 | 37 |
+
+- **It matters rarely**: for 2.8% of the words drawn (573 of 20,250). Over all punctuated clips the gain is about 1 point. The number of passages grows by 2.6%.
+- **The torn-off end itself stays bad**, alone or joined. Only a better cut inside the long sentence could repair it.
+
+Read by Claude: 20 of the 69 clips with different scores, among them all 5 losses, and 8 of the 51 without a difference.
+
+> *A win.* `elementos`: "~~rapaces, vertientes de agua.~~ Todos estos elementos se combinan y conviven dentro del Parque Nacional San Guillermo."
+>
+> *A loss.* `yo tipo`: "ay, me contó que estuvo con vos. Y yo tipo, ¿cómo?" → "Y yo tipo, ¿cómo?" Here the end could be understood, and the short sentence needs it.
+>
+> *No difference.* `deliciosa`: "deliciosa." is unclear alone, and also with "No, me quedo en México sin problemas." after it.
+
 ## Limits
 
-- Sonnet judged, not the owner. In the pilot the two agreed in Spanish at kappa 0.66. All 19 clips with a different answer were read by Claude.
-- The larger step was tested against real sentence ends only in Spanish.
-- Clips were drawn only where the ways differ: 231 of 640 (36%). Over all punctuated clips the gain would be about 4 points.
+- **Sonnet judged, not the owner.** With the new prompt the two agree in Spanish at kappa 0.63 and 0.59. For Chinese nobody has checked it beyond the wrong cuts. All clips named as "read" were read by Claude, not by a person.
+- **Removed punctuation is a stand-in** for captions that never had any. Section 4 has 6 to 10 videos for most languages.
+- Clips were drawn only where the ways differ, in section 2 for 231 of 640 words (36%). Over all clips every gain is much smaller.
+- The numbers of section 6 belong to "join all" without the change of section 7.
+- **Joining was tested only on punctuated Spanish.** The pilot's 88% and 80%, and section 5, were measured without it. Plan 38 checks it on captions without punctuation and on Chinese in step 5.
 - Speed was measured on one text and one evening. Building the index itself comes on top (354 seconds for 455 videos).
+
+## Departures from the plan
+
+- **Section 5 has 206 clips, not 240.** The owner had raised it from 120 to 240, half of them from channels for learners. Those 18 videos gave only 86 different passages, even after 60 draws per video. Nothing was added after judging.
+- Intervals in sections 5 and 6 resample videos, not single clips. Decided before any result, like the weights of the faults and the closed leaks.
 
 ## Found on the way
 
@@ -112,8 +295,11 @@ A short sentence gains from a neighbour, and a complete long one gains nothing. 
 
 ## Files and commands
 
-Committed: `config-v1.json`, `judge-prompt.md` (the pilot's, plus: a passage may begin with a conjunction), `results.json`, `tuning-384.json` (the settings for the product), `clips.jsonl` (60 clips and 10 controls with both answers),
-`judge-replies.jsonl`, and the two scripts. The captions and raw outputs are in the ignored `data/experiments/better-cuts/`.
+Committed, for the first round: `config-v1.json`, `judge-prompt.md` (the pilot's, plus: a passage may begin with a conjunction), `results.json`, `tuning-384.json` (the settings for step 384), `clips.jsonl` (60 clips and 10 controls with both answers), `judge-replies.jsonl`, `run_cuts.py` and `measure_speed.py`.
+
+For the tests of sections 3 to 7: `config-v2.json` (sizes, weights and all rules), `judge-prompt-v2.md`, `results-step2.json`, `clips-step2.jsonl` (every clip with its passages and both answers; the owner's 40 clips only by ID, their text is in the pilot's file; the surrounding text of one clip is left out because of its content), `judge-replies-step2.jsonl` and `run_tests.py`.
+
+The captions and raw outputs are in the ignored `data/experiments/better-cuts/`, those of sections 3 to 7 in `step2/`.
 
 ```bash
 P="uv run --no-sync python experiments/passage-extraction/run_passages.py"
@@ -121,7 +307,15 @@ $P scores --stride 384 --output data/experiments/better-cuts/sat12l-384         
 $P scores --model sat-3l-sm --output data/experiments/better-cuts/sat3l          # then: tune
 uv run --no-sync python experiments/better-cuts/run_cuts.py blocks               # then: chinese, sample, judge, result, publish
 python measure_speed.py text.txt --model sat-12l-sm --batch 4 --blocks 12        # on the server
+
+T="uv run --no-sync python experiments/better-cuts/run_tests.py"
+$T prompt                                                                        # section 3
+$T ends && $T ends-result                                                        # section 4; `ends de fr` for some languages
+$T steps && $T judge steps && $T result steps                                    # section 5
+$T joining && $T judge joining && $T result joining                              # section 6
+$T torn && $T judge torn && $T result torn                                       # section 7
+$T publish
 ```
 
 Models: `sat-12l-sm` at `d70c72a9331b2d5a9e82baad00c64964a23a09bb`, `sat-3l-sm` at `137da054051ad9f1eac42025f758db4ac9f22535`, the tokenizer of `facebookAI/xlm-roberta-base` at
-`e73636d4f797dec63c3081bb6ed5c7b0bb3f2089`, `onnxruntime` 1.29.0. Judge: `claude-sonnet-5-6`, medium effort, 8 clips per call, two passes.
+`e73636d4f797dec63c3081bb6ed5c7b0bb3f2089`, `onnxruntime` 1.29.0. Judge: `claude-sonnet-5-6`, medium effort, 8 clips per call, two passes. Sections 3 to 7 took 133 calls.

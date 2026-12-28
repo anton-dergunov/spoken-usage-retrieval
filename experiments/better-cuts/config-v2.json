@@ -1,0 +1,58 @@
+{
+  "seed": 382,
+  "ends": {
+    "languages": ["ar", "de", "el", "en", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt", "ru", "tr", "vi", "zh"],
+    "videos": 10,
+    "largest_loss": 0.02
+  },
+  "steps": {
+    "clips_per_group": 120,
+    "draws_per_video": 60,
+    "learner_channels": [
+      "annie-story-chinese",
+      "chinese-daily-podcast",
+      "chinese-with-mini",
+      "dada-mandarin",
+      "jiayou-chinese",
+      "johnny-chinese",
+      "lala-chinese",
+      "mandarin-with-yoyo",
+      "zhangkai-chinese"
+    ],
+    "limit": -0.1
+  },
+  "joining": {
+    "ways": {
+      "today": {"join_below": 0, "joined_words": 25},
+      "all": {"join_below": 8, "joined_words": 25},
+      "gently": {"join_below": 8, "joined_words": 15}
+    },
+    "clips": 120,
+    "clips_per_video": 2,
+    "limit": -0.05,
+    "gently_must_lead_by": 0.1
+  },
+  "torn": {
+    "ways": {
+      "all": {"join_below": 8, "joined_words": 25},
+      "whole": {"join_below": 8, "joined_words": 25, "join_torn": false}
+    },
+    "clips": 120,
+    "draws_per_video": 150
+  },
+  "judge": {
+    "model": "sonnet",
+    "effort": "medium",
+    "clips_per_call": 8,
+    "passes": 2,
+    "workers": 8
+  },
+  "prompt": {
+    "new": "experiments/better-cuts/judge-prompt-v2.md",
+    "old": "experiments/better-cuts/judge-prompt.md",
+    "kappa": 0.6
+  },
+  "small_faults": ["extra", "too_long"],
+  "small_fault_score": 0.5,
+  "controls_rejected": 8
+}

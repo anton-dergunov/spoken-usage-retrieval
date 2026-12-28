@@ -40,7 +40,7 @@ RULES, PAUSE, SAT, SAT_PAUSE, CEILING = "rules", "pause", "sat", "sat-pause", "g
 METHODS = (RULES, PAUSE, SAT, SAT_PAUSE, CEILING)
 LOCAL = METHODS[:-1]
 NEVER = 1e9
-MARKS_RE = re.compile(r"[.,;:!?¿¡…。，、；：！？]+")
+MARKS_RE = re.compile(r"[.,;:!?¿¡…。，、；：！？｡．،؛؟۔।॥\u037e]+")
 #: A share of cuts at sentence ends from which a track counts as punctuated.
 PUNCTUATED = 0.3
 #: How long an ordinary spoken word takes, where only whole lines are timed.

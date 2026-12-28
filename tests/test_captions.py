@@ -172,6 +172,24 @@ def test_short_sentences_are_joined_only_where_it_is_asked_for():
     ]
 
 
+def test_joining_stops_at_the_given_number_of_words():
+    text = "Hola, buenos días. " + "palabra " * 13 + "fin."
+    assert cut(text, join_below=8) == [text]
+    assert len(cut(text, join_below=8, joined_words=17)) == 1
+    assert len(cut(text, join_below=8, joined_words=16)) == 2
+
+
+def test_the_torn_off_end_of_a_sentence_can_be_kept_out_of_the_next_passage():
+    torn = "palabra " * 32 + "y ya. Hola, buenos días. Me llamo Ana."
+    assert cut(torn, join_below=8)[1:] == ["y ya. Hola, buenos días. Me llamo Ana."]
+    assert cut(torn, join_below=8, join_torn=False)[1:] == [
+        "y ya.",
+        "Hola, buenos días. Me llamo Ana.",
+    ]
+    whole = "Hola. Me llamo Ana."
+    assert cut(whole, join_below=8, join_torn=False) == [whole]
+
+
 def test_short_sentences_are_not_joined_over_a_silence_or_another_speaker():
     assert cut("Muy bien. | Me llamo Ana.", join_below=8) == ["Muy bien.", "Me llamo Ana."]
     assert cut("Muy bien. >> Me llamo Ana.", join_below=8) == ["Muy bien.", "Me llamo Ana."]

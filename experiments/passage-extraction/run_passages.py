@@ -33,6 +33,7 @@ import passages as P  # noqa: E402
 
 from speech_retrieval.blocking import is_blocked_channel  # noqa: E402
 from speech_retrieval.captions import (  # noqa: E402
+    JOINED_WORDS,
     automatic_units,
     manual_units,
     segment_payload,
@@ -92,7 +93,13 @@ class Track:
         read_units = manual_units if self.kind == "manual" else automatic_units
         return read_units(self.payload())
 
-    def segments(self, split: P.Split, join_below: int = 0) -> list[Segment]:
+    def segments(
+        self,
+        split: P.Split,
+        join_below: int = 0,
+        joined_words: int = JOINED_WORDS,
+        join_torn: bool = True,
+    ) -> list[Segment]:
         return segment_payload(
             self.payload(),
             video_id=self.video_id,
@@ -101,6 +108,8 @@ class Track:
             video_duration=self.duration,
             split=split,
             join_below=join_below,
+            joined_words=joined_words,
+            join_torn=join_torn,
         )
 
 
@@ -201,8 +210,8 @@ def halves(config: dict[str, Any]) -> tuple[list[Track], list[Track]]:
 
 @cache
 def true_ends(track: Track) -> set[int]:
-    """YouTube's own sentence ends."""
-    return set(P.required_cuts(track.units(), "es", track.kind, punctuation=True))
+    """The sentence ends that the captions themselves mark."""
+    return set(P.required_cuts(track.units(), track.language, track.kind, punctuation=True))
 
 
 def pooled(found: Sequence[tuple[set[int], set[int]]]) -> dict[str, float]:
@@ -217,7 +226,7 @@ def score_all(videos: Sequence[Track], split_of: Any, *, bare: bool = True) -> d
     found = []
     for track in videos:
         units = P.without_marks(track.units()) if bare else track.units()
-        groups = split_of(track, units)(list(units), "es", track.kind, *LIMITS)
+        groups = split_of(track, units)(list(units), track.language, track.kind, *LIMITS)
         found.append((P.boundaries(groups), true_ends(track)))
     return pooled(found)
 
