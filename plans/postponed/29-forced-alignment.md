@@ -5,8 +5,12 @@
 **Only for videos that we recognize ourselves**, if the word times of that recognition are not good enough. Whisper starts Chinese words about 0.12 s early, while the aligners
 are within 0.03 s of hand-checked times. **Chinese creator captions do without it for now**: since version 0.12.0 the time of a line is shared among its words, which puts 83% of them within 0.3 s in the slow
 learner channels. Read [the second round](../../experiments/chinese-word-timing/README.md#second-round-slow-channels) before taking this plan up: it has the table by channel, what alignment could still gain (mostly the pauses inside a line),
-and why the owner found the estimate useful enough on 28 December 2026. All other languages use
-automatic captions, which already time every word: in 118 of 118 clips the word was said when it lit up
+and why the owner found the estimate useful enough on 28 December 2026.
+
+**A cheaper step to try first for slow Chinese lines.** A line under 1.75 characters per second is not divided and lights up whole. That may be why `jiayou-chinese` looked worst to the owner. There and in `dada-mandarin` about a fifth of the words are in such lines.
+Setting `SLOWEST_PACE` in `word_times.py` to 0 divides them too. But in lines under 2 characters per second only 53% of the words would be within 0.3 s, and 65% within 0.5 s. Alignment would gain most in exactly these lines.
+
+**All other languages** use automatic captions, which already time every word: in 118 of 118 clips the word was said when it lit up
 ([evidence](../../experiments/caption-sources/README.md)). The aligner, which handles Chinese since December 2026, its cache and the Spanish measurement are in the code, unused.
 
 **Depends on:** [Plan 36](36-job-queue.md) and the existing audio cache. Running it on the server also

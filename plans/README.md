@@ -81,7 +81,7 @@ also switched 63 older videos to automatic captions. YouTube refused nothing. Th
   `dada-mandarin`, `mandarin-with-yoyo`, `johnny-chinese` and `mandarin-chinese-podcast`. After the first update with them, look for passages with letters like `ǎ` or `ì` (known videos with pinyin:
   `jVxbIsKMmmI`, `j00hS1QfRlg`, `X90wE4Dc1b0`, `1M0ZZfWgpg4`, `aAzfKwH-iNs`), and for 🕺 or 💃 in `learn-chinese-through-podcast`. Watch one clip of the slow `jiayou-chinese` too: its lines overlap.
 - **Whether the corpus helps.** Before 0.7.0, 340 of Acervo's 957 Spanish words had a clip. When Spanish has 500 videos, search again for the other 617 and count
-  (Acervo searches only once, when a word is saved). The target was to go to 1,500 after the better cuts.
+  (Acervo searches only once, when a word is saved). Acervo sets the target to 1,500 since the better cuts.
 - **Whether the new Chinese channels are the right ones.** On 26 December 2026 the owner replaced five of the seven channels by easier ones for learners
   ([evidence](../experiments/corpus-growth/README.md#easier-chinese-channels)). At about 250 Chinese videos, count the starter words without a clip again: before the change, 30 videos gave a clip to 80% of the 517.
 
