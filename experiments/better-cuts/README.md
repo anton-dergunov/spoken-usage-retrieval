@@ -1,6 +1,6 @@
 # What do the better cuts cost, and should short sentences be joined?
 
-**Status:** complete, 28 December 2026. The release is left ([Plan 38](../../plans/38-ship-better-cuts.md)). Sections 1 and 2 are the first round, sections 3 to 6 the three tests that followed from it, and section 7 a fourth one that came out of the third. Section 8 checks the product against what was tested. Section 9 judges what was still open: English, Russian, and joining where the model cuts.
+**Status:** complete, 28 December 2026. It ships with version 0.10.0. Sections 1 and 2 are the first round, sections 3 to 6 the three tests that followed from it, and section 7 a fourth one that came out of the third. Section 8 checks the product against what was tested. Section 9 judges what was still open: English, Russian, and joining where the model cuts. Section 10 is the last look before the release.
 
 **Decisions**
 
@@ -408,6 +408,42 @@ Prompt, weights and intervals are those of section 3, and the passages come from
 **The weak spot stays:** passages that end at the length limit. They are 7% of the model's passages in the English videos of this test, 14% in Russian, 22% in Spanish and 51% in Chinese. Few were judged, but they score lower: 32 points against 68 in Spanish (11 clips) and 67 against 82 in Chinese (12 clips), both with joining.
 
 Read by Claude: all 4 clips that the model lost in English and Russian, 10 wins and all 5 ties of English, 10 wins and 5 ties of Russian, and all 71 clips with different scores in the two tests of joining.
+
+## 10. Before the release: the server's corpus with the new version
+
+28 December 2026. The server's caption cache of that day, 723 videos, was indexed on a laptop with the code of 0.10.0, the model and the server's channel lists. Russian was switched on for this, which
+the server had off. The question was whether anything is broken that the samples above could not show. A serious fault would have stopped the release.
+
+| | Videos | Cut by the model | Passages |
+| --- | ---: | ---: | ---: |
+| English | 142 | 0 | 63,035 |
+| Spanish | 325 | 75 | 65,856 |
+| Chinese | 88 | 88 | 9,470 |
+| Russian | 8 | 0 | 3,401 |
+
+No track was cut without the model (`model_missing`), and `compare_product.py` found no difference from the tested way on all 987 local tracks. The build took 23 minutes with 4 threads, while tests ran beside it.
+
+**Stored clips.** Acervo had 425 clips that name a passage (snapshot of 25 December 2026, IDs only, almost all Spanish):
+
+| | Clips |
+| --- | ---: |
+| Same passage | 97 |
+| Had its passage in 0.9.0, and is cut differently now | 127 |
+| Had lost its passage before | 201 |
+
+For those without a passage Acervo plays the video at the times it saved.
+
+**Twenty random passages of each language were read by Claude**, a random passage of a random video each (seed `0.10.0-<language>`), with the end and the start of its neighbours. The question was whether the passage is whole and could be understood.
+
+| | Fine | Not fine | Why not |
+| --- | ---: | ---: | --- |
+| English | 15 | 5 | 3 of one or two words ("Okay.", "Yeah.", "Nut butter."), 2 stopped at the length limit |
+| Spanish | 14 | 6 | 2 stopped at the limit, 2 begin inside a sentence, 2 too short ("Camila.", "la verdad es que sí") |
+| Russian | 18 | 2 | Two very short exchanges |
+| Chinese | 19 | 1 | Mixes two speakers. Five more stopped at the limit, but at the end of a caption line, and can be understood |
+
+- **What remains is known:** passages at the length limit, and single words with nothing near enough to join. No new kind of fault appeared.
+- These are random passages, not search results, so the shares say nothing about what a learner sees. One reader, 80 passages, no sound.
 
 ## Limits
 

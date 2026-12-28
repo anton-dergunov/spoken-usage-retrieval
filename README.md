@@ -221,6 +221,15 @@ Arabic ignores vowel marks and removes common prefixes and endings, but does not
 or most other verb forms. The [measurements](experiments/word-search-by-language/README.md) cover 19
 languages.
 
+Captions without punctuation, and all Chinese ones, are cut into sentences by a small model that reads the text (565 MB, about 1.3 GB of memory while an index is built). Without it simpler
+rules cut them, much less well:
+
+```bash
+uv sync --locked --extra languages --extra sentences
+uv run speech-retrieval models download-sentences
+uv run speech-retrieval reindex
+```
+
 Stanza is a heavier alternative with explicitly installed models, preferred where one is present:
 
 ```bash
@@ -332,8 +341,9 @@ Acquisition, corpus representation, retrieval, ranking, and presentation stay se
 pipeline is usable as a library and service without the demo.
 
 Segments are complete utterances rather than caption cues: caption events are accumulated and closed
-at the end of a sentence, a change of speaker, a pause, or a hard duration/token limit, and the reason
+at the end of a sentence, a change of speaker, or a hard duration/token limit, and the reason
 is kept because a segment that ended at punctuation is better evidence than one that hit the limit.
+Where captions have no punctuation, a small model and the pauses say where a sentence ends.
 Sound labels such as `[music]` stay visible, but words inside them are never found.
 
 The reasoning behind these choices, the measured baseline from the first real corpus run, the known

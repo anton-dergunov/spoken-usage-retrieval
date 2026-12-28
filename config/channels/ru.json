@@ -72,7 +72,7 @@
           "id": "ostorozhno-sobchak",
           "name": "Осторожно: Собчак",
           "url": "https://www.youtube.com/@sobchak/videos",
-          "enabled": true,
+          "enabled": false,
           "varieties": [
             "Russia"
           ],
@@ -285,7 +285,7 @@
           "id": "mosfilm",
           "name": "Мосфильм",
           "url": "https://www.youtube.com/@MosfilmRuOfficial/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Russia"
           ],
@@ -393,7 +393,7 @@
           "id": "nastoyashchee-vremya-dok",
           "name": "Настоящее Время. Док",
           "url": "https://www.youtube.com/@CurrentTimeDoc/videos",
-          "enabled": true,
+          "enabled": false,
           "varieties": [
             "Russia",
             "international"
@@ -407,25 +407,6 @@
             "reportage"
           ],
           "description": "Documentary films of the Russian-language Current Time network, mostly portraits of ordinary people in Russian towns and villages, with some from Belarus and Central Asia. Clear narration and long, unhurried interviews in real homes and workplaces."
-        },
-        {
-          "id": "redaktsiya",
-          "name": "Редакция",
-          "url": "https://www.youtube.com/@redactsiya/videos",
-          "enabled": false,
-          "varieties": [
-            "Russia",
-            "international"
-          ],
-          "regions": [
-            "RU"
-          ],
-          "speech_style": [
-            "journalism",
-            "documentary",
-            "explainers"
-          ],
-          "description": "Alexey Pivovarov's journalistic documentaries on history and contemporary society, and a weekly news review. Clear, well-paced narration with interviews. Titles are shown in English to non-Russian viewers (`titles-other-language`); the audio and captions are Russian."
         },
         {
           "id": "topless",
@@ -449,7 +430,7 @@
           "id": "telekanal-kultura",
           "name": "Телеканал Культура",
           "url": "https://www.youtube.com/@SMOTRIM_KULTURA/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Russia"
           ],
@@ -492,7 +473,7 @@
           "id": "postnauka",
           "name": "ПостНаука",
           "url": "https://www.youtube.com/@postnauka/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Russia"
           ],
@@ -510,7 +491,7 @@
           "id": "arzamas",
           "name": "Arzamas",
           "url": "https://www.youtube.com/@Arzamaschannel/videos",
-          "enabled": false,
+          "enabled": true,
           "varieties": [
             "Russia"
           ],

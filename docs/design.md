@@ -116,6 +116,7 @@ data/
 │   └── manifest.json            # requested/effective range, checksums, preparation version
 ├── index/corpus.sqlite3         # derived, rebuildable
 ├── derived/translations.sqlite3 # persistent, lazily generated translation artifacts
+├── derived/sentence_scores.sqlite3 # what the sentence model said about each track
 └── reports/                     # what a local run actually did
 ```
 
@@ -191,9 +192,23 @@ The intended output is a clip that starts shortly before the relevant utterance 
 sentence or conversational turn is complete, which is why clips carry a small amount of padding on
 each side.
 
-Better boundaries are a progression, not a single fix, and the next step is measured. On clips without punctuation the owner found 17% of today's passages good, and 88% of
-those cut by a small sentence-splitting model together with the pauses. With punctuation it is enough that a pause no longer cuts
-([comparison of methods](../experiments/passage-extraction/README.md)). Neither needs audio. [Plan 38](../plans/38-ship-better-cuts.md) builds both.
+**What decides where a track is cut** (`Cutter` in `sentence_cuts.py`) depends on its captions. No way needs audio:
+
+| Captions | Cut by |
+| --- | --- |
+| With punctuation, not Chinese | The rules above, but a pause never cuts: people pause inside sentences |
+| Without punctuation, and all Chinese | A small sentence-splitting model (`sat-12l-sm`), which reads the text, together with the pauses |
+| The same, when the model is missing | The rules above, pauses included |
+
+On clips without punctuation the owner found 17% of the passages cut by rules good, and 88% of those cut by the model and the pauses
+([comparison of methods](../experiments/passage-extraction/README.md)). The model beat the rules in all 18 languages that could be tested ([evidence](../experiments/better-cuts/README.md)).
+
+- **Rather a bit more than less.** A passage that is unclear or too short is about twice as bad as one with too much in it. So one under 8 words takes a neighbour, up to 25 words together. A piece that begins inside
+  a sentence, because a limit cut there, is never put in front of another one.
+- **Nothing is joined where the model cut captions without punctuation**: the neighbour is too often a badly cut piece itself. Chinese does join.
+- **The scores of the model are kept** in `derived/sentence_scores.sqlite3`, one row per track, valid for the text it read and the version of the model. A rebuild asks it only about what is new.
+- **The index records the model.** Adding or removing it causes one full build. The build report counts the tracks by the way they were cut (`cut_by`), so a missing model does not go unnoticed.
+- **The weak spot** is long speech without a sentence end: such passages stop at the length limit, and score lower.
 
 ### Retrieval
 

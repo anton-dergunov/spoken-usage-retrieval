@@ -1,6 +1,6 @@
 # Plan 38: Ship the better cuts
 
-**Status:** In progress. The method is chosen, checked ([report](../experiments/better-cuts/README.md)) and in the code, not yet released. Next, in a fresh session: step 6, the release.
+**Status:** In progress. The method is chosen, checked ([report](../experiments/better-cuts/README.md)) and in the code, released as version 0.10.0. Left: the first update on the server and its time (step 7), then this plan is deleted.
 
 **Depends on:** nothing. It comes before Plan 26, because new cuts give passages new IDs and would throw away labels collected earlier.
 
@@ -56,8 +56,8 @@ Passages that start and end where a sentence does, also where captions have no p
    - **English and Russian keep the model**: +71.3 points (57.0 to 86.3) and +46.9 (30.8 to 61.9) against the rules, 40 clips each. Half of them are real captions without punctuation, the others had theirs removed.
    - **Chinese keeps the joining**: +8.1 points (−1.9 to 19.2), 80 clips.
    - **Joining is off where the model cuts captions without punctuation**: −2.8 points (−16.0 to 10.8) on 80 Spanish clips. This is close to a tie; the rule decided it. 80 clips instead of the planned 40, because the effect is small.
-6. **Update** `docs/design.md` (segmentation), `docs/hosting.md` (the extra, its size, memory and download) and the changelog, and release. Acervo's image needs the extra and the model.
-7. **After the release**, set `SPEECH_RETRIEVAL_TARGET_VIDEOS=1500` on the server (decided by the owner; 500 today). At 100 new videos a night for four languages that is about six weeks. It follows this plan because older videos are the ones without punctuation.
+6. ✅ **Update** `docs/design.md` (segmentation), `docs/hosting.md` (the extra, its size, memory and download) and the changelog, and release. Acervo's image needs the extra and the model.
+7. **After the release**, set `SPEECH_RETRIEVAL_TARGET_VIDEOS=1500` on the server (decided by the owner; 500 today). On 28 December 2026 the owner also chose 200 new videos a night and to switch on the starter channels of all 19 languages. It follows this plan because older videos are the ones without punctuation.
 
 ## What it costs
 

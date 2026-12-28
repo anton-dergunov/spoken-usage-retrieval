@@ -38,9 +38,29 @@ Nothing else is required at build time. In particular:
   `<wheel>[languages]` to split them into words and to find other forms of Japanese and Korean words.
   It adds about 520 MB of packages, and Korean needs about 870 MB of memory while it loads. Without it
   these languages are still searched, less well. An index built with it cannot be searched without it.
+- **`[sentences]` for captions without punctuation, and for Chinese.** The extra and its model cut them into sentences; without them simpler rules do, much less well. See
+  [below](#the-sentence-model).
 - **No model download.** `analyzer=auto` prefers a locally provisioned Stanza pipeline, falls back
   to `simplemma` or the `languages` extra, and then to Unicode analysis. It never fetches a model implicitly; only
-  `speech-retrieval models download` does that.
+  `speech-retrieval models download` and `models download-sentences` do that.
+
+### The sentence model
+
+```bash
+pip install "spoken_usage_retrieval-<version>-py3-none-any.whl[languages,sentences]"
+speech-retrieval models download-sentences
+```
+
+The download is 565 MB, from Hugging Face at pinned revisions. The model has the MIT licence, runs on the CPU and needs no network afterwards.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `SPEECH_RETRIEVAL_SENTENCE_MODEL_DIR` | `<data_dir>/models/sentences` | Where the model is. An image that carries it needs a folder **outside** the data volume, which would hide it. |
+| `SPEECH_RETRIEVAL_SENTENCE_MODEL_THREADS` | 2 | More make a build faster, and search during it slower. |
+
+- **Memory:** about 1.3 GB while an index is built, and only then. It is given back afterwards.
+- **Time:** on a small server (AMD R1600) about 30 to 70 minutes for 100 new videos that all need it. Captions with punctuation do not. Each track is read once.
+- **Check it:** `GET /api/v1/status` says under `sentence_model` whether it can be used and, if not, why. `model_missing` under `cut_by` in the build report counts the tracks that were cut without it.
 
 ### Configuration
 
@@ -59,7 +79,7 @@ These decide how large the corpus gets and how fast. The defaults suit a nightly
 | Variable | Default | Meaning |
 | --- | ---: | --- |
 | `SPEECH_RETRIEVAL_TARGET_VIDEOS` | 500 | Usable videos per enabled language. A language that has them gets no more. |
-| `SPEECH_RETRIEVAL_ACQUISITION_LIMIT` | 100 | New videos per update, shared between the languages below the target. |
+| `SPEECH_RETRIEVAL_ACQUISITION_LIMIT` | 100 | New videos per update, shared equally between the languages below the target. With all 19 enabled that is 5 each. |
 | `SPEECH_RETRIEVAL_SCAN_LIMIT` | 500 | How many videos back in a channel an update may go. |
 
 Allow about 4 MB of disk per hour of video, captions and index together, and room for a second copy of the index while it is
@@ -148,8 +168,8 @@ against another `update` or `reindex`.
    those are, not on the size of the corpus. In the update's `index`, `mode` is then `incremental`; `videos_added`, `videos_updated` and
    `videos_removed` count them and `seconds` is the time.
 
-**Sometimes an update has to build the whole index**: after an upgrade that changes how passages are made, or when `max_ngram` or the analyzer
-setting changes. `mode` is then `full` and `rebuild_reason` says why. It takes about 0.8 seconds per video on a small server. `reindex` always does this; use it
+**Sometimes an update has to build the whole index**: after an upgrade that changes how passages are made, when the sentence model is
+added or removed, or when `max_ngram` or the analyzer setting changes. `mode` is then `full` and `rebuild_reason` says why. It takes about 0.8 seconds per video on a small server, and longer for tracks that the sentence model has not read yet. `reindex` always does this; use it
 when the index seems damaged.
 
 **When YouTube refuses (HTTP 429), the whole update stops**, updates the index from what it has, and reports `successful: false`. The
@@ -198,6 +218,17 @@ out of the index until an update has fetched its automatic ones. Every update lo
 in addition to the acquisition limit, and asks YouTube about each only once. It also checks older videos whose automatic
 captions may be a machine translation. `captions_switched` and `captions_refused`
 in the update's summary count them, and the build report lists the ones left out under `excluded_unusable_captions`.
+
+### Upgrading a host to 0.10.0
+
+- **Install the `sentences` extra and its model** (see [the sentence model](#the-sentence-model)). Without them everything works, but captions without punctuation are cut as badly as before.
+- **The first update builds the whole index, and takes hours**, because the model reads every track that needs it: about 1.7 hours for 450 videos on a small server, on top of the build itself. Search keeps working with the old index
+  meanwhile. What the model has read is stored, so an interrupted build does not start over.
+- **Most `segment_id`s change.** Passages follow sentences, and short sentences are joined to a neighbour. A host that stored an ID should fall back to the video and the time that it saved with it.
+- **An upgrade never switches on channels in a catalogue the host already has.** A host that got its catalogues before 0.7.0 has most languages without an enabled channel. To add them, enable the
+  [starter channels](channel-catalogues.md#which-languages) there.
+- In Russian the packaged starter channels are others than before, and one channel is gone. A host's own catalogue does not change.
+- Rolling back to 0.9.0 needs nothing: its first update builds the index again with the old rules.
 
 ### Upgrading a host to 0.9.0
 

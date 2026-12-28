@@ -117,6 +117,9 @@ such as вДудь, Скажи Гордеевой, Редакция, Насто�
 
 ## Enabled set
 
+**Changed by the owner on 28 December 2026.** Enabled are now Easy Russian, А поговорить?, Мосфильм, Arzamas, ПостНаука and Телеканал Культура. Осторожно: Собчак and Настоящее Время. Док are off, and Редакция is
+no longer in the catalogue, so it has 28 channels. All six had automatic Russian captions in the check of 22 December. The table shows the set as it was generated.
+
 | Channel | Role | Captions in the check | Smoke transcripts |
 | --- | --- | --- | --- |
 | Easy Russian | Street interviews (the one learner-oriented channel) | A, A | 3 |
