@@ -22,7 +22,7 @@ downloaded, and no audio is downloaded unless it is explicitly enabled.
 
 - versioned per-language channel catalogues and caption acquisition via `yt-dlp`. Clips come from the
   captions YouTube recognized from the original speech, which time every word; only Chinese uses
-  captions written by the creator;
+  captions written by the creator, whose word times are estimated from the time of each line;
 - timestamp-aware reconstruction of complete utterances from caption events;
 - accent-tolerant surface and morphological retrieval of words and contiguous 1–5-word phrases,
   with related word forms enabled by default and exact matches ranked first;

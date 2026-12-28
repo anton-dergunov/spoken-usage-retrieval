@@ -13,7 +13,7 @@ within seconds. Whisper does not notice the switch: it turned English speech int
 
 For any catalogue video, produce the time spans spoken in the catalogue's target language, each with
 a transcript and word timings, from **audio and the target language alone**, at a precision a
-learner can trust. These spans become an ASR unit source that the passage methods of [Plan 38](../38-ship-better-cuts.md) consume
+learner can trust. These spans become an ASR unit source that the [passage methods](../../docs/design.md#segmentation) consume
 like caption units.
 
 ## Current state

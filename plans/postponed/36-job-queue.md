@@ -57,7 +57,7 @@ thousands of short jobs per second, would need PostgreSQL or a message broker.
 3. A foreground command that takes jobs until a signal or a pause, and finishes or returns the current one.
 4. `POST /api/v1/indexer/pause` and `resume`, behind the operator token.
 5. Counts per state, the oldest waiting job, recent failures and the current job in the existing statistics.
-6. The first job: Chinese recognition (Plan 35). Creator captions [need no alignment](../../experiments/chinese-word-timing/README.md).
+6. The first job: Chinese recognition (Plan 35). Creator captions [do without alignment](../../experiments/chinese-word-timing/README.md).
 
 ## Acceptance tests and verification
 

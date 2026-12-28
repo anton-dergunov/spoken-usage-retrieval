@@ -51,7 +51,7 @@ sign `>>` that is no longer shown at the start.
   one ends where that speaker was interrupted.
 - **Thai changes most.** It has almost no punctuation but many speaker signs, so passages of 32 words with several speakers become passages of 14. Its 2.1% "sentence ends"
   were periods of abbreviations.
-- **Chinese does not improve.** 72% of its passages are still cut by the length limit. That was for the [comparison of methods](../passage-extraction/README.md), and [Plan 38](../../plans/38-ship-better-cuts.md) improves it.
+- **Chinese does not improve.** 72% of its passages are still cut by the length limit. That was for the [comparison of methods](../passage-extraction/README.md), and version 0.10.0 [improved it](../better-cuts/README.md).
 
 ## What the captions showed
 

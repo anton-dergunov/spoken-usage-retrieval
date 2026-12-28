@@ -53,6 +53,7 @@ from .text import (
     normalized_query,
     word_count,
 )
+from .word_times import parts_on_show
 
 
 class SearchError(ValueError):
@@ -654,7 +655,11 @@ class Corpus:
                     "sentence_end": row["end"],
                     "clip_start": row["clip_start"],
                     "clip_end": row["clip_end"],
-                    "segments": unpack(row["segments_packed"]),
+                    "segments": parts_on_show(
+                        unpack(row["segments_packed"]),
+                        stored_analysis["tokens"],
+                        row["caption_kind"],
+                    ),
                     **contexts[row["segment_id"]],
                     "boundary": {
                         "reason": row["boundary_reason"],
@@ -1002,7 +1007,7 @@ class Corpus:
                 "sentence_end": row["end"],
                 "clip_start": row["clip_start"],
                 "clip_end": row["clip_end"],
-                "segments": row["segments"],
+                "segments": parts_on_show(row["segments"], analysis["tokens"], row["caption_kind"]),
                 **context_of(
                     connection,
                     source_language=row["source_language"],

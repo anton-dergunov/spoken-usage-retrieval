@@ -1,0 +1,37 @@
+{
+  "experiment_id": "chinese-word-timing",
+  "config_version": 2,
+  "seed": 20261228,
+  "written_before_any_result": "28 December 2026",
+  "sample": {
+    "captions": "data/experiments/better-cuts/server/corpora/zh",
+    "channels": "every enabled channel of config/channels/zh.json",
+    "only_reported": ["mediastorm", "mr-wildman"],
+    "videos_per_channel": 2,
+    "stretch_seconds": 60,
+    "scored_middle_seconds": 40,
+    "minimum_characters_in_middle": 30,
+    "minimum_words": 2
+  },
+  "download": {
+    "pause_seconds_after_each_call": 20,
+    "threads": 1
+  },
+  "qwen_model": "Qwen/Qwen3-ForcedAligner-0.6B-hf",
+  "reference": {
+    "models": ["mms", "qwen"],
+    "agreement_seconds": 0.15
+  },
+  "tolerances_seconds": [0.2, 0.3, 0.5],
+  "decision": {
+    "order": ["plain", "safe", "whole"],
+    "tolerance_seconds": 0.3,
+    "minimum_share": 0.8,
+    "minimum_share_in_every_channel": 0.7,
+    "minimum_words_of_a_channel": 30,
+    "pace_limits": {"from": 1.5, "to": 5.0, "step": 0.25},
+    "pace_limit": "the lowest that passes on the first video of each channel; it must pass again on the second",
+    "ask_the_owner_about_alignment_below_coverage": 0.5
+  },
+  "cut_and_recognize_above_disagreement": 0.2
+}

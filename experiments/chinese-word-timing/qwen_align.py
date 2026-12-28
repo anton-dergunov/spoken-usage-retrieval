@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Time the frozen items with Qwen3-ForcedAligner, in an environment of its own.
 
-It needs a version of transformers that is not released yet, so it imports nothing of this project:
+In the first round it needed a version of transformers that was not released, so it imports nothing
+of this project. With transformers 5.16.1 it also runs in the project's own environment. Otherwise:
 
     uv venv data/experiments/chinese-word-timing/qwen-env --python 3.12
     uv pip install --python data/experiments/chinese-word-timing/qwen-env/bin/python \
         torch accelerate soundfile librosa "git+https://github.com/huggingface/transformers"
     nice -n 15 data/experiments/chinese-word-timing/qwen-env/bin/python \
         experiments/chinese-word-timing/qwen_align.py
+
+For the second round (config-v2.json) add `--folder data/experiments/chinese-word-timing/v2`.
 """
 
 from __future__ import annotations
@@ -21,7 +24,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 HERE = Path(__file__).parent
-OUTPUT = HERE.parents[1] / "data/experiments/chinese-word-timing"
+FIRST_ROUND = HERE.parents[1] / "data/experiments/chinese-word-timing"
 MEMORY_LIMIT_GB = 5
 
 
@@ -33,10 +36,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int)
     parser.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
+    parser.add_argument("--folder", type=Path, default=FIRST_ROUND, help="where items.json is")
     args = parser.parse_args()
     name = json.loads((HERE / "config-v1.json").read_text(encoding="utf-8"))["qwen_model"]
-    items = json.loads((OUTPUT / "items.json").read_text(encoding="utf-8"))["items"]
-    journal = OUTPUT / "aligned-qwen.jsonl"
+    items = json.loads((args.folder / "items.json").read_text(encoding="utf-8"))["items"]
+    journal = args.folder / "aligned-qwen.jsonl"
     done = set()
     if journal.exists():
         lines = journal.read_text(encoding="utf-8").splitlines()
@@ -55,7 +59,7 @@ def main() -> None:
     print(f"loaded, {memory():.1f} GB", flush=True)
     for number, item in enumerate(pending, 1):
         started = time.monotonic()
-        with wave.open(str(OUTPUT / item["wav"]), "rb") as recording:
+        with wave.open(str(args.folder / item["wav"]), "rb") as recording:
             frames = recording.readframes(recording.getnframes())
         samples = np.frombuffer(frames, dtype="<i2").astype("float32") / 32768
         inputs, word_lists = processor.prepare_forced_aligner_inputs(
@@ -91,7 +95,7 @@ def main() -> None:
             print(f"{number}/{len(pending)}, {memory():.1f} GB", flush=True)
         if memory() > MEMORY_LIMIT_GB:
             raise SystemExit("stopped because of its memory; run again to continue")
-    path = OUTPUT / "runs.json"
+    path = args.folder / "runs.json"
     runs = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     runs["qwen"] = {
         "model_id": name,

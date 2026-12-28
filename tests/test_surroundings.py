@@ -13,6 +13,7 @@ from test_index_search_api import add_video, write_catalogue
 
 from speech_retrieval import Corpus, Settings
 from speech_retrieval.api import create_app
+from speech_retrieval.contracts import ClipContext
 from speech_retrieval.indexing import build_index
 from speech_retrieval.packing import pack, unpack
 from speech_retrieval.search import SearchError
@@ -208,6 +209,51 @@ def test_context_of_chinese_lines(tmp_path):
     assert clip.context_before.text == "我昨天去市场买水果 后来下雨了"
     assert clip.context_after.text == "司机一直讲很多笑话"
     check_parts(clip.context_before)
+
+
+def test_chinese_words_have_times_wherever_a_clip_is_shown(tmp_path):
+    lines = [
+        (1.0, 3.0, "我昨天去市场买水果"),
+        (3.0, 5.0, "后来下雨了"),
+        (5.0, 8.0, "我们坐出租车回家吃饭"),
+        (8.0, 11.0, "司机一直讲很多笑话"),
+    ]
+    corpus = corpus_of(tmp_path, lines, language="zh")
+    found = only(corpus, "出租车", language="zh")
+    assert "出租车" in [part.text for part in found.segments]
+    assert found.segments == corpus.clip(found.segment_id).segments
+    recut(corpus, [[0], [1, 2], [3]])
+    clip = corpus.clip("seg_new1")
+    check_parts(ClipContext(**clip_as_context(clip)))
+    assert [(p.text, p.start) for p in clip.segments if p.start >= 5.0][:3] == [
+        ("我们", 5.0),
+        ("坐", 5.6),
+        ("出租车", 5.9),
+    ]
+    assert clip.context_before is not None and clip.context_after is not None
+    for context, words in ((clip.context_before, 5), (clip.context_after, 4)):
+        check_parts(context)
+        assert len(context.segments) >= words
+        assert (context.segments[0].start, context.segments[-1].end) == (context.start, context.end)
+
+    # A saved clip keeps the ID that its lines give it, and its words have times too.
+    old = corpus.clip_at(video_url=URL, start=5.0, end=8.0, text="我们坐出租车回家吃饭")
+    assert old.segment_id.endswith("_5000_8000")
+    assert old.segments == [
+        p.model_copy(update={"char_start": p.char_start - 6, "char_end": p.char_end - 6})
+        for p in clip.segments
+        if p.start >= 5.0
+    ]
+    # The index itself keeps the lines.
+    with sqlite3.connect(corpus.database) as connection:
+        rows = connection.execute("SELECT segments_packed FROM segments ORDER BY start").fetchall()
+    assert [len(unpack(row[0])) for row in rows] == [1, 2, 1]
+
+
+def clip_as_context(clip) -> dict:
+    """A clip in the shape of its context, so that both can be checked the same way."""
+    times = {name: 0.0 for name in ("start", "end", "clip_start", "clip_end")}
+    return {"text": clip.source_text, "segments": clip.segments, **times}
 
 
 # ── a clip saved before the cuts changed ────────────────────────────────────

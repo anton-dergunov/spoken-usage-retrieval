@@ -92,7 +92,8 @@ export interface SearchResult {
   clip_end: number;
   /**
    * One part per word with automatic captions. With creator captions (`video.caption_kind` is
-   * "manual", as in Chinese) one part per caption line, whose words have no times of their own.
+   * "manual", as in Chinese) a word's time is an estimate, good enough to light it up but not to cut
+   * the audio there, and a line that is spoken very slowly is one part.
    */
   segments: TimedText[];
   /** Null where nothing is said nearby. Absent when the service predates it. */
@@ -115,7 +116,8 @@ export interface SpeechClip {
   clip_end: number;
   /**
    * One part per word with automatic captions. With creator captions (`video.caption_kind` is
-   * "manual", as in Chinese) one part per caption line, whose words have no times of their own.
+   * "manual", as in Chinese) a word's time is an estimate, good enough to light it up but not to cut
+   * the audio there, and a line that is spoken very slowly is one part.
    */
   segments: TimedText[];
   /** Null where nothing is said nearby. Absent when the service predates it. */

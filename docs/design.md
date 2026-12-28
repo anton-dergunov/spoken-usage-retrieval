@@ -90,7 +90,7 @@ A multilingual subtitle-only architecture, verified end to end with the initial 
 ### Corpus representation
 
 The indexed unit is a **segment**: one reconstructed utterance with its timing, its timed parts (words in
-automatic captions, whole lines in creator captions), character offsets back into the original text,
+automatic captions, whole lines in creator captions, which are divided into words only when served), character offsets back into the original text,
 a stable content-derived ID, and the provenance of the track it came from. Surface and lemma tokens
 are stored once with their positions and character spans. A query seeds lookup with its first token
 and verifies adjacent positions, so a match can be highlighted in the original text without
@@ -180,8 +180,10 @@ ranking should be able to tell the difference. The rules were checked by reading
 
 **Creator captions**, used for Chinese, need four more rules:
 
-- **Every line keeps its own time**, and the player lights up a whole line at once. Nobody knows when a character inside it is spoken, and in slow
-  speech with pauses an even pace would be wrong ([evidence](../experiments/chinese-word-timing/README.md)). A line ends at the latest when the next one starts.
+- **Every line keeps its own time.** A line ends at the latest when the next one starts. The index and the passage IDs know only lines.
+- **Words get an estimated time when a clip is served** (`word_times.py`): the time of a line is shared evenly among its characters, and each word of the index gets its part. In the 14 learner channels
+  83% of these words are within 0.3 seconds of the time when they are said, against 21% when a whole line lights up ([evidence](../experiments/chinese-word-timing/README.md#second-round-slow-channels)). A line under 1.75 characters
+  per second stays whole, because it probably holds a pause. This way narrowly missed its test; the owner shipped it after watching clips. The estimate is for lighting up a word, never for cutting a clip.
 - **Pinyin is dropped.** Some creators write it as a second row of every line. Where at least a fifth of the lines have a row with Chinese characters and a row
   without, only the first is kept. Elsewhere a second row stays, because it was probably said.
 - **Lines are put in order.** What a creator adds later stands at the end of the file with an earlier time. In a gap it is speech that was missing. Over lines that are already

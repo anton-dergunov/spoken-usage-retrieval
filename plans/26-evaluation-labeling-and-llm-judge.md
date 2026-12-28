@@ -2,7 +2,7 @@
 
 **Status:** Planned.
 
-**Depends on:** [Plan 38](38-ship-better-cuts.md), released and indexed on the server: a judgement belongs to one passage, and new cuts make new passages. Each clip is saved with the text around it (`context_before` and `context_after`, since version 0.11.0).
+**Depends on:** nothing open. The [better cuts](../experiments/better-cuts/README.md) are released (0.10.0) and must be indexed on the server: a judgement belongs to one passage, and new cuts make new passages. Each clip is saved with the text around it (`context_before` and `context_after`, since version 0.11.0).
 
 **Needs the owner:** one sitting with about 80 clips. A guess is 30 to 40 minutes: a screen with up to five passages took 68 seconds, and here each has one.
 

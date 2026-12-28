@@ -16,6 +16,7 @@ from typing import Any
 
 from .packing import unpack
 from .text import join_text, label_spans, spoken_word_count, tokens_with_spans
+from .word_times import parts_on_show
 
 #: About how many words come along on each side. The nearest passage comes whole, however long.
 CONTEXT_WORDS = 25
@@ -88,26 +89,31 @@ def context_of(
     duration: float | None,
     segments: Sequence[dict[str, Any]],
 ) -> dict[str, dict[str, Any] | None]:
-    """What is said just before and just after a clip with these timed parts."""
+    """What is said just before and just after a clip with these timed parts, as the index has them."""
     start, last = segments[0]["start"], segments[-1]["start"]
     end = max(part["end"] for part in segments)
     track = (source_language, video_key, track_id)
     where = "FROM segments WHERE source_language = ? AND video_key = ? AND track_id = ?"
 
+    columns = "SELECT text, segments_packed, analysis_packed"
+
+    def piece(row: sqlite3.Row, parts: list[dict[str, Any]]) -> Piece:
+        tokens = unpack(row["analysis_packed"])["tokens"] if caption_kind == "manual" else ()
+        return piece_of(row["text"], parts_on_show(parts, tokens, caption_kind))
+
     def before() -> Iterable[Piece]:
         for row in connection.execute(
-            f"SELECT text, segments_packed {where} AND start < ? ORDER BY start DESC",
-            (*track, start),
+            f"{columns} {where} AND start < ? ORDER BY start DESC", (*track, start)
         ):
             parts = unpack(row["segments_packed"])
-            yield piece_of(row["text"], [part for part in parts if part["start"] < start])
+            yield piece(row, [part for part in parts if part["start"] < start])
 
     def after() -> Iterable[Piece]:
         for row in connection.execute(
-            f"SELECT text, segments_packed {where} AND end > ? ORDER BY start", (*track, last)
+            f"{columns} {where} AND end > ? ORDER BY start", (*track, last)
         ):
             parts = unpack(row["segments_packed"])
-            yield piece_of(row["text"], [part for part in parts if part["start"] > last])
+            yield piece(row, [part for part in parts if part["start"] > last])
 
     chosen_before = _near(before(), lambda piece, edge: edge - piece.end, start, "start")
     chosen_after = _near(after(), lambda piece, edge: piece.start - edge, end, "end")

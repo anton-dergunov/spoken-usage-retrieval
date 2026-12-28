@@ -1,6 +1,6 @@
 # Plan 30: Deployment portability
 
-**Status:** Postponed on 26 December 2026: no other open work needs audio or models on the server. Search itself already runs there in a container.
+**Status:** Postponed on 26 December 2026: no other open work needs audio or models on the server. Chinese word times, the nearest reason, are [estimated without audio](../../experiments/chinese-word-timing/README.md#second-round-slow-channels) since version 0.12.0. Search itself already runs there in a container.
 
 **Depends on:** nothing that is missing: the aligner from Plan 29 exists. Goes together with the rest of
 Plan 29, and later runs under the worker loop of [Plan 36](36-job-queue.md).

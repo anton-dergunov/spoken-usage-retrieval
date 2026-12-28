@@ -3,7 +3,7 @@
 **Status:** complete, 27 December 2026. This was the pilot of Plan 25, which is finished and removed from the roadmap.
 
 **Decision: yes, where captions have no punctuation.** There, and in Chinese, a small sentence-splitting model together with the pauses replaces the rules.
-Where captions have punctuation, it is enough that a pause no longer cuts. [Plan 38](../../plans/38-ship-better-cuts.md) builds both.
+Where captions have punctuation, it is enough that a pause no longer cuts. Both are in the product since version 0.10.0 ([report](../better-cuts/README.md)).
 
 A **passage** is what a learner reads and hears. Until now one set of hand-written rules cut it, and nobody had compared them with anything.
 No method uses audio: they read the caption text and the times in the caption file.

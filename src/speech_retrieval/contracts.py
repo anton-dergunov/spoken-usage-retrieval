@@ -70,8 +70,9 @@ class TimedText(ContractModel):
 
 SEGMENTS = (
     "The timed parts of the text, in order. Automatic captions time every word. Creator captions "
-    "(video.caption_kind 'manual', used for Chinese) time every caption line, so a part is then a "
-    "whole line and says nothing about when its words are spoken."
+    "(video.caption_kind 'manual', used for Chinese) time only every caption line. A part is then a "
+    "word whose time is an estimate, or a whole line where the line is spoken too slowly to "
+    "estimate. An estimate is good enough to light up a word, not to cut the audio there."
 )
 
 

@@ -1,6 +1,6 @@
 # Do Chinese captions need forced alignment?
 
-**Status:** complete, 26 December 2026.
+**Status:** complete. First round 26 December 2026, [second round](#second-round-slow-channels) on slow channels 28 December 2026.
 
 **Decision: no. Keep the times of the caption lines, which the index threw away until version 0.9.0.** They put 83% of the words within 0.3 seconds of Whisper's
 time, against 5% now. The best alignment model reaches 84%, and needs the audio and a model for it.
@@ -117,7 +117,7 @@ The first seven were the enabled ones. **`shuoshuochinese` is the exception**: s
 and not enabled.
 
 *Added later that day.* The owner replaced five of the seven channels by [easier ones for learners](../corpus-growth/README.md#easier-chinese-channels), so slow speech with pauses is now
-the normal case. These channels were not measured. Version 0.9.0 therefore [lights up](../../docs/design.md#segmentation) a whole line at a time, which does not depend on an even pace.
+the normal case. Version 0.9.0 therefore lit up a whole line at a time, which does not depend on an even pace. The [second round](#second-round-slow-channels) measured these channels.
 
 **Why are line times so good?** The owner's explanation is that most creators time their captions with an alignment tool themselves. That fits the results, but was not tested.
 
@@ -166,3 +166,125 @@ $R cut --controls && $R cut && $R report
 ```
 
 [`results.json`](results.json) has every error and cut by passage. The recordings, texts and raw model output stay in the ignored `data/experiments/chinese-word-timing/`.
+
+## Second round: slow channels
+
+*28 December 2026.* The first round measured mostly fast channels, and on the same day the owner replaced them by easier ones for learners. Version 0.9.0 therefore lit up a whole line at a time.
+**The question:** may each word light up on its own, at an even pace inside its line, in the channels that are used now?
+
+**Result: a narrow miss of the rule, and shipped anyway by the owner's decision.** In the 14 learner channels 83% of the words that the safe way times are within 0.3 seconds, against 21% when a whole line lights up. But three channels stay weak, and the check on the second videos reached
+79.8% instead of 80%. The owner then watched clips, those of the weakest channels among them, and found it useful: *"it's not very precise in some cases, but it's still perceptually useful"*. It is in the product since version 0.12.0.
+
+### What was compared, and the rule
+
+| Way | Idea |
+| --- | --- |
+| Whole line | As before: the line lights up when it starts |
+| Plain spreading | The time of the line is shared evenly among its characters, marks and spaces included, and each word gets its part |
+| Safe spreading | The same, but a line under a pace limit (characters per second) stays whole |
+
+- **The metric:** when a word lights up minus when it is said. The score is the share of words where this is at most 0.3 seconds, early or late.
+- **The reference** is the mean of `mms` and `qwen` where they agree within 0.15 seconds. In the first round both were within 0.2 seconds of hand-checked times. Alignment itself cannot be scored this way.
+- **To pass:** at least 80% over all learner channels, and at least 70% in every channel with 30 or more such words.
+- **Not the best score wins, but the first in this order that passes:** plain, safe, whole. A strict limit always scores higher and times almost nothing.
+- **The pace limit** is the lowest one that passes on the first video of each channel. It must pass again on the second video.
+
+[`config-v2.json`](config-v2.json) held all this before any result was seen. Only the pause between downloads was changed later.
+
+### Results
+
+2,866 words in 156 passages, from two videos of each of the 16 enabled channels. The 14 learner channels decide; Mediastorm and Mr. Wildman are only reported.
+
+| Way, in the learner channels | Words | Median error | Constant offset | Within 0.2 s | 0.3 s | 0.5 s | Words with a time of their own |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Whole line | 2266 | 0.99 s | −0.99 s | 16% | 21% | 31% | 0% |
+| Plain spreading | 2266 | 0.12 s | +0.00 s | 69% | 82% | 93% | 100% |
+| Safe spreading, from 1.75 characters per second | 2178 | 0.12 s | +0.01 s | 70% | 83% | 94% | 97% |
+
+The last column counts all cached captions of these channels, not only the sample.
+
+| Check | Overall | Channels under 70% | Passes |
+| --- | ---: | --- | --- |
+| Plain spreading, all videos | 82.0% | `xiaogua-chinese` 59%, `jiayou-chinese` 68%, `zhangkai-chinese` 69% | no |
+| Safe, first videos (chose the limit 1.75) | 86.6% | none | yes |
+| Safe, second videos | 79.8% | `learn-chinese-through-podcast` 43%, `zhangkai-chinese` 58% | **no** |
+
+By channel, share of words within 0.3 seconds unless it says otherwise:
+
+| Channel | Median pace | Words | Models disagree | Whole line | Plain | Safe | Safe, 0.5 s | Words timed by the safe way |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `xiaogua-chinese` | 3.1 | 108 | 8 | 28% | **59%** | **69%** | 82% | 91% |
+| `jiayou-chinese` | 2.2 | 85 | 10 | 12% | **68%** | 72% | 94% | 81% |
+| `zhangkai-chinese` | 3.6 | 203 | 26 | 25% | **69%** | 71% | 84% | 98% |
+| `mandarin-chinese-podcast` | 4.0 | 226 | 0 | 21% | 73% | 73% | 94% | 100% |
+| `learn-chinese-through-podcast` | 4.2 | 270 | 3 | 16% | 73% | 73% | 92% | 100% |
+| `annie-story-chinese` | 3.2 | 186 | 11 | 18% | 75% | 75% | 93% | 97% |
+| `chinese-with-mini` | 3.3 | 123 | 7 | 21% | 78% | 81% | 95% | 98% |
+| `dada-mandarin` | 2.0 | 62 | 8 | 20% | 80% | 82% | 97% | 79% |
+| `johnny-chinese` | 4.2 | 153 | 8 | 23% | 88% | 88% | 97% | 99% |
+| `chinese-at-dawn` | 3.3 | 115 | 5 | 21% | 90% | 90% | 95% | 99% |
+| `lala-chinese` | 3.7 | 171 | 15 | 22% | 91% | 91% | 95% | 97% |
+| `chinese-podcast-station` | 3.3 | 211 | 5 | 23% | 92% | 92% | 100% | 100% |
+| `mandarin-with-yoyo` | 3.4 | 187 | 6 | 22% | 94% | 94% | 97% | 100% |
+| `chinese-daily-podcast` | 4.3 | 279 | 1 | 19% | 99% | 99% | 100% | 100% |
+| `mr-wildman` | 5.0 | 248 | 39 | 27% | 87% | 87% | 98% | 99% |
+| `mediastorm` | 5.8 | 239 | 19 | 27% | 90% | 90% | 99% | 100% |
+
+By pace of the line, in the learner channels:
+
+| Characters per second | Words | Whole line | Plain, 0.3 s | Plain, 0.5 s |
+| --- | ---: | ---: | ---: | ---: |
+| 0 to 2 | 127 | 21% | 53% | 65% |
+| 2 to 3 | 361 | 22% | 76% | 88% |
+| 3 to 4 | 787 | 21% | 83% | 96% |
+| 4 to 5 | 683 | 20% | 87% | 95% |
+| 5 to 6 | 268 | 20% | 88% | 99% |
+| 6 to 8 | 36 | 25% | 100% | 100% |
+| over 8 | 4 | 75% | 100% | 100% |
+
+### Why words miss
+
+| Of the 413 words that plain spreading misses | |
+| --- | ---: |
+| Uneven pace inside the line, mostly a pause | 354 |
+| The creator's line itself is mistimed | 26 |
+| Unknown: the first word of the line has no reference | 33 |
+
+So the times of the lines are good, and forced alignment could mainly gain the pauses. **Counting punctuation as a longer pause does not help.** This was tried after the result, on the same words: the best of 32 settings gained half a point, and longer pauses made
+`mandarin-chinese-podcast` worse while they helped one video of another channel ([`misses-v2.json`](misses-v2.json)). It was dropped.
+
+### Examples
+
+Errors in seconds after each word, for plain spreading; minus means that it lights up too early. 21 passages were read by Claude: the worst, some from the middle and the best.
+
+| Case | Channel | Line |
+| --- | --- | --- |
+| Good | `learn-chinese-through-podcast` | 早上 0.0 · 人一 0.0 · 着急 +0.2, then 眼前 0.0 · 的 −0.1 · 东西 −0.1 · 也 0.0 · 会 +0.1 · 看不见 +0.1 |
+| Borderline | `chinese-podcast-station` | 有 0.0 · 的 0.0 · 人 +0.1 · 一 +0.2 · 做错事 +0.3 · 就 +0.3 · 对 +0.3 · 自己 +0.3 · 很 +0.4 · 生气 +0.4 |
+| Pauses at punctuation | `learn-chinese-through-podcast` | 别着急 −0.1 · 嘴 −0.7 · 就是 −0.7 · 最好 −0.6 … 小宇 −0.9 · 这次 −1.0 |
+| Line shown long after it is said | `xiaogua-chinese` | 也 0.0 · 不是 +0.5 · 旅行 +1.3 · 的 +2.3 · 照片 +2.8 (6.6 s; the safe way leaves it whole) |
+| Pause without any mark | `jiayou-chinese` | 我们 −0.3 · 打 −0.6 · 一个 −1.6 · 鸡蛋 −1.2 |
+
+### What the owner saw
+
+Five searches in the local player, with the safe way: `轮渡`, `日本人`, `面粉`, `停车场` and `搓澡`. No difference in quality was noticed between them, except that **`jiayou-chinese` looked worst, the channel whose slowest lines stay whole**. So lighting up whole lines may be a worse answer to slow speech than an imprecise estimate.
+That was one look, and the limit was kept. The owner also pointed out that the eyes are on the video, the Chinese and the translation at once, so small errors are hardly seen.
+
+### Method and limitations
+
+- **Sample.** From each video 60 seconds with at least 30 characters in the middle 40, and in them every complete passage. The captions are a copy of the server's. The words on which the models disagree are left out: 113 of 2,379, and more than 20% in no channel, so the cut-and-recognize test was not needed.
+  They are probably the harder ones. If all of them counted as misses, plain spreading would reach 78%.
+- **Downloads.** Five candidate videos could not be used and were replaced: two offer no audio marked as Chinese, three gave HTTP 403. Most recordings were then downloaded on another machine and taken in with `run_slow_channels.py import`. The four of Mediastorm and Mr. Wildman are from the first round.
+- **One or two videos per channel** decide a lot: `learn-chinese-through-podcast` has 97% in one video and 43% in the other. In the safe check `dada-mandarin`, `jiayou-chinese` and `xiaogua-chinese` had fewer than 30 words, so they could not fail it.
+- **Nobody checked the reference by ear** in slow speech.
+- **Versions.** torch 2.14.0 and transformers 5.16.1 for both models, which now run in the project's own environment. Aligning took at most 3.4 GB.
+
+```bash
+R="nice -n 15 uv run python experiments/chinese-word-timing/run_slow_channels.py"
+$R download   # or put recordings and their .info.json into v2/incoming and run: $R import
+$R items && $R align
+nice -n 15 uv run python experiments/chinese-word-timing/qwen_align.py --folder data/experiments/chinese-word-timing/v2
+$R report && uv run python experiments/chinese-word-timing/explain_misses.py
+```
+
+[`results-v2.json`](results-v2.json) has the times of every word by passage.

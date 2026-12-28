@@ -13,6 +13,8 @@ pytest.importorskip("jieba")
 HOME = Path(__file__).parents[1] / "experiments" / "chinese-word-timing"
 sys.path.insert(0, str(HOME))
 
+from slow_channels import Row, said_at  # noqa: E402
+from slow_channels import decide as decide_slow  # noqa: E402
 from word_timing import (  # noqa: E402
     choose_cut,
     decide,
@@ -144,3 +146,45 @@ def test_every_condition_of_the_rule_is_needed(hand, gain, low, cuts, align):
     )
     assert decision["best_model"] == "mms"
     assert decision["align"] is align
+
+
+# ── second round: slow channels ─────────────────────────────────────────────
+
+
+def round_two() -> dict:
+    return json.loads((HOME / "config-v2.json").read_text(encoding="utf-8"))
+
+
+def spoken(channel: str, pace: float, *errors: float, first: bool = True) -> list[Row]:
+    return [
+        Row(channel, f"{channel}-{first}", first, pace, 0.0, 10.0 + error, (10.0, 10.0))
+        for error in errors
+    ]
+
+
+def test_words_on_which_the_models_disagree_have_no_reference():
+    assert said_at(Row("a", "v", True, 3.0, 0.0, 1.0, (1.0, 1.1)), 0.15) == pytest.approx(1.05)
+    assert said_at(Row("a", "v", True, 3.0, 0.0, 1.0, (1.0, 1.2)), 0.15) is None
+    assert said_at(Row("a", "v", True, 3.0, 0.0, 1.0, (1.0, None)), 0.15) is None
+
+
+def test_plain_spreading_must_be_good_in_every_channel():
+    good = spoken("fast", 5.0, *[0.1] * 400) + spoken("fast", 5.0, *[0.1] * 400, first=False)
+    assert decide_slow(good, round_two())["way"] == "plain"
+    slow = [*[0.1] * 20, *[0.9] * 20]
+    rows = good + spoken("slow", 2.0, *slow) + spoken("slow", 2.0, *slow, first=False)
+    found = decide_slow(rows, round_two())
+    assert found["plain"]["share"] > 0.9 and found["plain"]["failing_channels"] == ["slow"]
+    # Without the slow lines it passes, on both halves.
+    assert (found["way"], found["limit"]) == ("safe", 2.25)
+
+
+def test_the_limit_must_hold_on_the_other_videos_too():
+    rows = spoken("a", 3.0, *[0.1] * 100) + spoken("a", 3.0, *[0.9] * 100, first=False)
+    found = decide_slow(rows, round_two())
+    assert found["limit"] == 1.5 and found["way"] == "whole"
+
+
+def test_a_channel_with_few_words_does_not_decide_slow():
+    rows = spoken("a", 5.0, *[0.1] * 300) + spoken("b", 5.0, *[0.9] * 29)
+    assert decide_slow(rows, round_two())["plain"]["passes"]

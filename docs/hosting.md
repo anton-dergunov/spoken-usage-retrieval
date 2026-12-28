@@ -219,6 +219,12 @@ in addition to the acquisition limit, and asks YouTube about each only once. It 
 captions may be a machine translation. `captions_switched` and `captions_refused`
 in the update's summary count them, and the build report lists the ones left out under `excluded_unusable_captions`.
 
+### Upgrading a host to 0.12.0
+
+- Nothing to do, and the index is not built again. `segment_id`s do not change, and saved clips open as before.
+- **Chinese clips light up word by word** instead of line by line, also in the text around a clip. `segments` now holds one part per word. These times are estimates and can be off by half a second, sometimes more.
+  A line that is spoken very slowly is still one part. A host that needs whole lines cannot tell them apart any more.
+
 ### Upgrading a host to 0.11.0
 
 - Nothing to do, and the index is not built again.
