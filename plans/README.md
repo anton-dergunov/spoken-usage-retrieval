@@ -58,7 +58,7 @@ in time with the voice. What is said just before and after it comes along as con
 **Next: Plan 38.**
 
 Everything that needs audio models on the server is [postponed](postponed/README.md): forced alignment (29), deployment portability (30), target-language speech spans (34), Chinese
-speech recognition (35) and the job queue (36). The caption lines of Chinese creators turned out to be good enough.
+speech recognition (35) and the job queue (36). The caption lines of Chinese creators turned out to be good enough for fast speech; Plan 40 checks the slower channels.
 
 | Plan | Status | Depends on | Needs the owner | Outcome |
 | --- | --- | --- | --- | --- |
@@ -67,6 +67,7 @@ speech recognition (35) and the job queue (36). The caption lines of Chinese cre
 | [26 · Judged clips](26-evaluation-labeling-and-llm-judge.md) | Planned | 38, 39 | Yes: about 80 clips, one sitting | One set of judged clips for ranking and for Acervo's choice. |
 | [27 · Ranking with cheap signals](27-ranking-features-and-diversification.md) | Planned | 26 | No | More good clips in the top 20, with an explainable score. |
 | Acervo's clip prompt (`docs/plans/clip-prompt.md` in its repository) | Planned | 26 | No | Its model chooses better among the 20, or refuses. May run in parallel with 27. |
+| [40 · Light up Chinese word by word](40-chinese-word-times.md) | Planned | 38 | A short look | Each Chinese word lights up when it is said, not a whole line at once. First a test on the slow channels. |
 | [31 · Release and public evidence](31-release-and-public-evidence.md) | Planned | — | Little | Documentation, licenses and reports ready for the public. |
 | [33 · Learned reranker](33-learned-multilingual-reranker.md) | Optional | 26, 27 | No | A neural ranker, only if Plan 27 leaves good clips outside the top 20. |
 
