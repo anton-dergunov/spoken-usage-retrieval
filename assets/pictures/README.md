@@ -5,14 +5,18 @@ at twice that, 1920×1200, with the palette and typefaces of the web demo.
 
 | File | Shows |
 | --- | --- |
-| `overview` | The lead: the web demo, and the parts of the project with one number each |
-| `pipeline` | The stages, from captions to playback |
-| `ranking` | One word's first five results before and after, and the measurements |
-| `judging` | How the clips were graded, and how far the grades can be trusted |
-| `passages` | One stretch of speech cut two ways, and the comparison of methods |
-| `languages` | Search in scripts that do not separate words |
+| `overview` | The web demo, and the six steps of the system |
+| `pipeline` | System architecture: indexing, search, playback |
+| `features` | The 13 signals tested as ranking features |
+| `ranking` | The ranking models compared, and one word's first five results before and after |
+| `judging` | The LLM judge and its agreement with human labels |
+| `selection` | Tuning the prompt that selects a clip, from the repository of Acervo |
+| `passages` | Sentence segmentation: the methods compared |
+| `languages` | Word search in 19 languages: tokenization and lemmatization |
 | `speech` | Three experiments with speech models |
-| `experiments` | Eight experiments as question, measurement and decision |
+| `experiments` | Nine experiments as question, result and decision |
+
+They are for somebody who has never heard of this project and gives each one a minute. So a title is the plain technical name of what was done, every model and metric is named, and a number stands beside what it is compared with.
 
 **The numbers are copied from the reports**, and each `.html` names its report in its opening comment.
 When a report changes, change the picture and its alt text in the README too.

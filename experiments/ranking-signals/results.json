@@ -1309,6 +1309,29 @@
    "adjusted": 0.7027027027027027
   }
  },
+ "overlap": {
+  "cut_by_limit, fast": 0.006,
+  "cut_by_limit, long": 0.669,
+  "cut_by_limit, no_marks": 0.598,
+  "cut_by_limit, repeats": 0.032,
+  "cut_by_limit, unknown_simplemma": 0.052,
+  "cut_by_limit, very_few_words": -0.044,
+  "fast, long": 0.104,
+  "fast, no_marks": -0.07,
+  "fast, repeats": 0.014,
+  "fast, unknown_simplemma": 0.046,
+  "fast, very_few_words": -0.046,
+  "long, no_marks": 0.407,
+  "long, repeats": 0.028,
+  "long, unknown_simplemma": 0.057,
+  "long, very_few_words": -0.049,
+  "no_marks, repeats": 0.077,
+  "no_marks, unknown_simplemma": 0.026,
+  "no_marks, very_few_words": 0.043,
+  "repeats, unknown_simplemma": 0.178,
+  "repeats, very_few_words": -0.064,
+  "unknown_simplemma, very_few_words": -0.076
+ },
  "by_word": {
   "today": {
    "almohada": 0.45315779819223667,

@@ -61,3 +61,17 @@ mark { background: var(--corpus-soft); color: #69420F; border-radius: 2px; paddi
 .grade.good { background: var(--core); border-color: var(--core); color: #fff; }
 .grade.usable { background: var(--core-soft); border-color: var(--core-line); color: var(--core-ink); }
 .grade.bad { background: #fff; border-color: #B98472; color: #8A3B25; }
+
+/* What came of it, in words and in colour: adopted, dropped, or not ready. */
+.v { border: 1px solid; border-radius: 7px; padding: 7px 10px; font-size: 11.6px; }
+.v.yes { background: var(--core-soft); border-color: var(--core-line); color: var(--core-ink); }
+.v.no { background: #F7E6DF; border-color: #E2BFB2; color: #74301C; }
+.v.wait { background: var(--corpus-soft); border-color: #DDC59C; color: #69420F; }
+.v b { color: inherit; }
+.plain { background: none; border-color: var(--rule); }
+.box p + p { margin-top: 5px; }
+.ex { font: 12.6px/1.4 var(--serif); color: var(--ink); }
+.gl { color: var(--ink-3); }
+/* Labelled lines: Problem, Method, Result. */
+.pm { display: grid; grid-template-columns: max-content 1fr; gap: 5px 10px; font-size: 11.8px; color: var(--ink-2); }
+.pm > b { color: var(--core); }

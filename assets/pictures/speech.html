@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Source of speech.png. The numbers are from the README.md of experiments/forced-alignment, experiments/chinese-word-timing
-  (table "Against Whisper, on our own videos") and experiments/target-language-speech-spans.
+  (table "Against Whisper, on our own videos"), experiments/target-language-speech-spans and experiments/caption-sources.
   Render with render.sh speech.
 -->
 <html lang="en">
@@ -11,52 +11,58 @@
 <title>Speech experiments</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.main > .p { flex: 1 1 0; background: none; border-color: var(--rule); display: flex; flex-direction: column; gap: 8px; }
-.p h2 { font: 600 15.5px/1.3 var(--serif); color: var(--ink); margin-top: -8px; min-height: 40px; }
-.p .bars { gap: 9px 8px; font-size: 11px; margin: 4px 0; }
-.p .v { margin-top: auto; background: var(--core-soft); border: 1px solid var(--core-line); border-radius: 7px; padding: 8px 10px; color: var(--core-ink); }
-.p .v b { color: #083E38; }
-.p ol { padding-left: 17px; color: var(--ink); line-height: 1.55; }
-.n3 { display: flex; gap: 12px; font-size: 11px; line-height: 1.3; }
-.n3 strong { display: block; font: 600 21px/1.2 var(--serif); color: var(--core); }
+.main > .p { flex: 1 1 0; display: flex; flex-direction: column; gap: 7px; }
+.p h2 { font: 600 15.5px/1.3 var(--serif); color: var(--ink); margin-top: -6px; }
+.p .bars { gap: 7px 8px; font-size: 11px; margin: 2px 0; }
+.p p { font-size: 11.6px; } .p p + p { margin: 0; }
+.p .v { margin-top: auto; }
+.p ol { padding-left: 17px; font-size: 11.6px; line-height: 1.45; }
+.n3 { display: flex; gap: 14px; font-size: 11px; line-height: 1.3; }
+.n3 strong { display: block; font: 600 20px/1.2 var(--serif); color: var(--core); }
 </style>
 </head>
 <body>
 <div class="frame">
   <div class="head">
-    <span class="kicker">Speech</span>
-    <h1>When is audio worth its cost?</h1>
-    <span class="sub">Captions already carry times. Three experiments asked what speech models add. The service runs without them.</span>
+    <span class="kicker">Spoken Usage Retrieval · search for words in native speech</span>
+    <h1>Speech experiments: word timing and language detection</h1>
+    <span class="sub">The running system reads only captions, not sound. Three experiments tested whether speech models, which must process the audio of every video, would improve it enough.</span>
   </div>
   <div class="main">
-    <div class="box p"><span class="label">1 · Forced alignment</span><h2>Do captions written by people need word times?</h2>
-      <p>They time whole lines. Median distance of a word’s start from an independent recogniser’s, on 98 Spanish passages:</p>
+    <div class="box plain p"><span class="label">Experiment 1 · Spanish</span><h2>Forced alignment for human-written captions</h2>
+      <p><b>Problem:</b> captions written by people have one time for a whole line. To light up each word as it is said, its own time is needed.</p>
+      <p><b>Method:</b> a speech model matches the known text to the sound.</p>
+      <p><b>Result:</b> median error of a word’s start, against automatic captions, 871 words:</p>
       <div class="bars">
-        <span class="n">Line start</span><div class="b"><i style="width: 76px"></i><span>2029 ms</span></div>
-        <span class="n">Spread evenly</span><div class="b"><i style="width: 12px"></i><span>333 ms</span></div>
-        <span class="n on">wav2vec2, open licence</span><div class="b"><i style="width: 3px"></i><span>63 ms</span></div>
-        <span class="n">MMS, non-commercial</span><div class="b"><i style="width: 3px"></i><span>59 ms</span></div>
+        <span class="n">Start of the line</span><div class="b"><i style="width: 84px"></i><span>2.03 s</span></div>
+        <span class="n">Line spread evenly</span><div class="b"><i style="width: 14px"></i><span>0.33 s</span></div>
+        <span class="n on">wav2vec 2.0, open licence</span><div class="b"><i style="width: 3px"></i><span>0.06 s</span></div>
+        <span class="n">MMS, non-commercial</span><div class="b"><i style="width: 3px"></i><span>0.06 s</span></div>
       </div>
-      <div class="v"><b>Yes, for these.</b> 97–98% of words land within 0.2&nbsp;s, and the open model is only 4&nbsp;ms behind. Automatic captions are already as close as the aligners are to them.</div>
-      <span class="exp">forced-alignment</span></div>
-    <div class="box p"><span class="label">2 · Chinese word times</span><h2>Do short caption lines need it too?</h2>
-      <p>Share of 2,202 words within 0.3 s of Whisper <span class="exp">large-v3</span>, on 87 passages:</p>
+      <div class="v yes"><b>Works, kept in reserve.</b> The system uses automatic captions, which already have word times.</div>
+      <span class="exp">experiments/forced-alignment</span></div>
+    <div class="box plain p"><span class="label">Experiment 2 · Chinese</span><h2>Chinese: forced alignment against a simple rule</h2>
+      <p><b>Problem:</b> Chinese videos rarely have automatic captions, so nearly all lack word times.</p>
+      <p><b>Method:</b> three alignment models, and a rule that needs no audio: spread a line’s time evenly over its words.</p>
+      <p><b>Result:</b> words within 0.3 s of the time that Whisper gives, 2,202 words:</p>
       <div class="bars">
-        <span class="n">Whole passage</span><div class="b"><i style="width: 6px"></i><span>5%</span></div>
-        <span class="n on">Lines, spread evenly</span><div class="b"><i style="width: 95px"></i><span>83%</span></div>
-        <span class="n">MMS</span><div class="b"><i style="width: 94px"></i><span>82%</span></div>
-        <span class="n">Qwen3 aligner</span><div class="b"><i style="width: 96px"></i><span>84%</span></div>
+        <span class="n on">Line spread evenly</span><div class="b"><i style="width: 90px"></i><span>82.5%</span></div>
+        <span class="n">wav2vec 2.0</span><div class="b"><i style="width: 86px"></i><span>79.4%</span></div>
+        <span class="n">MMS</span><div class="b"><i style="width: 89px"></i><span>81.7%</span></div>
+        <span class="n">Qwen3 aligner</span><div class="b"><i style="width: 91px"></i><span>84.5%</span></div>
       </div>
-      <div class="v"><b>No.</b> The best model adds 2 points, interval −2 to +6. The rule asked for 15. The models are good, with a median error of 0.03 s on hand-checked times; there was little left to gain.</div>
-      <span class="exp">chinese-word-timing</span></div>
-    <div class="box p"><span class="label">3 · Mixed languages</span><h2>Which seconds are in the language being taught?</h2>
-      <p>Lessons switch language within seconds, and Whisper told to write Spanish translates English into it. So the sound decides:</p>
-      <ol><li>voice activity, Silero</li><li>language of each 2 s window, VoxLingua</li><li>smoothed with Viterbi, then a precision gate</li><li>transcribed by Whisper</li></ol>
-      <div class="n3"><div><strong>0.961</strong>precision, 123 of 128 spans</div><div><strong>0.79</strong>recall of long spans</div></div>
-      <div class="v"><b>Promising, not shipped.</b> Tuned on synthetic lessons, tested on 42 minutes of real ones, labelled by a person. It just missed its 0.97 target.</div>
-      <span class="exp">target-language-speech-spans</span></div>
+      <div class="v no"><b>Not used.</b> The best model adds 2 points (95% interval −2 to +6). Lines last only about 1.6 s, so the rule is enough.</div>
+      <span class="exp">experiments/chinese-word-timing</span></div>
+    <div class="box plain p"><span class="label">Experiment 3 · mixed languages</span><h2>Language detection in bilingual lessons</h2>
+      <p><b>Problem:</b> a Spanish lesson in English switches language every few seconds. Whisper, set to Spanish, <i>translates</i> the English parts.</p>
+      <p><b>Method:</b></p>
+      <ol style="margin-top: -6px"><li>find speech (Silero VAD)</li><li>detect the language of each 2 s window (VoxLingua107, Whisper)</li><li>smooth (Viterbi)</li><li>transcribe only the taught language</li></ol>
+      <p><b>Result</b> on 42 minutes of Spanish and Chinese lessons:</p>
+      <div class="n3"><div><strong>96%</strong>precision: 123 of 128 parts found are right</div><div><strong>79%</strong>recall of the parts of 3 s or longer</div></div>
+      <div class="v wait"><b>Not used yet.</b> Precision is just below the target of 97%.</div>
+      <span class="exp">experiments/target-language-speech-spans</span></div>
   </div>
-  <div class="foot">Times are compared with a recogniser’s, not with the truth. A person also listened: automatic captions were on time in <b>118 of 118</b> clips.</div>
+  <div class="foot"><b>Automatic captions were checked by ear, too:</b> in 118 of 118 clips the word was said at the moment it was marked. &nbsp;<span class="exp">experiments/caption-sources</span></div>
 </div>
 </body>
 </html>

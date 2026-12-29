@@ -30,7 +30,7 @@ const COMPACT = `
 
 const SHOTS = {
   // The query, its ranked results, and the clip of the result whose text starts as given, playing.
-  demo: { query: "acabar de", language: "es", target: "en", select: "Creo que acabo de perder", playUntil: 1.9 },
+  demo: { query: "dar un paseo", language: "es", target: "en", select: "Hoy me voy a dar un paseo", playUntil: 2.6 },
 };
 
 const args = process.argv.slice(2);

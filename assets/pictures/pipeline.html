@@ -1,19 +1,18 @@
 <!doctype html>
 <!--
-  Source of pipeline.png. The stages follow docs/design.md. The numbers under them are from the reports named in each box,
-  under experiments/.
+  Source of pipeline.png. The stages follow docs/design.md; the numbers are from the reports named in each box.
   Render with render.sh pipeline.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="picture-size" content="960x600">
-<title>How it works</title>
+<title>System architecture</title>
 <link rel="stylesheet" href="style.css">
 <style>
 .lane { border: 1px solid var(--rule-soft); border-radius: 10px; padding: 7px 11px 9px; background: var(--paper); }
 .main > .lane { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
-.main > .row { flex: 0 0 124px; }
+.main > .row { flex: 0 0 134px; }
 .main > .row > .lane { display: flex; flex-direction: column; }
 .lane.on { background: var(--core-soft); border-color: var(--core-line); }
 .lane.on > .label { color: var(--core-ink); }
@@ -21,48 +20,48 @@
 .lane > .label { margin-bottom: 5px; }
 .flow { flex: 1; display: flex; align-items: stretch; gap: 7px; }
 .flow > i { align-self: center; font: 16px/1 var(--sans); color: var(--core); }
-.flow .b { flex: 1 1 0; min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 7px; padding: 6px 9px; font-size: 11px; line-height: 1.33; color: var(--ink-2); display: flex; flex-direction: column; }
+.flow .b { flex: 1 1 0;  min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 7px; padding: 6px 9px; font-size: 11px; line-height: 1.34; color: var(--ink-2); display: flex; flex-direction: column; }
 .flow .b b { font-size: 12.4px; color: var(--ink); }
 .flow .b.ml { border-color: #C39A63; }
 .flow em { font: 400 9px/1.3 var(--mono); letter-spacing: .03em; text-transform: uppercase; color: var(--corpus); }
-.flow u { margin-top: auto; padding-top: 3px; text-decoration: none; font: 8.6px/1.2 var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.flow u { margin-top: auto; padding-top: 3px; text-decoration: none; font: 8.8px/1.25 var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
 .key { display: inline-block; width: 13px; height: 10px; border: 1px solid #C39A63; border-radius: 3px; vertical-align: -1px; }
 </style>
 </head>
 <body>
 <div class="frame">
   <div class="head">
-    <span class="kicker">How it works</span>
-    <h1>From raw captions to the moment a word is said</h1>
-    <span class="sub">Heavy work happens once, while indexing. A search reads only the index, and can say what every score is made of.</span>
+    <span class="kicker">Spoken Usage Retrieval · search for words in native speech</span>
+    <h1>System architecture: indexing, search and playback</h1>
+    <span class="sub">The system searches the captions of videos, which are text with timestamps, and plays the few seconds in which the word is said.</span>
   </div>
   <div class="main stack">
-    <div class="lane"><span class="label">While indexing · only what changed</span><div class="flow">
-      <div class="b"><b>Timed captions</b>of native-speech videos, mostly automatic, with a time for every word</div><i>→</i>
-      <div class="b ml"><em>sentence model</em><b>Cut into passages</b>SaT, a small transformer, with the pauses between words; rules where there is punctuation<u>better-cuts</u></div><i>→</i>
-      <div class="b ml"><em>NLP per language</em><b>Analyse words</b>lemmas and word boundaries; characters for Chinese, Japanese and Thai<u>word-search-by-language</u></div><i>→</i>
-      <div class="b"><b>Positional index</b>each word once with its place; 85% smaller than storing every phrase<u>morphological-retrieval-multilingual</u></div>
+    <div class="lane"><span class="label">Indexing · incremental: only new or changed videos are processed</span><div class="flow">
+      <div class="b"><b>Input: captions</b>the spoken text, mostly from automatic speech recognition, with a start time for every word</div><i>→</i>
+      <div class="b ml"><em>SaT transformer</em><b>Segment into sentences</b>from the text and the pauses between words<u>experiment: passage-extraction</u></div><i>→</i>
+      <div class="b ml"><em>simplemma, jieba and others</em><b>Tokenize and lemmatize</b>find the words and their dictionary forms, in 19 languages<u>experiment: word-search-by-language</u></div><i>→</i>
+      <div class="b"><b>Store in a positional index</b>SQLite; word positions instead of all phrases: 85% smaller<u>experiment: morphological-<wbr>retrieval-multilingual</u></div>
     </div></div>
-    <div class="lane on"><span class="label">While searching</span><div class="flow">
+    <div class="lane on"><span class="label">Search</span><div class="flow">
       <div class="b"><b>Query</b>a word, or a phrase of up to five words</div><i>→</i>
-      <div class="b"><b>Retrieve</b>every passage with this form or another form of it</div><i>→</i>
-      <div class="b"><b>Rank</b>seven faults a caption gives away: cut off, too long, too fast, repeated words…<u>ranking-signals</u></div><i>→</i>
-      <div class="b"><b>Diversify</b>spread over videos; speakers of a chosen country first</div><i>→</i>
-      <div class="b"><b>Play</b>the exact excerpt, with what was said around it on request</div>
+      <div class="b"><b>Retrieve</b><span><i>walk</i> also finds <i>walked</i>, <i>walking</i></span></div><i>→</i>
+      <div class="b"><b>Rank by clip quality</b>linear model, 7 features: length, speech rate…<u>experiment: ranking-signals</u></div><i>→</i>
+      <div class="b"><b>Diversify</b>round-robin: the best clip of each video first</div><i>→</i>
+      <div class="b"><b>Results</b>clips with start and end time</div>
     </div></div>
     <div class="row">
-      <div class="lane" style="flex: 1.25 1 0"><span class="label">When a clip is opened</span><div class="flow">
-        <div class="b ml"><em>language model</em><b>Translate</b>the whole passage</div><i>→</i>
-        <div class="b ml"><em>language model</em><b>Align the words</b>as a graph, checked by code<u>target-language-word-alignment</u></div><i>→</i>
-        <div class="b"><b>Highlight</b>both sides, in time with the voice</div>
+      <div class="lane" style="flex: 2.1 1 0"><span class="label">Use in Acervo, the author’s dictionary app for learners</span><div class="flow">
+        <div class="b ml"><em>LLM</em><b>Select</b>the best of the top 20 for each meaning<u>experiment: clip-selection, in Acervo’s repository</u></div><i>→</i>
+        <div class="b ml"><em>LLM</em><b>Translate</b>the whole clip</div><i>→</i>
+        <div class="b ml"><em>LLM</em><b>Align words</b>link each word to its translation; code checks the links<u>experiment: target-language-word-alignment</u></div><i>→</i>
+        <div class="b"><b>Play</b>words light up in both languages as they are said</div>
       </div></div>
-      <div class="lane dash" style="flex: 1 1 0"><span class="label">Measured on audio · not needed by the service</span><div class="flow">
-        <div class="b ml"><em>speech models</em><b>Forced alignment</b>wav2vec2, MMS, Qwen3<u>forced-alignment</u></div>
-        <div class="b ml"><em>speech models</em><b>Which language is spoken?</b>VAD, VoxLingua, Whisper<u>target-language-speech-spans</u></div>
+      <div class="lane dash" style="flex: 1 1 0"><span class="label">Tested, not in the running system</span><div class="flow">
+        <div class="b ml"><em>speech models</em><b>Audio processing</b>forced alignment for word times, and language detection: the gain was too small so far<u>experiments: forced-alignment, target-language-speech-spans</u></div>
       </div></div>
     </div>
   </div>
-  <div class="foot"><span class="key"></span> a model or language toolkit &nbsp;·&nbsp; Names in small type are folders under <span class="exp">experiments/</span> where the choice was measured. Python library, CLI, HTTP service and React player.</div>
+  <div class="foot"><span class="key"></span> step with a machine-learning model or NLP toolkit &nbsp;·&nbsp; <b>experiment:</b> folder under <span class="exp">experiments/</span> with the test behind the choice</div>
 </div>
 </body>
 </html>

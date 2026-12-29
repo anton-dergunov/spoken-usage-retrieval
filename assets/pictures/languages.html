@@ -1,60 +1,64 @@
 <!doctype html>
 <!--
-  Source of languages.png. The numbers and examples are from experiments/word-search-by-language/README.md; "estar" is from
-  experiments/morphological-retrieval, the storage and the ten languages from
-  experiments/morphological-retrieval-multilingual.
+  Source of languages.png. The numbers are from experiments/word-search-by-language/README.md; "estar" is from
+  experiments/morphological-retrieval, simplemma and Stanza from experiments/morphological-retrieval-multilingual
+  (Spanish: folded key 0.924 and 0.992, tokens per second 65,777 and 1,414). The Chinese sentence is an illustration.
   Render with render.sh languages.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="picture-size" content="960x600">
-<title>Finding a word in 19 languages</title>
+<title>Word search in 19 languages</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.ch { background: none; border-color: var(--rule); display: flex; flex-direction: column; }
-.ch p { font-size: 11.4px; margin-top: 8px; }
-.lg { display: flex; gap: 16px; font-size: 11.4px; margin: 2px 0 6px; }
+.ch { display: flex; flex-direction: column; }
+.ch p { font-size: 11.4px; }
+.lg { display: flex; gap: 16px; font-size: 11.4px; margin: 5px 0 0; }
 .lg span { display: flex; align-items: center; gap: 6px; }
 .lg u, .lg em, .d u, .d em { display: block; width: 11px; height: 11px; border-radius: 50%; }
 .lg u, .d u { background: #fff; border: 2px solid #7F948E; }
 .lg em, .d em { background: var(--core); }
-.db { flex: 1; display: grid; grid-template-columns: max-content 1fr; gap: 0 26px; align-items: center; padding-right: 36px; }
+.db { flex: 1; display: grid; grid-template-columns: max-content 1fr; gap: 0 24px; align-items: center; padding-right: 44px; }
+.db .g { grid-column: 1 / -1; font: 400 9.6px/1.3 var(--mono); color: var(--ink-3); letter-spacing: .03em; border-top: 1px solid var(--rule-soft); padding-top: 5px; align-self: end; margin-right: -44px; }
 .db .n { text-align: right; font-size: 12px; }
-.d { position: relative; height: 34px; }
+.d { position: relative; height: 32px; }
 .d::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; border-top: 1px solid var(--rule-soft); }
 .d i { position: absolute; top: 12px; height: 3px; background: var(--core-line); }
 .d u, .d em { position: absolute; top: 8px; margin-left: -5px; }
-.d small { position: absolute; top: 20px; transform: translateX(-50%); font: 400 11px var(--sans); color: var(--ink-3); }
-.d small.a { top: 5px; transform: none; margin-left: 10px; font-weight: 600; color: var(--ink); }
-.box p + p { margin-top: 6px; }
+.d small { position: absolute; top: 19px; transform: translateX(-50%); font: 400 10.6px var(--sans); color: var(--ink-3); }
+.d small.a { top: 5px; transform: none; margin-left: 10px; font-size: 11.4px; font-weight: 600; color: var(--ink); }
 .cj { font-family: "PingFang SC", "Hiragino Sans", sans-serif; }
+table.an { width: 100%; border-collapse: collapse; font-size: 11.2px; } .an th { font-weight: 400; text-align: right; } .an td { text-align: right; border-top: 1px solid var(--core-line); padding: 2px 0; } .an td:first-child { text-align: left; }
 </style>
 </head>
 <body>
 <div class="frame">
   <div class="head">
-    <span class="kicker">Retrieval in 19 languages</span>
-    <h1>What is a word, when the script does not separate them?</h1>
-    <span class="sub">Search a dictionary headword: is the sentence written for it found? About 800 sentences per language, with targets set in advance.</span>
+    <span class="kicker">Spoken Usage Retrieval · search for words in native speech</span>
+    <h1>Word search in 19 languages: tokenization and lemmatization</h1>
+    <span class="sub">A search index must know what a word is. Two problems: some languages put no spaces between words, and one word has many forms.</span>
   </div>
   <div class="main">
-    <div class="box ch grow"><span class="label">Sentences found by their own headword, %</span>
-      <div class="lg"><span><u></u>before</span><span><em></em>after</span></div>
-      <div class="db"><span class="n"><b>Chinese</b> 中文</span><div class="d"><i style="left: 1.9%; width: 98.1%"></i><u style="left: 1.9%"></u><em style="left: 100%"></em><small style="left: 1.9%">1.9</small><small class="a" style="left: 100%">100%</small></div><span class="n"><b>Japanese</b> 日本語</span><div class="d"><i style="left: 2.3%; width: 97.0%"></i><u style="left: 2.3%"></u><em style="left: 99.3%"></em><small style="left: 2.3%">2.3</small><small class="a" style="left: 99.3%">99.3%</small></div><span class="n"><b>Thai</b> ไทย</span><div class="d"><i style="left: 8.6%; width: 91.10000000000001%"></i><u style="left: 8.6%"></u><em style="left: 99.7%"></em><small style="left: 8.6%">8.6</small><small class="a" style="left: 99.7%">99.7%</small></div><span class="n"><b>Korean</b> 한국어</span><div class="d"><i style="left: 12.4%; width: 86.69999999999999%"></i><u style="left: 12.4%"></u><em style="left: 99.1%"></em><small style="left: 12.4%">12.4</small><small class="a" style="left: 99.1%">99.1%</small></div><span class="n"><b>Arabic</b> العربية</span><div class="d"><i style="left: 4.8%; width: 77.7%"></i><u style="left: 4.8%"></u><em style="left: 82.5%"></em><small style="left: 4.8%">4.8</small><small class="a" style="left: 82.5%">82.5%</small></div><span class="n"><b>Hindi</b> हिन्दी</span><div class="d"><i style="left: 78.5%; width: 16.099999999999994%"></i><u style="left: 78.5%"></u><em style="left: 94.6%"></em><small style="left: 78.5%">78.5</small><small class="a" style="left: 94.6%">94.6%</small></div></div>
-      <p>Unchanged at 88–99%: German, English, Greek, Spanish, French, Indonesian, Italian, Dutch, Polish, Portuguese, Russian and Turkish. Vietnamese stays at 100%, now without the wrong tones.</p></div>
-    <div class="col" style="width: 372px">
-      <div class="box"><span class="label">Characters find, a word splitter ranks</span>
-        <p>A splitter alone misses words, because it joins what a learner looks up apart: <b class="cj">墙</b> (wall) inside <b class="cj">墙上</b> (on the wall). Alone it found 76% of the Chinese sentences.</p>
-        <p>Characters alone cannot tell a word from part of another: <b class="cj">葡萄</b> (grape) in <b class="cj">葡萄牙</b> (Portugal). So both are kept, and whole words come first.</p></div>
-      <div class="box"><span class="label">Forms of one word</span>
-        <p>Looking up <i>estar</i> by its lemma found <b>499</b> uses instead of <b>24</b>, in ten Spanish videos.</p></div>
-      <div class="box fact" style="flex: 1"><span class="label">What it takes</span>
-        <p><b>Light analysers by default</b>, a neural one (Stanza) as an option. Stanza led in ten languages on Universal Dependencies, but was not needed to find words.</p>
-        <p><b>Word positions instead of stored phrases</b> made the index 85% smaller, with the same results.</p></div>
+    <div class="col" style="width: 446px">
+      <div class="box"><span class="label">Problem 1 · no spaces between words</span>
+        <p>Chinese <b class="cj">墙上有照片</b> (“there are photos on the wall”) is one block of text, so a search for <b class="cj">墙</b> (wall) finds nothing.</p>
+        <p><b>Method:</b> index every character, so that any word is found. A tokenizer (jieba, SudachiPy, PyThaiNLP) also marks the word borders, so matches inside a longer word rank last.</p>
+        <p><b>Why not only the tokenizer?</b> With jieba alone 76% of the sentences on the right were found, because it keeps <b class="cj">墙上</b> (on the wall) as one word.</p></div>
+      <div class="box"><span class="label">Problem 2 · one word, many forms</span>
+        <p>A search for Spanish <i>estar</i> (to be) should also find <i>estoy</i>, <i>está</i> and <i>estaban</i>.</p>
+        <p><b>Method:</b> lemmatization. The index also stores the dictionary form of each word. In ten Spanish videos <i>estar</i> then has <b>499</b> matches instead of <b>24</b>.</p></div>
+      <div class="box fact" style="flex: 1"><span class="label">Choice of the lemmatizer · Spanish, Universal Dependencies</span>
+        <table class="an"><tr><th></th><th>simplemma (dictionary)</th><th>Stanza (neural)</th></tr><tr><td>correct dictionary form</td><td>92%</td><td><b>99%</b></td></tr><tr><td>words per second, laptop</td><td><b>66,000</b></td><td>1,400</td></tr></table>
+        <p><b>simplemma is the default</b>: light, and enough for the results on the right. Stanza is more accurate, needs PyTorch, and is optional.</p></div>
     </div>
+    <div class="box plain ch grow"><span class="label">Test: is the word found in its own example sentence?</span>
+      <p>For each language about 800 dictionary words, each with one sentence that contains it. Share of the sentences found by searching the word:</p>
+      <div class="lg"><span><u></u>before: words split at spaces</span><span><em></em>after</span></div>
+      <div class="db"><div class="g">No spaces between words → characters and tokenizer</div><span class="n"><b>Chinese</b> 中文</span><div class="d"><i style="left:1.9%;width:98.1%"></i><u style="left:1.9%"></u><em style="left:100%"></em><small style="left:1.9%">1.9%</small><small class="a" style="left:100%">100%</small></div><span class="n"><b>Japanese</b> 日本語</span><div class="d"><i style="left:2.3%;width:97.0%"></i><u style="left:2.3%"></u><em style="left:99.3%"></em><small style="left:2.3%">2.3%</small><small class="a" style="left:99.3%">99.3%</small></div><span class="n"><b>Thai</b> ไทย</span><div class="d"><i style="left:8.6%;width:91.1%"></i><u style="left:8.6%"></u><em style="left:99.7%"></em><small style="left:8.6%">8.6%</small><small class="a" style="left:99.7%">99.7%</small></div><div class="g">Particles and endings joined to the word → dictionary forms</div><span class="n"><b>Korean</b> 한국어</span><div class="d"><i style="left:12.4%;width:86.7%"></i><u style="left:12.4%"></u><em style="left:99.1%"></em><small style="left:12.4%">12.4%</small><small class="a" style="left:99.1%">99.1%</small></div><span class="n"><b>Arabic</b> العربية</span><div class="d"><i style="left:4.8%;width:77.7%"></i><u style="left:4.8%"></u><em style="left:82.5%"></em><small style="left:4.8%">4.8%</small><small class="a" style="left:82.5%">82.5%</small></div><div class="g">Vowel signs were dropped like accents → now kept</div><span class="n"><b>Hindi</b> हिन्दी</span><div class="d"><i style="left:78.5%;width:16.1%"></i><u style="left:78.5%"></u><em style="left:94.6%"></em><small style="left:78.5%">78.5%</small><small class="a" style="left:94.6%">94.6%</small></div></div>
+      <p style="margin-top: 6px">The other 13, such as English and Spanish, have spaces and mostly had lemmas already: 88–100%, unchanged.</p></div>
   </div>
-  <div class="foot">Arabic is the weak one: irregular plurals and most verb forms are not found, and 12 of 30 matches by dictionary form were wrong. &nbsp;<span class="exp">experiments/word-search-by-language</span></div>
+  <div class="foot"><b>Weakest: Arabic.</b> Irregular plurals are not found, and 12 of 30 checked matches by dictionary form were wrong. &nbsp;<span class="exp">experiments/word-search-by-language</span></div>
 </div>
 </body>
 </html>

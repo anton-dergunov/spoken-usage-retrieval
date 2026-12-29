@@ -71,6 +71,8 @@ A signal was kept if three things held: the 10th percentile of its AUC over word
 
 "With it" means at least 0.5. The percentages are over all 813 clips judged by then, the AUC is the mean over words.
 
+**Three of the faults overlap.** No sentence mark, cut by the length limit and long often come together (correlations of 0.41 to 0.67 over the 1,008 judged clips of the working words), since all three come from speech that was cut badly. No other two of the kept faults reach 0.2. So with equal weights a badly cut passage loses up to three times. This was counted afterwards and decided nothing.
+
 **Why fixed expressions failed.** *A ver* ("let's see") is 62% of all uses of the form *ver*, and none of the meanings a learner looks up. For *ver* the signal works (0.68). But "words that often stand together" also describes natural speech, such as *la semana que viene*, so for *semana* it points the wrong way (0.34). Counting cannot tell a fixed expression from a typical use. That needs the meaning.
 
 **Why music failed.** The labels are mostly a jingle or a laugh beside clear speech, as in *Mientras tostamos [música] el pan, vamos a cortar el tomate con el cuchillo*, which is a good clip.

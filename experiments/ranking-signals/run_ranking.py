@@ -456,6 +456,18 @@ def compared(judged: J.Judged, orders: Mapping[str, Any]) -> Row:
     }
 
 
+def overlap(rows: Sequence[Row], kept: Sequence[str]) -> Row:
+    """The correlation (Pearson's r) of every two signals that were kept, over the judged clips."""
+    values = L.np.array([[row["signals"][name] for name in kept] for row in rows])
+    found = L.np.corrcoef(values.T)
+    return {
+        f"{one}, {other}": round(float(found[i, j]), 3)
+        for i, one in enumerate(kept)
+        for j, other in enumerate(kept)
+        if i < j
+    }
+
+
 def stage_report(rules: Row) -> None:
     orders = load(ORDERS)
     judged = J.Judged("work", rules)
@@ -465,6 +477,7 @@ def stage_report(rules: Row) -> None:
         "orders": compared(judged, orders["work"]),
         "all_speakers": all_speakers(judged, rows, load(MODEL)),
         "owner": by_owner(rows),
+        "overlap": overlap(rows, kept_signals()),
         "by_word": {
             name: {word: found["ndcg@10"] for word, found in judged.by_word(order).items()}
             for name, order in {"today": judged.today(), **orders["work"]}.items()

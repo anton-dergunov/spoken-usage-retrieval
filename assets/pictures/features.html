@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  Source of features.png. The numbers are from experiments/ranking-signals/README.md (table "Each signal alone") and
+  signals.json; the correlations are "overlap" in its results.json. "With it" means a fault
+  of at least 0.5: length rises from 25 to 33 words, speed from 3 to 5 words a second, shortness from 10 to 4 words.
+  Render with render.sh features.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="picture-size" content="960x600">
+<title>Ranking features</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.main > .col { gap: 7px; } .main > .col .box { padding: 8px 12px; }
+.t { width: 636px; flex: none; display: flex; flex-direction: column; }
+.r { flex: 1; display: grid; grid-template-columns: 1fr 74px 54px 192px 38px; align-items: center; border-bottom: 1px solid var(--rule-soft); font-size: 11.2px; color: var(--ink-3); }
+.r.h { flex: 0 0 38px; font: 400 9.4px/1.25 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); align-items: end; padding-bottom: 4px; border-color: var(--rule); }
+.r .p { text-align: right; padding-right: 8px; color: var(--ink); }
+.r .p small { color: var(--ink-3); font-size: 10px; }
+.r .f b { color: var(--ink-2); font-size: 11.8px; }
+.r.k { background: #EFF6F4; } .r.k .f b { color: var(--ink); }
+.r .f { padding-left: 7px; }
+.r .a { position: relative; height: 100%; margin-left: 8px; }
+.r .a::before { content: ""; position: absolute; left: 34px; top: 0; bottom: 0; border-left: 1px solid #8FA39D; }
+.r.h .a::before { display: none; }
+.r .a i { position: absolute; top: 50%; margin-top: -5px; height: 10px; background: var(--before); border-radius: 0 3px 3px 0; }
+.r.k .a i { background: var(--core); }
+.r .a span { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 600; color: var(--ink); }
+.r .u { font-weight: 600; } .r.k .u { color: var(--core); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="head">
+    <span class="kicker">Spoken Usage Retrieval · search for words in native speech</span>
+    <h1>Ranking features: which signals predict a good clip</h1>
+    <span class="sub">Search returns video clips that all contain the word. To put the best examples first, 13 signals from the caption text and timing were tested on 813 Spanish clips, each labelled good, usable or bad by an LLM judge.</span>
+  </div>
+  <div class="main">
+    <div class="t">
+      <div class="r h"><span class="f">Signal: what may be wrong with a clip</span><span class="p">good with it</span><span class="p">good without</span><span class="a" style="height:auto">AUC<br>0.5 = random guess</span><span>in model</span></div>
+      <div class="r k"><span class="f"><b>No punctuation</b> · no “.”, “?” or “!”</span><span class="p">22% <small>of 253</small></span><span class="p">47%</span><span class="a"><i style="left:34px;width:110px"></i><span style="left:150px">0.61</span></span><span class="u">used</span></div><div class="r k"><span class="f"><b>Cut at the length limit</b> · no sentence end found</span><span class="p">8% <small>of 119</small></span><span class="p">44%</span><span class="a"><i style="left:34px;width:90px"></i><span style="left:130px">0.59</span></span><span class="u">used</span></div><div class="r k"><span class="f"><b>Long</b> · 29 words or more</span><span class="p">12% <small>of 126</small></span><span class="p">44%</span><span class="a"><i style="left:34px;width:80px"></i><span style="left:120px">0.58</span></span><span class="u">used</span></div><div class="r k"><span class="f"><b>Fast speech</b> · 4 words a second or more</span><span class="p">24% <small>of 87</small></span><span class="p">41%</span><span class="a"><i style="left:34px;width:60px"></i><span style="left:100px">0.56</span></span><span class="u">used</span></div><div class="r k"><span class="f"><b>Unknown words</b> · maybe wrong speech recognition</span><span class="p">34% <small>of 257</small></span><span class="p">41%</span><span class="a"><i style="left:34px;width:40px"></i><span style="left:80px">0.54</span></span><span class="u">used</span></div><div class="r k"><span class="f"><b>Repeated words and fillers</b> · “the the”, “eh”</span><span class="p">30% <small>of 57</small></span><span class="p">40%</span><span class="a"><i style="left:34px;width:40px"></i><span style="left:80px">0.54</span></span><span class="u">used</span></div><div class="r k"><span class="f"><b>Three words or fewer</b></span><span class="p">0% <small>of 13</small></span><span class="p">40%</span><span class="a"><i style="left:34px;width:10px"></i><span style="left:50px">0.51</span></span><span class="u">used</span></div><div class="r"><span class="f"><b>Short</b> · 7 words or fewer</span><span class="p">25% <small>of 68</small></span><span class="p">40%</span><span class="a"><i style="left:34px;width:20px"></i><span style="left:60px">0.52</span></span><span class="u">–</span></div><div class="r"><span class="f"><b>Rare words</b> · by general word frequency</span><span class="p">34% <small>of 318</small></span><span class="p">42%</span><span class="a"><i style="left:34px;width:20px"></i><span style="left:60px">0.52</span></span><span class="u">–</span></div><div class="r"><span class="f"><b>Fixed expression, by frequency</b> · as in “let’s see”</span><span class="p">41% <small>of 92</small></span><span class="p">39%</span><span class="a"><i style="left:34px;width:20px"></i><span style="left:60px">0.52</span></span><span class="u">–</span></div><div class="r"><span class="f"><b>Sound label in the clip</b> · [music], [laughter]</span><span class="p">38% <small>of 50</small></span><span class="p">39%</span><span class="a"><i style="left:24px;width:10px"></i><span style="left:40px">0.49</span></span><span class="u">–</span></div><div class="r"><span class="f"><b>Sound label in or near the clip</b></span><span class="p">46% <small>of 120</small></span><span class="p">38%</span><span class="a"><i style="left:4px;width:30px"></i><span style="left:40px">0.47</span></span><span class="u">–</span></div><div class="r"><span class="f"><b>Fixed expression, by association</b> · NPMI</span><span class="p">43% <small>of 120</small></span><span class="p">38%</span><span class="a"><i style="left:4px;width:30px"></i><span style="left:40px">0.47</span></span><span class="u">–</span></div>
+    </div>
+    <div class="col grow">
+      <div class="box"><span class="label">AUC</span><p>Of a good and a worse clip with the same word, how often has the good one less of this fault?</p></div>
+      <div class="box plain"><span class="label">Rules for keeping a signal</span><p><b>1.</b> AUC above 0.5 in 90% of bootstrap samples. All six dropped ones fail here.</p><p><b>2.</b> Above 0.5 inside one channel, too.</p><p><b>3.</b> Not contradicted by human labels.</p></div>
+      <div class="box plain"><span class="label">Correlation of the features</span><p>The first three overlap (r = 0.41–0.67): all mean a badly cut sentence. Other pairs: below 0.2.</p></div>
+      <div class="box fact" style="flex: 1"><span class="label">Resulting model</span><p><b>Score = 1 − mean of the seven faults</b>, each from 0 to 1.</p><p>On 12 test words <b>NDCG@10 rose to 0.684</b>, from 0.595 with the old heuristic.</p></div>
+    </div>
+  </div>
+  <div class="foot"><b>good with it / without</b>: share of good clips among those with this fault, and among the rest. &nbsp;<span class="exp">experiments/ranking-signals</span></div>
+</div>
+</body>
+</html>

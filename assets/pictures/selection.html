@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  Source of selection.png. The numbers are from experiments/clip-selection/README.md in the repository
+  acervo-llm-dictionary (29 December 2026); the four questions are shortened from its prompts/acervo_clip_select.md.
+  A is "new" there, B is "context", and the bars compare every version with the old prompt.
+  Render with render.sh selection.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="picture-size" content="960x600">
+<title>Clip selection prompt</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.q { list-style: none; counter-reset: q; } .q li { counter-increment: q; display: flex; gap: 8px; margin-top: 5px; }
+.q li::before { content: counter(q); flex: none; width: 17px; height: 17px; border-radius: 50%; background: var(--core); color: #fff; font: 600 10px/17px var(--sans); text-align: center; }
+.vs { flex: 1; display: grid; grid-template-columns: max-content 1fr; gap: 0 12px; align-items: center; font-size: 11.4px; }
+.vs .on { font-weight: 600; color: var(--ink); }
+.d { position: relative; height: 100%; min-width: 180px; }
+.d::before { content: ""; position: absolute; left: 66px; top: 0; bottom: 0; border-left: 1px solid #8FA39D; }
+.d i { position: absolute; top: 50%; margin-top: -5px; height: 10px; background: var(--before); }
+.d.on i { background: var(--core); }
+.d span { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 600; color: var(--ink); }
+table.r { width: 100%; border-collapse: collapse; font-size: 11.6px; }
+.r th { font-weight: 400; font-size: 10.6px; text-align: right; color: var(--core-ink); padding-bottom: 2px; vertical-align: bottom; }
+.r td { text-align: right; padding: 3px 0; border-top: 1px solid var(--core-line); color: #083E38; }
+.r td:first-child, .r th:first-child { text-align: left; }
+.pts { display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; } .pts b { text-align: right; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="head">
+    <span class="kicker">Spoken Usage Retrieval · search for words in native speech</span>
+    <h1>Prompt tuning for LLM clip selection</h1>
+    <span class="sub">Acervo, a dictionary app built on this search, saves one clip for each meaning of a word. An LLM (Gemini) reads the top 20 search results and picks the best one, or none.</span>
+  </div>
+  <div class="main">
+    <div class="col" style="width: 318px">
+      <div class="box fact"><span class="label">What the new prompt checks, in this order</span><ol class="q">
+        <li><span><b>Is the language right?</b> Would a careful native speaker accept it?</span></li>
+        <li><span><b>Can it be understood alone?</b> The learner hears nothing before or after it.</span></li>
+        <li><span><b>Is it this meaning?</b> The search finds the word, not the meaning.</span></li>
+        <li><span><b>Does it show the word?</b> The clip is about it, and shows a scene.</span></li></ol></div>
+      <div class="box plain"><span class="label">Metric: points for each meaning</span><div class="pts"><b>1</b><span>a good clip of this meaning</span><b>0.25</b><span>a usable one</span><b>0</b><span>no clip chosen</span><b>−1</b><span>a bad clip, or the wrong meaning</span></div><p>An LLM judge, checked against a person, grades the clips.</p></div>
+      <div class="box" style="flex: 1"><span class="label">Choice of the LLM: Gemini 3.8 Flash</span><p><b>It matters more than the prompt.</b> At most 3% of its clips are wrong; with 3.5 Flash-Lite mostly 8–23%.</p></div>
+    </div>
+    <div class="col grow">
+      <div class="box plain" style="flex: 1; display: flex; flex-direction: column"><span class="label">Prompt versions · change of the mean points; old prompt: 0.611</span><div class="vs"><span class="n"><b>A</b> · four checks in this order (left)</span><div class="d"><i style="left:50px;width:16px"></i><span style="left:72px">−0.011</span></div><span class="n"><b>B</b> · A, and the text before and after the clip</span><div class="d"><i style="left:36px;width:30px"></i><span style="left:72px">−0.021</span></div><span class="n">B, and a written verdict on each result</span><div class="d"><i style="left:22px;width:44px"></i><span style="left:72px">−0.030</span></div><span class="n">B, with 10 results instead of 20</span><div class="d"><i style="left:4px;width:62px"></i><span style="left:72px">−0.043</span></div><span class="n">B, without translations of the meaning</span><div class="d"><i style="left:9px;width:57px"></i><span style="left:72px">−0.039</span></div><span class="n">B, without channel and caption type</span><div class="d"><i style="left:66px;width:10px"></i><span style="left:82px">+0.007</span></div><span class="n">B, not saying that “none” is the usual answer</span><div class="d"><i style="left:66px;width:38px"></i><span style="left:110px">+0.026</span></div><span class="n on">Final · B with the last two changes</span><div class="d on"><i style="left:66px;width:49px"></i><span style="left:121px">+0.034</span></div></div>
+        <p>48 development words. B chose safer clips (97% good; old prompt 90%) but too few, which the last two changes correct. These differences are within the margin of error, so the final prompt was tested on new words:</p></div>
+      <div class="box fact"><span class="label">Final test on 116 new words · the new prompt was adopted</span>
+        <table class="r"><tr><th></th><th>words</th><th>points, old → new</th><th>good clips among those chosen</th></tr>
+        <tr><td>Spanish</td><td>32</td><td>0.681 → <b>0.755</b></td><td>88% → <b>97%</b></td></tr>
+        <tr><td>English</td><td>12</td><td>0.632 → <b>0.670</b></td><td>77% → <b>87%</b></td></tr>
+        <tr><td>Chinese</td><td>8</td><td>0.740 → <b>0.833</b></td><td>78% → <b>88%</b></td></tr>
+        <tr><td>16 other languages</td><td>64</td><td>0.449 → <b>0.493</b></td><td>72% → <b>74%</b></td></tr></table>
+        <p><b>All words: +0.055 points</b>, 95% interval +0.022 to +0.093.</p></div>
+    </div>
+  </div>
+  <div class="foot">Report, prompts and all replies: &nbsp;<span class="exp">github.com/anton-dergunov/acervo-llm-dictionary · experiments/clip-selection</span></div>
+</div>
+</body>
+</html>

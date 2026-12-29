@@ -11,30 +11,28 @@
 <title>Spoken Usage Retrieval</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.facts { display: flex; flex-direction: column; justify-content: space-between; }
-.facts > div { border-left: 3px solid var(--core); padding: 1px 0 2px 11px; }
-.facts b { display: block; font: 600 14px/1.3 var(--serif); margin: 2px 0 1px; }
-.facts span:last-child { display: block; font-size: 11.8px; color: var(--ink-2); line-height: 1.4; }
+.steps { list-style: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+.steps li { display: flex; gap: 10px; }
+.steps li > i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--core); color: #fff; font: 600 12px/22px var(--sans); text-align: center; }
+.steps li + li > i { position: relative; }
+.steps li + li > i::before { content: ""; position: absolute; left: 10px; bottom: 24px; height: 26px; border-left: 2px solid var(--core-line); }
+.steps div b:first-child { display: block; font: 600 14px/1.45 var(--serif); }
+.steps span { display: block; font-size: 11.8px; line-height: 1.38; color: var(--ink-2); }
+.steps span b { font: inherit !important; font-weight: 600 !important; display: inline !important; color: var(--ink); }
 </style>
 </head>
 <body>
 <div class="frame">
   <div class="head">
-    <span class="kicker">Spoken Usage Retrieval</span>
-    <h1>Find a word in real speech, and hear a good example of it first</h1>
-    <span class="sub">Every result already contains the word, so matching is the easy half. The work is in cutting raw speech into passages and ranking hundreds of them.</span>
+    <span class="kicker">Spoken Usage Retrieval · search for words in native speech</span>
+    <h1>Search engine for words in native speech</h1>
+    <span class="sub">For language learners: type a word or phrase of the language you learn, and hear native speakers say it in short video clips.</span>
   </div>
   <div class="main">
     <div class="win" style="width: 566px; height: 428px; flex: none"><img src="shots/demo.png" alt=""></div>
-    <div class="grow facts">
-      <div><span class="label">Retrieval</span><b>Any form of a word or phrase</b><span><i>acabar de</i> finds <i>acabamos de</i>, <i>acabo de</i>, <i>acababa de</i>. Tested in 19 languages.</span></div>
-      <div><span class="label">Ranking</span><b>Good clips in the first five: 47% → 60%</b><span>On 12 words nothing was tuned on. NDCG@10: 0.595&nbsp;→&nbsp;0.684.</span></div>
-      <div><span class="label">Evaluation</span><b>An LLM judge, checked against a person</b><span>995 judged clips; kappa 0.63 with a limit of 0.5 set in advance.</span></div>
-      <div><span class="label">Segmentation</span><b>Good passages: 17% → 88%</b><span>A sentence model and pauses instead of rules, on captions without punctuation.</span></div>
-      <div><span class="label">Speech and translation</span><b>Words light up as they are said</b><span>Aligned with their translation. Forced alignment, Whisper and language detection were measured.</span></div>
-    </div>
+    <div class="grow"><ol class="steps"><li><i>1</i><div><b>Sentence segmentation</b><span><b>SaT</b>, a transformer, and speech pauses cut captions into clips. Good clips: <b>17%</b> with rules, <b>88%</b> now.</span></div></li><li><i>2</i><div><b>Indexing</b><span>Every word with its position and dictionary form, in <b>19 languages</b>.</span></div></li><li><i>3</i><div><b>Retrieval</b><span>All forms of a word or phrase: <i>dar un paseo</i> also finds <i>doy un paseo</i>.</span></div></li><li><i>4</i><div><b>Ranking</b><span>A linear model puts the best clips first. Against the old heuristic: <b>NDCG@10 0.595 → 0.684, precision@5 47% → 60%</b>.</span></div></li><li><i>5</i><div><b>Translation</b><span>An LLM translates the clip and links each word to its translation.</span></div></li><li><i>6</i><div><b>Evaluation</b><span><b>Human-calibrated LLM judge</b> grades the clips as good or bad examples (Cohen’s κ = 0.63).</span></div></li></ol></div>
   </div>
-  <div class="foot"><b>21 experiments</b> in the repository, negative results included. In real use behind Acervo, a personal dictionary for language learners.</div>
+  <div class="foot"><b>21 documented experiments</b> decided the design. In use behind Acervo, the author’s dictionary app. In the picture: a corpus of 325 Spanish videos.</div>
 </div>
 </body>
 </html>
