@@ -9,10 +9,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@spoken-usage-retrieval/react": "file:../packages/react",
     "@fontsource/ibm-plex-mono": "latest",
     "@fontsource/ibm-plex-sans": "latest",
     "@fontsource/literata": "latest",
+    "@spoken-usage-retrieval/react": "file:../packages/react",
     "@vitejs/plugin-react": "latest",
     "react": "latest",
     "react-dom": "latest",
@@ -24,6 +24,7 @@
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "jsdom": "^26.1.0",
+    "playwright-core": "^1.66.1",
     "typescript": "latest",
     "vitest": "latest"
   }

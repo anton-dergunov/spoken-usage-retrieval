@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  Source of experiments.png. Eight rows, each from the README.md of the folder it names. The count in the footer is the number
+  of rows in experiments/index.md.
+  Render with render.sh experiments.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="picture-size" content="960x600">
+<title>Design choices were measured</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.t { flex: 1; display: grid; grid-template-columns: 300px 1fr 184px; grid-template-rows: 22px repeat(8, 1fr); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.t > div { padding: 0 12px; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid var(--rule-soft); font-size: 11.4px; line-height: 1.34; min-width: 0; color: var(--ink-2); }
+.t .th { border-top: 0; background: var(--paper); font: 400 9.6px var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+.t .q { font: 600 12px/1.25 var(--serif); color: var(--ink); }
+.t .q .exp { margin-top: 1px; font-size: 9.2px; }
+.t .mm b { color: var(--core); }
+.t .dd { background: var(--core-soft); border-left: 1px solid var(--core-line); font-weight: 600; color: var(--core-ink); }
+.t .th.dd { font-weight: 400; color: var(--core-ink); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="head">
+    <span class="kicker">Experiments</span>
+    <h1>Design choices were measured, and some were dropped</h1>
+    <span class="sub">Eight of the 21. The rule for deciding was written before the results; where it was not followed, the report says so.</span>
+  </div>
+  <div class="main">
+    <div class="t">
+      <div class="th">Question</div><div class="th">Measured</div><div class="th dd">Decision</div>
+      <div class="q">Do seven simple faults rank better than the old score?<span class="exp">experiments/ranking-signals</span></div><div class="mm"><span>On 12 unseen words, NDCG@10 rose from 0.595 to <b>0.684</b>. A learned pairwise model was not clearly better than the sum.</span></div><div class="dd">The simple sum ships</div>
+      <div class="q">Can a language model stand in for a person’s labels?<span class="exp">evaluation/clips-v1</span></div><div class="mm"><span>995 clips judged by the model, 80 by a person: <b>kappa 0.63</b>, with a limit of 0.5.</span></div><div class="dd">Yes, with the agreement always stated</div>
+      <div class="q">Can a model cut better passages than rules?<span class="exp">experiments/passage-extraction</span></div><div class="mm"><span>On 24 Spanish clips without punctuation, good passages went from 17% to <b>88%</b>, judged by a person.</span></div><div class="dd">A small sentence model plus pauses</div>
+      <div class="q">How is a word found where nothing separates words?<span class="exp">experiments/word-search-by-language</span></div><div class="mm"><span>A headword finds its sentence in <b>100%</b> of Chinese cases, 1.9% before.</span></div><div class="dd">Characters find, a splitter ranks</div>
+      <div class="q">Does Chinese need forced alignment?<span class="exp">experiments/chinese-word-timing</span></div><div class="mm"><span>83% of words within 0.3 s from the caption lines alone, <b>84%</b> with the best of three aligners.</span></div><div class="dd">No. Audio models stay out</div>
+      <div class="q">Can translated words be linked to the source?<span class="exp">experiments/target-language-word-alignment</span></div><div class="mm"><span>Fixed word numbers instead of invented chunks: valid in <b>39 of 40</b> held-out cases, F1 0.879.</span></div><div class="dd">Translate first, then align</div>
+      <div class="q">Which captions can be trusted?<span class="exp">experiments/caption-sources</span></div><div class="mm"><span>2,720 videos, 19 languages. The marked word was heard on time in <b>118 of 118</b> automatic clips.</span></div><div class="dd">Automatic ones, except in Chinese</div>
+      <div class="q">How often do captions disagree with Whisper?<span class="exp">experiments/audio-caption-reliability</span></div><div class="mm"><span><b>Invalid.</b> Listening showed that some audio was a dubbed version, so the numbers measured the wrong thing.</span></div><div class="dd">Published as a failed pilot</div>
+    </div>
+  </div>
+  <div class="foot"><b>21 experiments</b> are in the repository, each with its method, scripts, results and limits. &nbsp;<span class="exp">experiments/index.md</span></div>
+</div>
+</body>
+</html>

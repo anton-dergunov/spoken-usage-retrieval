@@ -1,0 +1,27 @@
+{
+  "cache_schema_version": 1,
+  "catalogue_schema_version": 1,
+  "catalogue_id": "es",
+  "source_language": "es",
+  "video_key": "vid_e4e51fc1ebf7aed0b122",
+  "track_id": "trk_840b1f7d0f1cf4543cc7",
+  "video_id": "ejemplo-parque",
+  "provider": "youtube",
+  "url": "https://example.test/ejemplo-parque",
+  "title": "Una mañana en el parque",
+  "channel_id": "ejemplo-a",
+  "channel": "Ejemplo A",
+  "channel_config_id": "ejemplo-a",
+  "duration": 51,
+  "upload_date": "20260101",
+  "thumbnail": null,
+  "varieties": [
+    "Spain"
+  ],
+  "speech_style": [
+    "conversation"
+  ],
+  "caption_kind": "automatic",
+  "caption_language": "es",
+  "content_sha256": "94f910ac8161f0e9bd6c1bd3eae85532db502f5839d622ce7c82a4108d12f119"
+}

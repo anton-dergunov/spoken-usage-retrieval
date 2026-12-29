@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  Source of ranking.png. The numbers are from experiments/ranking-signals (README.md and results.json: "aside" for the 12
+  words, "orders" for the 28). The two lists are the first five results for "ya" in the search
+  before the change (the ranks in evaluation/clips-v1/candidates.jsonl) and in the one that ships
+  (orders.json), with the judge's grades from evaluation/clips-v1/labels.jsonl. Long sentences are shortened with an ellipsis.
+  Render with render.sh ranking.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="picture-size" content="960x600">
+<title>Ranking</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.lists { flex: 1 1 0; background: none; border-color: var(--rule); }
+.lists.new { border-color: var(--core-line); }
+.lists ol { list-style: none; height: calc(100% - 18px); display: flex; flex-direction: column; justify-content: space-between; }
+.lists li { display: flex; gap: 9px; align-items: center; font: 12px/1.32 var(--serif); color: var(--ink); }
+.two { display: flex; gap: 18px; font-size: 11.4px; }
+.two strong { display: block; font: 600 20px/1.25 var(--serif); color: #083E38; }
+.plain { background: none; border-color: var(--rule); }
+.box p + p { margin-top: 5px; }
+.col.grow .box:last-child { flex: 1; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="head">
+    <span class="kicker">Ranking</span>
+    <h1>Every candidate has the word. Which one is a good example?</h1>
+    <span class="sub">Seven faults that the text and times of a caption give away, equally weighted, against the hand-made score used before.</span>
+  </div>
+  <div class="main">
+    <div class="col" style="width: 470px; gap: 9px">
+      <div class="box lists"><span class="label">First five for <mark>ya</mark> · before</span><ol>
+        <li><span class="grade usable">usable</span><span>Independientemente de la ciudad en la que elijan, deben saber que <mark>ya</mark> entran ganando cuando van a tener una…</span></li>
+        <li><span class="grade bad">bad</span><span>muchos años <mark>ya</mark> no recuerdo</span></li>
+        <li><span class="grade good">good</span><span>Con saber eso me conformo. <mark>Ya</mark> podemos ir al siguiente sitio.</span></li>
+        <li><span class="grade bad">bad</span><span>Porque yo quería como yo pensé, “Wow, no, <mark>ya</mark> estoy hablando un poquito y debería como nativo.”</span></li>
+        <li><span class="grade bad">bad</span><span>Que disfrute. Tomame una chelita. Pero <mark>ya</mark> después ya con [risas] Este sí me gustó mucho trabajar.</span></li>
+      </ol></div>
+      <div class="box lists new"><span class="label">After</span><ol>
+        <li><span class="grade good">good</span><span><mark>Ya</mark> hay más de [música] 3,000 personas en la comunidad hablando español y practicando todos los días.</span></li>
+        <li><span class="grade good">good</span><span>Con saber eso me conformo. <mark>Ya</mark> podemos ir al siguiente sitio.</span></li>
+        <li><span class="grade good">good</span><span><mark>Ya</mark> está, la reserva está modificada.</span></li>
+        <li><span class="grade good">good</span><span><mark>Ya</mark> está el agua hirviendo, así que voy a echar la pasta.</span></li>
+        <li><span class="grade good">good</span><span>Yo <mark>ya</mark> tengo mi maleta con todo y quiero que me acompañes…</span></li>
+      </ol></div>
+    </div>
+    <div class="col grow">
+      <div class="box fact"><span class="label">12 words nothing was tuned on, opened once</span>
+        <div class="two">
+          <div><strong>0.595 → 0.684</strong><b>NDCG@10</b> · +0.090<br>95% interval +0.038 to +0.136</div>
+          <div><strong>47% → 60%</strong><b>good in the first five</b> · +13 points<br>95% interval +8 to +18</div>
+        </div></div>
+      <div class="box plain"><span class="label">NDCG@10 on the 28 words used for the work</span>
+        <div class="bars">
+          <span class="n">Random order</span><div class="b"><i style="width: 135px"></i><span>0.674</span></div>
+          <span class="n">Hand-made score, before</span><div class="b"><i style="width: 137px"></i><span>0.686</span></div>
+          <span class="n on">Sum of seven faults, ships</span><div class="b"><i style="width: 145px"></i><span>0.725</span></div>
+          <span class="n">Learned pairwise model</span><div class="b"><i style="width: 148px"></i><span>0.740</span></div>
+        </div></div>
+      <div class="box"><span class="label">What it taught</span>
+        <p><b>The old score was not shown to beat chance</b>, once random was drawn under the same rules.</p>
+        <p><b>The learned model did not ship.</b> Its lead over the simple sum is +0.016, interval −0.018 to +0.052.</p>
+        <p><b>Did not help:</b> fixed expressions, music labels, a limit per channel.</p>
+        <p><b>Next:</b> “can it be understood alone?” 19 of the 26 bad clips left in the first five need their context.</p></div>
+    </div>
+  </div>
+  <div class="foot"><b>ya</b> is the word that gained most; others gained less, and a few lost. Spanish only, graded by a language model. &nbsp;<span class="exp">experiments/ranking-signals</span></div>
+</div>
+</body>
+</html>

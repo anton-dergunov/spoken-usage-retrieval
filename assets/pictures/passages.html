@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  Source of passages.png. The numbers and the quoted passages are from experiments/passage-extraction/README.md, the last
+  line from experiments/better-cuts/README.md.
+  Render with render.sh passages.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="picture-size" content="960x600">
+<title>Cutting passages</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.cut { background: none; border-color: var(--rule); }
+.cut .s { font: 15px/1.75 var(--serif); color: var(--ink); }
+.cut .s u { text-decoration: none; }
+.cut .s s { text-decoration: none; color: var(--ink-3); }
+.cut .brk { display: flex; gap: 20px; margin-top: 6px; }
+.cut .brk div { flex: 1; display: flex; gap: 9px; align-items: center; }
+.cut .grade { width: 58px; }
+.ch { background: none; border-color: var(--rule); display: flex; flex-direction: column; }
+.ch p { font-size: 11.2px; margin-bottom: 8px; min-height: 32px; }
+.ch .bars { flex: 1; align-content: space-around; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="head">
+    <span class="kicker">Cutting passages</span>
+    <h1>Speech has no full stops. Where does an example begin and end?</h1>
+    <span class="sub">Many automatic captions have no punctuation at all. A small sentence model scores each word, and pauses add to it.</span>
+  </div>
+  <div class="main stack">
+    <div class="box cut"><span class="label">The same speech, two ways to cut it</span>
+      <p class="s">y hoy queremos ofreceros un par de técnicas sencillas <u>para aplicar en o para llevar vuestra rutina de <mark>estudiar</mark> español</u> <s>no para que pueda ser un poco más dinámica un poco más eficiente puede ser un poco más divertido perfecto</s></p>
+      <div class="brk"><div><span class="grade bad">not good</span><span><b>Rules</b>: from “para aplicar” to “perfecto”. Begins inside a sentence and runs into the next.</span></div>
+      <div><span class="grade good">best</span><span><b>Model + pauses</b>: from “y hoy” to “español”. One complete thought.</span></div></div>
+    </div>
+    <div class="row" style="flex: 1; min-height: 0">
+      <div class="box ch grow"><span class="label">Good passages · Spanish, no punctuation</span><p>24 clips, judged by a person who heard them without knowing the method</p><div class="bars"><span class="n">Rules</span><div class="b"><i style="width: 30px"></i><span>17%</span></div><span class="n">Pause rule</span><div class="b"><i style="width: 37px"></i><span>21%</span></div><span class="n">Sentence model</span><div class="b"><i style="width: 131px"></i><span>75%</span></div><span class="n on">Model + pauses</span><div class="b"><i style="width: 154px"></i><span>88%</span></div><span class="n">Gemini Pro, ceiling</span><div class="b"><i style="width: 138px"></i><span>79%</span></div></div></div>
+      <div class="box ch grow"><span class="label">Good passages · Chinese</span><p>60 clips, judged by Claude Sonnet, which passed the checks set in advance</p><div class="bars"><span class="n">Rules</span><div class="b"><i style="width: 40px"></i><span>23%</span></div><span class="n">Pause rule</span><div class="b"><i style="width: 66px"></i><span>38%</span></div><span class="n">Sentence model</span><div class="b"><i style="width: 128px"></i><span>73%</span></div><span class="n on">Model + pauses</span><div class="b"><i style="width: 140px"></i><span>80%</span></div><span class="n">Gemini Pro, ceiling</span><div class="b"><i style="width: 154px"></i><span>88%</span></div></div></div>
+      <div class="col" style="width: 212px">
+        <div class="box fact" style="flex: 1"><span class="label">Decision</span><b>The small model ships</b>, where captions have no punctuation. In Spanish it does about as well as a large one that could never run on the server.<br><br>It needs no audio, 1.3 GB of memory and a CPU.</div>
+        <div class="box"><b>+71 points</b> over the rules in Spanish, 95% interval 46 to 92.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Later it found sentence ends better than the rules in <b>all 18 languages</b> that could be tested. &nbsp;<span class="exp">experiments/passage-extraction · experiments/better-cuts</span></div>
+</div>
+</body>
+</html>

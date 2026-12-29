@@ -1,0 +1,27 @@
+{
+  "cache_schema_version": 1,
+  "catalogue_schema_version": 1,
+  "catalogue_id": "es",
+  "source_language": "es",
+  "video_key": "vid_184752adebe366e4e149",
+  "track_id": "trk_0116f60aacb84369fbfb",
+  "video_id": "ejemplo-cocina",
+  "provider": "youtube",
+  "url": "https://example.test/ejemplo-cocina",
+  "title": "Sopa para seis",
+  "channel_id": "ejemplo-c",
+  "channel": "Ejemplo C",
+  "channel_config_id": "ejemplo-c",
+  "duration": 41,
+  "upload_date": "20260101",
+  "thumbnail": null,
+  "varieties": [
+    "Argentina"
+  ],
+  "speech_style": [
+    "instructional"
+  ],
+  "caption_kind": "automatic",
+  "caption_language": "es",
+  "content_sha256": "1d23ce673396f995caecf3aeb44db7f74d19632306ae21bb83d8df42cb46cf5b"
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  Source of overview.png. shots/demo.png is the web demo on a corpus of 325 Spanish videos, with its three selectors set
+  in one row (capture.mjs). The numbers are those of the other pictures, which name their reports.
+  Render with render.sh overview.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="picture-size" content="960x600">
+<title>Spoken Usage Retrieval</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.facts { display: flex; flex-direction: column; justify-content: space-between; }
+.facts > div { border-left: 3px solid var(--core); padding: 1px 0 2px 11px; }
+.facts b { display: block; font: 600 14px/1.3 var(--serif); margin: 2px 0 1px; }
+.facts span:last-child { display: block; font-size: 11.8px; color: var(--ink-2); line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="head">
+    <span class="kicker">Spoken Usage Retrieval</span>
+    <h1>Find a word in real speech, and hear a good example of it first</h1>
+    <span class="sub">Every result already contains the word, so matching is the easy half. The work is in cutting raw speech into passages and ranking hundreds of them.</span>
+  </div>
+  <div class="main">
+    <div class="win" style="width: 566px; height: 428px; flex: none"><img src="shots/demo.png" alt=""></div>
+    <div class="grow facts">
+      <div><span class="label">Retrieval</span><b>Any form of a word or phrase</b><span><i>acabar de</i> finds <i>acabamos de</i>, <i>acabo de</i>, <i>acababa de</i>. Tested in 19 languages.</span></div>
+      <div><span class="label">Ranking</span><b>Good clips in the first five: 47% → 60%</b><span>On 12 words nothing was tuned on. NDCG@10: 0.595&nbsp;→&nbsp;0.684.</span></div>
+      <div><span class="label">Evaluation</span><b>An LLM judge, checked against a person</b><span>995 judged clips; kappa 0.63 with a limit of 0.5 set in advance.</span></div>
+      <div><span class="label">Segmentation</span><b>Good passages: 17% → 88%</b><span>A sentence model and pauses instead of rules, on captions without punctuation.</span></div>
+      <div><span class="label">Speech and translation</span><b>Words light up as they are said</b><span>Aligned with their translation. Forced alignment, Whisper and language detection were measured.</span></div>
+    </div>
+  </div>
+  <div class="foot"><b>21 experiments</b> in the repository, negative results included. In real use behind Acervo, a personal dictionary for language learners.</div>
+</div>
+</body>
+</html>

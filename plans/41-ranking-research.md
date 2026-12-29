@@ -1,6 +1,6 @@
 # Plan 41: Ranking as a research project
 
-**Status:** Later. Start when Spanish has about 1,500 videos, or when a second language has judged clips. Track 0 can start as soon as Acervo's clip prompt is done.
+**Status:** Later. Start when Spanish has about 1,500 videos, or when a second language has judged clips. Track 0 can start now that Acervo's clip prompt is measured.
 
 **Depends on:** nothing open. It continues the [ranking experiment](../experiments/ranking-signals/README.md) (Plan 27), so read its report first.
 

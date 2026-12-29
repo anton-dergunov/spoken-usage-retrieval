@@ -1,0 +1,475 @@
+{
+ "events": [
+  {
+   "tStartMs": 500,
+   "dDurationMs": 3240,
+   "segs": [
+    {
+     "utf8": "Aquel"
+    },
+    {
+     "utf8": " lunes",
+     "tOffsetMs": 360
+    },
+    {
+     "utf8": " me",
+     "tOffsetMs": 720
+    },
+    {
+     "utf8": " desperté",
+     "tOffsetMs": 936
+    },
+    {
+     "utf8": " tarde",
+     "tOffsetMs": 1512
+    },
+    {
+     "utf8": " y",
+     "tOffsetMs": 1872
+    },
+    {
+     "utf8": " perdí",
+     "tOffsetMs": 2088
+    },
+    {
+     "utf8": " el",
+     "tOffsetMs": 2448
+    },
+    {
+     "utf8": " autobús.",
+     "tOffsetMs": 2664
+    }
+   ]
+  },
+  {
+   "tStartMs": 5140,
+   "dDurationMs": 3456,
+   "segs": [
+    {
+     "utf8": "Corrí"
+    },
+    {
+     "utf8": " hasta",
+     "tOffsetMs": 360
+    },
+    {
+     "utf8": " la",
+     "tOffsetMs": 720
+    },
+    {
+     "utf8": " estación,",
+     "tOffsetMs": 936
+    },
+    {
+     "utf8": " pero",
+     "tOffsetMs": 1584
+    },
+    {
+     "utf8": " el",
+     "tOffsetMs": 1872
+    },
+    {
+     "utf8": " tren",
+     "tOffsetMs": 2088
+    },
+    {
+     "utf8": " ya",
+     "tOffsetMs": 2376
+    },
+    {
+     "utf8": " se",
+     "tOffsetMs": 2592
+    },
+    {
+     "utf8": " había",
+     "tOffsetMs": 2808
+    },
+    {
+     "utf8": " ido.",
+     "tOffsetMs": 3168
+    }
+   ]
+  },
+  {
+   "tStartMs": 9996,
+   "dDurationMs": 3384,
+   "segs": [
+    {
+     "utf8": "Una"
+    },
+    {
+     "utf8": " señora",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " me",
+     "tOffsetMs": 648
+    },
+    {
+     "utf8": " dijo",
+     "tOffsetMs": 864
+    },
+    {
+     "utf8": " que",
+     "tOffsetMs": 1152
+    },
+    {
+     "utf8": " el",
+     "tOffsetMs": 1368
+    },
+    {
+     "utf8": " siguiente",
+     "tOffsetMs": 1584
+    },
+    {
+     "utf8": " salía",
+     "tOffsetMs": 2232
+    },
+    {
+     "utf8": " en",
+     "tOffsetMs": 2592
+    },
+    {
+     "utf8": " una",
+     "tOffsetMs": 2808
+    },
+    {
+     "utf8": " hora.",
+     "tOffsetMs": 3024
+    }
+   ]
+  },
+  {
+   "tStartMs": 14780,
+   "dDurationMs": 2880,
+   "segs": [
+    {
+     "utf8": "Me"
+    },
+    {
+     "utf8": " senté",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " en",
+     "tOffsetMs": 576
+    },
+    {
+     "utf8": " un",
+     "tOffsetMs": 792
+    },
+    {
+     "utf8": " banco",
+     "tOffsetMs": 1008
+    },
+    {
+     "utf8": " y",
+     "tOffsetMs": 1368
+    },
+    {
+     "utf8": " me",
+     "tOffsetMs": 1584
+    },
+    {
+     "utf8": " comí",
+     "tOffsetMs": 1800
+    },
+    {
+     "utf8": " una",
+     "tOffsetMs": 2088
+    },
+    {
+     "utf8": " manzana.",
+     "tOffsetMs": 2304
+    }
+   ]
+  },
+  {
+   "tStartMs": 19060,
+   "dDurationMs": 3887,
+   "segs": [
+    {
+     "utf8": "De"
+    },
+    {
+     "utf8": " repente",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " vi",
+     "tOffsetMs": 719
+    },
+    {
+     "utf8": " a",
+     "tOffsetMs": 935
+    },
+    {
+     "utf8": " un",
+     "tOffsetMs": 1151
+    },
+    {
+     "utf8": " niño",
+     "tOffsetMs": 1367
+    },
+    {
+     "utf8": " que",
+     "tOffsetMs": 1655
+    },
+    {
+     "utf8": " corría",
+     "tOffsetMs": 1871
+    },
+    {
+     "utf8": " detrás",
+     "tOffsetMs": 2303
+    },
+    {
+     "utf8": " de",
+     "tOffsetMs": 2735
+    },
+    {
+     "utf8": " un",
+     "tOffsetMs": 2951
+    },
+    {
+     "utf8": " globo",
+     "tOffsetMs": 3167
+    },
+    {
+     "utf8": " rojo.",
+     "tOffsetMs": 3527
+    }
+   ]
+  },
+  {
+   "tStartMs": 24347,
+   "dDurationMs": 3168,
+   "segs": [
+    {
+     "utf8": "Su"
+    },
+    {
+     "utf8": " madre",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " corrió",
+     "tOffsetMs": 576
+    },
+    {
+     "utf8": " tras",
+     "tOffsetMs": 1008
+    },
+    {
+     "utf8": " él",
+     "tOffsetMs": 1296
+    },
+    {
+     "utf8": " y",
+     "tOffsetMs": 1512
+    },
+    {
+     "utf8": " lo",
+     "tOffsetMs": 1728
+    },
+    {
+     "utf8": " agarró",
+     "tOffsetMs": 1944
+    },
+    {
+     "utf8": " de",
+     "tOffsetMs": 2376
+    },
+    {
+     "utf8": " la",
+     "tOffsetMs": 2592
+    },
+    {
+     "utf8": " mano.",
+     "tOffsetMs": 2808
+    }
+   ]
+  },
+  {
+   "tStartMs": 28915,
+   "dDurationMs": 3888,
+   "segs": [
+    {
+     "utf8": "No"
+    },
+    {
+     "utf8": " hace",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " falta",
+     "tOffsetMs": 504
+    },
+    {
+     "utf8": " correr",
+     "tOffsetMs": 864
+    },
+    {
+     "utf8": " tanto,",
+     "tOffsetMs": 1296
+    },
+    {
+     "utf8": " le",
+     "tOffsetMs": 1728
+    },
+    {
+     "utf8": " dijo,",
+     "tOffsetMs": 1944
+    },
+    {
+     "utf8": " el",
+     "tOffsetMs": 2304
+    },
+    {
+     "utf8": " globo",
+     "tOffsetMs": 2520
+    },
+    {
+     "utf8": " no",
+     "tOffsetMs": 2880
+    },
+    {
+     "utf8": " tiene",
+     "tOffsetMs": 3096
+    },
+    {
+     "utf8": " prisa.",
+     "tOffsetMs": 3456
+    }
+   ]
+  },
+  {
+   "tStartMs": 34203,
+   "dDurationMs": 1079,
+   "segs": [
+    {
+     "utf8": "Todos"
+    },
+    {
+     "utf8": " nos",
+     "tOffsetMs": 360
+    },
+    {
+     "utf8": " reímos.",
+     "tOffsetMs": 576
+    }
+   ]
+  },
+  {
+   "tStartMs": 36682,
+   "dDurationMs": 1600,
+   "segs": [
+    {
+     "utf8": "Corre"
+    },
+    {
+     "utf8": " brunalto",
+     "tOffsetMs": 200
+    },
+    {
+     "utf8": " semiclo,",
+     "tOffsetMs": 520
+    },
+    {
+     "utf8": " eh,",
+     "tOffsetMs": 840
+    },
+    {
+     "utf8": " corre",
+     "tOffsetMs": 960
+    },
+    {
+     "utf8": " del",
+     "tOffsetMs": 1160
+    },
+    {
+     "utf8": " pardeño.",
+     "tOffsetMs": 1280
+    }
+   ]
+  },
+  {
+   "tStartMs": 39682,
+   "dDurationMs": 2735,
+   "segs": [
+    {
+     "utf8": "Al"
+    },
+    {
+     "utf8": " final",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " llegué",
+     "tOffsetMs": 576
+    },
+    {
+     "utf8": " a",
+     "tOffsetMs": 1008
+    },
+    {
+     "utf8": " la",
+     "tOffsetMs": 1224
+    },
+    {
+     "utf8": " oficina",
+     "tOffsetMs": 1440
+    },
+    {
+     "utf8": " a",
+     "tOffsetMs": 1943
+    },
+    {
+     "utf8": " las",
+     "tOffsetMs": 2159
+    },
+    {
+     "utf8": " diez.",
+     "tOffsetMs": 2375
+    }
+   ]
+  },
+  {
+   "tStartMs": 43817,
+   "dDurationMs": 2952,
+   "segs": [
+    {
+     "utf8": "Mi"
+    },
+    {
+     "utf8": " jefa",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " solo",
+     "tOffsetMs": 504
+    },
+    {
+     "utf8": " me",
+     "tOffsetMs": 792
+    },
+    {
+     "utf8": " preguntó",
+     "tOffsetMs": 1008
+    },
+    {
+     "utf8": " si",
+     "tOffsetMs": 1584
+    },
+    {
+     "utf8": " había",
+     "tOffsetMs": 1800
+    },
+    {
+     "utf8": " desayunado.",
+     "tOffsetMs": 2160
+    }
+   ]
+  }
+ ]
+}

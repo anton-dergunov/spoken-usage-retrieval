@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  Source of judging.png. The numbers are from evaluation/clips-v1/README.md and its results.json. The example clips are
+  quoted there as clips on which the judge and the person agree.
+  Render with render.sh judging.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="picture-size" content="960x600">
+<title>Evaluation</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.steps { display: flex; gap: 10px; align-items: stretch; }
+.steps > div { flex: 1 1 0; border: 1px solid var(--rule); border-radius: 9px; padding: 8px 12px; font-size: 11.4px; line-height: 1.38; color: var(--ink-2); }
+.steps > i { align-self: center; font: 18px/1 var(--sans); color: var(--core); }
+.steps strong { display: block; font: 600 21px/1.2 var(--serif); color: var(--core); }
+.steps b { display: block; font-size: 12.4px; color: var(--ink); }
+.m { background: none; border-color: var(--rule); display: flex; flex-direction: column; }
+.m table { flex: 1; width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
+.m th { font: 600 11.6px var(--sans); color: var(--ink-2); }
+.m tr:first-child { height: 22px; }
+.m td + td, .m th + td { text-align: center; font: 600 19px var(--serif); border-radius: 5px; }
+.m p { margin-top: 8px; }
+.k { display: flex; gap: 16px; align-items: center; }
+.k strong { flex: none; font: 600 27px/1 var(--serif); color: #083E38; }
+.ex { flex: 1; background: none; border-color: var(--rule); display: flex; flex-direction: column; justify-content: space-around; }
+.ex p { display: flex; gap: 10px; align-items: center; }
+.ex i { font: 12.6px var(--serif); color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="head">
+    <span class="kicker">Evaluation</span>
+    <h1>A language model grades the clips. How far can it be trusted?</h1>
+    <span class="sub">Ranking needs labels, and labels cost time. A model judged every clip, and a person a sample of them, blind.</span>
+  </div>
+  <div class="main stack">
+    <div class="steps">
+      <div><strong>40</strong><b>Spanish words</b>common, middle and rare; 30 with several meanings</div><i>→</i>
+      <div><strong>995</strong><b>clips from real searches</b>the first 20 results, and random others</div><i>→</i>
+      <div><strong>2–3×</strong><b>graded by Claude Opus</b>good, usable or bad, and which meaning; a third time if two passes differ</div><i>→</i>
+      <div><strong>80</strong><b>graded by a person</b>by ear, without seeing the model’s answer</div>
+    </div>
+    <div class="row" style="flex: 1; min-height: 0">
+      <div class="box m" style="width: 330px"><span class="label">50 random clips: person against model</span>
+        <table><tr><td></td><th>good</th><th>usable</th><th>bad</th></tr>
+        <tr><th>good</th><td style="background: rgba(14,110,100,0.80); color: #fff">16</td><td style="background: rgba(14,110,100,0.38); color: #132220">7</td><td style="background: rgba(14,110,100,0.06); color: #132220">0</td></tr>
+        <tr><th>usable</th><td style="background: rgba(14,110,100,0.15); color: #132220">2</td><td style="background: rgba(14,110,100,0.48); color: #132220">9</td><td style="background: rgba(14,110,100,0.24); color: #132220">4</td></tr>
+        <tr><th>bad</th><td style="background: rgba(14,110,100,0.06); color: #132220">0</td><td style="background: rgba(14,110,100,0.20); color: #132220">3</td><td style="background: rgba(14,110,100,0.48); color: #132220">9</td></tr></table>
+        <p>Rows: the person. Columns: the model.<br><b>No clip was good for one and bad for the other.</b></p></div>
+      <div class="col grow">
+        <div class="box fact"><div class="k"><strong>κ = 0.63</strong><span><b>Agreement on “good or usable”, chance removed.</b> The limit was 0.5. The 95% interval, 0.34 to 0.84, is wide: 50 clips are few, so small differences between two rankings are not believed.</span></div></div>
+        <div class="box ex"><span class="label">What the grades mean</span>
+          <p><span class="grade good">good</span><span><i>El pobre se resbaló y cayó al vacío.</i> Heard once and understood.</span></p>
+          <p><span class="grade usable">usable</span><span><i>llevo ya 8 años con él</i> Right meaning, but dull or rough at an edge.</span></p>
+          <p><span class="grade bad">bad</span><span><i>para mí bailar bailar correr</i> Not understandable alone, or misheard.</span></p></div>
+        <div class="box"><span class="label">Kept honest</span><b>12 of the 40 words were set aside</b> and opened once, at the end. The word is the unit of evidence, not the clip. Every ranking’s first 20 are judged completely before two are compared.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Prompt, raw replies, labels and scripts are committed, so every number can be rebuilt. The model reads and cannot hear. &nbsp;<span class="exp">evaluation/clips-v1</span></div>
+</div>
+</body>
+</html>

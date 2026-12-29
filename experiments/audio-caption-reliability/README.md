@@ -4,8 +4,8 @@
 claimed.** A pilot of 48 segments was sampled, transcribed, scored, and manually reviewed on
 2026-09-07. It found a defect in this project's own audio acquisition that corrupted part of the
 sample, so the caption-quality numbers it produced do not measure caption quality. The pilot
-succeeded at what a pilot is for. [`experiments/index.md`](../index.md) therefore still has no row
-for this experiment.
+succeeded at what a pilot is for. [`experiments/index.md`](../index.md) lists it as an
+invalid pilot.
 
 Implements the benchmark half of
 [the caption experiment](../caption-sources/README.md).

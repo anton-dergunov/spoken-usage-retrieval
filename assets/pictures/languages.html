@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+  Source of languages.png. The numbers and examples are from experiments/word-search-by-language/README.md; "estar" is from
+  experiments/morphological-retrieval, the storage and the ten languages from
+  experiments/morphological-retrieval-multilingual.
+  Render with render.sh languages.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="picture-size" content="960x600">
+<title>Finding a word in 19 languages</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.ch { background: none; border-color: var(--rule); display: flex; flex-direction: column; }
+.ch p { font-size: 11.4px; margin-top: 8px; }
+.lg { display: flex; gap: 16px; font-size: 11.4px; margin: 2px 0 6px; }
+.lg span { display: flex; align-items: center; gap: 6px; }
+.lg u, .lg em, .d u, .d em { display: block; width: 11px; height: 11px; border-radius: 50%; }
+.lg u, .d u { background: #fff; border: 2px solid #7F948E; }
+.lg em, .d em { background: var(--core); }
+.db { flex: 1; display: grid; grid-template-columns: max-content 1fr; gap: 0 26px; align-items: center; padding-right: 36px; }
+.db .n { text-align: right; font-size: 12px; }
+.d { position: relative; height: 34px; }
+.d::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; border-top: 1px solid var(--rule-soft); }
+.d i { position: absolute; top: 12px; height: 3px; background: var(--core-line); }
+.d u, .d em { position: absolute; top: 8px; margin-left: -5px; }
+.d small { position: absolute; top: 20px; transform: translateX(-50%); font: 400 11px var(--sans); color: var(--ink-3); }
+.d small.a { top: 5px; transform: none; margin-left: 10px; font-weight: 600; color: var(--ink); }
+.box p + p { margin-top: 6px; }
+.cj { font-family: "PingFang SC", "Hiragino Sans", sans-serif; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="head">
+    <span class="kicker">Retrieval in 19 languages</span>
+    <h1>What is a word, when the script does not separate them?</h1>
+    <span class="sub">Search a dictionary headword: is the sentence written for it found? About 800 sentences per language, with targets set in advance.</span>
+  </div>
+  <div class="main">
+    <div class="box ch grow"><span class="label">Sentences found by their own headword, %</span>
+      <div class="lg"><span><u></u>before</span><span><em></em>after</span></div>
+      <div class="db"><span class="n"><b>Chinese</b> 中文</span><div class="d"><i style="left: 1.9%; width: 98.1%"></i><u style="left: 1.9%"></u><em style="left: 100%"></em><small style="left: 1.9%">1.9</small><small class="a" style="left: 100%">100%</small></div><span class="n"><b>Japanese</b> 日本語</span><div class="d"><i style="left: 2.3%; width: 97.0%"></i><u style="left: 2.3%"></u><em style="left: 99.3%"></em><small style="left: 2.3%">2.3</small><small class="a" style="left: 99.3%">99.3%</small></div><span class="n"><b>Thai</b> ไทย</span><div class="d"><i style="left: 8.6%; width: 91.10000000000001%"></i><u style="left: 8.6%"></u><em style="left: 99.7%"></em><small style="left: 8.6%">8.6</small><small class="a" style="left: 99.7%">99.7%</small></div><span class="n"><b>Korean</b> 한국어</span><div class="d"><i style="left: 12.4%; width: 86.69999999999999%"></i><u style="left: 12.4%"></u><em style="left: 99.1%"></em><small style="left: 12.4%">12.4</small><small class="a" style="left: 99.1%">99.1%</small></div><span class="n"><b>Arabic</b> العربية</span><div class="d"><i style="left: 4.8%; width: 77.7%"></i><u style="left: 4.8%"></u><em style="left: 82.5%"></em><small style="left: 4.8%">4.8</small><small class="a" style="left: 82.5%">82.5%</small></div><span class="n"><b>Hindi</b> हिन्दी</span><div class="d"><i style="left: 78.5%; width: 16.099999999999994%"></i><u style="left: 78.5%"></u><em style="left: 94.6%"></em><small style="left: 78.5%">78.5</small><small class="a" style="left: 94.6%">94.6%</small></div></div>
+      <p>Unchanged at 88–99%: German, English, Greek, Spanish, French, Indonesian, Italian, Dutch, Polish, Portuguese, Russian and Turkish. Vietnamese stays at 100%, now without the wrong tones.</p></div>
+    <div class="col" style="width: 372px">
+      <div class="box"><span class="label">Characters find, a word splitter ranks</span>
+        <p>A splitter alone misses words, because it joins what a learner looks up apart: <b class="cj">墙</b> (wall) inside <b class="cj">墙上</b> (on the wall). Alone it found 76% of the Chinese sentences.</p>
+        <p>Characters alone cannot tell a word from part of another: <b class="cj">葡萄</b> (grape) in <b class="cj">葡萄牙</b> (Portugal). So both are kept, and whole words come first.</p></div>
+      <div class="box"><span class="label">Forms of one word</span>
+        <p>Looking up <i>estar</i> by its lemma found <b>499</b> uses instead of <b>24</b>, in ten Spanish videos.</p></div>
+      <div class="box fact" style="flex: 1"><span class="label">What it takes</span>
+        <p><b>Light analysers by default</b>, a neural one (Stanza) as an option. Stanza led in ten languages on Universal Dependencies, but was not needed to find words.</p>
+        <p><b>Word positions instead of stored phrases</b> made the index 85% smaller, with the same results.</p></div>
+    </div>
+  </div>
+  <div class="foot">Arabic is the weak one: irregular plurals and most verb forms are not found, and 12 of 30 matches by dictionary form were wrong. &nbsp;<span class="exp">experiments/word-search-by-language</span></div>
+</div>
+</body>
+</html>

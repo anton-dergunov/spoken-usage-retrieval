@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "spoken-usage-retrieval"
 version = "0.13.0"
-description = "A multilingual prototype for retrieving real usage from timestamped video captions"
+description = "Search and ranking over native speech: real uses of a word or phrase, played at the moment they are said"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
@@ -14,8 +14,8 @@ keywords = [
   "captions",
   "information-retrieval",
   "language-learning",
+  "ranking",
   "speech",
-  "youtube",
 ]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -43,7 +43,7 @@ dependencies = [
 Homepage = "https://github.com/anton-dergunov/spoken-usage-retrieval"
 Repository = "https://github.com/anton-dergunov/spoken-usage-retrieval"
 Issues = "https://github.com/anton-dergunov/spoken-usage-retrieval/issues"
-Roadmap = "https://github.com/anton-dergunov/spoken-usage-retrieval/blob/main/docs/plans/README.md"
+Roadmap = "https://github.com/anton-dergunov/spoken-usage-retrieval/blob/main/plans/README.md"
 
 [project.scripts]
 speech-retrieval = "speech_retrieval.cli:main"

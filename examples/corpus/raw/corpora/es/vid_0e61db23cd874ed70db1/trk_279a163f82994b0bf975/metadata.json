@@ -1,0 +1,27 @@
+{
+  "cache_schema_version": 1,
+  "catalogue_schema_version": 1,
+  "catalogue_id": "es",
+  "source_language": "es",
+  "video_key": "vid_0e61db23cd874ed70db1",
+  "track_id": "trk_279a163f82994b0bf975",
+  "video_id": "ejemplo-estacion",
+  "provider": "youtube",
+  "url": "https://example.test/ejemplo-estacion",
+  "title": "El tren de las ocho",
+  "channel_id": "ejemplo-b",
+  "channel": "Ejemplo B",
+  "channel_config_id": "ejemplo-b",
+  "duration": 49,
+  "upload_date": "20260101",
+  "thumbnail": null,
+  "varieties": [
+    "Mexico"
+  ],
+  "speech_style": [
+    "storytelling"
+  ],
+  "caption_kind": "automatic",
+  "caption_language": "es",
+  "content_sha256": "da6bb2e5d4d6e5e1911e6e0e74aecd4d15a84cd838cbd71baed819adf10d8ea4"
+}

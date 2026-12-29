@@ -2,7 +2,7 @@
 
 Open work only. Each numbered plan can be carried out in one focused development session, or a few.
 A completed plan is deleted once anything lasting in it has moved into [`docs/`](../docs/). Git
-history keeps the full text, and numbers are not reused: Plans 01–08, 19–28, 32 and 37–40 are completed work.
+history keeps the full text, and numbers are not reused: Plans 01–08, 19–28, 31, 32 and 37–40 are completed work.
 
 The open plans were renumbered in December 2026 to follow the order of work. Old commits and reports use the old
 numbers: 09→28, 10→29, 11→26, 12→27, 13→33, 14→24 and 32, 15→31, 16→30, 17→23 and 25, 18→34. Plan 36 was the second half of 32.
@@ -50,6 +50,8 @@ documented negative result; they do not have to justify shipping a model.
 
 ## Open plans
 
+**The work rests until the corpus is larger.** It grows by itself for the first months of 2027. Then ranking goes on, with Plan 41 first. Audio waits too.
+
 In the order of work. Everything serves one path: a video's captions are cut into **passages**, more
 videos give more to choose from (every update now adds some), search **ranks** them ([measured](../experiments/ranking-signals/README.md) on the [judged clips](../evaluation/clips-v1/README.md); 41 and 33 go on), Acervo's model **chooses** one or none, and the player shows it
 in time with the voice. What is said just before and after it comes along as context. The captions are YouTube's automatic ones, except in Chinese, where they come from the creators:
@@ -63,7 +65,6 @@ speech recognition (35) and the job queue (36). The times of Chinese words are e
 | Plan | Status | Depends on | Needs the owner | Outcome |
 | --- | --- | --- | --- | --- |
 | Clips again (`docs/plans/clip-prompt.md` in Acervo's repository) | Later | a larger corpus | A little | The words without a clip searched once more, and the choice measured in more languages. |
-| [31 · Release and public evidence](31-release-and-public-evidence.md) | Planned | — | Little | Documentation, licenses and reports ready for the public. |
 | [33 · Learned reranker](33-learned-multilingual-reranker.md) | Optional | 41 (track 1) | No | A neural ranker. The experiment may run for the research; it ships only for a clear gain. |
 | [41 · Ranking research](41-ranking-research.md) | Later | about 1,500 Spanish videos | A little | What makes a good example, tried in depth: more judged words, learned rankers, meanings, sound, other languages. |
 

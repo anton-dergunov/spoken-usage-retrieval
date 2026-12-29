@@ -924,7 +924,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/unicode/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/unicode/dual.sqlite3",
           "build_seconds": 0.941266,
           "size_bytes": 21999616,
           "dbstat_bytes": {
@@ -959,7 +959,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/unicode/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/unicode/partial.sqlite3",
           "build_seconds": 0.857048,
           "size_bytes": 17141760,
           "dbstat_bytes": {
@@ -999,7 +999,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/unicode/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/unicode/token.sqlite3",
           "build_seconds": 0.080683,
           "size_bytes": 4481024,
           "dbstat_bytes": {
@@ -1039,23 +1039,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-train.conllu",
             "sha256": "d68e06122a702464c613076523d56740f047e5bbe89dd90ec32737e04d952143"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-dev.conllu",
             "sha256": "39239e0a60db3ae68f4b7036189f11b6692741d10ff8240dd91f74f2760d90f8"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-test.conllu",
             "sha256": "fa024f43dc5da3c5ac02563bc9bd0e974f46cbb1560823976a8f342a37dc494a"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/README.md",
             "sha256": "c2dc7edaf5937d18cb3ff142410fde7460e32faa69b2bd0a041abc3f957da281"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/LICENSE.txt",
             "sha256": "b3d1b0f4c6ae151f7eb78738f46ebd5ee140f8a7f76501ba26af123140d35ae7"
           }
         }
@@ -1435,7 +1435,7 @@
         "analyzer_disk_bytes": 441856,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/.venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/en.plzma",
+            "path": ".venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/en.plzma",
             "size_bytes": 441856,
             "sha256": "a68264d94f290af60911081927a6af2fe7715a197ee46f5f011ad0a664590b14"
           }
@@ -2279,7 +2279,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/simplemma/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/simplemma/dual.sqlite3",
           "build_seconds": 1.863385,
           "size_bytes": 36655104,
           "dbstat_bytes": {
@@ -2318,7 +2318,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/simplemma/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/simplemma/partial.sqlite3",
           "build_seconds": 1.442401,
           "size_bytes": 26988544,
           "dbstat_bytes": {
@@ -2362,7 +2362,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/simplemma/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/simplemma/token.sqlite3",
           "build_seconds": 0.208824,
           "size_bytes": 9175040,
           "dbstat_bytes": {
@@ -2406,23 +2406,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-train.conllu",
             "sha256": "d68e06122a702464c613076523d56740f047e5bbe89dd90ec32737e04d952143"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-dev.conllu",
             "sha256": "39239e0a60db3ae68f4b7036189f11b6692741d10ff8240dd91f74f2760d90f8"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-test.conllu",
             "sha256": "fa024f43dc5da3c5ac02563bc9bd0e974f46cbb1560823976a8f342a37dc494a"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/README.md",
             "sha256": "c2dc7edaf5937d18cb3ff142410fde7460e32faa69b2bd0a041abc3f957da281"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/LICENSE.txt",
             "sha256": "b3d1b0f4c6ae151f7eb78738f46ebd5ee140f8a7f76501ba26af123140d35ae7"
           }
         }
@@ -2831,27 +2831,27 @@
         "analyzer_disk_bytes": 134028699,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/en/lemma/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/en/lemma/combined_nocharlm.pt",
             "size_bytes": 2465184,
             "sha256": "775d42962ae209d4ff2fc3a799a9438333a44aa6ede3a7368dc07afd573d79d3"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/en/mwt/combined.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/en/mwt/combined.pt",
             "size_bytes": 509238,
             "sha256": "5f7579111def1f6212c98fa8154ff964bf0eafb9218845ecfa3a1d5a931be237"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/en/pos/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/en/pos/combined_nocharlm.pt",
             "size_bytes": 23692310,
             "sha256": "de777e494a74b387b3f64682a216b3497dbdbf76f7e69efca0ea1e16915fbf2d"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/en/pretrain/conll17.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/en/pretrain/conll17.pt",
             "size_bytes": 106701210,
             "sha256": "edde4c195f91ba45aab3f3a6254202011f284559da8a5ead5e62ce522f819c5e"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/en/tokenize/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/en/tokenize/combined_nocharlm.pt",
             "size_bytes": 660757,
             "sha256": "0b67d0cc24bf9461176d854ca891706616a6eea3a7f698ccf085fcf559fa87ec"
           }
@@ -3697,7 +3697,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/stanza/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/stanza/dual.sqlite3",
           "build_seconds": 1.818538,
           "size_bytes": 37097472,
           "dbstat_bytes": {
@@ -3736,7 +3736,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/stanza/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/stanza/partial.sqlite3",
           "build_seconds": 1.491149,
           "size_bytes": 27344896,
           "dbstat_bytes": {
@@ -3780,7 +3780,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/stanza/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/stanza/token.sqlite3",
           "build_seconds": 0.259578,
           "size_bytes": 9981952,
           "dbstat_bytes": {
@@ -3824,23 +3824,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-train.conllu",
             "sha256": "d68e06122a702464c613076523d56740f047e5bbe89dd90ec32737e04d952143"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-dev.conllu",
             "sha256": "39239e0a60db3ae68f4b7036189f11b6692741d10ff8240dd91f74f2760d90f8"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-test.conllu",
             "sha256": "fa024f43dc5da3c5ac02563bc9bd0e974f46cbb1560823976a8f342a37dc494a"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/README.md",
             "sha256": "c2dc7edaf5937d18cb3ff142410fde7460e32faa69b2bd0a041abc3f957da281"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/LICENSE.txt",
             "sha256": "b3d1b0f4c6ae151f7eb78738f46ebd5ee140f8a7f76501ba26af123140d35ae7"
           }
         }
@@ -4797,7 +4797,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/unicode/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/unicode/dual.sqlite3",
           "build_seconds": 2.310757,
           "size_bytes": 48390144,
           "dbstat_bytes": {
@@ -4832,7 +4832,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/unicode/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/unicode/partial.sqlite3",
           "build_seconds": 2.012034,
           "size_bytes": 36716544,
           "dbstat_bytes": {
@@ -4872,7 +4872,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/unicode/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/unicode/token.sqlite3",
           "build_seconds": 0.151852,
           "size_bytes": 6955008,
           "dbstat_bytes": {
@@ -4912,23 +4912,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-train.conllu",
             "sha256": "47b6fc49d6ed48a016e7fa5ad9f5c7ecf3ec21e9db005df3ea14d10f07c6deb6"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-dev.conllu",
             "sha256": "1a132068062edf2654fb45b41cd4c59ba7e5c18e7c5f642ed5a9cc351fd9f0fe"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-test.conllu",
             "sha256": "679f1c05ca654aa26801c80319df45f8f97606718fb534b91755b48f3e67fa6f"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/README.md",
             "sha256": "695eeb9e89e7da50f08a9831c5e95063d124f873d8e47ded77c461790af467e2"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/LICENSE.txt",
             "sha256": "653702c7fdee69f7d7a439c9ba4c178c26e745479f6e6d2943bed1a9b9c7bf67"
           }
         }
@@ -5296,7 +5296,7 @@
         "analyzer_disk_bytes": 1772196,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/.venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/es.plzma",
+            "path": ".venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/es.plzma",
             "size_bytes": 1772196,
             "sha256": "c2dfb501d391d02b840000b2d2a502151a1d0b21b7a9c729336378e408e3a2b3"
           }
@@ -6186,7 +6186,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/simplemma/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/simplemma/dual.sqlite3",
           "build_seconds": 4.646652,
           "size_bytes": 83668992,
           "dbstat_bytes": {
@@ -6225,7 +6225,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/simplemma/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/simplemma/partial.sqlite3",
           "build_seconds": 3.820372,
           "size_bytes": 60391424,
           "dbstat_bytes": {
@@ -6269,7 +6269,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/simplemma/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/simplemma/token.sqlite3",
           "build_seconds": 0.392322,
           "size_bytes": 14409728,
           "dbstat_bytes": {
@@ -6313,23 +6313,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-train.conllu",
             "sha256": "47b6fc49d6ed48a016e7fa5ad9f5c7ecf3ec21e9db005df3ea14d10f07c6deb6"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-dev.conllu",
             "sha256": "1a132068062edf2654fb45b41cd4c59ba7e5c18e7c5f642ed5a9cc351fd9f0fe"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-test.conllu",
             "sha256": "679f1c05ca654aa26801c80319df45f8f97606718fb534b91755b48f3e67fa6f"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/README.md",
             "sha256": "695eeb9e89e7da50f08a9831c5e95063d124f873d8e47ded77c461790af467e2"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/LICENSE.txt",
             "sha256": "653702c7fdee69f7d7a439c9ba4c178c26e745479f6e6d2943bed1a9b9c7bf67"
           }
         }
@@ -6725,27 +6725,27 @@
         "analyzer_disk_bytes": 134246151,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/es/lemma/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/es/lemma/combined_nocharlm.pt",
             "size_bytes": 3000556,
             "sha256": "f2e685643da60bdc2cbf6f8beb28ed92ae6478b837ed23daa17078a2745939f9"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/es/mwt/combined.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/es/mwt/combined.pt",
             "size_bytes": 637950,
             "sha256": "78bc57ae18ee8d6c9cfeb1baf0f732d88d1b266347df72bdb979391fbd3c5905"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/es/pos/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/es/pos/combined_nocharlm.pt",
             "size_bytes": 23049150,
             "sha256": "c36d4bb92c349880976a2f49ec3cc86188a06f18a5c013623d22cee2e3132dcd"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/es/pretrain/conll17.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/es/pretrain/conll17.pt",
             "size_bytes": 106892748,
             "sha256": "d0c4fbb5a061f5fcca8855efbae04358313a1f00526e1a744986f5180c80846b"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/es/tokenize/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/es/tokenize/combined_nocharlm.pt",
             "size_bytes": 665747,
             "sha256": "7666bc5c1c171ded6c53e4c6f8f5fdb15960e7d58a3ac7b06141f0afe1ebe747"
           }
@@ -7643,7 +7643,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/stanza/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/stanza/dual.sqlite3",
           "build_seconds": 4.755194,
           "size_bytes": 85102592,
           "dbstat_bytes": {
@@ -7682,7 +7682,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/stanza/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/stanza/partial.sqlite3",
           "build_seconds": 3.63931,
           "size_bytes": 61419520,
           "dbstat_bytes": {
@@ -7726,7 +7726,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/stanza/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/stanza/token.sqlite3",
           "build_seconds": 0.457006,
           "size_bytes": 16023552,
           "dbstat_bytes": {
@@ -7770,23 +7770,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-train.conllu",
             "sha256": "47b6fc49d6ed48a016e7fa5ad9f5c7ecf3ec21e9db005df3ea14d10f07c6deb6"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-dev.conllu",
             "sha256": "1a132068062edf2654fb45b41cd4c59ba7e5c18e7c5f642ed5a9cc351fd9f0fe"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-test.conllu",
             "sha256": "679f1c05ca654aa26801c80319df45f8f97606718fb534b91755b48f3e67fa6f"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/README.md",
             "sha256": "695eeb9e89e7da50f08a9831c5e95063d124f873d8e47ded77c461790af467e2"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/LICENSE.txt",
             "sha256": "653702c7fdee69f7d7a439c9ba4c178c26e745479f6e6d2943bed1a9b9c7bf67"
           }
         }
@@ -8714,7 +8714,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/unicode/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/unicode/dual.sqlite3",
           "build_seconds": 0.268291,
           "size_bytes": 7872512,
           "dbstat_bytes": {
@@ -8749,7 +8749,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/unicode/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/unicode/partial.sqlite3",
           "build_seconds": 0.487017,
           "size_bytes": 5877760,
           "dbstat_bytes": {
@@ -8789,7 +8789,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/unicode/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/unicode/token.sqlite3",
           "build_seconds": 0.021887,
           "size_bytes": 962560,
           "dbstat_bytes": {
@@ -8829,23 +8829,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-train.conllu",
             "sha256": "4b9a87b1b7e6e7003219df1d3ccca87ffaca0f00a6055b12b1857df5373589d2"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-dev.conllu",
             "sha256": "9221e5084cc6a1b1540671cfbd2fc0456efc223b2fe8dd2146c2bad921be02d4"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-test.conllu",
             "sha256": "eee5a599b429658b6ee8582fae9993eb07161247fc64bad57d16b2050ed4eb1a"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/README.md",
             "sha256": "d1a541bb6790fc3d02ed70a281bd4320593b98b8b06ed71371004c98bd74e37d"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/LICENSE.txt",
             "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
           }
         }
@@ -9219,7 +9219,7 @@
         "analyzer_disk_bytes": 704952,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/.venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/fr.plzma",
+            "path": ".venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/fr.plzma",
             "size_bytes": 704952,
             "sha256": "c72ce4ebc4da61316c22622455f701732e9f3f5eac82876cd34a3660704f4574"
           }
@@ -10072,7 +10072,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/simplemma/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/simplemma/dual.sqlite3",
           "build_seconds": 0.795437,
           "size_bytes": 13975552,
           "dbstat_bytes": {
@@ -10111,7 +10111,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/simplemma/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/simplemma/partial.sqlite3",
           "build_seconds": 0.440049,
           "size_bytes": 10002432,
           "dbstat_bytes": {
@@ -10155,7 +10155,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/simplemma/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/simplemma/token.sqlite3",
           "build_seconds": 0.063926,
           "size_bytes": 2068480,
           "dbstat_bytes": {
@@ -10199,23 +10199,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-train.conllu",
             "sha256": "4b9a87b1b7e6e7003219df1d3ccca87ffaca0f00a6055b12b1857df5373589d2"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-dev.conllu",
             "sha256": "9221e5084cc6a1b1540671cfbd2fc0456efc223b2fe8dd2146c2bad921be02d4"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-test.conllu",
             "sha256": "eee5a599b429658b6ee8582fae9993eb07161247fc64bad57d16b2050ed4eb1a"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/README.md",
             "sha256": "d1a541bb6790fc3d02ed70a281bd4320593b98b8b06ed71371004c98bd74e37d"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/LICENSE.txt",
             "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
           }
         }
@@ -10617,27 +10617,27 @@
         "analyzer_disk_bytes": 130549915,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/fr/lemma/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/fr/lemma/combined_nocharlm.pt",
             "size_bytes": 2767872,
             "sha256": "b60297a269f74cf882a6ec1f8b51e7815affccce0025df5b5a876fc06b8440d2"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/fr/mwt/combined.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/fr/mwt/combined.pt",
             "size_bytes": 544913,
             "sha256": "b371696d3b9f5d6a33cf9984b0109cefa6eb62eeea0eb9a31611fc77e12cd0b3"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/fr/pos/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/fr/pos/combined_nocharlm.pt",
             "size_bytes": 19664115,
             "sha256": "90b6c788b0d69cb28ff4b66be31fe045e6c54dcb47ae0f0ea090e237eb96dc24"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/fr/pretrain/conll17.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/fr/pretrain/conll17.pt",
             "size_bytes": 106908071,
             "sha256": "c8c456c1a48fba32d4ab827ae7d3fec40457f58ead7e1977b6267afc37474a3c"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/fr/tokenize/combined.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/fr/tokenize/combined.pt",
             "size_bytes": 664944,
             "sha256": "a176ca2901b2d541826d17fd436258c326fd2c640ef7d2df7eaf639e5d4aa34b"
           }
@@ -11495,7 +11495,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/stanza/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/stanza/dual.sqlite3",
           "build_seconds": 0.679704,
           "size_bytes": 16113664,
           "dbstat_bytes": {
@@ -11534,7 +11534,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/stanza/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/stanza/partial.sqlite3",
           "build_seconds": 0.923529,
           "size_bytes": 11513856,
           "dbstat_bytes": {
@@ -11578,7 +11578,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/stanza/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/stanza/token.sqlite3",
           "build_seconds": 0.08302,
           "size_bytes": 3149824,
           "dbstat_bytes": {
@@ -11622,23 +11622,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-train.conllu",
             "sha256": "4b9a87b1b7e6e7003219df1d3ccca87ffaca0f00a6055b12b1857df5373589d2"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-dev.conllu",
             "sha256": "9221e5084cc6a1b1540671cfbd2fc0456efc223b2fe8dd2146c2bad921be02d4"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-test.conllu",
             "sha256": "eee5a599b429658b6ee8582fae9993eb07161247fc64bad57d16b2050ed4eb1a"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/README.md",
             "sha256": "d1a541bb6790fc3d02ed70a281bd4320593b98b8b06ed71371004c98bd74e37d"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/LICENSE.txt",
             "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
           }
         }
@@ -12547,7 +12547,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ja/unicode/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/ja/unicode/dual.sqlite3",
           "build_seconds": 0.020476,
           "size_bytes": 1142784,
           "dbstat_bytes": {
@@ -12582,7 +12582,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ja/unicode/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/ja/unicode/partial.sqlite3",
           "build_seconds": 0.015844,
           "size_bytes": 811008,
           "dbstat_bytes": {
@@ -12622,7 +12622,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ja/unicode/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/ja/unicode/token.sqlite3",
           "build_seconds": 0.004776,
           "size_bytes": 307200,
           "dbstat_bytes": {
@@ -12662,23 +12662,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-train.conllu",
             "sha256": "1f62d53dfc31610c0f4d2b49a2990f9086eb9758d81f6d3e606dab086c901baa"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-dev.conllu",
             "sha256": "6bd2417cf8b716f0705bf9bd69e6e456d4dd507e3f6fb3e2388fcf64f6fabb0c"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-test.conllu",
             "sha256": "ece9979804365bac228003e859d976e48634f2f9b71dc771a2f07079e8e65659"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/README.md",
             "sha256": "a4a76bf936052f54cc3ff47b5a760986b91054a2bc58879da319958d0b841b64"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/LICENSE.txt",
             "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
           }
         }
@@ -13082,22 +13082,22 @@
         "analyzer_disk_bytes": 132704255,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/ja/lemma/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/ja/lemma/combined_nocharlm.pt",
             "size_bytes": 5192611,
             "sha256": "a4bf090a9c36fbfb0cce1e47a9f29527552ec876c5f7b4467986c553b44d1194"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/ja/pos/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/ja/pos/combined_nocharlm.pt",
             "size_bytes": 18770951,
             "sha256": "be69eeeeb22e16a0e3cacf6547eb512a564f012844889d0d68508a22cd30e1c9"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/ja/pretrain/conll17.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/ja/pretrain/conll17.pt",
             "size_bytes": 107240329,
             "sha256": "eb0ff883d8c624b53cbb90ea004dd933e4a1700afe1eeea3959090a4ef055a0a"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/ja/tokenize/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/ja/tokenize/combined_nocharlm.pt",
             "size_bytes": 1500364,
             "sha256": "27abc44406a1e8b3f0542d4b02a9a0fc65f6194fb470d790846a43d78bbd561e"
           }
@@ -13936,7 +13936,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ja/stanza/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/ja/stanza/dual.sqlite3",
           "build_seconds": 1.146134,
           "size_bytes": 21086208,
           "dbstat_bytes": {
@@ -13975,7 +13975,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ja/stanza/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/ja/stanza/partial.sqlite3",
           "build_seconds": 0.746285,
           "size_bytes": 14946304,
           "dbstat_bytes": {
@@ -14019,7 +14019,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ja/stanza/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/ja/stanza/token.sqlite3",
           "build_seconds": 0.089667,
           "size_bytes": 3108864,
           "dbstat_bytes": {
@@ -14063,23 +14063,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-train.conllu",
             "sha256": "1f62d53dfc31610c0f4d2b49a2990f9086eb9758d81f6d3e606dab086c901baa"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-dev.conllu",
             "sha256": "6bd2417cf8b716f0705bf9bd69e6e456d4dd507e3f6fb3e2388fcf64f6fabb0c"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-test.conllu",
             "sha256": "ece9979804365bac228003e859d976e48634f2f9b71dc771a2f07079e8e65659"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/README.md",
             "sha256": "a4a76bf936052f54cc3ff47b5a760986b91054a2bc58879da319958d0b841b64"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/LICENSE.txt",
             "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
           }
         }
@@ -14972,7 +14972,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/unicode/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/unicode/dual.sqlite3",
           "build_seconds": 0.635633,
           "size_bytes": 12820480,
           "dbstat_bytes": {
@@ -15007,7 +15007,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/unicode/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/unicode/partial.sqlite3",
           "build_seconds": 0.627488,
           "size_bytes": 9424896,
           "dbstat_bytes": {
@@ -15047,7 +15047,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/unicode/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/unicode/token.sqlite3",
           "build_seconds": 0.036914,
           "size_bytes": 1380352,
           "dbstat_bytes": {
@@ -15087,23 +15087,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-train.conllu",
             "sha256": "6cb1b600029292fb7bf60531a1d6d7824544791d732c0f7abae8102a2ac337bf"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-dev.conllu",
             "sha256": "01e8e674973592747ffe9a8c77fcf9d2f5936a8484e731ad4f76254318a8952c"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-test.conllu",
             "sha256": "595070aa50b706a91dc66f17c296f7a9a25cbc75269f177c27680fb1c21528ab"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/README.md",
             "sha256": "5d1af1a1fb974e83ccb9ad9446d19a13d4608faf1f57ee2bf85d4e8351cf5fa2"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/LICENSE.txt",
             "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
           }
         }
@@ -15483,7 +15483,7 @@
         "analyzer_disk_bytes": 2313560,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/.venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/de.plzma",
+            "path": ".venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/de.plzma",
             "size_bytes": 2313560,
             "sha256": "28935f769732b6e2f68c86ca9d0edf94d737f47fbdcfc73bb3e4f1925658c213"
           }
@@ -16291,7 +16291,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/simplemma/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/simplemma/dual.sqlite3",
           "build_seconds": 1.341963,
           "size_bytes": 23187456,
           "dbstat_bytes": {
@@ -16330,7 +16330,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/simplemma/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/simplemma/partial.sqlite3",
           "build_seconds": 1.04317,
           "size_bytes": 16437248,
           "dbstat_bytes": {
@@ -16374,7 +16374,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/simplemma/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/simplemma/token.sqlite3",
           "build_seconds": 0.111259,
           "size_bytes": 3026944,
           "dbstat_bytes": {
@@ -16418,23 +16418,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-train.conllu",
             "sha256": "6cb1b600029292fb7bf60531a1d6d7824544791d732c0f7abae8102a2ac337bf"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-dev.conllu",
             "sha256": "01e8e674973592747ffe9a8c77fcf9d2f5936a8484e731ad4f76254318a8952c"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-test.conllu",
             "sha256": "595070aa50b706a91dc66f17c296f7a9a25cbc75269f177c27680fb1c21528ab"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/README.md",
             "sha256": "5d1af1a1fb974e83ccb9ad9446d19a13d4608faf1f57ee2bf85d4e8351cf5fa2"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/LICENSE.txt",
             "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
           }
         }
@@ -16842,27 +16842,27 @@
         "analyzer_disk_bytes": 138057891,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/de/lemma/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/de/lemma/combined_nocharlm.pt",
             "size_bytes": 6393841,
             "sha256": "9aa71156ec1f66c49f07550687e69fd570c72f9b23e9a2fa2b13509ea23f2ff6"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/de/mwt/combined.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/de/mwt/combined.pt",
             "size_bytes": 547376,
             "sha256": "5831971876c8304aff46bc5b62d70498222d8226fad8251441a81fff6f2e108e"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/de/pos/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/de/pos/combined_nocharlm.pt",
             "size_bytes": 23101907,
             "sha256": "0d239a668f3d00e0a7b7e6ccea3b050e2d831ed2944bc559d869b6608c2af881"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/de/pretrain/conll17.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/de/pretrain/conll17.pt",
             "size_bytes": 107359477,
             "sha256": "19a5cefbfdb93f3696ace424b904553f1d2525e7c1500bf58fb22f06f7ddceb7"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/de/tokenize/combined.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/de/tokenize/combined.pt",
             "size_bytes": 655290,
             "sha256": "d0e7d4d7f78402d86cdaf9ecaeda3edb646739109f0e8667eb45aace752a8b4a"
           }
@@ -17673,7 +17673,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/stanza/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/stanza/dual.sqlite3",
           "build_seconds": 1.4297,
           "size_bytes": 23490560,
           "dbstat_bytes": {
@@ -17712,7 +17712,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/stanza/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/stanza/partial.sqlite3",
           "build_seconds": 1.191566,
           "size_bytes": 16654336,
           "dbstat_bytes": {
@@ -17756,7 +17756,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/stanza/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/stanza/token.sqlite3",
           "build_seconds": 0.117643,
           "size_bytes": 3231744,
           "dbstat_bytes": {
@@ -17800,23 +17800,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-train.conllu",
             "sha256": "6cb1b600029292fb7bf60531a1d6d7824544791d732c0f7abae8102a2ac337bf"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-dev.conllu",
             "sha256": "01e8e674973592747ffe9a8c77fcf9d2f5936a8484e731ad4f76254318a8952c"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-test.conllu",
             "sha256": "595070aa50b706a91dc66f17c296f7a9a25cbc75269f177c27680fb1c21528ab"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/README.md",
             "sha256": "5d1af1a1fb974e83ccb9ad9446d19a13d4608faf1f57ee2bf85d4e8351cf5fa2"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/LICENSE.txt",
             "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
           }
         }
@@ -18387,7 +18387,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ko/unicode/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/ko/unicode/dual.sqlite3",
           "build_seconds": 0.348844,
           "size_bytes": 14295040,
           "dbstat_bytes": {
@@ -18422,7 +18422,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ko/unicode/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/ko/unicode/partial.sqlite3",
           "build_seconds": 0.329592,
           "size_bytes": 10137600,
           "dbstat_bytes": {
@@ -18462,7 +18462,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ko/unicode/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/ko/unicode/token.sqlite3",
           "build_seconds": 0.030476,
           "size_bytes": 1368064,
           "dbstat_bytes": {
@@ -18502,23 +18502,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-train.conllu",
             "sha256": "0bd96ceae934d1089ece599b8904b43b0074df75e41a8e07e4b72264337b39f8"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-dev.conllu",
             "sha256": "8f7c4e24bbf6db2b0df8007068eb2d56d5ad8a5539360589d0f15a8c17034566"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-test.conllu",
             "sha256": "3d1df99bda4800235e14bcfd915baf706eafa1a3935a75ffd32420a51e57f5aa"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/README.md",
             "sha256": "6d68b7128f8851fd343b81ea049a743b0351c918022fac9bd7ed302464f98007"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/LICENSE.txt",
             "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
           }
         }
@@ -18910,22 +18910,22 @@
         "analyzer_disk_bytes": 135148715,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/ko/lemma/kaist_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/ko/lemma/kaist_nocharlm.pt",
             "size_bytes": 5656472,
             "sha256": "d730d0f1cfc9f5850a75b82b2606c49ff8361d177884f289b3a1630d58f037eb"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/ko/pos/kaist_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/ko/pos/kaist_nocharlm.pt",
             "size_bytes": 21273865,
             "sha256": "ceb220023cf575710e345b1e95f8536b421819202449edff71672587e1849da8"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/ko/pretrain/conll17.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/ko/pretrain/conll17.pt",
             "size_bytes": 107256239,
             "sha256": "43a153e0f38cfb03afb89c3790c6a56f11fcccc99c99edb2266c006eea8742ad"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/ko/tokenize/kaist.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/ko/tokenize/kaist.pt",
             "size_bytes": 962139,
             "sha256": "24b8a8fcf1242bd139274ac38cd169d17710a984afd1c7672b086069ae937e0b"
           }
@@ -19411,7 +19411,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ko/stanza/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/ko/stanza/dual.sqlite3",
           "build_seconds": 0.991135,
           "size_bytes": 29184000,
           "dbstat_bytes": {
@@ -19450,7 +19450,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ko/stanza/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/ko/stanza/partial.sqlite3",
           "build_seconds": 0.8839,
           "size_bytes": 20381696,
           "dbstat_bytes": {
@@ -19494,7 +19494,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ko/stanza/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/ko/stanza/token.sqlite3",
           "build_seconds": 0.112532,
           "size_bytes": 4386816,
           "dbstat_bytes": {
@@ -19538,23 +19538,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-train.conllu",
             "sha256": "0bd96ceae934d1089ece599b8904b43b0074df75e41a8e07e4b72264337b39f8"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-dev.conllu",
             "sha256": "8f7c4e24bbf6db2b0df8007068eb2d56d5ad8a5539360589d0f15a8c17034566"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-test.conllu",
             "sha256": "3d1df99bda4800235e14bcfd915baf706eafa1a3935a75ffd32420a51e57f5aa"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/README.md",
             "sha256": "6d68b7128f8851fd343b81ea049a743b0351c918022fac9bd7ed302464f98007"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/LICENSE.txt",
             "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
           }
         }
@@ -20452,7 +20452,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/unicode/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/unicode/dual.sqlite3",
           "build_seconds": 0.491131,
           "size_bytes": 7737344,
           "dbstat_bytes": {
@@ -20487,7 +20487,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/unicode/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/unicode/partial.sqlite3",
           "build_seconds": 0.272758,
           "size_bytes": 5713920,
           "dbstat_bytes": {
@@ -20527,7 +20527,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/unicode/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/unicode/token.sqlite3",
           "build_seconds": 0.022635,
           "size_bytes": 843776,
           "dbstat_bytes": {
@@ -20567,23 +20567,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-train.conllu",
             "sha256": "7c3e32d7f296c877387a0c805c3ae8c471e2b5e8df97f5e3da810834b50566ab"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-dev.conllu",
             "sha256": "1bc7dda04c58a4d87e2e6607a0e612462b87e7da6dde56be610d3749521af744"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-test.conllu",
             "sha256": "cea8ca0e8d1ddf7ce509f10afff426d00e058982f49473e0744cd0ee477129e3"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/README.md",
             "sha256": "44b82769b1da1edddf5b463542db317122812eacf23770b1618762944ef3da98"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/LICENSE.txt",
             "sha256": "9fb4259d67a39d43a850fbebb4d050629d7ebbf7bf99986cc6580f5668b4ff3c"
           }
         }
@@ -20951,7 +20951,7 @@
         "analyzer_disk_bytes": 927624,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/.venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/it.plzma",
+            "path": ".venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/it.plzma",
             "size_bytes": 927624,
             "sha256": "2867bbd5c9054f970b2937165cdac19b5abfdbefd2dde55d61874601b0ee928b"
           }
@@ -21778,7 +21778,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/simplemma/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/simplemma/dual.sqlite3",
           "build_seconds": 0.769918,
           "size_bytes": 14041088,
           "dbstat_bytes": {
@@ -21817,7 +21817,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/simplemma/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/simplemma/partial.sqlite3",
           "build_seconds": 0.638136,
           "size_bytes": 9977856,
           "dbstat_bytes": {
@@ -21861,7 +21861,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/simplemma/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/simplemma/token.sqlite3",
           "build_seconds": 0.061076,
           "size_bytes": 1863680,
           "dbstat_bytes": {
@@ -21905,23 +21905,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-train.conllu",
             "sha256": "7c3e32d7f296c877387a0c805c3ae8c471e2b5e8df97f5e3da810834b50566ab"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-dev.conllu",
             "sha256": "1bc7dda04c58a4d87e2e6607a0e612462b87e7da6dde56be610d3749521af744"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-test.conllu",
             "sha256": "cea8ca0e8d1ddf7ce509f10afff426d00e058982f49473e0744cd0ee477129e3"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/README.md",
             "sha256": "44b82769b1da1edddf5b463542db317122812eacf23770b1618762944ef3da98"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/LICENSE.txt",
             "sha256": "9fb4259d67a39d43a850fbebb4d050629d7ebbf7bf99986cc6580f5668b4ff3c"
           }
         }
@@ -22317,27 +22317,27 @@
         "analyzer_disk_bytes": 131414684,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/it/lemma/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/it/lemma/combined_nocharlm.pt",
             "size_bytes": 2696724,
             "sha256": "9a19e8cd67eb4237f262cbad7daadc03f1f1860d53e48d67cd82da89b8f4b644"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/it/mwt/combined.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/it/mwt/combined.pt",
             "size_bytes": 1171701,
             "sha256": "ebef9e26270960707d46f937fd347a03039858d6811e94359bd216997da315f5"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/it/pos/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/it/pos/combined_nocharlm.pt",
             "size_bytes": 20033015,
             "sha256": "8c539864332ac4069b8a4b171a055cb3a1d20c8d26714eb34a95551bca450ca6"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/it/pretrain/conll17.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/it/pretrain/conll17.pt",
             "size_bytes": 106875591,
             "sha256": "51b6fd964a87048c9bc734256b84d38fd51877231b6f61125754c26588eeb5e9"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/it/tokenize/combined_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/it/tokenize/combined_nocharlm.pt",
             "size_bytes": 637653,
             "sha256": "d90bd681a12364bd4f9a854fed379601ae813e7241f8d5770a88055f517d50c1"
           }
@@ -23168,7 +23168,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/stanza/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/stanza/dual.sqlite3",
           "build_seconds": 0.895585,
           "size_bytes": 15568896,
           "dbstat_bytes": {
@@ -23207,7 +23207,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/stanza/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/stanza/partial.sqlite3",
           "build_seconds": 0.552822,
           "size_bytes": 11046912,
           "dbstat_bytes": {
@@ -23251,7 +23251,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/stanza/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/stanza/token.sqlite3",
           "build_seconds": 0.082691,
           "size_bytes": 2592768,
           "dbstat_bytes": {
@@ -23295,23 +23295,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-train.conllu",
             "sha256": "7c3e32d7f296c877387a0c805c3ae8c471e2b5e8df97f5e3da810834b50566ab"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-dev.conllu",
             "sha256": "1bc7dda04c58a4d87e2e6607a0e612462b87e7da6dde56be610d3749521af744"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-test.conllu",
             "sha256": "cea8ca0e8d1ddf7ce509f10afff426d00e058982f49473e0744cd0ee477129e3"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/README.md",
             "sha256": "44b82769b1da1edddf5b463542db317122812eacf23770b1618762944ef3da98"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/LICENSE.txt",
             "sha256": "9fb4259d67a39d43a850fbebb4d050629d7ebbf7bf99986cc6580f5668b4ff3c"
           }
         }
@@ -23971,7 +23971,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/zh/unicode/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/zh/unicode/dual.sqlite3",
           "build_seconds": 0.029385,
           "size_bytes": 1470464,
           "dbstat_bytes": {
@@ -24006,7 +24006,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/zh/unicode/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/zh/unicode/partial.sqlite3",
           "build_seconds": 0.023427,
           "size_bytes": 1052672,
           "dbstat_bytes": {
@@ -24046,7 +24046,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/zh/unicode/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/zh/unicode/token.sqlite3",
           "build_seconds": 0.005379,
           "size_bytes": 307200,
           "dbstat_bytes": {
@@ -24086,23 +24086,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-train.conllu",
             "sha256": "de36e605a4786edb00097165cfc0ee425ab668a2dfc1da7ce4652ba4d2585b1e"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-dev.conllu",
             "sha256": "09374c8361400861a536ae94a1d7710e1cdd72285c32b9764d94d2d956b4ae02"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-test.conllu",
             "sha256": "ff01a3d01d62b623756396085e78bdaeefb7c2b7935a890dde5b18e92712d54f"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/README.md",
             "sha256": "f9748d8a752833c4fba6ecac6a15e1c87520c5f7ec39db73f6d84d3834e254f4"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/LICENSE.txt",
             "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
           }
         }
@@ -24416,22 +24416,22 @@
         "analyzer_disk_bytes": 334864041,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/zh-hans/lemma/gsdsimp_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/zh-hans/lemma/gsdsimp_nocharlm.pt",
             "size_bytes": 5580745,
             "sha256": "ac644f35973cbf5a64935b72045a386a07f99f335cdfdba96964810def23e692"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/zh-hans/pos/gsdsimp_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/zh-hans/pos/gsdsimp_nocharlm.pt",
             "size_bytes": 21285503,
             "sha256": "0dea6b43c267b408fc7c353e41b449a06bff309a93ba75fa63db32bf9f388cb7"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/zh-hans/pretrain/fasttext157.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/zh-hans/pretrain/fasttext157.pt",
             "size_bytes": 306614467,
             "sha256": "630daf461d1dc6f49642ee534102bf08783866949f7f046cf2df3667dcc5e112"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/zh-hans/tokenize/gsdsimp.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/zh-hans/tokenize/gsdsimp.pt",
             "size_bytes": 1383326,
             "sha256": "962f2578e2a3dabeb4671053372eb1bd092357921904233556c8d77a46440882"
           }
@@ -24999,7 +24999,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/zh/stanza/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/zh/stanza/dual.sqlite3",
           "build_seconds": 0.998701,
           "size_bytes": 20180992,
           "dbstat_bytes": {
@@ -25038,7 +25038,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/zh/stanza/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/zh/stanza/partial.sqlite3",
           "build_seconds": 0.974616,
           "size_bytes": 14348288,
           "dbstat_bytes": {
@@ -25082,7 +25082,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/zh/stanza/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/zh/stanza/token.sqlite3",
           "build_seconds": 0.092761,
           "size_bytes": 2981888,
           "dbstat_bytes": {
@@ -25126,23 +25126,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-train.conllu",
             "sha256": "de36e605a4786edb00097165cfc0ee425ab668a2dfc1da7ce4652ba4d2585b1e"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-dev.conllu",
             "sha256": "09374c8361400861a536ae94a1d7710e1cdd72285c32b9764d94d2d956b4ae02"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-test.conllu",
             "sha256": "ff01a3d01d62b623756396085e78bdaeefb7c2b7935a890dde5b18e92712d54f"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/README.md",
             "sha256": "f9748d8a752833c4fba6ecac6a15e1c87520c5f7ec39db73f6d84d3834e254f4"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/LICENSE.txt",
             "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
           }
         }
@@ -26054,7 +26054,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/unicode/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/unicode/dual.sqlite3",
           "build_seconds": 1.143508,
           "size_bytes": 20459520,
           "dbstat_bytes": {
@@ -26089,7 +26089,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/unicode/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/unicode/partial.sqlite3",
           "build_seconds": 0.821071,
           "size_bytes": 15040512,
           "dbstat_bytes": {
@@ -26129,7 +26129,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/unicode/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/unicode/token.sqlite3",
           "build_seconds": 0.061067,
           "size_bytes": 2007040,
           "dbstat_bytes": {
@@ -26169,23 +26169,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-train.conllu",
             "sha256": "b56d7124af821e2968302c38298904ec67af342304a33ae8a9dc4fa57df89648"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-dev.conllu",
             "sha256": "f8a67abae12fbab85a3995204a6459d1958c11065062d4ea5349d6b914e78f81"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-test.conllu",
             "sha256": "9a824650b7a02cf411f6e09b39e8fb423c85e1a5fb3a55b87e7f4c0c2ea5b3bb"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/README.md",
             "sha256": "6b603f73859f6648bf9bf3d4e582cfb9507995972d2d948b11b61ab9f19614ab"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/LICENSE.txt",
             "sha256": "ab3a36080055dd29ad2b59162e43d1368c7f15643666bea982d4e103f546e025"
           }
         }
@@ -26559,7 +26559,7 @@
         "analyzer_disk_bytes": 2388792,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/.venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/pt.plzma",
+            "path": ".venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/pt.plzma",
             "size_bytes": 2388792,
             "sha256": "daae394bb012e7cf119ab7e9eed7d2e170de02b173a9f4df632fdc0ef57ffd66"
           }
@@ -27395,7 +27395,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/simplemma/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/simplemma/dual.sqlite3",
           "build_seconds": 1.873561,
           "size_bytes": 36917248,
           "dbstat_bytes": {
@@ -27434,7 +27434,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/simplemma/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/simplemma/partial.sqlite3",
           "build_seconds": 1.529307,
           "size_bytes": 26124288,
           "dbstat_bytes": {
@@ -27478,7 +27478,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/simplemma/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/simplemma/token.sqlite3",
           "build_seconds": 0.163286,
           "size_bytes": 4325376,
           "dbstat_bytes": {
@@ -27522,23 +27522,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-train.conllu",
             "sha256": "b56d7124af821e2968302c38298904ec67af342304a33ae8a9dc4fa57df89648"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-dev.conllu",
             "sha256": "f8a67abae12fbab85a3995204a6459d1958c11065062d4ea5349d6b914e78f81"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-test.conllu",
             "sha256": "9a824650b7a02cf411f6e09b39e8fb423c85e1a5fb3a55b87e7f4c0c2ea5b3bb"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/README.md",
             "sha256": "6b603f73859f6648bf9bf3d4e582cfb9507995972d2d948b11b61ab9f19614ab"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/LICENSE.txt",
             "sha256": "ab3a36080055dd29ad2b59162e43d1368c7f15643666bea982d4e103f546e025"
           }
         }
@@ -27940,27 +27940,27 @@
         "analyzer_disk_bytes": 128912821,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/pt/lemma/bosque_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/pt/lemma/bosque_nocharlm.pt",
             "size_bytes": 2280334,
             "sha256": "d0a8d452772ace5d9be6abac1c2f72f2920f65804fcf7557d00b6762d408673d"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/pt/mwt/bosque.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/pt/mwt/bosque.pt",
             "size_bytes": 597345,
             "sha256": "824a4c385cbdfcaf9c0b7fc9060cdd6af77305aef0d2549f5fe4ad9911c0ccbf"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/pt/pos/bosque_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/pt/pos/bosque_nocharlm.pt",
             "size_bytes": 18495127,
             "sha256": "0f95afb8d32f56d34878d8daaa7351e877f22ebff6f9f8437ebb5c6345b62e13"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/pt/pretrain/conll17.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/pt/pretrain/conll17.pt",
             "size_bytes": 106904305,
             "sha256": "7f501defabdded872ba435d354172923bdb073cbd9403f4ebc12ce821527a830"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/pt/tokenize/bosque.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/pt/tokenize/bosque.pt",
             "size_bytes": 635710,
             "sha256": "e26e2af825ba973f46273c2ef7d0e4f4a5a02288a4d3598e7e45b11e0d1324e8"
           }
@@ -28801,7 +28801,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/stanza/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/stanza/dual.sqlite3",
           "build_seconds": 1.967133,
           "size_bytes": 38907904,
           "dbstat_bytes": {
@@ -28840,7 +28840,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/stanza/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/stanza/partial.sqlite3",
           "build_seconds": 2.007258,
           "size_bytes": 27500544,
           "dbstat_bytes": {
@@ -28884,7 +28884,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/stanza/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/stanza/token.sqlite3",
           "build_seconds": 0.208194,
           "size_bytes": 5349376,
           "dbstat_bytes": {
@@ -28928,23 +28928,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-train.conllu",
             "sha256": "b56d7124af821e2968302c38298904ec67af342304a33ae8a9dc4fa57df89648"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-dev.conllu",
             "sha256": "f8a67abae12fbab85a3995204a6459d1958c11065062d4ea5349d6b914e78f81"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-test.conllu",
             "sha256": "9a824650b7a02cf411f6e09b39e8fb423c85e1a5fb3a55b87e7f4c0c2ea5b3bb"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/README.md",
             "sha256": "6b603f73859f6648bf9bf3d4e582cfb9507995972d2d948b11b61ab9f19614ab"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/LICENSE.txt",
             "sha256": "ab3a36080055dd29ad2b59162e43d1368c7f15643666bea982d4e103f546e025"
           }
         }
@@ -29851,7 +29851,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/unicode/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/unicode/dual.sqlite3",
           "build_seconds": 3.225142,
           "size_bytes": 57315328,
           "dbstat_bytes": {
@@ -29886,7 +29886,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/unicode/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/unicode/partial.sqlite3",
           "build_seconds": 2.68881,
           "size_bytes": 42426368,
           "dbstat_bytes": {
@@ -29926,7 +29926,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/unicode/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/unicode/token.sqlite3",
           "build_seconds": 0.188342,
           "size_bytes": 5677056,
           "dbstat_bytes": {
@@ -29966,23 +29966,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-train.conllu",
             "sha256": "532b682d47cdeb460bb665f1c66b2405d659153ab2f298c429f06ed45c016386"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-dev.conllu",
             "sha256": "639f0ace31dbbea778e068cb89c0beaa37d1bfc4ae645dd2cb701747253ab951"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-test.conllu",
             "sha256": "ad5c21d8774847a3a0f5f4c1b85313222f8e5dda8874d6fde6880f9f46b02975"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/README.md",
             "sha256": "d19e200cf617f03d61231acf4780488f4d81306c22760e7ffb8c400c6e3ffd5f"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/LICENSE.txt",
             "sha256": "5a691cc37612e912f0ad932edc4a328a9b747a37b901fb9242ac99edc79d48cd"
           }
         }
@@ -30355,7 +30355,7 @@
         "analyzer_disk_bytes": 206492,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/.venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/hi.plzma",
+            "path": ".venv/lib/python3.14/site-packages/simplemma/strategies/dictionaries/data/hi.plzma",
             "size_bytes": 206492,
             "sha256": "b333e1f9e7fcb52e7c1831b4bbb7027c548d6d8aae067180203d3af2c382e629"
           }
@@ -31184,7 +31184,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/simplemma/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/simplemma/dual.sqlite3",
           "build_seconds": 5.536967,
           "size_bytes": 102690816,
           "dbstat_bytes": {
@@ -31223,7 +31223,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/simplemma/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/simplemma/partial.sqlite3",
           "build_seconds": 5.02003,
           "size_bytes": 72695808,
           "dbstat_bytes": {
@@ -31267,7 +31267,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/simplemma/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/simplemma/token.sqlite3",
           "build_seconds": 0.45102,
           "size_bytes": 11436032,
           "dbstat_bytes": {
@@ -31311,23 +31311,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-train.conllu",
             "sha256": "532b682d47cdeb460bb665f1c66b2405d659153ab2f298c429f06ed45c016386"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-dev.conllu",
             "sha256": "639f0ace31dbbea778e068cb89c0beaa37d1bfc4ae645dd2cb701747253ab951"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-test.conllu",
             "sha256": "ad5c21d8774847a3a0f5f4c1b85313222f8e5dda8874d6fde6880f9f46b02975"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/README.md",
             "sha256": "d19e200cf617f03d61231acf4780488f4d81306c22760e7ffb8c400c6e3ffd5f"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/LICENSE.txt",
             "sha256": "5a691cc37612e912f0ad932edc4a328a9b747a37b901fb9242ac99edc79d48cd"
           }
         }
@@ -31723,22 +31723,22 @@
         "analyzer_disk_bytes": 119302882,
         "analyzer_artifacts": [
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/hi/lemma/hdtb_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/hi/lemma/hdtb_nocharlm.pt",
             "size_bytes": 2188386,
             "sha256": "d27531b711727c892bb76d46ea60e5dfffb06ee28646f1b8dee7a2e227c20ccc"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/hi/pos/hdtb_nocharlm.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/hi/pos/hdtb_nocharlm.pt",
             "size_bytes": 21086348,
             "sha256": "2a7e70d8a1d430ec2c04a35a81c3189cb44c153ad466d75a01adfd64f5adef13"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/hi/pretrain/conll17.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/hi/pretrain/conll17.pt",
             "size_bytes": 95397141,
             "sha256": "7e3807d2bfa8cd83c4ff28aa4c772ef9118f3a1266f056081d8ddfbd94133481"
           },
           {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/stanza/hi/tokenize/hdtb.pt",
+            "path": "data/experiments/morphological-retrieval-multilingual/stanza/hi/tokenize/hdtb.pt",
             "size_bytes": 631007,
             "sha256": "e7e9565ab9722f7924fca052bd85d9a40b09cc8b721b0317b9591e2d30ba0ffd"
           }
@@ -32568,7 +32568,7 @@
       "storage": [
         {
           "layout": "dual",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/stanza/dual.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/stanza/dual.sqlite3",
           "build_seconds": 7.251717,
           "size_bytes": 123998208,
           "dbstat_bytes": {
@@ -32607,7 +32607,7 @@
         },
         {
           "layout": "partial",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/stanza/partial.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/stanza/partial.sqlite3",
           "build_seconds": 5.620916,
           "size_bytes": 88752128,
           "dbstat_bytes": {
@@ -32651,7 +32651,7 @@
         },
         {
           "layout": "token",
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/stanza/token.sqlite3",
+          "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/stanza/token.sqlite3",
           "build_seconds": 0.483982,
           "size_bytes": 15015936,
           "dbstat_bytes": {
@@ -32695,23 +32695,23 @@
         "license_matches": true,
         "files": {
           "train": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-train.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-train.conllu",
             "sha256": "532b682d47cdeb460bb665f1c66b2405d659153ab2f298c429f06ed45c016386"
           },
           "dev": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-dev.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-dev.conllu",
             "sha256": "639f0ace31dbbea778e068cb89c0beaa37d1bfc4ae645dd2cb701747253ab951"
           },
           "test": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-test.conllu",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-test.conllu",
             "sha256": "ad5c21d8774847a3a0f5f4c1b85313222f8e5dda8874d6fde6880f9f46b02975"
           },
           "README.md": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/README.md",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/README.md",
             "sha256": "d19e200cf617f03d61231acf4780488f4d81306c22760e7ffb8c400c6e3ffd5f"
           },
           "LICENSE.txt": {
-            "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/LICENSE.txt",
+            "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/LICENSE.txt",
             "sha256": "5a691cc37612e912f0ad932edc4a328a9b747a37b901fb9242ac99edc79d48cd"
           }
         }
@@ -49405,7 +49405,7 @@
       "language": "en",
       "analyzer": "unicode",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/unicode/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/unicode/dual.sqlite3",
       "build_seconds": 0.941266,
       "size_bytes": 21999616,
       "dbstat_bytes": {
@@ -49442,7 +49442,7 @@
       "language": "en",
       "analyzer": "unicode",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/unicode/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/unicode/partial.sqlite3",
       "build_seconds": 0.857048,
       "size_bytes": 17141760,
       "dbstat_bytes": {
@@ -49484,7 +49484,7 @@
       "language": "en",
       "analyzer": "unicode",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/unicode/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/unicode/token.sqlite3",
       "build_seconds": 0.080683,
       "size_bytes": 4481024,
       "dbstat_bytes": {
@@ -49520,7 +49520,7 @@
       "language": "en",
       "analyzer": "simplemma",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/simplemma/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/simplemma/dual.sqlite3",
       "build_seconds": 1.863385,
       "size_bytes": 36655104,
       "dbstat_bytes": {
@@ -49561,7 +49561,7 @@
       "language": "en",
       "analyzer": "simplemma",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/simplemma/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/simplemma/partial.sqlite3",
       "build_seconds": 1.442401,
       "size_bytes": 26988544,
       "dbstat_bytes": {
@@ -49607,7 +49607,7 @@
       "language": "en",
       "analyzer": "simplemma",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/simplemma/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/simplemma/token.sqlite3",
       "build_seconds": 0.208824,
       "size_bytes": 9175040,
       "dbstat_bytes": {
@@ -49647,7 +49647,7 @@
       "language": "en",
       "analyzer": "stanza",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/stanza/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/stanza/dual.sqlite3",
       "build_seconds": 1.818538,
       "size_bytes": 37097472,
       "dbstat_bytes": {
@@ -49688,7 +49688,7 @@
       "language": "en",
       "analyzer": "stanza",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/stanza/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/stanza/partial.sqlite3",
       "build_seconds": 1.491149,
       "size_bytes": 27344896,
       "dbstat_bytes": {
@@ -49734,7 +49734,7 @@
       "language": "en",
       "analyzer": "stanza",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/en/stanza/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/en/stanza/token.sqlite3",
       "build_seconds": 0.259578,
       "size_bytes": 9981952,
       "dbstat_bytes": {
@@ -49774,7 +49774,7 @@
       "language": "es",
       "analyzer": "unicode",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/unicode/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/unicode/dual.sqlite3",
       "build_seconds": 2.310757,
       "size_bytes": 48390144,
       "dbstat_bytes": {
@@ -49811,7 +49811,7 @@
       "language": "es",
       "analyzer": "unicode",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/unicode/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/unicode/partial.sqlite3",
       "build_seconds": 2.012034,
       "size_bytes": 36716544,
       "dbstat_bytes": {
@@ -49853,7 +49853,7 @@
       "language": "es",
       "analyzer": "unicode",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/unicode/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/unicode/token.sqlite3",
       "build_seconds": 0.151852,
       "size_bytes": 6955008,
       "dbstat_bytes": {
@@ -49889,7 +49889,7 @@
       "language": "es",
       "analyzer": "simplemma",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/simplemma/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/simplemma/dual.sqlite3",
       "build_seconds": 4.646652,
       "size_bytes": 83668992,
       "dbstat_bytes": {
@@ -49930,7 +49930,7 @@
       "language": "es",
       "analyzer": "simplemma",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/simplemma/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/simplemma/partial.sqlite3",
       "build_seconds": 3.820372,
       "size_bytes": 60391424,
       "dbstat_bytes": {
@@ -49976,7 +49976,7 @@
       "language": "es",
       "analyzer": "simplemma",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/simplemma/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/simplemma/token.sqlite3",
       "build_seconds": 0.392322,
       "size_bytes": 14409728,
       "dbstat_bytes": {
@@ -50016,7 +50016,7 @@
       "language": "es",
       "analyzer": "stanza",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/stanza/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/stanza/dual.sqlite3",
       "build_seconds": 4.755194,
       "size_bytes": 85102592,
       "dbstat_bytes": {
@@ -50057,7 +50057,7 @@
       "language": "es",
       "analyzer": "stanza",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/stanza/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/stanza/partial.sqlite3",
       "build_seconds": 3.63931,
       "size_bytes": 61419520,
       "dbstat_bytes": {
@@ -50103,7 +50103,7 @@
       "language": "es",
       "analyzer": "stanza",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/es/stanza/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/es/stanza/token.sqlite3",
       "build_seconds": 0.457006,
       "size_bytes": 16023552,
       "dbstat_bytes": {
@@ -50143,7 +50143,7 @@
       "language": "fr",
       "analyzer": "unicode",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/unicode/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/unicode/dual.sqlite3",
       "build_seconds": 0.268291,
       "size_bytes": 7872512,
       "dbstat_bytes": {
@@ -50180,7 +50180,7 @@
       "language": "fr",
       "analyzer": "unicode",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/unicode/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/unicode/partial.sqlite3",
       "build_seconds": 0.487017,
       "size_bytes": 5877760,
       "dbstat_bytes": {
@@ -50222,7 +50222,7 @@
       "language": "fr",
       "analyzer": "unicode",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/unicode/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/unicode/token.sqlite3",
       "build_seconds": 0.021887,
       "size_bytes": 962560,
       "dbstat_bytes": {
@@ -50258,7 +50258,7 @@
       "language": "fr",
       "analyzer": "simplemma",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/simplemma/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/simplemma/dual.sqlite3",
       "build_seconds": 0.795437,
       "size_bytes": 13975552,
       "dbstat_bytes": {
@@ -50299,7 +50299,7 @@
       "language": "fr",
       "analyzer": "simplemma",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/simplemma/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/simplemma/partial.sqlite3",
       "build_seconds": 0.440049,
       "size_bytes": 10002432,
       "dbstat_bytes": {
@@ -50345,7 +50345,7 @@
       "language": "fr",
       "analyzer": "simplemma",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/simplemma/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/simplemma/token.sqlite3",
       "build_seconds": 0.063926,
       "size_bytes": 2068480,
       "dbstat_bytes": {
@@ -50385,7 +50385,7 @@
       "language": "fr",
       "analyzer": "stanza",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/stanza/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/stanza/dual.sqlite3",
       "build_seconds": 0.679704,
       "size_bytes": 16113664,
       "dbstat_bytes": {
@@ -50426,7 +50426,7 @@
       "language": "fr",
       "analyzer": "stanza",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/stanza/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/stanza/partial.sqlite3",
       "build_seconds": 0.923529,
       "size_bytes": 11513856,
       "dbstat_bytes": {
@@ -50472,7 +50472,7 @@
       "language": "fr",
       "analyzer": "stanza",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/fr/stanza/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/fr/stanza/token.sqlite3",
       "build_seconds": 0.08302,
       "size_bytes": 3149824,
       "dbstat_bytes": {
@@ -50512,7 +50512,7 @@
       "language": "ja",
       "analyzer": "unicode",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ja/unicode/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/ja/unicode/dual.sqlite3",
       "build_seconds": 0.020476,
       "size_bytes": 1142784,
       "dbstat_bytes": {
@@ -50549,7 +50549,7 @@
       "language": "ja",
       "analyzer": "unicode",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ja/unicode/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/ja/unicode/partial.sqlite3",
       "build_seconds": 0.015844,
       "size_bytes": 811008,
       "dbstat_bytes": {
@@ -50591,7 +50591,7 @@
       "language": "ja",
       "analyzer": "unicode",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ja/unicode/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/ja/unicode/token.sqlite3",
       "build_seconds": 0.004776,
       "size_bytes": 307200,
       "dbstat_bytes": {
@@ -50627,7 +50627,7 @@
       "language": "ja",
       "analyzer": "stanza",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ja/stanza/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/ja/stanza/dual.sqlite3",
       "build_seconds": 1.146134,
       "size_bytes": 21086208,
       "dbstat_bytes": {
@@ -50668,7 +50668,7 @@
       "language": "ja",
       "analyzer": "stanza",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ja/stanza/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/ja/stanza/partial.sqlite3",
       "build_seconds": 0.746285,
       "size_bytes": 14946304,
       "dbstat_bytes": {
@@ -50714,7 +50714,7 @@
       "language": "ja",
       "analyzer": "stanza",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ja/stanza/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/ja/stanza/token.sqlite3",
       "build_seconds": 0.089667,
       "size_bytes": 3108864,
       "dbstat_bytes": {
@@ -50754,7 +50754,7 @@
       "language": "de",
       "analyzer": "unicode",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/unicode/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/unicode/dual.sqlite3",
       "build_seconds": 0.635633,
       "size_bytes": 12820480,
       "dbstat_bytes": {
@@ -50791,7 +50791,7 @@
       "language": "de",
       "analyzer": "unicode",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/unicode/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/unicode/partial.sqlite3",
       "build_seconds": 0.627488,
       "size_bytes": 9424896,
       "dbstat_bytes": {
@@ -50833,7 +50833,7 @@
       "language": "de",
       "analyzer": "unicode",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/unicode/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/unicode/token.sqlite3",
       "build_seconds": 0.036914,
       "size_bytes": 1380352,
       "dbstat_bytes": {
@@ -50869,7 +50869,7 @@
       "language": "de",
       "analyzer": "simplemma",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/simplemma/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/simplemma/dual.sqlite3",
       "build_seconds": 1.341963,
       "size_bytes": 23187456,
       "dbstat_bytes": {
@@ -50910,7 +50910,7 @@
       "language": "de",
       "analyzer": "simplemma",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/simplemma/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/simplemma/partial.sqlite3",
       "build_seconds": 1.04317,
       "size_bytes": 16437248,
       "dbstat_bytes": {
@@ -50956,7 +50956,7 @@
       "language": "de",
       "analyzer": "simplemma",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/simplemma/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/simplemma/token.sqlite3",
       "build_seconds": 0.111259,
       "size_bytes": 3026944,
       "dbstat_bytes": {
@@ -50996,7 +50996,7 @@
       "language": "de",
       "analyzer": "stanza",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/stanza/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/stanza/dual.sqlite3",
       "build_seconds": 1.4297,
       "size_bytes": 23490560,
       "dbstat_bytes": {
@@ -51037,7 +51037,7 @@
       "language": "de",
       "analyzer": "stanza",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/stanza/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/stanza/partial.sqlite3",
       "build_seconds": 1.191566,
       "size_bytes": 16654336,
       "dbstat_bytes": {
@@ -51083,7 +51083,7 @@
       "language": "de",
       "analyzer": "stanza",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/de/stanza/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/de/stanza/token.sqlite3",
       "build_seconds": 0.117643,
       "size_bytes": 3231744,
       "dbstat_bytes": {
@@ -51123,7 +51123,7 @@
       "language": "ko",
       "analyzer": "unicode",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ko/unicode/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/ko/unicode/dual.sqlite3",
       "build_seconds": 0.348844,
       "size_bytes": 14295040,
       "dbstat_bytes": {
@@ -51160,7 +51160,7 @@
       "language": "ko",
       "analyzer": "unicode",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ko/unicode/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/ko/unicode/partial.sqlite3",
       "build_seconds": 0.329592,
       "size_bytes": 10137600,
       "dbstat_bytes": {
@@ -51202,7 +51202,7 @@
       "language": "ko",
       "analyzer": "unicode",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ko/unicode/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/ko/unicode/token.sqlite3",
       "build_seconds": 0.030476,
       "size_bytes": 1368064,
       "dbstat_bytes": {
@@ -51238,7 +51238,7 @@
       "language": "ko",
       "analyzer": "stanza",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ko/stanza/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/ko/stanza/dual.sqlite3",
       "build_seconds": 0.991135,
       "size_bytes": 29184000,
       "dbstat_bytes": {
@@ -51279,7 +51279,7 @@
       "language": "ko",
       "analyzer": "stanza",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ko/stanza/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/ko/stanza/partial.sqlite3",
       "build_seconds": 0.8839,
       "size_bytes": 20381696,
       "dbstat_bytes": {
@@ -51325,7 +51325,7 @@
       "language": "ko",
       "analyzer": "stanza",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/ko/stanza/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/ko/stanza/token.sqlite3",
       "build_seconds": 0.112532,
       "size_bytes": 4386816,
       "dbstat_bytes": {
@@ -51365,7 +51365,7 @@
       "language": "it",
       "analyzer": "unicode",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/unicode/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/unicode/dual.sqlite3",
       "build_seconds": 0.491131,
       "size_bytes": 7737344,
       "dbstat_bytes": {
@@ -51402,7 +51402,7 @@
       "language": "it",
       "analyzer": "unicode",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/unicode/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/unicode/partial.sqlite3",
       "build_seconds": 0.272758,
       "size_bytes": 5713920,
       "dbstat_bytes": {
@@ -51444,7 +51444,7 @@
       "language": "it",
       "analyzer": "unicode",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/unicode/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/unicode/token.sqlite3",
       "build_seconds": 0.022635,
       "size_bytes": 843776,
       "dbstat_bytes": {
@@ -51480,7 +51480,7 @@
       "language": "it",
       "analyzer": "simplemma",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/simplemma/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/simplemma/dual.sqlite3",
       "build_seconds": 0.769918,
       "size_bytes": 14041088,
       "dbstat_bytes": {
@@ -51521,7 +51521,7 @@
       "language": "it",
       "analyzer": "simplemma",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/simplemma/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/simplemma/partial.sqlite3",
       "build_seconds": 0.638136,
       "size_bytes": 9977856,
       "dbstat_bytes": {
@@ -51567,7 +51567,7 @@
       "language": "it",
       "analyzer": "simplemma",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/simplemma/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/simplemma/token.sqlite3",
       "build_seconds": 0.061076,
       "size_bytes": 1863680,
       "dbstat_bytes": {
@@ -51607,7 +51607,7 @@
       "language": "it",
       "analyzer": "stanza",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/stanza/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/stanza/dual.sqlite3",
       "build_seconds": 0.895585,
       "size_bytes": 15568896,
       "dbstat_bytes": {
@@ -51648,7 +51648,7 @@
       "language": "it",
       "analyzer": "stanza",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/stanza/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/stanza/partial.sqlite3",
       "build_seconds": 0.552822,
       "size_bytes": 11046912,
       "dbstat_bytes": {
@@ -51694,7 +51694,7 @@
       "language": "it",
       "analyzer": "stanza",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/it/stanza/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/it/stanza/token.sqlite3",
       "build_seconds": 0.082691,
       "size_bytes": 2592768,
       "dbstat_bytes": {
@@ -51734,7 +51734,7 @@
       "language": "zh",
       "analyzer": "unicode",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/zh/unicode/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/zh/unicode/dual.sqlite3",
       "build_seconds": 0.029385,
       "size_bytes": 1470464,
       "dbstat_bytes": {
@@ -51771,7 +51771,7 @@
       "language": "zh",
       "analyzer": "unicode",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/zh/unicode/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/zh/unicode/partial.sqlite3",
       "build_seconds": 0.023427,
       "size_bytes": 1052672,
       "dbstat_bytes": {
@@ -51813,7 +51813,7 @@
       "language": "zh",
       "analyzer": "unicode",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/zh/unicode/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/zh/unicode/token.sqlite3",
       "build_seconds": 0.005379,
       "size_bytes": 307200,
       "dbstat_bytes": {
@@ -51849,7 +51849,7 @@
       "language": "zh",
       "analyzer": "stanza",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/zh/stanza/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/zh/stanza/dual.sqlite3",
       "build_seconds": 0.998701,
       "size_bytes": 20180992,
       "dbstat_bytes": {
@@ -51890,7 +51890,7 @@
       "language": "zh",
       "analyzer": "stanza",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/zh/stanza/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/zh/stanza/partial.sqlite3",
       "build_seconds": 0.974616,
       "size_bytes": 14348288,
       "dbstat_bytes": {
@@ -51936,7 +51936,7 @@
       "language": "zh",
       "analyzer": "stanza",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/zh/stanza/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/zh/stanza/token.sqlite3",
       "build_seconds": 0.092761,
       "size_bytes": 2981888,
       "dbstat_bytes": {
@@ -51976,7 +51976,7 @@
       "language": "pt",
       "analyzer": "unicode",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/unicode/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/unicode/dual.sqlite3",
       "build_seconds": 1.143508,
       "size_bytes": 20459520,
       "dbstat_bytes": {
@@ -52013,7 +52013,7 @@
       "language": "pt",
       "analyzer": "unicode",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/unicode/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/unicode/partial.sqlite3",
       "build_seconds": 0.821071,
       "size_bytes": 15040512,
       "dbstat_bytes": {
@@ -52055,7 +52055,7 @@
       "language": "pt",
       "analyzer": "unicode",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/unicode/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/unicode/token.sqlite3",
       "build_seconds": 0.061067,
       "size_bytes": 2007040,
       "dbstat_bytes": {
@@ -52091,7 +52091,7 @@
       "language": "pt",
       "analyzer": "simplemma",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/simplemma/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/simplemma/dual.sqlite3",
       "build_seconds": 1.873561,
       "size_bytes": 36917248,
       "dbstat_bytes": {
@@ -52132,7 +52132,7 @@
       "language": "pt",
       "analyzer": "simplemma",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/simplemma/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/simplemma/partial.sqlite3",
       "build_seconds": 1.529307,
       "size_bytes": 26124288,
       "dbstat_bytes": {
@@ -52178,7 +52178,7 @@
       "language": "pt",
       "analyzer": "simplemma",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/simplemma/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/simplemma/token.sqlite3",
       "build_seconds": 0.163286,
       "size_bytes": 4325376,
       "dbstat_bytes": {
@@ -52218,7 +52218,7 @@
       "language": "pt",
       "analyzer": "stanza",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/stanza/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/stanza/dual.sqlite3",
       "build_seconds": 1.967133,
       "size_bytes": 38907904,
       "dbstat_bytes": {
@@ -52259,7 +52259,7 @@
       "language": "pt",
       "analyzer": "stanza",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/stanza/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/stanza/partial.sqlite3",
       "build_seconds": 2.007258,
       "size_bytes": 27500544,
       "dbstat_bytes": {
@@ -52305,7 +52305,7 @@
       "language": "pt",
       "analyzer": "stanza",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/pt/stanza/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/pt/stanza/token.sqlite3",
       "build_seconds": 0.208194,
       "size_bytes": 5349376,
       "dbstat_bytes": {
@@ -52345,7 +52345,7 @@
       "language": "hi",
       "analyzer": "unicode",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/unicode/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/unicode/dual.sqlite3",
       "build_seconds": 3.225142,
       "size_bytes": 57315328,
       "dbstat_bytes": {
@@ -52382,7 +52382,7 @@
       "language": "hi",
       "analyzer": "unicode",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/unicode/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/unicode/partial.sqlite3",
       "build_seconds": 2.68881,
       "size_bytes": 42426368,
       "dbstat_bytes": {
@@ -52424,7 +52424,7 @@
       "language": "hi",
       "analyzer": "unicode",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/unicode/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/unicode/token.sqlite3",
       "build_seconds": 0.188342,
       "size_bytes": 5677056,
       "dbstat_bytes": {
@@ -52460,7 +52460,7 @@
       "language": "hi",
       "analyzer": "simplemma",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/simplemma/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/simplemma/dual.sqlite3",
       "build_seconds": 5.536967,
       "size_bytes": 102690816,
       "dbstat_bytes": {
@@ -52501,7 +52501,7 @@
       "language": "hi",
       "analyzer": "simplemma",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/simplemma/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/simplemma/partial.sqlite3",
       "build_seconds": 5.02003,
       "size_bytes": 72695808,
       "dbstat_bytes": {
@@ -52547,7 +52547,7 @@
       "language": "hi",
       "analyzer": "simplemma",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/simplemma/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/simplemma/token.sqlite3",
       "build_seconds": 0.45102,
       "size_bytes": 11436032,
       "dbstat_bytes": {
@@ -52587,7 +52587,7 @@
       "language": "hi",
       "analyzer": "stanza",
       "layout": "dual",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/stanza/dual.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/stanza/dual.sqlite3",
       "build_seconds": 7.251717,
       "size_bytes": 123998208,
       "dbstat_bytes": {
@@ -52628,7 +52628,7 @@
       "language": "hi",
       "analyzer": "stanza",
       "layout": "partial",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/stanza/partial.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/stanza/partial.sqlite3",
       "build_seconds": 5.620916,
       "size_bytes": 88752128,
       "dbstat_bytes": {
@@ -52674,7 +52674,7 @@
       "language": "hi",
       "analyzer": "stanza",
       "layout": "token",
-      "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/indexes/hi/stanza/token.sqlite3",
+      "path": "data/experiments/morphological-retrieval-multilingual/indexes/hi/stanza/token.sqlite3",
       "build_seconds": 0.483982,
       "size_bytes": 15015936,
       "dbstat_bytes": {
@@ -52775,23 +52775,23 @@
       "license_matches": true,
       "files": {
         "train": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-train.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-train.conllu",
           "sha256": "d68e06122a702464c613076523d56740f047e5bbe89dd90ec32737e04d952143"
         },
         "dev": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-dev.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-dev.conllu",
           "sha256": "39239e0a60db3ae68f4b7036189f11b6692741d10ff8240dd91f74f2760d90f8"
         },
         "test": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-test.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/en_ewt-ud-test.conllu",
           "sha256": "fa024f43dc5da3c5ac02563bc9bd0e974f46cbb1560823976a8f342a37dc494a"
         },
         "README.md": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/README.md",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/README.md",
           "sha256": "c2dc7edaf5937d18cb3ff142410fde7460e32faa69b2bd0a041abc3f957da281"
         },
         "LICENSE.txt": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/LICENSE.txt",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_English-EWT/LICENSE.txt",
           "sha256": "b3d1b0f4c6ae151f7eb78738f46ebd5ee140f8a7f76501ba26af123140d35ae7"
         }
       }
@@ -52803,23 +52803,23 @@
       "license_matches": true,
       "files": {
         "train": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-train.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-train.conllu",
           "sha256": "47b6fc49d6ed48a016e7fa5ad9f5c7ecf3ec21e9db005df3ea14d10f07c6deb6"
         },
         "dev": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-dev.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-dev.conllu",
           "sha256": "1a132068062edf2654fb45b41cd4c59ba7e5c18e7c5f642ed5a9cc351fd9f0fe"
         },
         "test": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-test.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/es_ancora-ud-test.conllu",
           "sha256": "679f1c05ca654aa26801c80319df45f8f97606718fb534b91755b48f3e67fa6f"
         },
         "README.md": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/README.md",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/README.md",
           "sha256": "695eeb9e89e7da50f08a9831c5e95063d124f873d8e47ded77c461790af467e2"
         },
         "LICENSE.txt": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/LICENSE.txt",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Spanish-AnCora/LICENSE.txt",
           "sha256": "653702c7fdee69f7d7a439c9ba4c178c26e745479f6e6d2943bed1a9b9c7bf67"
         }
       }
@@ -52831,23 +52831,23 @@
       "license_matches": true,
       "files": {
         "train": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-train.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-train.conllu",
           "sha256": "4b9a87b1b7e6e7003219df1d3ccca87ffaca0f00a6055b12b1857df5373589d2"
         },
         "dev": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-dev.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-dev.conllu",
           "sha256": "9221e5084cc6a1b1540671cfbd2fc0456efc223b2fe8dd2146c2bad921be02d4"
         },
         "test": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-test.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/fr_gsd-ud-test.conllu",
           "sha256": "eee5a599b429658b6ee8582fae9993eb07161247fc64bad57d16b2050ed4eb1a"
         },
         "README.md": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/README.md",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/README.md",
           "sha256": "d1a541bb6790fc3d02ed70a281bd4320593b98b8b06ed71371004c98bd74e37d"
         },
         "LICENSE.txt": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/LICENSE.txt",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_French-GSD/LICENSE.txt",
           "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
         }
       }
@@ -52859,23 +52859,23 @@
       "license_matches": true,
       "files": {
         "train": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-train.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-train.conllu",
           "sha256": "1f62d53dfc31610c0f4d2b49a2990f9086eb9758d81f6d3e606dab086c901baa"
         },
         "dev": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-dev.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-dev.conllu",
           "sha256": "6bd2417cf8b716f0705bf9bd69e6e456d4dd507e3f6fb3e2388fcf64f6fabb0c"
         },
         "test": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-test.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/ja_gsdluw-ud-test.conllu",
           "sha256": "ece9979804365bac228003e859d976e48634f2f9b71dc771a2f07079e8e65659"
         },
         "README.md": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/README.md",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/README.md",
           "sha256": "a4a76bf936052f54cc3ff47b5a760986b91054a2bc58879da319958d0b841b64"
         },
         "LICENSE.txt": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/LICENSE.txt",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Japanese-GSDLUW/LICENSE.txt",
           "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
         }
       }
@@ -52887,23 +52887,23 @@
       "license_matches": true,
       "files": {
         "train": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-train.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-train.conllu",
           "sha256": "6cb1b600029292fb7bf60531a1d6d7824544791d732c0f7abae8102a2ac337bf"
         },
         "dev": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-dev.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-dev.conllu",
           "sha256": "01e8e674973592747ffe9a8c77fcf9d2f5936a8484e731ad4f76254318a8952c"
         },
         "test": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-test.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/de_gsd-ud-test.conllu",
           "sha256": "595070aa50b706a91dc66f17c296f7a9a25cbc75269f177c27680fb1c21528ab"
         },
         "README.md": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/README.md",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/README.md",
           "sha256": "5d1af1a1fb974e83ccb9ad9446d19a13d4608faf1f57ee2bf85d4e8351cf5fa2"
         },
         "LICENSE.txt": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/LICENSE.txt",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_German-GSD/LICENSE.txt",
           "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
         }
       }
@@ -52915,23 +52915,23 @@
       "license_matches": true,
       "files": {
         "train": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-train.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-train.conllu",
           "sha256": "0bd96ceae934d1089ece599b8904b43b0074df75e41a8e07e4b72264337b39f8"
         },
         "dev": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-dev.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-dev.conllu",
           "sha256": "8f7c4e24bbf6db2b0df8007068eb2d56d5ad8a5539360589d0f15a8c17034566"
         },
         "test": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-test.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/ko_gsd-ud-test.conllu",
           "sha256": "3d1df99bda4800235e14bcfd915baf706eafa1a3935a75ffd32420a51e57f5aa"
         },
         "README.md": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/README.md",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/README.md",
           "sha256": "6d68b7128f8851fd343b81ea049a743b0351c918022fac9bd7ed302464f98007"
         },
         "LICENSE.txt": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/LICENSE.txt",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Korean-GSD/LICENSE.txt",
           "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
         }
       }
@@ -52943,23 +52943,23 @@
       "license_matches": true,
       "files": {
         "train": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-train.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-train.conllu",
           "sha256": "7c3e32d7f296c877387a0c805c3ae8c471e2b5e8df97f5e3da810834b50566ab"
         },
         "dev": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-dev.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-dev.conllu",
           "sha256": "1bc7dda04c58a4d87e2e6607a0e612462b87e7da6dde56be610d3749521af744"
         },
         "test": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-test.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/it_isdt-ud-test.conllu",
           "sha256": "cea8ca0e8d1ddf7ce509f10afff426d00e058982f49473e0744cd0ee477129e3"
         },
         "README.md": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/README.md",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/README.md",
           "sha256": "44b82769b1da1edddf5b463542db317122812eacf23770b1618762944ef3da98"
         },
         "LICENSE.txt": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/LICENSE.txt",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Italian-ISDT/LICENSE.txt",
           "sha256": "9fb4259d67a39d43a850fbebb4d050629d7ebbf7bf99986cc6580f5668b4ff3c"
         }
       }
@@ -52971,23 +52971,23 @@
       "license_matches": true,
       "files": {
         "train": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-train.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-train.conllu",
           "sha256": "de36e605a4786edb00097165cfc0ee425ab668a2dfc1da7ce4652ba4d2585b1e"
         },
         "dev": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-dev.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-dev.conllu",
           "sha256": "09374c8361400861a536ae94a1d7710e1cdd72285c32b9764d94d2d956b4ae02"
         },
         "test": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-test.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/zh_gsd-ud-test.conllu",
           "sha256": "ff01a3d01d62b623756396085e78bdaeefb7c2b7935a890dde5b18e92712d54f"
         },
         "README.md": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/README.md",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/README.md",
           "sha256": "f9748d8a752833c4fba6ecac6a15e1c87520c5f7ec39db73f6d84d3834e254f4"
         },
         "LICENSE.txt": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/LICENSE.txt",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Chinese-GSD/LICENSE.txt",
           "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
         }
       }
@@ -52999,23 +52999,23 @@
       "license_matches": true,
       "files": {
         "train": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-train.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-train.conllu",
           "sha256": "b56d7124af821e2968302c38298904ec67af342304a33ae8a9dc4fa57df89648"
         },
         "dev": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-dev.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-dev.conllu",
           "sha256": "f8a67abae12fbab85a3995204a6459d1958c11065062d4ea5349d6b914e78f81"
         },
         "test": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-test.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/pt_bosque-ud-test.conllu",
           "sha256": "9a824650b7a02cf411f6e09b39e8fb423c85e1a5fb3a55b87e7f4c0c2ea5b3bb"
         },
         "README.md": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/README.md",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/README.md",
           "sha256": "6b603f73859f6648bf9bf3d4e582cfb9507995972d2d948b11b61ab9f19614ab"
         },
         "LICENSE.txt": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/LICENSE.txt",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Portuguese-Bosque/LICENSE.txt",
           "sha256": "ab3a36080055dd29ad2b59162e43d1368c7f15643666bea982d4e103f546e025"
         }
       }
@@ -53027,23 +53027,23 @@
       "license_matches": true,
       "files": {
         "train": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-train.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-train.conllu",
           "sha256": "532b682d47cdeb460bb665f1c66b2405d659153ab2f298c429f06ed45c016386"
         },
         "dev": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-dev.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-dev.conllu",
           "sha256": "639f0ace31dbbea778e068cb89c0beaa37d1bfc4ae645dd2cb701747253ab951"
         },
         "test": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-test.conllu",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/hi_hdtb-ud-test.conllu",
           "sha256": "ad5c21d8774847a3a0f5f4c1b85313222f8e5dda8874d6fde6880f9f46b02975"
         },
         "README.md": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/README.md",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/README.md",
           "sha256": "d19e200cf617f03d61231acf4780488f4d81306c22760e7ffb8c400c6e3ffd5f"
         },
         "LICENSE.txt": {
-          "path": "/Users/anton/projects/experiments/spoken-usage-retrieval/data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/LICENSE.txt",
+          "path": "data/experiments/morphological-retrieval-multilingual/ud/ud-treebanks-v2.18/UD_Hindi-HDTB/LICENSE.txt",
           "sha256": "5a691cc37612e912f0ad932edc4a328a9b747a37b901fb9242ac99edc79d48cd"
         }
       }

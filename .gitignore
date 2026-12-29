@@ -19,3 +19,7 @@ node_modules/
 web/dist/
 web/coverage/
 private/
+# The example corpus is committed; what is built from it is not.
+examples/corpus/*
+!examples/corpus/README.md
+!examples/corpus/raw/

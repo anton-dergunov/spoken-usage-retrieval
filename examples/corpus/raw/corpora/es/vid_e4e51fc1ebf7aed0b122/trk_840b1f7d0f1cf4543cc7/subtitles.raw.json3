@@ -1,0 +1,518 @@
+{
+ "events": [
+  {
+   "tStartMs": 500,
+   "dDurationMs": 3022,
+   "segs": [
+    {
+     "utf8": "Todas"
+    },
+    {
+     "utf8": " las",
+     "tOffsetMs": 360
+    },
+    {
+     "utf8": " mañanas",
+     "tOffsetMs": 576
+    },
+    {
+     "utf8": " salgo",
+     "tOffsetMs": 1079
+    },
+    {
+     "utf8": " a",
+     "tOffsetMs": 1439
+    },
+    {
+     "utf8": " correr",
+     "tOffsetMs": 1655
+    },
+    {
+     "utf8": " por",
+     "tOffsetMs": 2087
+    },
+    {
+     "utf8": " el",
+     "tOffsetMs": 2303
+    },
+    {
+     "utf8": " parque.",
+     "tOffsetMs": 2519
+    }
+   ]
+  },
+  {
+   "tStartMs": 4922,
+   "dDurationMs": 3742,
+   "segs": [
+    {
+     "utf8": "Al"
+    },
+    {
+     "utf8": " principio",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " corría",
+     "tOffsetMs": 864
+    },
+    {
+     "utf8": " solo",
+     "tOffsetMs": 1296
+    },
+    {
+     "utf8": " diez",
+     "tOffsetMs": 1584
+    },
+    {
+     "utf8": " minutos",
+     "tOffsetMs": 1872
+    },
+    {
+     "utf8": " y",
+     "tOffsetMs": 2375
+    },
+    {
+     "utf8": " me",
+     "tOffsetMs": 2591
+    },
+    {
+     "utf8": " cansaba",
+     "tOffsetMs": 2807
+    },
+    {
+     "utf8": " mucho.",
+     "tOffsetMs": 3310
+    }
+   ]
+  },
+  {
+   "tStartMs": 10064,
+   "dDurationMs": 2448,
+   "segs": [
+    {
+     "utf8": "Ahora"
+    },
+    {
+     "utf8": " corro",
+     "tOffsetMs": 360
+    },
+    {
+     "utf8": " cinco",
+     "tOffsetMs": 720
+    },
+    {
+     "utf8": " kilómetros",
+     "tOffsetMs": 1080
+    },
+    {
+     "utf8": " sin",
+     "tOffsetMs": 1800
+    },
+    {
+     "utf8": " parar.",
+     "tOffsetMs": 2016
+    }
+   ]
+  },
+  {
+   "tStartMs": 13912,
+   "dDurationMs": 4679,
+   "segs": [
+    {
+     "utf8": "Mi"
+    },
+    {
+     "utf8": " hermana",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " prefiere",
+     "tOffsetMs": 719
+    },
+    {
+     "utf8": " ir",
+     "tOffsetMs": 1295
+    },
+    {
+     "utf8": " en",
+     "tOffsetMs": 1511
+    },
+    {
+     "utf8": " bicicleta,",
+     "tOffsetMs": 1727
+    },
+    {
+     "utf8": " porque",
+     "tOffsetMs": 2447
+    },
+    {
+     "utf8": " dice",
+     "tOffsetMs": 2879
+    },
+    {
+     "utf8": " que",
+     "tOffsetMs": 3167
+    },
+    {
+     "utf8": " correr",
+     "tOffsetMs": 3383
+    },
+    {
+     "utf8": " es",
+     "tOffsetMs": 3815
+    },
+    {
+     "utf8": " aburrido.",
+     "tOffsetMs": 4031
+    }
+   ]
+  },
+  {
+   "tStartMs": 19991,
+   "dDurationMs": 3166,
+   "segs": [
+    {
+     "utf8": "El"
+    },
+    {
+     "utf8": " domingo",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " pasado",
+     "tOffsetMs": 719
+    },
+    {
+     "utf8": " corrimos",
+     "tOffsetMs": 1151
+    },
+    {
+     "utf8": " juntos",
+     "tOffsetMs": 1727
+    },
+    {
+     "utf8": " bajo",
+     "tOffsetMs": 2159
+    },
+    {
+     "utf8": " la",
+     "tOffsetMs": 2447
+    },
+    {
+     "utf8": " lluvia.",
+     "tOffsetMs": 2663
+    }
+   ]
+  },
+  {
+   "tStartMs": 24557,
+   "dDurationMs": 3024,
+   "segs": [
+    {
+     "utf8": "Llegamos"
+    },
+    {
+     "utf8": " a",
+     "tOffsetMs": 576
+    },
+    {
+     "utf8": " casa",
+     "tOffsetMs": 792
+    },
+    {
+     "utf8": " empapados,",
+     "tOffsetMs": 1080
+    },
+    {
+     "utf8": " pero",
+     "tOffsetMs": 1800
+    },
+    {
+     "utf8": " muy",
+     "tOffsetMs": 2088
+    },
+    {
+     "utf8": " contentos.",
+     "tOffsetMs": 2304
+    }
+   ]
+  },
+  {
+   "tStartMs": 28981,
+   "dDurationMs": 2735,
+   "segs": [
+    {
+     "utf8": "Después"
+    },
+    {
+     "utf8": " preparamos",
+     "tOffsetMs": 503
+    },
+    {
+     "utf8": " un",
+     "tOffsetMs": 1223
+    },
+    {
+     "utf8": " chocolate",
+     "tOffsetMs": 1439
+    },
+    {
+     "utf8": " caliente.",
+     "tOffsetMs": 2087
+    }
+   ]
+  },
+  {
+   "tStartMs": 33116,
+   "dDurationMs": 6370,
+   "segs": [
+    {
+     "utf8": "Y"
+    },
+    {
+     "utf8": " bueno,",
+     "tOffsetMs": 108
+    },
+    {
+     "utf8": " entonces",
+     "tOffsetMs": 324
+    },
+    {
+     "utf8": " corría",
+     "tOffsetMs": 612
+    },
+    {
+     "utf8": " y",
+     "tOffsetMs": 828
+    },
+    {
+     "utf8": " corría",
+     "tOffsetMs": 936
+    },
+    {
+     "utf8": " y",
+     "tOffsetMs": 1152
+    },
+    {
+     "utf8": " corría,",
+     "tOffsetMs": 1260
+    },
+    {
+     "utf8": " eh,",
+     "tOffsetMs": 1511
+    },
+    {
+     "utf8": " corría",
+     "tOffsetMs": 1619
+    },
+    {
+     "utf8": " todos",
+     "tOffsetMs": 1835
+    },
+    {
+     "utf8": " los",
+     "tOffsetMs": 2015
+    },
+    {
+     "utf8": " días,",
+     "tOffsetMs": 2123
+    },
+    {
+     "utf8": " o",
+     "tOffsetMs": 2303
+    },
+    {
+     "utf8": " sea,",
+     "tOffsetMs": 2411
+    },
+    {
+     "utf8": " pero",
+     "tOffsetMs": 2555
+    },
+    {
+     "utf8": " pero",
+     "tOffsetMs": 2699
+    },
+    {
+     "utf8": " sin",
+     "tOffsetMs": 2843
+    },
+    {
+     "utf8": " ganas,",
+     "tOffsetMs": 2951
+    },
+    {
+     "utf8": " y",
+     "tOffsetMs": 3167
+    },
+    {
+     "utf8": " luego",
+     "tOffsetMs": 3275
+    },
+    {
+     "utf8": " dejé",
+     "tOffsetMs": 3455
+    },
+    {
+     "utf8": " de",
+     "tOffsetMs": 3599
+    },
+    {
+     "utf8": " correr",
+     "tOffsetMs": 3707
+    },
+    {
+     "utf8": " y",
+     "tOffsetMs": 3923
+    },
+    {
+     "utf8": " empecé",
+     "tOffsetMs": 4031
+    },
+    {
+     "utf8": " con",
+     "tOffsetMs": 4247
+    },
+    {
+     "utf8": " otra",
+     "tOffsetMs": 4355
+    },
+    {
+     "utf8": " cosa",
+     "tOffsetMs": 4499
+    },
+    {
+     "utf8": " de",
+     "tOffsetMs": 4643
+    },
+    {
+     "utf8": " la",
+     "tOffsetMs": 4751
+    },
+    {
+     "utf8": " que",
+     "tOffsetMs": 4859
+    },
+    {
+     "utf8": " ahora",
+     "tOffsetMs": 4967
+    },
+    {
+     "utf8": " mismo",
+     "tOffsetMs": 5147
+    },
+    {
+     "utf8": " ya",
+     "tOffsetMs": 5327
+    },
+    {
+     "utf8": " ni",
+     "tOffsetMs": 5435
+    },
+    {
+     "utf8": " siquiera",
+     "tOffsetMs": 5543
+    },
+    {
+     "utf8": " me",
+     "tOffsetMs": 5831
+    },
+    {
+     "utf8": " acuerdo",
+     "tOffsetMs": 5939
+    },
+    {
+     "utf8": " bien.",
+     "tOffsetMs": 6190
+    }
+   ]
+  },
+  {
+   "tStartMs": 40886,
+   "dDurationMs": 3383,
+   "segs": [
+    {
+     "utf8": "El"
+    },
+    {
+     "utf8": " perro",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " del",
+     "tOffsetMs": 576
+    },
+    {
+     "utf8": " vecino",
+     "tOffsetMs": 792
+    },
+    {
+     "utf8": " siempre",
+     "tOffsetMs": 1224
+    },
+    {
+     "utf8": " quiere",
+     "tOffsetMs": 1727
+    },
+    {
+     "utf8": " venir",
+     "tOffsetMs": 2159
+    },
+    {
+     "utf8": " con",
+     "tOffsetMs": 2519
+    },
+    {
+     "utf8": " nosotros.",
+     "tOffsetMs": 2735
+    }
+   ]
+  },
+  {
+   "tStartMs": 45669,
+   "dDurationMs": 3672,
+   "segs": [
+    {
+     "utf8": "Cuando"
+    },
+    {
+     "utf8": " ve",
+     "tOffsetMs": 432
+    },
+    {
+     "utf8": " la",
+     "tOffsetMs": 648
+    },
+    {
+     "utf8": " puerta",
+     "tOffsetMs": 864
+    },
+    {
+     "utf8": " abierta,",
+     "tOffsetMs": 1296
+    },
+    {
+     "utf8": " sale",
+     "tOffsetMs": 1872
+    },
+    {
+     "utf8": " corriendo",
+     "tOffsetMs": 2160
+    },
+    {
+     "utf8": " a",
+     "tOffsetMs": 2808
+    },
+    {
+     "utf8": " la",
+     "tOffsetMs": 3024
+    },
+    {
+     "utf8": " calle.",
+     "tOffsetMs": 3240
+    }
+   ]
+  }
+ ]
+}

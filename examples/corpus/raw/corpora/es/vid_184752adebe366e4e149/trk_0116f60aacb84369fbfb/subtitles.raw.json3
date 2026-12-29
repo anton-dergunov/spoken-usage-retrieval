@@ -1,0 +1,361 @@
+{
+ "events": [
+  {
+   "tStartMs": 500,
+   "dDurationMs": 3096,
+   "segs": [
+    {
+     "utf8": "Hoy"
+    },
+    {
+     "utf8": " vamos",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " a",
+     "tOffsetMs": 576
+    },
+    {
+     "utf8": " preparar",
+     "tOffsetMs": 792
+    },
+    {
+     "utf8": " una",
+     "tOffsetMs": 1368
+    },
+    {
+     "utf8": " sopa",
+     "tOffsetMs": 1584
+    },
+    {
+     "utf8": " para",
+     "tOffsetMs": 1872
+    },
+    {
+     "utf8": " seis",
+     "tOffsetMs": 2160
+    },
+    {
+     "utf8": " personas.",
+     "tOffsetMs": 2448
+    }
+   ]
+  },
+  {
+   "tStartMs": 4996,
+   "dDurationMs": 3526,
+   "segs": [
+    {
+     "utf8": "Primero"
+    },
+    {
+     "utf8": " dejamos",
+     "tOffsetMs": 503
+    },
+    {
+     "utf8": " correr",
+     "tOffsetMs": 1006
+    },
+    {
+     "utf8": " el",
+     "tOffsetMs": 1438
+    },
+    {
+     "utf8": " agua",
+     "tOffsetMs": 1654
+    },
+    {
+     "utf8": " hasta",
+     "tOffsetMs": 1942
+    },
+    {
+     "utf8": " que",
+     "tOffsetMs": 2302
+    },
+    {
+     "utf8": " salga",
+     "tOffsetMs": 2518
+    },
+    {
+     "utf8": " caliente.",
+     "tOffsetMs": 2878
+    }
+   ]
+  },
+  {
+   "tStartMs": 9922,
+   "dDurationMs": 3527,
+   "segs": [
+    {
+     "utf8": "Mientras"
+    },
+    {
+     "utf8": " tanto",
+     "tOffsetMs": 576
+    },
+    {
+     "utf8": " cortamos",
+     "tOffsetMs": 936
+    },
+    {
+     "utf8": " la",
+     "tOffsetMs": 1512
+    },
+    {
+     "utf8": " cebolla",
+     "tOffsetMs": 1728
+    },
+    {
+     "utf8": " en",
+     "tOffsetMs": 2231
+    },
+    {
+     "utf8": " trozos",
+     "tOffsetMs": 2447
+    },
+    {
+     "utf8": " pequeños.",
+     "tOffsetMs": 2879
+    }
+   ]
+  },
+  {
+   "tStartMs": 14849,
+   "dDurationMs": 3023,
+   "segs": [
+    {
+     "utf8": "Si"
+    },
+    {
+     "utf8": " la",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " leche",
+     "tOffsetMs": 432
+    },
+    {
+     "utf8": " hierve,",
+     "tOffsetMs": 792
+    },
+    {
+     "utf8": " corran",
+     "tOffsetMs": 1295
+    },
+    {
+     "utf8": " a",
+     "tOffsetMs": 1727
+    },
+    {
+     "utf8": " apagar",
+     "tOffsetMs": 1943
+    },
+    {
+     "utf8": " el",
+     "tOffsetMs": 2375
+    },
+    {
+     "utf8": " fuego.",
+     "tOffsetMs": 2591
+    }
+   ]
+  },
+  {
+   "tStartMs": 19272,
+   "dDurationMs": 3384,
+   "segs": [
+    {
+     "utf8": "Mi"
+    },
+    {
+     "utf8": " abuelo",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " corría",
+     "tOffsetMs": 648
+    },
+    {
+     "utf8": " a",
+     "tOffsetMs": 1080
+    },
+    {
+     "utf8": " la",
+     "tOffsetMs": 1296
+    },
+    {
+     "utf8": " cocina",
+     "tOffsetMs": 1512
+    },
+    {
+     "utf8": " en",
+     "tOffsetMs": 1944
+    },
+    {
+     "utf8": " cuanto",
+     "tOffsetMs": 2160
+    },
+    {
+     "utf8": " olía",
+     "tOffsetMs": 2592
+    },
+    {
+     "utf8": " el",
+     "tOffsetMs": 2880
+    },
+    {
+     "utf8": " pan.",
+     "tOffsetMs": 3096
+    }
+   ]
+  },
+  {
+   "tStartMs": 24056,
+   "dDurationMs": 720,
+   "segs": [
+    {
+     "utf8": "Corre,"
+    },
+    {
+     "utf8": " corre,",
+     "tOffsetMs": 240
+    },
+    {
+     "utf8": " corre.",
+     "tOffsetMs": 480
+    }
+   ]
+  },
+  {
+   "tStartMs": 26176,
+   "dDurationMs": 3454,
+   "segs": [
+    {
+     "utf8": "Ponemos"
+    },
+    {
+     "utf8": " la",
+     "tOffsetMs": 503
+    },
+    {
+     "utf8": " olla",
+     "tOffsetMs": 719
+    },
+    {
+     "utf8": " a",
+     "tOffsetMs": 1007
+    },
+    {
+     "utf8": " fuego",
+     "tOffsetMs": 1223
+    },
+    {
+     "utf8": " lento",
+     "tOffsetMs": 1583
+    },
+    {
+     "utf8": " durante",
+     "tOffsetMs": 1943
+    },
+    {
+     "utf8": " veinte",
+     "tOffsetMs": 2446
+    },
+    {
+     "utf8": " minutos.",
+     "tOffsetMs": 2878
+    }
+   ]
+  },
+  {
+   "tStartMs": 31030,
+   "dDurationMs": 3239,
+   "segs": [
+    {
+     "utf8": "El"
+    },
+    {
+     "utf8": " tiempo",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " corre",
+     "tOffsetMs": 648
+    },
+    {
+     "utf8": " rápido",
+     "tOffsetMs": 1008
+    },
+    {
+     "utf8": " cuando",
+     "tOffsetMs": 1440
+    },
+    {
+     "utf8": " uno",
+     "tOffsetMs": 1872
+    },
+    {
+     "utf8": " cocina",
+     "tOffsetMs": 2088
+    },
+    {
+     "utf8": " con",
+     "tOffsetMs": 2520
+    },
+    {
+     "utf8": " amigos.",
+     "tOffsetMs": 2736
+    }
+   ]
+  },
+  {
+   "tStartMs": 35669,
+   "dDurationMs": 3456,
+   "segs": [
+    {
+     "utf8": "Al"
+    },
+    {
+     "utf8": " final",
+     "tOffsetMs": 216
+    },
+    {
+     "utf8": " añadimos",
+     "tOffsetMs": 576
+    },
+    {
+     "utf8": " un",
+     "tOffsetMs": 1152
+    },
+    {
+     "utf8": " poco",
+     "tOffsetMs": 1368
+    },
+    {
+     "utf8": " de",
+     "tOffsetMs": 1656
+    },
+    {
+     "utf8": " sal",
+     "tOffsetMs": 1872
+    },
+    {
+     "utf8": " y",
+     "tOffsetMs": 2088
+    },
+    {
+     "utf8": " servimos",
+     "tOffsetMs": 2304
+    },
+    {
+     "utf8": " la",
+     "tOffsetMs": 2880
+    },
+    {
+     "utf8": " sopa.",
+     "tOffsetMs": 3096
+    }
+   ]
+  }
+ ]
+}

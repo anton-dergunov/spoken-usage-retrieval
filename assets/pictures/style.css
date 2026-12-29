@@ -1,0 +1,63 @@
+/* Shared by every picture here. render.sh turns each <name>.html into <name>.png. The palette and
+   the typefaces are the demo's own (web/src/styles.css); the fonts are read from web/node_modules,
+   so `npm ci --prefix web` comes first. */
+
+@font-face { font-family: "Literata"; font-weight: 400; src: url("../../web/node_modules/@fontsource/literata/files/literata-latin-400-normal.woff2"); }
+@font-face { font-family: "Literata"; font-weight: 600; src: url("../../web/node_modules/@fontsource/literata/files/literata-latin-600-normal.woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../../web/node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; src: url("../../web/node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; src: url("../../web/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2"); }
+
+:root {
+  --paper: #EDF1F0; --surface: #FBFCFC; --ink: #132220; --ink-2: #40534E; --ink-3: #5F746E;
+  --rule: #C6D2CF; --rule-soft: #DCE4E2; --core: #0E6E64; --core-soft: #D5E8E4; --core-line: #B5D6CF; --core-ink: #0B4F48;
+  --corpus: #87591F; --corpus-soft: #EFE3CE; --before: #9FB0AB;
+  --serif: "Literata", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+/* Every picture is 960×600, rendered at twice that. */
+body { width: 960px; height: 600px; overflow: hidden; padding: 14px; font: 12px/1.42 var(--sans); color: var(--ink); }
+b { font-weight: 600; }
+.frame { height: 572px; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); display: flex; flex-direction: column; padding: 15px 20px 12px; }
+.head { flex: none; margin-bottom: 12px; }
+.kicker { display: block; margin-bottom: 3px; font: 400 9.6px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--core); }
+.head h1 { font: 600 24px/1.2 var(--serif); letter-spacing: -.01em; }
+.head .sub { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); max-width: 890px; }
+.main { flex: 1 1 auto; min-height: 0; display: flex; gap: 16px; }
+.main > * { min-width: 0; }
+.main.stack { flex-direction: column; gap: 12px; }
+.col { display: flex; flex-direction: column; gap: 10px; }
+.col[style*="width"] { flex: none; }
+.row { display: flex; gap: 14px; }
+.row > *, .grow { min-width: 0; }
+.grow { flex: 1 1 0; }
+.foot { flex: none; margin-top: 9px; font-size: 11.6px; color: var(--ink-2); }
+.foot b { color: var(--ink); }
+.label { display: block; font: 400 9.6px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.exp { font: 9.8px var(--mono); color: var(--ink-3); }
+.win { border: 1px solid var(--rule); border-radius: 9px; overflow: hidden; background: var(--paper); box-shadow: 0 10px 22px -16px rgba(19,34,32,.4); }
+.win img { display: block; width: 100%; }
+.box { border: 1px solid var(--rule-soft); border-radius: 9px; background: var(--paper); padding: 10px 12px; color: var(--ink-2); font-size: 11.8px; }
+.box > .label { margin-bottom: 5px; }
+.box b { color: var(--ink); }
+.box.fact { background: var(--core-soft); border-color: var(--core-line); color: var(--core-ink); }
+.box.fact b, .box.fact .exp, .box.fact .label { color: #083E38; }
+mark { background: var(--corpus-soft); color: #69420F; border-radius: 2px; padding: 0 2px; }
+
+/* Horizontal bars from zero: name, bar, value. The one in colour is the one to read. */
+.bars { display: grid; grid-template-columns: max-content 1fr; gap: 7px 10px; align-items: center; font-size: 11.6px; color: var(--ink-2); }
+.bars .n { text-align: right; }
+.bars .b { display: flex; align-items: center; gap: 7px; }
+.bars .b i { display: block; flex: none; height: 13px; border-radius: 0 4px 4px 0; background: var(--before); }
+.bars .b span { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.bars .b span em { font-style: normal; font-weight: 400; color: var(--ink-3); }
+.bars .on { font-weight: 600; color: var(--ink); }
+.bars .on + .b i { background: var(--core); }
+
+.grade { flex: none; display: inline-block; width: 46px; text-align: center; font: 600 9.6px/1 var(--sans); padding: 4px 0; border-radius: 4px; border: 1px solid; }
+.grade.good { background: var(--core); border-color: var(--core); color: #fff; }
+.grade.usable { background: var(--core-soft); border-color: var(--core-line); color: var(--core-ink); }
+.grade.bad { background: #fff; border-color: #B98472; color: #8A3B25; }
