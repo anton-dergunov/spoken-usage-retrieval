@@ -1,0 +1,308 @@
+{
+ "track_id": "trk_57f4908a38e56e1377c4",
+ "segmentation_without_punctuation": {
+  "model": "sat-12l-sm@d70c72a9331b+e73636d4f797",
+  "words_in_video": 5416,
+  "usual_step_seconds": 0.44,
+  "words": [
+   {
+    "word": "gerade",
+    "start": 797.16,
+    "step_to_next": 1.36,
+    "sentence_end_probability": 0.0,
+    "score": -6.97
+   },
+   {
+    "word": "aufgestanden.",
+    "start": 798.52,
+    "step_to_next": 2.12,
+    "sentence_end_probability": 0.9744,
+    "score": 3.42
+   },
+   {
+    "word": "Er",
+    "start": 800.64,
+    "step_to_next": 0.28,
+    "sentence_end_probability": 0.0,
+    "score": -9.37
+   },
+   {
+    "word": "ist",
+    "start": 800.92,
+    "step_to_next": 0.56,
+    "sentence_end_probability": 0.0,
+    "score": -8.54
+   },
+   {
+    "word": "so",
+    "start": 801.48,
+    "step_to_next": 0.68,
+    "sentence_end_probability": 0.0,
+    "score": -8.4
+   },
+   {
+    "word": "müde,",
+    "start": 802.16,
+    "step_to_next": 1.0,
+    "sentence_end_probability": 0.0003,
+    "score": -5.15
+   },
+   {
+    "word": "dass",
+    "start": 803.16,
+    "step_to_next": 0.36,
+    "sentence_end_probability": 0.0,
+    "score": -8.51
+   },
+   {
+    "word": "er",
+    "start": 803.52,
+    "step_to_next": 0.28,
+    "sentence_end_probability": 0.0,
+    "score": -8.91
+   },
+   {
+    "word": "nur",
+    "start": 803.8,
+    "step_to_next": 0.56,
+    "sentence_end_probability": 0.0,
+    "score": -7.21
+   },
+   {
+    "word": "ganz",
+    "start": 804.36,
+    "step_to_next": 0.84,
+    "sentence_end_probability": 0.0,
+    "score": -8.02
+   },
+   {
+    "word": "langsam",
+    "start": 805.2,
+    "step_to_next": 0.76,
+    "sentence_end_probability": 0.0,
+    "score": -7.05
+   },
+   {
+    "word": "Deutsch",
+    "start": 805.96,
+    "step_to_next": 0.56,
+    "sentence_end_probability": 0.0,
+    "score": -8.28
+   },
+   {
+    "word": "sprechen",
+    "start": 806.52,
+    "step_to_next": 0.6,
+    "sentence_end_probability": 0.0,
+    "score": -8.17
+   },
+   {
+    "word": "kann.",
+    "start": 807.12,
+    "step_to_next": 1.32,
+    "sentence_end_probability": 0.9733,
+    "score": 2.82
+   },
+   {
+    "word": "Super",
+    "start": 808.44,
+    "step_to_next": 0.6,
+    "sentence_end_probability": 0.0,
+    "score": -8.14
+   },
+   {
+    "word": "langsam.",
+    "start": 809.04,
+    "step_to_next": 1.52,
+    "sentence_end_probability": 0.9999,
+    "score": 6.54
+   },
+   {
+    "word": "Wir",
+    "start": 810.56,
+    "step_to_next": 0.6,
+    "sentence_end_probability": 0.0,
+    "score": -8.24
+   },
+   {
+    "word": "wollen",
+    "start": 811.16,
+    "step_to_next": 0.56,
+    "sentence_end_probability": 0.0,
+    "score": -8.13
+   },
+   {
+    "word": "heute",
+    "start": 811.72,
+    "step_to_next": 0.8,
+    "sentence_end_probability": 0.0,
+    "score": -7.35
+   }
+  ]
+ },
+ "translation_and_alignment": {
+  "model": "gemini-3.1-flash-lite",
+  "prompts": {
+   "literal-translation-v1": "4dfe0149e8c4eea85b85f3326e4826b163c7c8d700c429d7a017fc57a5ca8969",
+   "fixed-token-alignment-v1": "0bd5c606ef7886920dff1d439421db68daf7082b38094c6b6cf38644358f017d"
+  },
+  "source": "Er ist so müde, dass er nur ganz langsam Deutsch sprechen kann.",
+  "dictionary_forms": [
+   {
+    "word": "Er",
+    "lemma": "er"
+   },
+   {
+    "word": "ist",
+    "lemma": "sein"
+   },
+   {
+    "word": "so",
+    "lemma": "so"
+   },
+   {
+    "word": "müde",
+    "lemma": "mude"
+   },
+   {
+    "word": "dass",
+    "lemma": "dass"
+   },
+   {
+    "word": "er",
+    "lemma": "er"
+   },
+   {
+    "word": "nur",
+    "lemma": "nur"
+   },
+   {
+    "word": "ganz",
+    "lemma": "ganz"
+   },
+   {
+    "word": "langsam",
+    "lemma": "langsam"
+   },
+   {
+    "word": "Deutsch",
+    "lemma": "deutsch"
+   },
+   {
+    "word": "sprechen",
+    "lemma": "sprechen"
+   },
+   {
+    "word": "kann",
+    "lemma": "konnen"
+   }
+  ],
+  "translation": "He is so tired that he can only speak German very slowly.",
+  "source_tokens": {
+   "S1": "Er",
+   "S2": "ist",
+   "S3": "so",
+   "S4": "müde",
+   "S5": "dass",
+   "S6": "er",
+   "S7": "nur",
+   "S8": "ganz",
+   "S9": "langsam",
+   "S10": "Deutsch",
+   "S11": "sprechen",
+   "S12": "kann"
+  },
+  "target_tokens": {
+   "T1": "He",
+   "T2": "is",
+   "T3": "so",
+   "T4": "tired",
+   "T5": "that",
+   "T6": "he",
+   "T7": "can",
+   "T8": "only",
+   "T9": "speak",
+   "T10": "German",
+   "T11": "very",
+   "T12": "slowly"
+  },
+  "alignment_reply": {
+   "alignments": [
+    {
+     "source_id": "S1",
+     "target_ids": [
+      "T1"
+     ]
+    },
+    {
+     "source_id": "S2",
+     "target_ids": [
+      "T2"
+     ]
+    },
+    {
+     "source_id": "S3",
+     "target_ids": [
+      "T3"
+     ]
+    },
+    {
+     "source_id": "S4",
+     "target_ids": [
+      "T4"
+     ]
+    },
+    {
+     "source_id": "S5",
+     "target_ids": [
+      "T5"
+     ]
+    },
+    {
+     "source_id": "S6",
+     "target_ids": [
+      "T6"
+     ]
+    },
+    {
+     "source_id": "S7",
+     "target_ids": [
+      "T8"
+     ]
+    },
+    {
+     "source_id": "S8",
+     "target_ids": [
+      "T11"
+     ]
+    },
+    {
+     "source_id": "S9",
+     "target_ids": [
+      "T12"
+     ]
+    },
+    {
+     "source_id": "S10",
+     "target_ids": [
+      "T10"
+     ]
+    },
+    {
+     "source_id": "S11",
+     "target_ids": [
+      "T9"
+     ]
+    },
+    {
+     "source_id": "S12",
+     "target_ids": [
+      "T7"
+     ]
+    }
+   ],
+   "unaligned_target_ids": [],
+   "warnings": []
+  }
+ }
+}

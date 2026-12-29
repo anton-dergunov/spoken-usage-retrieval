@@ -238,6 +238,21 @@ noncontiguous edges did not pass. Production therefore exposes the graph while k
 high-precision, best-effort UI policy: uncertain/missing edges create no highlight, and a structurally
 invalid graph creates no semantic highlighting at all.
 
+## One clip through every step
+
+[`worked-example.json`](worked-example.json) records one real clip for the picture in the project's README, run on 29 December 2026. It illustrates the method and is no further measurement: the sentence was chosen because it is short and its word order changes in English.
+
+- **Clip:** "Er ist so müde, dass er nur ganz langsam Deutsch sprechen kann." from automatic German captions, which time the start of every word.
+- **Segmentation:** these captions have punctuation, so the product cuts at the marks. With all marks and capitals removed from the video's 5,416 words, `sat-12l-sm` gives 0.974 to the word before the sentence, 0.973 to its last word and at most 0.0003 to the words between.
+- **Translation** (`literal-translation-v1`): "He is so tired that he can only speak German very slowly."
+- **Alignment** (`fixed-token-alignment-v1`): S1–S6 → T1–T6 in order, then S7 → T8, S8 → T11, S9 → T12, S10 → T10, S11 → T9, S12 → T7, nothing unaligned. All twelve links are right.
+
+```bash
+uv run --extra sentences python experiments/target-language-word-alignment/worked_example.py
+```
+
+It needs the captions and the SaT model under `data/`, and makes two provider calls.
+
 ## Reproduction, artifacts, and licenses
 
 Build and validate the committed set without a provider call:

@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  Source of alignment.png. One real clip through the product's own code: experiments/target-language-word-alignment/worked-example.json,
+  written by worked_example.py there. The test numbers are from the README of that experiment (held-out, micro average over all 40),
+  the quoted prompt from src/speech_retrieval/prompts/align_words_v1.md. The script below draws the links between the words.
+  Render with render.sh alignment.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="picture-size" content="960x600">
+<title>From timed captions to a word-aligned translation</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.main.stack { gap: 9px; }
+.st { display: flex; gap: 9px; font-size: 11.2px; line-height: 1.33; color: var(--ink-2); }
+.st > i { flex: none; width: 19px; height: 19px; border-radius: 50%; background: var(--core); color: #fff; font: 600 11px/19px var(--sans); text-align: center; }
+.st b:first-child { display: block; font: 600 13px/1.4 var(--serif); }
+.panel { display: grid; grid-template-columns: 190px 1fr; column-gap: 12px; padding: 8px 12px; }
+.panel .st + .st { margin-top: 0; }
+.g { display: grid; grid-template-columns: repeat(14, auto); justify-content: space-between; text-align: center; align-items: center; }
+.g > * { padding: 0 4px; }
+.w { font: 13px/1.3 var(--serif); color: var(--ink); }
+.t { font: 9.4px/1.3 var(--mono); color: var(--ink-3); }
+.out { opacity: .55; } .out .w { font-size: 11.4px; }
+.in { background: #E6EBEA; }
+.hit { background: #EBCF9B !important; color: #4E2F08; font-weight: 600; }
+.end { box-shadow: inset -2px 0 0 #A5432A; }
+.end.p { color: #8A3B25; font-weight: 600; }
+.pr { font: 10.4px/1.5 var(--mono); }
+.row1 { height: 40px; align-content: center; } .row2 { height: 38px; align-content: center; } .row3 { height: 38px; align-content: center; }
+.links { position: relative; height: 142px; }
+.links svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.line { position: absolute; left: 0; right: 0; display: flex; justify-content: space-between; }
+.line span { font: 14px/1.25 var(--serif); padding: 2px 5px; border-radius: 4px; background: var(--surface); border: 1px solid var(--rule); text-align: center; }
+.line small { display: block; font: 8.8px/1.1 var(--mono); color: var(--ink-3); }
+.line .x { border-color: var(--core); background: var(--core-soft); }
+.line .hit { border-color: #B98A3A; } .line .hit small { color: #69420F; }
+.bot .box { font-size: 11.2px; line-height: 1.36; padding: 8px 11px; }
+.bot q { quotes: none; font: 11.6px/1.36 var(--serif); color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="head" style="margin-bottom: 9px">
+    <span class="kicker">Spoken Usage Retrieval · search for words in native speech</span>
+    <h1>From timed captions to a word-aligned translation: one example</h1>
+    <span class="sub">A learner searches the German word <b>sprechen</b> (to speak) and hears it in a sentence. The player marks <b>the same word</b> in the translation, although the word order differs. <mark style="background:#EBCF9B">Orange</mark>: the searched word. <mark style="background:var(--core-soft);color:var(--core-ink)">Green</mark>: words that change places.</span>
+  </div>
+  <div class="main stack">
+    <div class="box plain panel" style="row-gap: 0">
+      <div class="st" style="height: 40px"><i>1</i><div><b>Captions as a stream</b>every word has a start time (s)</div></div>
+      <div id="stream" class="g" style="grid-row: 1 / span 3; grid-column: 2; grid-template-rows: 40px 38px 42px"></div>
+      <div class="st" style="height: 38px"><i>2</i><div><b>Find the sentence</b>SaT model: P(sentence end)*</div></div>
+      <div class="st" style="height: 42px"><i>3</i><div><b>Index and search</b>each word’s dictionary form</div></div>
+    </div>
+    <div class="box plain panel" style="flex: 1">
+      <div style="display: flex; flex-direction: column; justify-content: space-between">
+        <div class="st"><i>4</i><div><b>Translate</b>An LLM (Gemini 3.1 Flash-Lite) translates the whole sentence.</div></div>
+        <div class="st"><i>5</i><div><b>Align the words</b>Code numbers all words. A second call returns which numbers belong together. One word may link to several, and links may cross.</div></div>
+      </div>
+      <div class="links" id="links"><svg></svg><div class="line" id="s" style="top: 0"></div><div class="line" id="d" style="bottom: 0"></div></div>
+    </div>
+    <div class="row bot">
+      <div class="box" style="flex: 1.25 1 0"><span class="label">From the alignment prompt</span><q>“Never translate, rewrite, split, merge, renumber, or invent a token. […] Links may cross and a source token’s target tokens may be non-adjacent. […] do not create links merely to maximize coverage.”</q></div>
+      <div class="box" style="flex: 1 1 0"><span class="label">Reply, checked by code</span><p><span class="pr" style="color: var(--ink)">S10 → T10 &nbsp; S11 → T9 &nbsp; S12 → T7 …</span></p><p>Every number must be linked or listed as having no counterpart. If a check fails, the translation is shown without links.</p></div>
+      <div class="box fact" style="flex: 1.05 1 0"><span class="label">Result on 40 test sentences</span><p>Spanish, German, Russian, Chinese and Japanese to English, against links set by hand: <b>precision 0.95, recall 0.82</b>. In use: a missing link does less harm than a wrong one.</p></div>
+    </div>
+  </div>
+  <div class="foot">* Many captions have no punctuation, so SaT finds the sentences. These have it; it was removed to show the model. &nbsp;<span class="exp">experiments/target-language-word-alignment</span></div>
+</div>
+<script>
+const words = [["aufgestanden", 798.52, "0.97"], ["Er", 800.64], ["ist", 800.92], ["so", 801.48], ["müde", 802.16], ["dass", 803.16], ["er", 803.52], ["nur", 803.80], ["ganz", 804.36], ["langsam", 805.20], ["Deutsch", 805.96], ["sprechen", 806.52], ["kann", 807.12, "0.97"], ["Super", 808.44]];
+const lemma = {ist: "sein", kann: "können", Er: "er", Deutsch: "deutsch"};
+const cell = (html, ...names) => `<div class="${names.filter(Boolean).join(" ")}" style="height:100%;display:flex;flex-direction:column;justify-content:center">${html}</div>`;
+const state = (i) => (i > 0 && i < 13 ? "in" : "out");
+const hit = (i) => i === 11 && "hit";
+document.getElementById("stream").innerHTML =
+  words.map(([w, t, p], i) => cell(`<span class="w">${w}</span><span class="t">${t.toFixed(1)}</span>`, state(i), p && "end")).join("") +
+  words.map(([, , p], i) => cell(p ?? "0.00", "pr", state(i), p && "end p")).join("") +
+  words.map(([w], i) => cell(i > 0 && i < 13 ? (lemma[w] ?? w) : "", "pr", state(i), hit(i))).join("");
+const source = "Er ist so müde, dass er nur ganz langsam Deutsch sprechen kann.".split(" ");
+const target = "He is so tired that he can only speak German very slowly.".split(" ");
+const links = [1, 2, 3, 4, 5, 6, 8, 11, 12, 10, 9, 7];
+const fill = (id, list, prefix, moved, chosen) => {
+  document.getElementById(id).innerHTML = list.map((w, i) => `<span class="${i === chosen ? "hit" : moved(i) ? "x" : ""}">${id === "s" ? `<small>${prefix}${i + 1}</small>${w}` : `${w}<small>${prefix}${i + 1}</small>`}</span>`).join("");
+};
+fill("s", source, "S", (i) => links[i] !== i + 1, 10);
+fill("d", target, "T", (j) => links[j] !== j + 1 && links.indexOf(j + 1) !== j, 8);
+const box = document.getElementById("links").getBoundingClientRect();
+const S = [...document.getElementById("s").children], D = [...document.getElementById("d").children];
+const color = (i) => (i === 10 ? "#A8741F" : links[i] === i + 1 ? "#9FB0AB" : "#0E6E64");
+document.querySelector("#links svg").innerHTML =
+  `<defs>${["#A8741F", "#9FB0AB", "#0E6E64"].map((c) => `<marker id="m${c.slice(1)}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="${c}"/></marker>`).join("")}</defs>` +
+  links.map((t, i) => {
+    const a = S[i].getBoundingClientRect(), b = D[t - 1].getBoundingClientRect(), c = color(i);
+    return `<line x1="${a.x + a.width / 2 - box.x}" y1="${a.bottom - box.y + 1}" x2="${b.x + b.width / 2 - box.x}" y2="${b.y - box.y - 2}" stroke="${c}" stroke-width="${i === 10 ? 2.4 : 1.6}" marker-end="url(#m${c.slice(1)})"/>`;
+  }).join("");
+</script>
+</body>
+</html>

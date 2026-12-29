@@ -13,6 +13,7 @@ at twice that, 1920×1200, with the palette and typefaces of the web demo.
 | `selection` | Tuning the prompt that selects a clip, from the repository of Acervo |
 | `passages` | Sentence segmentation: the methods compared |
 | `languages` | Word search in 19 languages: tokenization and lemmatization |
+| `alignment` | One real clip from the caption stream to the word-aligned translation |
 | `speech` | Three experiments with speech models |
 | `experiments` | Nine experiments as question, result and decision |
 

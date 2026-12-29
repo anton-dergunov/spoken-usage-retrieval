@@ -39,9 +39,9 @@
       <div class="col" style="width: 268px">
         <div class="box" style="flex: 1"><span class="label">Methods</span>
           <p><b>Rules</b>: cut at punctuation, at a pause of 0.9 s, or at 15 s.</p>
-          <p><b>Pauses only</b>: the pause limit is set for each video.</p>
-          <p><b>SaT</b>, “Segment any Text” (Frohmann et al., EMNLP 2024): a multilingual transformer that gives each word the probability that a sentence ends there.</p>
-          <p><b>SaT + pauses</b>: a longer pause after a word raises its score.</p><p><b>Gemini 3.1 Pro</b>: a large LLM, to see how good the cuts could get.</p></div>
+          <p><b>Pauses only</b>: captions do not mark pauses, but give each word’s start. A gap longer than 85% of the gaps in the same video counts as a pause.</p>
+          <p><b>SaT</b>, “Segment any Text” (Frohmann et al., EMNLP 2024): a transformer that gives each word the probability of a sentence end.</p>
+          <p><b>SaT + pauses</b>: a long gap after a word, against the usual gap in the video, raises its score.</p><p><b>Gemini 3.1 Pro</b>: a large LLM, for comparison.</p></div>
       </div>
       <div class="box plain ch grow"><span class="label">Result: share of good clips</span>
         <div class="two"><span></span><span><b>Spanish</b><br>24 clips, judged blind by the author</span><span><b>Chinese</b><br>60 clips, judged by an LLM (Claude Sonnet)</span><span class="n">Rules</span><div class="b"><i style="width: 13px"></i><span>17%</span></div><div class="b"><i style="width: 18px"></i><span>23%</span></div><span class="n">Pauses only</span><div class="b"><i style="width: 16px"></i><span>21%</span></div><div class="b"><i style="width: 30px"></i><span>38%</span></div><span class="n">SaT</span><div class="b"><i style="width: 58px"></i><span>75%</span></div><div class="b"><i style="width: 57px"></i><span>73%</span></div><span class="n on">SaT + pauses,<br>chosen</span><div class="b on"><i style="width: 69px"></i><span>88%</span></div><div class="b on"><i style="width: 62px"></i><span>80%</span></div><span class="n">Gemini 3.1 Pro,<br>for reference</span><div class="b"><i style="width: 62px"></i><span>79%</span></div><div class="b"><i style="width: 69px"></i><span>88%</span></div></div></div>

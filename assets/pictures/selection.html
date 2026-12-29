@@ -2,7 +2,8 @@
 <!--
   Source of selection.png. The numbers are from experiments/clip-selection/README.md in the repository
   acervo-llm-dictionary (29 December 2026); the four questions are shortened from its prompts/acervo_clip_select.md.
-  A is "new" there, B is "context", and the bars compare every version with the old prompt.
+  Its names there: 1 is "new", 2 "context", then "checked", "ten", "definition-only", "no-provenance", "keen", and "final".
+  Checks marked new: the old prompt had no check of the language, and its section on "followed on its own" was switched off.
   Render with render.sh selection.
 -->
 <html lang="en">
@@ -14,16 +15,22 @@
 <style>
 .q { list-style: none; counter-reset: q; } .q li { counter-increment: q; display: flex; gap: 8px; margin-top: 5px; }
 .q li::before { content: counter(q); flex: none; width: 17px; height: 17px; border-radius: 50%; background: var(--core); color: #fff; font: 600 10px/17px var(--sans); text-align: center; }
-.vs { flex: 1; display: grid; grid-template-columns: max-content 1fr; gap: 0 12px; align-items: center; font-size: 11.4px; }
+.q em { font: 600 9.4px var(--sans); color: #fff; background: var(--core); border-radius: 3px; padding: 1px 5px; } .q em.o { color: var(--core-ink); background: none; box-shadow: inset 0 0 0 1px var(--core-line); }
+.vs { flex: 1; display: grid; grid-template-columns: max-content 1fr; gap: 0; align-items: center; font-size: 11.3px; }
+.vs .n { align-self: stretch; display: flex; align-items: center; gap: 5px; padding: 1px 12px 1px 4px; } .vs .s, .vs .s b { color: var(--ink); } .vs .s b { color: var(--core); font-size: 13px; } .vs .n.c { padding-left: 24px; }
+.vs .n.k { position: relative; } .vs .n.k::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; border-left: 2px solid var(--core); }
+.vs .n.k + .d + .n:not(.k)::before { content: ""; position: absolute; left: 3.5px; top: 0; border: 4.5px solid transparent; border-top: 6px solid var(--core); border-bottom: 0; }
+.vs .n.on { position: relative; padding-top: 6px; } .vs .d.on { top: 2.5px; } .vs .d.on::before { top: -3px; bottom: 4px; }
+.vs .k { background: var(--core-soft); color: var(--core-ink); } .vs em { font: 600 9.6px var(--sans); color: #fff; background: var(--core); border-radius: 3px; padding: 1px 5px; }
 .vs .on { font-weight: 600; color: var(--ink); }
-.d { position: relative; height: 100%; min-width: 180px; }
-.d::before { content: ""; position: absolute; left: 66px; top: 0; bottom: 0; border-left: 1px solid #8FA39D; }
+.d { position: relative; height: 100%; min-width: 180px; min-height: 17px; }
+.d::before { content: ""; position: absolute; left: 78px; top: 0; bottom: 0; border-left: 1px solid #8FA39D; }
 .d i { position: absolute; top: 50%; margin-top: -5px; height: 10px; background: var(--before); }
 .d.on i { background: var(--core); }
 .d span { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 600; color: var(--ink); }
 table.r { width: 100%; border-collapse: collapse; font-size: 11.6px; }
 .r th { font-weight: 400; font-size: 10.6px; text-align: right; color: var(--core-ink); padding-bottom: 2px; vertical-align: bottom; }
-.r td { text-align: right; padding: 3px 0; border-top: 1px solid var(--core-line); color: #083E38; }
+.r td { text-align: right; padding: 2.5px 0; border-top: 1px solid var(--core-line); color: #083E38; }
 .r td:first-child, .r th:first-child { text-align: left; }
 .pts { display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; } .pts b { text-align: right; }
 </style>
@@ -37,24 +44,34 @@ table.r { width: 100%; border-collapse: collapse; font-size: 11.6px; }
   </div>
   <div class="main">
     <div class="col" style="width: 318px">
-      <div class="box fact"><span class="label">What the new prompt checks, in this order</span><ol class="q">
-        <li><span><b>Is the language right?</b> Would a careful native speaker accept it?</span></li>
-        <li><span><b>Can it be understood alone?</b> The learner hears nothing before or after it.</span></li>
-        <li><span><b>Is it this meaning?</b> The search finds the word, not the meaning.</span></li>
-        <li><span><b>Does it show the word?</b> The clip is about it, and shows a scene.</span></li></ol></div>
+      <div class="box fact"><span class="label">The final prompt: four checks, in this order</span><ol class="q">
+        <li><span><b>Is the language right?</b> <em class="">new</em> Would a careful native speaker accept it?</span></li>
+        <li><span><b>Can it be understood alone?</b> <em class="">new</em> The learner hears nothing before or after it.</span></li>
+        <li><span><b>Is it this meaning?</b> <em class="o">as before</em> A word can have several.</span></li>
+        <li><span><b>Does it show the word?</b> <em class="o">reworded</em> The clip is about it, and easy to picture.</span></li></ol></div>
       <div class="box plain"><span class="label">Metric: points for each meaning</span><div class="pts"><b>1</b><span>a good clip of this meaning</span><b>0.25</b><span>a usable one</span><b>0</b><span>no clip chosen</span><b>−1</b><span>a bad clip, or the wrong meaning</span></div><p>An LLM judge, checked against a person, grades the clips.</p></div>
-      <div class="box" style="flex: 1"><span class="label">Choice of the LLM: Gemini 3.8 Flash</span><p><b>It matters more than the prompt.</b> At most 3% of its clips are wrong; with 3.5 Flash-Lite mostly 8–23%.</p></div>
+      <div class="box" style="flex: 1"><span class="label">Choice of the LLM: Gemini 3.8 Flash</span><p><b>It matters more than the prompt.</b> At most 3% of its clips score −1; with 3.5 Flash-Lite mostly 8–23%.</p></div>
     </div>
     <div class="col grow">
-      <div class="box plain" style="flex: 1; display: flex; flex-direction: column"><span class="label">Prompt versions · change of the mean points; old prompt: 0.611</span><div class="vs"><span class="n"><b>A</b> · four checks in this order (left)</span><div class="d"><i style="left:50px;width:16px"></i><span style="left:72px">−0.011</span></div><span class="n"><b>B</b> · A, and the text before and after the clip</span><div class="d"><i style="left:36px;width:30px"></i><span style="left:72px">−0.021</span></div><span class="n">B, and a written verdict on each result</span><div class="d"><i style="left:22px;width:44px"></i><span style="left:72px">−0.030</span></div><span class="n">B, with 10 results instead of 20</span><div class="d"><i style="left:4px;width:62px"></i><span style="left:72px">−0.043</span></div><span class="n">B, without translations of the meaning</span><div class="d"><i style="left:9px;width:57px"></i><span style="left:72px">−0.039</span></div><span class="n">B, without channel and caption type</span><div class="d"><i style="left:66px;width:10px"></i><span style="left:82px">+0.007</span></div><span class="n">B, not saying that “none” is the usual answer</span><div class="d"><i style="left:66px;width:38px"></i><span style="left:110px">+0.026</span></div><span class="n on">Final · B with the last two changes</span><div class="d on"><i style="left:66px;width:49px"></i><span style="left:121px">+0.034</span></div></div>
-        <p>48 development words. B chose safer clips (97% good; old prompt 90%) but too few, which the last two changes correct. These differences are within the margin of error, so the final prompt was tested on new words:</p></div>
+      <div class="box plain" style="flex: 1; display: flex; flex-direction: column"><span class="label">Prompt versions · mean points compared with the old prompt (0.611)</span>
+        <div class="vs">
+          <span class="n s"><b>1</b> Old prompt rewritten: four checks in a fixed order</span><div class="d s"><i style="left:66px;width:12px"></i><span style="left:84px">−0.011</span></div>
+          <span class="n s"><b>2</b> … and shown what is said before and after the clip</span><div class="d s"><i style="left:55px;width:23px"></i><span style="left:84px">−0.021</span></div>
+          <span class="n s"><b>3</b> Version 2 with one more change, five tried:</span><div class="d"></div>
+          <span class="n c">write a verdict on every clip first</span><div class="d c"><i style="left:45px;width:33px"></i><span style="left:84px">−0.030</span></div>
+          <span class="n c">10 search results instead of 20</span><div class="d c"><i style="left:31px;width:47px"></i><span style="left:84px">−0.043</span></div>
+          <span class="n c">leave out translations of the meaning</span><div class="d c"><i style="left:35px;width:43px"></i><span style="left:84px">−0.039</span></div>
+          <span class="n c k">leave out channel and caption type <em>kept</em></span><div class="d c k"><i style="left:78px;width:8px"></i><span style="left:92px">+0.007</span></div>
+          <span class="n c k">do not say that “none” is usually right <em>kept</em></span><div class="d c k"><i style="left:78px;width:29px"></i><span style="left:113px">+0.026</span></div>
+          <span class="n s on"><b>4</b> Final: version 2 with the two changes kept</span><div class="d s on"><i style="left:78px;width:37px"></i><span style="left:121px">+0.034</span></div>
+        </div>
+        <p>On 48 development words. Version 2 chose better clips (97% good, old prompt 90%), but too few; the two kept changes correct that. All differences are within the margin of error.</p></div>
       <div class="box fact"><span class="label">Final test on 116 new words · the new prompt was adopted</span>
         <table class="r"><tr><th></th><th>words</th><th>points, old → new</th><th>good clips among those chosen</th></tr>
         <tr><td>Spanish</td><td>32</td><td>0.681 → <b>0.755</b></td><td>88% → <b>97%</b></td></tr>
         <tr><td>English</td><td>12</td><td>0.632 → <b>0.670</b></td><td>77% → <b>87%</b></td></tr>
         <tr><td>Chinese</td><td>8</td><td>0.740 → <b>0.833</b></td><td>78% → <b>88%</b></td></tr>
-        <tr><td>16 other languages</td><td>64</td><td>0.449 → <b>0.493</b></td><td>72% → <b>74%</b></td></tr></table>
-        <p><b>All words: +0.055 points</b>, 95% interval +0.022 to +0.093.</p></div>
+        <tr><td>16 other languages</td><td>64</td><td>0.449 → <b>0.493</b></td><td>72% → <b>74%</b></td></tr><tr><td><b>All words</b></td><td>116</td><td><b>+0.055</b></td><td>95% interval +0.022 to +0.093</td></tr></table></div>
     </div>
   </div>
   <div class="foot">Report, prompts and all replies: &nbsp;<span class="exp">github.com/anton-dergunov/acervo-llm-dictionary · experiments/clip-selection</span></div>
