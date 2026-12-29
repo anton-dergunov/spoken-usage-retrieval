@@ -426,9 +426,9 @@ horizontal overflow.
 What the baseline cannot yet answer. Each linked plan carries the method:
 
 - Is speech recognition on a small server good enough for Chinese? [Postponed](../plans/postponed/README.md), because creator captions suffice for now.
-- How many retrieved clips are good examples, and can any ranker beat the deterministic baseline
-  ([Plan 26](../plans/26-evaluation-labeling-and-llm-judge.md),
-  [Plan 27](../plans/27-ranking-features-and-diversification.md),
+- Half of the first ten Spanish results are good examples
+  ([judged clips](../evaluation/clips-v1/README.md)). Can any ranker beat this baseline
+  ([Plan 27](../plans/27-ranking-features-and-diversification.md),
   [Plan 33](../plans/33-learned-multilingual-reranker.md))?
 - Would embedding retrieval add candidates that exact and lemma lookup miss? Not planned yet; it
   needs the evaluation set before it can be measured at all.

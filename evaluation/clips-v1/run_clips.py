@@ -462,14 +462,18 @@ def stage_judge(config: dict[str, Any], only: Sequence[str]) -> None:
 
 
 def owner_answers(labels: Mapping[str, Any], key: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
-    """The owner's answers by clip. A video that did not play is no answer."""
-    found = {}
-    for screen, event in labels.items():
+    """The owner's answers by clip, in the order given. A video that did not play is no answer.
+
+    `place` counts from 1 by the time of the last answer to each clip.
+    """
+    found: dict[str, dict[str, Any]] = {}
+    for screen, event in sorted(labels.items(), key=lambda item: item[1].get("cts") or ""):
         value = event.get("value") or {}
         if event.get("status") != "done" or value.get("broken") or screen not in key:
             continue
         found[key[screen]["clip"]] = {
             "draw": key[screen]["draw"],
+            "place": len(found) + 1,
             "meaning": value["meaning"],
             "grade": value["grade"],
             "counts_as": "bad" if value["meaning"] == NONE else value["grade"],
@@ -613,6 +617,10 @@ def stage_report(config: dict[str, Any], labels: Path | None) -> None:
     }
     work = [word for word in made["words"] if word["split"] == "work"]
     parts = {name: [n for n, a in owner.items() if a["draw"] == name] for name in OWNER_DRAWS}
+    drawn_at_random = sorted(
+        parts["random-a"] + parts["random-b"], key=lambda name: owner[name]["place"]
+    )
+    middle = len(drawn_at_random) // 2
     unheard = [n for n, a in owner.items() if {"hard_to_hear", "misheard"} & set(a["flags"])]
     passes = [{n: {**a[p], "counts_as": a[p]["grade"]} for n, a in known.items()} for p in (0, 1)]
     meanings = corpus_size(
@@ -622,8 +630,13 @@ def stage_report(config: dict[str, Any], labels: Path | None) -> None:
         "prompt": version,
         "limit": config["trust"]["kappa"],
         "owner_and_judge": {
-            "random": compared(owner, judged, parts["random-a"] + parts["random-b"]),
+            "random": compared(owner, judged, drawn_at_random),
             **{name: compared(owner, judged, names) for name, names in parts.items()},
+        },
+        # Not planned: the owner said afterwards that the first answers were less certain.
+        "random_by_time": {
+            "first_half": compared(owner, judged, drawn_at_random[:middle]),
+            "second_half": compared(owner, judged, drawn_at_random[middle:]),
         },
         "judge_with_itself": compared(passes[0], passes[1], drawn),
         "judge_flags_on_the_owners_clips": {

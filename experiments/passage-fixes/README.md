@@ -139,7 +139,7 @@ in them. An update now rechecks each cached automatic track that is not marked a
 ## Limitations
 
 - Ten videos per language show how the rules behave, not how often a rare defect occurs.
-- Whether a passage is a good example for a learner was not judged. That needs a person ([Plan 26](../../plans/26-evaluation-labeling-and-llm-judge.md)).
+- Whether a passage is a good example for a learner was not judged. That was measured later, for Spanish and with newer cuts ([judged clips](../../evaluation/clips-v1/README.md)).
 - The list of abbreviations is short and was written from these captions. Others will appear.
 
 ## Reproduce

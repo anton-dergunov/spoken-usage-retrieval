@@ -1,0 +1,1519 @@
+{
+ "prompt": "e61314af",
+ "limit": 0.5,
+ "owner_and_judge": {
+  "random": {
+   "good_or_usable": {
+    "clips": 50,
+    "same": 0.86,
+    "kappa": 0.626865671641791,
+    "low": 0.33862433862433855,
+    "high": 0.8407643312101909
+   },
+   "good": {
+    "clips": 50,
+    "same": 0.82,
+    "kappa": 0.6317512274959083,
+    "low": 0.40381558028616843,
+    "high": 0.8333333333333334
+   },
+   "same_meaning": {
+    "clips": 45,
+    "same": 42
+   },
+   "grades": {
+    "good / usable": 7,
+    "usable / good": 2,
+    "usable / bad": 4,
+    "good / good": 16,
+    "usable / usable": 9,
+    "bad / usable": 3,
+    "bad / bad": 9
+   }
+  },
+  "random-a": {
+   "good_or_usable": {
+    "clips": 25,
+    "same": 0.92,
+    "kappa": 0.75,
+    "low": 0.2857142857142855,
+    "high": 1.0
+   },
+   "good": {
+    "clips": 25,
+    "same": 0.68,
+    "kappa": 0.3750000000000001,
+    "low": 0.006622516556291351,
+    "high": 0.6815286624203821
+   },
+   "same_meaning": {
+    "clips": 22,
+    "same": 21
+   },
+   "grades": {
+    "good / usable": 6,
+    "usable / good": 2,
+    "usable / usable": 3,
+    "good / good": 8,
+    "usable / bad": 1,
+    "bad / usable": 1,
+    "bad / bad": 4
+   }
+  },
+  "random-b": {
+   "good_or_usable": {
+    "clips": 25,
+    "same": 0.8,
+    "kappa": 0.5247148288973384,
+    "low": 0.09836065573770501,
+    "high": 0.8648648648648647
+   },
+   "good": {
+    "clips": 25,
+    "same": 0.96,
+    "kappa": 0.9110320284697508,
+    "low": 0.7058823529411765,
+    "high": 1.0
+   },
+   "same_meaning": {
+    "clips": 23,
+    "same": 21
+   },
+   "grades": {
+    "usable / bad": 3,
+    "good / good": 8,
+    "usable / usable": 6,
+    "good / usable": 1,
+    "bad / usable": 2,
+    "bad / bad": 5
+   }
+  },
+  "unsure": {
+   "good_or_usable": {
+    "clips": 30,
+    "same": 0.7666666666666667,
+    "kappa": 0.4615384615384617,
+    "low": 0.06832298136645945,
+    "high": 0.782608695652174
+   },
+   "good": {
+    "clips": 30,
+    "same": 0.6666666666666666,
+    "kappa": 0.25373134328358216,
+    "low": -0.11111111111111156,
+    "high": 0.5927601809954752
+   },
+   "same_meaning": {
+    "clips": 28,
+    "same": 23
+   },
+   "grades": {
+    "usable / usable": 6,
+    "bad / bad": 6,
+    "good / good": 5,
+    "usable / bad": 2,
+    "usable / good": 4,
+    "bad / good": 2,
+    "good / usable": 2,
+    "good / bad": 2,
+    "bad / usable": 1
+   }
+  }
+ },
+ "random_by_time": {
+  "first_half": {
+   "good_or_usable": {
+    "clips": 25,
+    "same": 0.8,
+    "kappa": -0.06837606837606731,
+    "low": -0.17647058823529432,
+    "high": 0.0
+   },
+   "good": {
+    "clips": 25,
+    "same": 0.76,
+    "kappa": 0.53125,
+    "low": 0.20886075949367092,
+    "high": 0.8387096774193549
+   },
+   "same_meaning": {
+    "clips": 25,
+    "same": 24
+   },
+   "grades": {
+    "good / usable": 5,
+    "usable / good": 1,
+    "usable / bad": 4,
+    "good / good": 9,
+    "usable / usable": 5,
+    "bad / usable": 1
+   }
+  },
+  "second_half": {
+   "good_or_usable": {
+    "clips": 25,
+    "same": 0.92,
+    "kappa": 0.8344370860927153,
+    "low": 0.5928338762214984,
+    "high": 1.0
+   },
+   "good": {
+    "clips": 25,
+    "same": 0.88,
+    "kappa": 0.7330960854092526,
+    "low": 0.404761904761905,
+    "high": 1.0
+   },
+   "same_meaning": {
+    "clips": 20,
+    "same": 18
+   },
+   "grades": {
+    "bad / bad": 9,
+    "bad / usable": 2,
+    "good / good": 7,
+    "usable / usable": 4,
+    "good / usable": 2,
+    "usable / good": 1
+   }
+  }
+ },
+ "judge_with_itself": {
+  "good_or_usable": {
+   "clips": 995,
+   "same": 0.9376884422110553,
+   "kappa": 0.8202579148869219,
+   "low": 0.7748819088822181,
+   "high": 0.8622009541180595
+  },
+  "good": {
+   "clips": 995,
+   "same": 0.9236180904522613,
+   "kappa": 0.8407396487089844,
+   "low": 0.8050314465408804,
+   "high": 0.8737952903259345
+  },
+  "same_meaning": {
+   "clips": 995,
+   "same": 963
+  },
+  "grades": {
+   "usable / usable": 307,
+   "good / good": 359,
+   "good / usable": 40,
+   "bad / bad": 191,
+   "usable / good": 36,
+   "bad / usable": 32,
+   "usable / bad": 30
+  }
+ },
+ "judge_flags_on_the_owners_clips": {
+  "hard_to_hear_or_misheard": {
+   "clips": 33,
+   "counts_as": {
+    "good": 5,
+    "usable": 13,
+    "bad": 15
+   },
+   "flags": {
+    "misheard": 3,
+    "needs_context": 17,
+    "hard_to_follow": 7,
+    "cut_badly": 9,
+    "too_long": 2,
+    "too_short": 5
+   }
+  },
+  "others": {
+   "clips": 47,
+   "counts_as": {
+    "usable": 15,
+    "good": 24,
+    "bad": 8
+   },
+   "flags": {
+    "too_short": 3,
+    "needs_context": 15,
+    "too_long": 3,
+    "cut_badly": 11,
+    "hard_to_follow": 1,
+    "misheard": 3
+   }
+  }
+ },
+ "working_words": {
+  "words": 28,
+  "meanings": 56,
+  "with_a_good_clip_in_first_20": 39,
+  "with_a_good_clip_of_all": 43,
+  "grades_by_rank": {
+   "1-5": {
+    "bad": 35,
+    "usable": 35,
+    "good": 70
+   },
+   "6-10": {
+    "usable": 36,
+    "good": 67,
+    "bad": 31
+   },
+   "11-20": {
+    "good": 87,
+    "bad": 50,
+    "usable": 77
+   },
+   "others": {
+    "usable": 69,
+    "good": 44,
+    "bad": 71
+   }
+  },
+  "first_20_by_word": {
+   "almohada": {
+    "bad": 4,
+    "usable": 8,
+    "good": 8
+   },
+   "beber": {
+    "good": 11,
+    "usable": 5,
+    "bad": 4
+   },
+   "calendario": {
+    "good": 7,
+    "bad": 2,
+    "usable": 3
+   },
+   "correr": {
+    "good": 11,
+    "usable": 6,
+    "bad": 3
+   },
+   "cortar": {
+    "good": 13,
+    "bad": 1,
+    "usable": 6
+   },
+   "dibujar": {
+    "bad": 2,
+    "usable": 10,
+    "good": 8
+   },
+   "débil": {
+    "bad": 8,
+    "usable": 2,
+    "good": 2
+   },
+   "escritorio": {
+    "good": 2,
+    "usable": 2,
+    "bad": 1
+   },
+   "feo": {
+    "good": 7,
+    "usable": 4,
+    "bad": 9
+   },
+   "hoja": {
+    "good": 10,
+    "bad": 4,
+    "usable": 6
+   },
+   "isla": {
+    "good": 8,
+    "bad": 5,
+    "usable": 7
+   },
+   "llegar": {
+    "good": 9,
+    "usable": 8,
+    "bad": 3
+   },
+   "luz": {
+    "usable": 6,
+    "good": 12,
+    "bad": 2
+   },
+   "manzana": {
+    "good": 13,
+    "usable": 5,
+    "bad": 2
+   },
+   "nariz": {
+    "good": 14,
+    "bad": 4,
+    "usable": 2
+   },
+   "nombre": {
+    "bad": 3,
+    "good": 12,
+    "usable": 5
+   },
+   "palillo": {
+    "usable": 6,
+    "bad": 2,
+    "good": 3
+   },
+   "papel": {
+    "bad": 7,
+    "good": 7,
+    "usable": 6
+   },
+   "pasta": {
+    "good": 11,
+    "usable": 7,
+    "bad": 2
+   },
+   "plátano": {
+    "usable": 5,
+    "good": 7,
+    "bad": 4
+   },
+   "pobre": {
+    "usable": 9,
+    "good": 7,
+    "bad": 4
+   },
+   "pájaro": {
+    "good": 9,
+    "bad": 2,
+    "usable": 9
+   },
+   "semana": {
+    "good": 6,
+    "bad": 10,
+    "usable": 4
+   },
+   "simpático": {
+    "good": 5,
+    "bad": 3,
+    "usable": 3
+   },
+   "tener hambre": {
+    "bad": 4,
+    "good": 4,
+    "usable": 4
+   },
+   "tímido": {
+    "good": 5,
+    "bad": 1,
+    "usable": 3
+   },
+   "ver": {
+    "bad": 12,
+    "good": 6,
+    "usable": 2
+   },
+   "ya": {
+    "usable": 5,
+    "bad": 8,
+    "good": 7
+   }
+  },
+  "by_meaning": [
+   {
+    "word": "almohada",
+    "band": "rare",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "beber",
+    "band": "middle",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "beber",
+    "band": "middle",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "calendario",
+    "band": "rare",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "calendario",
+    "band": "rare",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "correr",
+    "band": "common",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "correr",
+    "band": "common",
+    "meaning": 2,
+    "best_in_first_20": "bad",
+    "best_of_all": "bad"
+   },
+   {
+    "word": "correr",
+    "band": "common",
+    "meaning": 3,
+    "best_in_first_20": null,
+    "best_of_all": "usable"
+   },
+   {
+    "word": "cortar",
+    "band": "middle",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "cortar",
+    "band": "middle",
+    "meaning": 2,
+    "best_in_first_20": null,
+    "best_of_all": "good"
+   },
+   {
+    "word": "dibujar",
+    "band": "middle",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "débil",
+    "band": "rare",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "débil",
+    "band": "rare",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "escritorio",
+    "band": "rare",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "escritorio",
+    "band": "rare",
+    "meaning": 2,
+    "best_in_first_20": null,
+    "best_of_all": null
+   },
+   {
+    "word": "feo",
+    "band": "middle",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "feo",
+    "band": "middle",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "hoja",
+    "band": "middle",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "hoja",
+    "band": "middle",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "hoja",
+    "band": "middle",
+    "meaning": 3,
+    "best_in_first_20": null,
+    "best_of_all": null
+   },
+   {
+    "word": "isla",
+    "band": "common",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "llegar",
+    "band": "common",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "llegar",
+    "band": "common",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "luz",
+    "band": "common",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "luz",
+    "band": "common",
+    "meaning": 2,
+    "best_in_first_20": null,
+    "best_of_all": "bad"
+   },
+   {
+    "word": "manzana",
+    "band": "middle",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "manzana",
+    "band": "middle",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "nariz",
+    "band": "rare",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "nombre",
+    "band": "common",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "nombre",
+    "band": "common",
+    "meaning": 2,
+    "best_in_first_20": null,
+    "best_of_all": null
+   },
+   {
+    "word": "palillo",
+    "band": "rare",
+    "meaning": 1,
+    "best_in_first_20": "usable",
+    "best_of_all": "usable"
+   },
+   {
+    "word": "palillo",
+    "band": "rare",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "papel",
+    "band": "middle",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "papel",
+    "band": "middle",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "papel",
+    "band": "middle",
+    "meaning": 3,
+    "best_in_first_20": null,
+    "best_of_all": "usable"
+   },
+   {
+    "word": "pasta",
+    "band": "middle",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "pasta",
+    "band": "middle",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "pasta",
+    "band": "middle",
+    "meaning": 3,
+    "best_in_first_20": null,
+    "best_of_all": "bad"
+   },
+   {
+    "word": "pasta",
+    "band": "middle",
+    "meaning": 4,
+    "best_in_first_20": null,
+    "best_of_all": null
+   },
+   {
+    "word": "plátano",
+    "band": "rare",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "plátano",
+    "band": "rare",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "pobre",
+    "band": "middle",
+    "meaning": 1,
+    "best_in_first_20": "usable",
+    "best_of_all": "usable"
+   },
+   {
+    "word": "pobre",
+    "band": "middle",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "pájaro",
+    "band": "middle",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "semana",
+    "band": "common",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "simpático",
+    "band": "rare",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "simpático",
+    "band": "rare",
+    "meaning": 2,
+    "best_in_first_20": null,
+    "best_of_all": null
+   },
+   {
+    "word": "tener hambre",
+    "band": "rare",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "tímido",
+    "band": "rare",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "tímido",
+    "band": "rare",
+    "meaning": 2,
+    "best_in_first_20": null,
+    "best_of_all": null
+   },
+   {
+    "word": "ver",
+    "band": "common",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "ver",
+    "band": "common",
+    "meaning": 2,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "ver",
+    "band": "common",
+    "meaning": 3,
+    "best_in_first_20": null,
+    "best_of_all": "good"
+   },
+   {
+    "word": "ya",
+    "band": "common",
+    "meaning": 1,
+    "best_in_first_20": "good",
+    "best_of_all": "good"
+   },
+   {
+    "word": "ya",
+    "band": "common",
+    "meaning": 2,
+    "best_in_first_20": null,
+    "best_of_all": "good"
+   },
+   {
+    "word": "ya",
+    "band": "common",
+    "meaning": 3,
+    "best_in_first_20": "usable",
+    "best_of_all": "good"
+   }
+  ]
+ },
+ "corpus_size": {
+  "good_share_of_all_passages": 0.339723256399074,
+  "meanings": 78,
+  "enough_now": 48,
+  "enough_at_target": 60,
+  "no_good_clip_found": 18,
+  "by_meaning": [
+   {
+    "word": "aceite",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 40,
+    "share": 0.425,
+    "needed": 7,
+    "at_target": 185
+   },
+   {
+    "word": "aceite",
+    "band": "middle",
+    "meaning": 2,
+    "passages": 40,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 185
+   },
+   {
+    "word": "almohada",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 22,
+    "share": 0.3636,
+    "needed": 8,
+    "at_target": 102
+   },
+   {
+    "word": "amable",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 34,
+    "share": 0.3588,
+    "needed": 8,
+    "at_target": 157
+   },
+   {
+    "word": "beber",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 70,
+    "share": 0.2143,
+    "needed": 14,
+    "at_target": 323
+   },
+   {
+    "word": "beber",
+    "band": "middle",
+    "meaning": 2,
+    "passages": 70,
+    "share": 0.0857,
+    "needed": 35,
+    "at_target": 323
+   },
+   {
+    "word": "blanco",
+    "band": "common",
+    "meaning": 1,
+    "passages": 203,
+    "share": 0.1443,
+    "needed": 21,
+    "at_target": 937
+   },
+   {
+    "word": "calendario",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 12,
+    "share": 0.5,
+    "needed": 6,
+    "at_target": 55
+   },
+   {
+    "word": "calendario",
+    "band": "rare",
+    "meaning": 2,
+    "passages": 12,
+    "share": 0.0833,
+    "needed": 36,
+    "at_target": 55
+   },
+   {
+    "word": "correr",
+    "band": "common",
+    "meaning": 1,
+    "passages": 173,
+    "share": 0.3289,
+    "needed": 9,
+    "at_target": 798
+   },
+   {
+    "word": "correr",
+    "band": "common",
+    "meaning": 2,
+    "passages": 173,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 798
+   },
+   {
+    "word": "correr",
+    "band": "common",
+    "meaning": 3,
+    "passages": 173,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 798
+   },
+   {
+    "word": "cortar",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 97,
+    "share": 0.2134,
+    "needed": 14,
+    "at_target": 448
+   },
+   {
+    "word": "cortar",
+    "band": "middle",
+    "meaning": 2,
+    "passages": 97,
+    "share": 0.0794,
+    "needed": 38,
+    "at_target": 448
+   },
+   {
+    "word": "dibujar",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 33,
+    "share": 0.3212,
+    "needed": 9,
+    "at_target": 152
+   },
+   {
+    "word": "dormir",
+    "band": "common",
+    "meaning": 1,
+    "passages": 303,
+    "share": 0.2231,
+    "needed": 13,
+    "at_target": 1398
+   },
+   {
+    "word": "dormir",
+    "band": "common",
+    "meaning": 2,
+    "passages": 303,
+    "share": 0.0033,
+    "needed": 909,
+    "at_target": 1398
+   },
+   {
+    "word": "débil",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 12,
+    "share": 0.0833,
+    "needed": 36,
+    "at_target": 55
+   },
+   {
+    "word": "débil",
+    "band": "rare",
+    "meaning": 2,
+    "passages": 12,
+    "share": 0.0833,
+    "needed": 36,
+    "at_target": 55
+   },
+   {
+    "word": "escritorio",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 5,
+    "share": 0.4,
+    "needed": 8,
+    "at_target": 23
+   },
+   {
+    "word": "escritorio",
+    "band": "rare",
+    "meaning": 2,
+    "passages": 5,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 23
+   },
+   {
+    "word": "esperar",
+    "band": "common",
+    "meaning": 1,
+    "passages": 440,
+    "share": 0.3045,
+    "needed": 10,
+    "at_target": 2031
+   },
+   {
+    "word": "esperar",
+    "band": "common",
+    "meaning": 2,
+    "passages": 440,
+    "share": 0.1932,
+    "needed": 16,
+    "at_target": 2031
+   },
+   {
+    "word": "esperar",
+    "band": "common",
+    "meaning": 3,
+    "passages": 440,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 2031
+   },
+   {
+    "word": "examen",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 29,
+    "share": 0.5862,
+    "needed": 5,
+    "at_target": 134
+   },
+   {
+    "word": "examen",
+    "band": "rare",
+    "meaning": 2,
+    "passages": 29,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 134
+   },
+   {
+    "word": "falda",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 14,
+    "share": 0.2143,
+    "needed": 14,
+    "at_target": 65
+   },
+   {
+    "word": "falda",
+    "band": "rare",
+    "meaning": 2,
+    "passages": 14,
+    "share": 0.1429,
+    "needed": 21,
+    "at_target": 65
+   },
+   {
+    "word": "farmacia",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 17,
+    "share": 0.2941,
+    "needed": 10,
+    "at_target": 78
+   },
+   {
+    "word": "feo",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 46,
+    "share": 0.0435,
+    "needed": 69,
+    "at_target": 212
+   },
+   {
+    "word": "feo",
+    "band": "middle",
+    "meaning": 2,
+    "passages": 46,
+    "share": 0.1652,
+    "needed": 18,
+    "at_target": 212
+   },
+   {
+    "word": "hoja",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 38,
+    "share": 0.3,
+    "needed": 10,
+    "at_target": 175
+   },
+   {
+    "word": "hoja",
+    "band": "middle",
+    "meaning": 2,
+    "passages": 38,
+    "share": 0.1053,
+    "needed": 28,
+    "at_target": 175
+   },
+   {
+    "word": "hoja",
+    "band": "middle",
+    "meaning": 3,
+    "passages": 38,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 175
+   },
+   {
+    "word": "hombre",
+    "band": "common",
+    "meaning": 1,
+    "passages": 329,
+    "share": 0.3848,
+    "needed": 8,
+    "at_target": 1518
+   },
+   {
+    "word": "hombre",
+    "band": "common",
+    "meaning": 2,
+    "passages": 329,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 1518
+   },
+   {
+    "word": "isla",
+    "band": "common",
+    "meaning": 1,
+    "passages": 170,
+    "share": 0.6647,
+    "needed": 5,
+    "at_target": 785
+   },
+   {
+    "word": "limpio",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 35,
+    "share": 0.2571,
+    "needed": 12,
+    "at_target": 162
+   },
+   {
+    "word": "limpio",
+    "band": "middle",
+    "meaning": 2,
+    "passages": 35,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 162
+   },
+   {
+    "word": "llegar",
+    "band": "common",
+    "meaning": 1,
+    "passages": 1283,
+    "share": 0.1039,
+    "needed": 29,
+    "at_target": 5922
+   },
+   {
+    "word": "llegar",
+    "band": "common",
+    "meaning": 2,
+    "passages": 1283,
+    "share": 0.0016,
+    "needed": 1924,
+    "at_target": 5922
+   },
+   {
+    "word": "luz",
+    "band": "common",
+    "meaning": 1,
+    "passages": 179,
+    "share": 0.2447,
+    "needed": 12,
+    "at_target": 826
+   },
+   {
+    "word": "luz",
+    "band": "common",
+    "meaning": 2,
+    "passages": 179,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 826
+   },
+   {
+    "word": "manzana",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 64,
+    "share": 0.3094,
+    "needed": 10,
+    "at_target": 295
+   },
+   {
+    "word": "manzana",
+    "band": "middle",
+    "meaning": 2,
+    "passages": 64,
+    "share": 0.0312,
+    "needed": 96,
+    "at_target": 295
+   },
+   {
+    "word": "nariz",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 22,
+    "share": 0.6364,
+    "needed": 5,
+    "at_target": 102
+   },
+   {
+    "word": "nombre",
+    "band": "common",
+    "meaning": 1,
+    "passages": 337,
+    "share": 0.1297,
+    "needed": 23,
+    "at_target": 1555
+   },
+   {
+    "word": "nombre",
+    "band": "common",
+    "meaning": 2,
+    "passages": 337,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 1555
+   },
+   {
+    "word": "palillo",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 11,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 51
+   },
+   {
+    "word": "palillo",
+    "band": "rare",
+    "meaning": 2,
+    "passages": 11,
+    "share": 0.2727,
+    "needed": 11,
+    "at_target": 51
+   },
+   {
+    "word": "papel",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 64,
+    "share": 0.2313,
+    "needed": 13,
+    "at_target": 295
+   },
+   {
+    "word": "papel",
+    "band": "middle",
+    "meaning": 2,
+    "passages": 64,
+    "share": 0.0156,
+    "needed": 192,
+    "at_target": 295
+   },
+   {
+    "word": "papel",
+    "band": "middle",
+    "meaning": 3,
+    "passages": 64,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 295
+   },
+   {
+    "word": "pasta",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 39,
+    "share": 0.3026,
+    "needed": 10,
+    "at_target": 180
+   },
+   {
+    "word": "pasta",
+    "band": "middle",
+    "meaning": 2,
+    "passages": 39,
+    "share": 0.0769,
+    "needed": 39,
+    "at_target": 180
+   },
+   {
+    "word": "pasta",
+    "band": "middle",
+    "meaning": 3,
+    "passages": 39,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 180
+   },
+   {
+    "word": "pasta",
+    "band": "middle",
+    "meaning": 4,
+    "passages": 39,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 180
+   },
+   {
+    "word": "plátano",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 16,
+    "share": 0.375,
+    "needed": 8,
+    "at_target": 74
+   },
+   {
+    "word": "plátano",
+    "band": "rare",
+    "meaning": 2,
+    "passages": 16,
+    "share": 0.0625,
+    "needed": 48,
+    "at_target": 74
+   },
+   {
+    "word": "pobre",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 57,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 263
+   },
+   {
+    "word": "pobre",
+    "band": "middle",
+    "meaning": 2,
+    "passages": 57,
+    "share": 0.1877,
+    "needed": 16,
+    "at_target": 263
+   },
+   {
+    "word": "pájaro",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 31,
+    "share": 0.5032,
+    "needed": 6,
+    "at_target": 143
+   },
+   {
+    "word": "sano",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 23,
+    "share": 0.087,
+    "needed": 34,
+    "at_target": 106
+   },
+   {
+    "word": "sano",
+    "band": "rare",
+    "meaning": 2,
+    "passages": 23,
+    "share": 0.1304,
+    "needed": 23,
+    "at_target": 106
+   },
+   {
+    "word": "semana",
+    "band": "common",
+    "meaning": 1,
+    "passages": 420,
+    "share": 0.2048,
+    "needed": 15,
+    "at_target": 1938
+   },
+   {
+    "word": "simpático",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 11,
+    "share": 0.4545,
+    "needed": 7,
+    "at_target": 51
+   },
+   {
+    "word": "simpático",
+    "band": "rare",
+    "meaning": 2,
+    "passages": 11,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 51
+   },
+   {
+    "word": "tener hambre",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 12,
+    "share": 0.3333,
+    "needed": 9,
+    "at_target": 55
+   },
+   {
+    "word": "tímido",
+    "band": "rare",
+    "meaning": 1,
+    "passages": 9,
+    "share": 0.5556,
+    "needed": 5,
+    "at_target": 42
+   },
+   {
+    "word": "tímido",
+    "band": "rare",
+    "meaning": 2,
+    "passages": 9,
+    "share": 0.0,
+    "needed": null,
+    "at_target": 42
+   },
+   {
+    "word": "vaso",
+    "band": "middle",
+    "meaning": 1,
+    "passages": 56,
+    "share": 0.1536,
+    "needed": 20,
+    "at_target": 258
+   },
+   {
+    "word": "vaso",
+    "band": "middle",
+    "meaning": 2,
+    "passages": 56,
+    "share": 0.1179,
+    "needed": 25,
+    "at_target": 258
+   },
+   {
+    "word": "ver",
+    "band": "common",
+    "meaning": 1,
+    "passages": 5522,
+    "share": 0.1,
+    "needed": 30,
+    "at_target": 25486
+   },
+   {
+    "word": "ver",
+    "band": "common",
+    "meaning": 2,
+    "passages": 5522,
+    "share": 0.0007,
+    "needed": 4142,
+    "at_target": 25486
+   },
+   {
+    "word": "ver",
+    "band": "common",
+    "meaning": 3,
+    "passages": 5522,
+    "share": 0.0996,
+    "needed": 30,
+    "at_target": 25486
+   },
+   {
+    "word": "ya",
+    "band": "common",
+    "meaning": 1,
+    "passages": 3258,
+    "share": 0.0021,
+    "needed": 1396,
+    "at_target": 15037
+   },
+   {
+    "word": "ya",
+    "band": "common",
+    "meaning": 2,
+    "passages": 3258,
+    "share": 0.1988,
+    "needed": 15,
+    "at_target": 15037
+   },
+   {
+    "word": "ya",
+    "band": "common",
+    "meaning": 3,
+    "passages": 3258,
+    "share": 0.0994,
+    "needed": 30,
+    "at_target": 15037
+   }
+  ]
+ }
+}

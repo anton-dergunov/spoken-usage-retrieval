@@ -1,0 +1,937 @@
+{
+ "39e9beb4855a2d": {
+  "draw": "random-a",
+  "place": 1,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "3d9c73994860db": {
+  "draw": "random-a",
+  "place": 2,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "0161a60fc43f57": {
+  "draw": "random-a",
+  "place": 3,
+  "meaning": 2,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "1e125dbf79b0b9": {
+  "draw": "random-a",
+  "place": 4,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "9e6c4ea7aa5772": {
+  "draw": "unsure",
+  "place": 5,
+  "meaning": 3,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "hard_to_hear",
+   "misheard"
+  ],
+  "note": null
+ },
+ "79d81d29c5d140": {
+  "draw": "random-b",
+  "place": 6,
+  "meaning": 2,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "b9799e422a4489": {
+  "draw": "unsure",
+  "place": 7,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "needs_context",
+   "cut_badly",
+   "example_bad"
+  ],
+  "note": null
+ },
+ "230d6afe392547": {
+  "draw": "random-b",
+  "place": 8,
+  "meaning": 2,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "a536a3c2f3c554": {
+  "draw": "random-b",
+  "place": 9,
+  "meaning": 2,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "needs_context",
+   "too_short"
+  ],
+  "note": "It quite correct Spanish, has son in wrong place"
+ },
+ "ba83bcfde310d8": {
+  "draw": "random-a",
+  "place": 10,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "needs_context"
+  ],
+  "note": null
+ },
+ "c3688857d086a3": {
+  "draw": "random-a",
+  "place": 11,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "f9aec1e387e9cb": {
+  "draw": "random-b",
+  "place": 12,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "5572f60afffa63": {
+  "draw": "random-b",
+  "place": 13,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "needs_context",
+   "cut_badly",
+   "too_short"
+  ],
+  "note": null
+ },
+ "3cdc80e34bcfe0": {
+  "draw": "random-a",
+  "place": 14,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "cut_badly",
+   "too_short",
+   "needs_context"
+  ],
+  "note": "Has no verb"
+ },
+ "e6919dce848190": {
+  "draw": "random-b",
+  "place": 15,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "needs_context"
+  ],
+  "note": null
+ },
+ "8001f7c33fd24e": {
+  "draw": "unsure",
+  "place": 16,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "hard_to_hear",
+   "needs_context",
+   "cut_badly",
+   "misheard",
+   "example_bad"
+  ],
+  "note": null
+ },
+ "9e52f4343c4615": {
+  "draw": "random-a",
+  "place": 17,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "c55233987af9b9": {
+  "draw": "random-b",
+  "place": 18,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "03b42537c0e936": {
+  "draw": "random-b",
+  "place": 19,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "f43123df3862dc": {
+  "draw": "random-b",
+  "place": 20,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "96b9414d3a19cd": {
+  "draw": "random-a",
+  "place": 21,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "61540cb2a07885": {
+  "draw": "unsure",
+  "place": 22,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "73a237d670864b": {
+  "draw": "random-a",
+  "place": 23,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "4c36e4f41cb98f": {
+  "draw": "unsure",
+  "place": 24,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "hard_to_hear",
+   "too_short",
+   "needs_context"
+  ],
+  "note": null
+ },
+ "2165f5f46bb3bc": {
+  "draw": "random-b",
+  "place": 25,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "34cbbeabd96cbb": {
+  "draw": "unsure",
+  "place": 26,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "93ef328654fab9": {
+  "draw": "unsure",
+  "place": 27,
+  "meaning": 2,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "too_short",
+   "needs_context"
+  ],
+  "note": null
+ },
+ "feca3ca7bd83da": {
+  "draw": "unsure",
+  "place": 28,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "hard_to_hear",
+   "too_long"
+  ],
+  "note": null
+ },
+ "df3eb9415564df": {
+  "draw": "random-b",
+  "place": 29,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "92f88f75920b07": {
+  "draw": "random-a",
+  "place": 30,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "hard_to_hear",
+   "song_or_noise"
+  ],
+  "note": null
+ },
+ "3168d22649b5fc": {
+  "draw": "unsure",
+  "place": 31,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "needs_context",
+   "misheard"
+  ],
+  "note": null
+ },
+ "ccde74cbbc188e": {
+  "draw": "random-b",
+  "place": 32,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "too_short",
+   "needs_context",
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "c5a001c0735050": {
+  "draw": "unsure",
+  "place": 33,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "hard_to_hear",
+   "needs_context"
+  ],
+  "note": null
+ },
+ "dfb1948422181b": {
+  "draw": "random-b",
+  "place": 34,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "too_long",
+   "cut_badly",
+   "needs_context",
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "27a780419a124c": {
+  "draw": "random-a",
+  "place": 35,
+  "meaning": 2,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "needs_context"
+  ],
+  "note": null
+ },
+ "1bda2ac1944062": {
+  "draw": "random-b",
+  "place": 36,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "too_short",
+   "needs_context",
+   "cut_badly",
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "0edc6b1a627283": {
+  "draw": "random-a",
+  "place": 37,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "too_short",
+   "needs_context",
+   "hard_to_hear",
+   "song_or_noise"
+  ],
+  "note": null
+ },
+ "fda18256e76e92": {
+  "draw": "unsure",
+  "place": 38,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "needs_context",
+   "hard_to_hear",
+   "example_bad"
+  ],
+  "note": null
+ },
+ "94d715e0cfac3a": {
+  "draw": "random-b",
+  "place": 39,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "needs_context",
+   "cut_badly"
+  ],
+  "note": null
+ },
+ "bb45ead6136ede": {
+  "draw": "random-b",
+  "place": 40,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "cut_badly"
+  ],
+  "note": null
+ },
+ "1a594612bbab74": {
+  "draw": "random-b",
+  "place": 41,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "f44c236d49aaa4": {
+  "draw": "random-a",
+  "place": 42,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "97dddfce1a3591": {
+  "draw": "random-b",
+  "place": 43,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "needs_context",
+   "too_short",
+   "cut_badly",
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "27bad553b96021": {
+  "draw": "random-a",
+  "place": 44,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "e983a5489da009": {
+  "draw": "random-b",
+  "place": 45,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "cut_badly",
+   "too_long",
+   "needs_context"
+  ],
+  "note": null
+ },
+ "ec149d5e3b94d3": {
+  "draw": "unsure",
+  "place": 46,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "too_short"
+  ],
+  "note": null
+ },
+ "c51b97d48f8138": {
+  "draw": "random-a",
+  "place": 47,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "1ddaf0ba0849d9": {
+  "draw": "unsure",
+  "place": 48,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "too_short",
+   "needs_context",
+   "hard_to_hear",
+   "example_bad"
+  ],
+  "note": null
+ },
+ "81ca25ecc9d8c5": {
+  "draw": "unsure",
+  "place": 49,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "needs_context",
+   "too_short"
+  ],
+  "note": null
+ },
+ "692ffd253d43e0": {
+  "draw": "unsure",
+  "place": 50,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "7b10d378e6ac5a": {
+  "draw": "random-a",
+  "place": 51,
+  "meaning": "cannot",
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "hard_to_hear",
+   "too_short",
+   "cut_badly",
+   "misheard",
+   "needs_context",
+   "example_bad"
+  ],
+  "note": null
+ },
+ "c432c4689ff97a": {
+  "draw": "unsure",
+  "place": 52,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "too_short"
+  ],
+  "note": null
+ },
+ "3462daa280f046": {
+  "draw": "random-b",
+  "place": 53,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "too_short",
+   "needs_context",
+   "hard_to_hear",
+   "cut_badly"
+  ],
+  "note": null
+ },
+ "8bc4115f0f3d11": {
+  "draw": "unsure",
+  "place": 54,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "too_long",
+   "needs_context",
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "04e10ac86cc7fc": {
+  "draw": "random-b",
+  "place": 55,
+  "meaning": 2,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "too_short",
+   "needs_context"
+  ],
+  "note": null
+ },
+ "d30a79bf9dd6ac": {
+  "draw": "unsure",
+  "place": 56,
+  "meaning": 2,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "cut_badly",
+   "too_long"
+  ],
+  "note": null
+ },
+ "43df8504775c53": {
+  "draw": "random-a",
+  "place": 57,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "a69ddacd582d74": {
+  "draw": "random-a",
+  "place": 58,
+  "meaning": "cannot",
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "hard_to_hear",
+   "needs_context",
+   "too_short",
+   "cut_badly"
+  ],
+  "note": null
+ },
+ "90e7feb80119b0": {
+  "draw": "unsure",
+  "place": 59,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "too_long",
+   "needs_context"
+  ],
+  "note": null
+ },
+ "370d410373f376": {
+  "draw": "unsure",
+  "place": 60,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "needs_context",
+   "too_short",
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "3b66cb3d6175e4": {
+  "draw": "unsure",
+  "place": 61,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "too_short",
+   "needs_context",
+   "cut_badly"
+  ],
+  "note": null
+ },
+ "1865b66ce835dd": {
+  "draw": "random-a",
+  "place": 62,
+  "meaning": "cannot",
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "too_short",
+   "needs_context",
+   "cut_badly"
+  ],
+  "note": null
+ },
+ "7484baf4938c5a": {
+  "draw": "random-b",
+  "place": 63,
+  "meaning": "cannot",
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "cut_badly",
+   "too_short",
+   "hard_to_hear"
+  ],
+  "note": "Word not present in clip"
+ },
+ "7fb19b698219ed": {
+  "draw": "unsure",
+  "place": 64,
+  "meaning": 2,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "too_short",
+   "needs_context"
+  ],
+  "note": null
+ },
+ "c01c3f765c3780": {
+  "draw": "unsure",
+  "place": 65,
+  "meaning": "cannot",
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "needs_context",
+   "too_short"
+  ],
+  "note": null
+ },
+ "614c70d7b2b892": {
+  "draw": "unsure",
+  "place": 66,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "example_bad",
+   "needs_context",
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "4e2e1d3fac95af": {
+  "draw": "random-a",
+  "place": 67,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "too_long",
+   "example_bad"
+  ],
+  "note": null
+ },
+ "3f56f49013eed3": {
+  "draw": "unsure",
+  "place": 68,
+  "meaning": "cannot",
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "needs_context",
+   "too_long",
+   "example_bad"
+  ],
+  "note": null
+ },
+ "d8787a6d38d33d": {
+  "draw": "unsure",
+  "place": 69,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "hard_to_hear"
+  ],
+  "note": null
+ },
+ "ac41ab9a1c7778": {
+  "draw": "random-b",
+  "place": 70,
+  "meaning": "cannot",
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "hard_to_hear",
+   "needs_context",
+   "too_short",
+   "song_or_noise"
+  ],
+  "note": null
+ },
+ "72e47c640cc521": {
+  "draw": "random-a",
+  "place": 71,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "too_short"
+  ],
+  "note": null
+ },
+ "38dd2cc30f4c58": {
+  "draw": "random-b",
+  "place": 72,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "too_short",
+   "needs_context",
+   "example_bad",
+   "cut_badly"
+  ],
+  "note": null
+ },
+ "52687df7f7331c": {
+  "draw": "unsure",
+  "place": 73,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [],
+  "note": null
+ },
+ "d2b99e90d671f8": {
+  "draw": "unsure",
+  "place": 74,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "too_long"
+  ],
+  "note": null
+ },
+ "cc212c9b981c79": {
+  "draw": "random-b",
+  "place": 75,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "too_long",
+   "hard_to_hear",
+   "song_or_noise",
+   "cut_badly"
+  ],
+  "note": null
+ },
+ "2b92c783117566": {
+  "draw": "unsure",
+  "place": 76,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "too_long",
+   "needs_context",
+   "cut_badly"
+  ],
+  "note": null
+ },
+ "dbf177a8ac4ba9": {
+  "draw": "random-a",
+  "place": 77,
+  "meaning": 1,
+  "grade": "bad",
+  "counts_as": "bad",
+  "flags": [
+   "too_long",
+   "cut_badly",
+   "needs_context",
+   "hard_to_hear",
+   "song_or_noise"
+  ],
+  "note": null
+ },
+ "0595504af6fa1d": {
+  "draw": "random-a",
+  "place": 78,
+  "meaning": 1,
+  "grade": "usable",
+  "counts_as": "usable",
+  "flags": [
+   "misheard",
+   "hard_to_hear",
+   "song_or_noise",
+   "too_short"
+  ],
+  "note": null
+ },
+ "71b329eca67928": {
+  "draw": "unsure",
+  "place": 79,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "hard_to_hear",
+   "too_short",
+   "needs_context"
+  ],
+  "note": null
+ },
+ "57811bc2707a08": {
+  "draw": "random-a",
+  "place": 80,
+  "meaning": 1,
+  "grade": "good",
+  "counts_as": "good",
+  "flags": [
+   "needs_context"
+  ],
+  "note": null
+ }
+}

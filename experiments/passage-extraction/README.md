@@ -171,7 +171,7 @@ In `clips.jsonl` it is clip `1d5a3a91185ed8`.
 
 - **One person judged, and few clips.** 40 Spanish clips, of which 16 with punctuation, so the intervals there are wide.
 - **The page could not say that an excerpt itself is bad.** Some were, because people mumble, rush or are misheard. The owner asks to take single answers with a grain of salt. Such clips are for ranking and
-  selection to avoid ([Plan 26](../../plans/26-evaluation-labeling-and-llm-judge.md)).
+  selection to avoid ([judged clips](../../evaluation/clips-v1/README.md)).
 - **Sonnet reads and does not hear.** That it agrees with the owner in Spanish does not prove that it is right in Chinese.
 - **Only two channels** supply all Spanish captions without punctuation, both made for learners and clearly spoken.
 - **English, Russian and the other languages were not tested.**

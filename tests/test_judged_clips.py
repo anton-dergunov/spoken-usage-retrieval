@@ -141,6 +141,18 @@ def test_a_video_that_did_not_play_is_no_answer() -> None:
     assert (found["ca"]["grade"], found["ca"]["counts_as"]) == ("good", "bad")
 
 
+def test_the_owners_answers_keep_the_order_they_were_given_in() -> None:
+    key = {name: {"clip": f"c{name}", "draw": "random-a"} for name in "abc"}
+    value = {"meaning": 1, "grade": "good"}
+    labels = {
+        "a": {"status": "done", "cts": "2026-12-28T23:00:00.000Z", "value": value},
+        "b": {"status": "done", "cts": "2026-12-28T22:59:00.000Z", "value": {"broken": True}},
+        "c": {"status": "done", "cts": "2026-12-28T22:58:00.000Z", "value": value},
+    }
+    found = R.owner_answers(labels, key)
+    assert {name: row["place"] for name, row in found.items()} == {"cc": 1, "ca": 2}
+
+
 def test_the_random_rest_stands_for_all_other_passages() -> None:
     rows = [{"draw": "first", "good": n < 5} for n in range(20)]
     rows += [{"draw": "others", "good": n < 2} for n in range(10)]

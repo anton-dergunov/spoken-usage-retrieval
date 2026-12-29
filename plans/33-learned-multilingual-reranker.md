@@ -3,12 +3,12 @@
 **Status:** Planned, optional. **Start only if** Plan 27's report shows good clips left outside the top 20
 that its simple model cannot bring in.
 
-**Depends on:** Plans 26 and 27
+**Depends on:** Plan 27
 
 ## Outcome
 
-Establish whether a neural reranker beats the interpretable baseline on this task, using the judged clips
-of Plan 26. Promote it only when it improves held-out ranking
+Establish whether a neural reranker beats the interpretable baseline on this task, using the
+[judged clips](../evaluation/clips-v1/README.md). Promote it only when it improves held-out ranking
 without placing more bad examples near the top; otherwise publish the negative result and keep the
 logistic ranker.
 
@@ -23,7 +23,7 @@ logistic ranker.
 ## Current state
 
 - Plan 27 supplies an explainable baseline and the way to measure it.
-- Plan 26 supplies about 1,200 clips of 40 Spanish words, judged by Claude, and about 80 of them also by the owner.
+- The [judged clips](../evaluation/clips-v1/README.md) are 995 clips of 40 Spanish words, judged by Claude, and 80 of them also by the owner (kappa 0.63).
 - 40 words of one language are few, so training a model on them is likely to overfit. The judge can label more words cheaply.
 
 ## Decisions
@@ -42,7 +42,7 @@ logistic ranker.
   note.
 - Fine-tune the three-class judgment task or an ordinal equivalent, then derive a ranking score that
   rewards `excellent` and penalizes `bad`.
-- Train on the judge's labels, for more words than Plan 26 has. Test on the 12 words that Plan 26 keeps aside, and say how well the judge agreed with the owner.
+- Train on the judge's labels, for more words than that set has. Test on its 12 words kept aside, and say how well the judge agreed with the owner.
 - Compare against Plan 27 under identical candidate pools and splits. Evaluate overall and by
   language and query type when sample sizes support a meaningful reading.
 - Keep artifacts external by default because of size, but permit a licensed model, config or result
