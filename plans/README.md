@@ -2,7 +2,7 @@
 
 Open work only. Each numbered plan can be carried out in one focused development session, or a few.
 A completed plan is deleted once anything lasting in it has moved into [`docs/`](../docs/). Git
-history keeps the full text, and numbers are not reused: Plans 01–08, 19–25, 26, 28, 32 and 37–40 are completed work.
+history keeps the full text, and numbers are not reused: Plans 01–08, 19–28, 32 and 37–40 are completed work.
 
 The open plans were renumbered in December 2026 to follow the order of work. Old commits and reports use the old
 numbers: 09→28, 10→29, 11→26, 12→27, 13→33, 14→24 and 32, 15→31, 16→30, 17→23 and 25, 18→34. Plan 36 was the second half of 32.
@@ -51,21 +51,21 @@ documented negative result; they do not have to justify shipping a model.
 ## Open plans
 
 In the order of work. Everything serves one path: a video's captions are cut into **passages**, more
-videos give more to choose from (every update now adds some), search **ranks** them (27, 33, measured on the [judged clips](../evaluation/clips-v1/README.md)), Acervo's model **chooses** one or none, and the player shows it
+videos give more to choose from (every update now adds some), search **ranks** them ([measured](../experiments/ranking-signals/README.md) on the [judged clips](../evaluation/clips-v1/README.md); 41 and 33 go on), Acervo's model **chooses** one or none, and the player shows it
 in time with the voice. What is said just before and after it comes along as context. The captions are YouTube's automatic ones, except in Chinese, where they come from the creators:
 [the experiment behind this](../experiments/caption-sources/README.md).
 
-**Next: Acervo's clip prompt and Plan 27**, in parallel or one after the other. If only one can be done first, take the prompt: it makes the final choice, and only it can refuse.
+**Next: Acervo's clip prompt.** It makes the final choice, and only it can refuse. The new ranking is done, so its candidates have to be drawn again before tuning.
 
 Everything that needs audio models on the server is [postponed](postponed/README.md): forced alignment (29), deployment portability (30), target-language speech spans (34), Chinese
 speech recognition (35) and the job queue (36). The times of Chinese words are estimated from the creators' caption lines, which the owner [found useful enough](../experiments/chinese-word-timing/README.md#second-round-slow-channels).
 
 | Plan | Status | Depends on | Needs the owner | Outcome |
 | --- | --- | --- | --- | --- |
-| [27 · Ranking with cheap signals](27-ranking-features-and-diversification.md) | Planned | — | No | More good clips in the top 20, with an explainable score. |
-| Acervo's clip prompt (`docs/plans/clip-prompt.md` in its repository) | Planned | — | No | Its model chooses better among the 20, or refuses. May run in parallel with 27. |
+| Acervo's clip prompt (`docs/plans/clip-prompt.md` in its repository) | Planned | — | No | Its model chooses better among the 20, or refuses. |
 | [31 · Release and public evidence](31-release-and-public-evidence.md) | Planned | — | Little | Documentation, licenses and reports ready for the public. |
-| [33 · Learned reranker](33-learned-multilingual-reranker.md) | Optional | 27 | No | A neural ranker, only if Plan 27 leaves good clips outside the top 20. |
+| [33 · Learned reranker](33-learned-multilingual-reranker.md) | Optional | 41 (track 1) | No | A neural ranker. The experiment may run for the research; it ships only for a clear gain. |
+| [41 · Ranking research](41-ranking-research.md) | Later | about 1,500 Spanish videos | A little | What makes a good example, tried in depth: more judged words, learned rankers, meanings, sound, other languages. |
 
 ## Watching the corpus grow
 
@@ -90,8 +90,8 @@ also switched 63 older videos to automatic captions. YouTube refused nothing. Th
 cut discards the labels, features and alignments attached to the old ones. So the
 [better cuts](../experiments/better-cuts/README.md) were released before the [clips were judged](../evaluation/clips-v1/README.md).
 
-**One set of labels, two sessions.** Ranking (27) and Acervo's prompt need the same judgement: is this clip a good example of this meaning? So they share the same clips, and the owner labelled once. They are
-tuned separately, each with the other half fixed, because otherwise nobody could tell which one helped. Step 8 of Plan 27 then checks both together.
+**One set of labels, two sessions.** [Ranking](../experiments/ranking-signals/README.md) and Acervo's prompt need the same judgement: is this clip a good example of this meaning? So they share the same clips, and the owner labelled once. They are
+tuned separately, each with the other half fixed, because otherwise nobody could tell which one helped. Track 0 of [Plan 41](41-ranking-research.md) then checks both together.
 
 **The owner's time decides.** Claude judges every clip, and the owner's labels show how far to trust it. Every report says how well the two agree.
 

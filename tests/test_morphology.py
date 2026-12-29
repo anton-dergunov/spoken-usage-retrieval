@@ -72,8 +72,9 @@ def test_dictionary_and_inflected_forms_in_both_directions(tmp_path, language, f
         assert response["match_mode"] == "auto"
         assert response["morphology_available"] is True
         assert {r["matched_surface"] for r in response["results"]} == set(forms)
-        assert response["results"][0]["matched_surface"] == query
-        assert response["results"][0]["match_type"] == "exact"
+        # Every form ranks by its sentence, so the typed one need not come first.
+        exact = [r for r in response["results"] if r["match_type"] == "exact"]
+        assert [r["matched_surface"] for r in exact] == [query]
         assert response["totals_by_mode"] == {"exact": 1, "lemma": len(forms), "auto": len(forms)}
         assert corpus.search(query, source_language=language, match_mode="lemma")[
             "total_occurrences"
@@ -234,15 +235,16 @@ def test_unsupported_language_modes_and_api_errors(tmp_path, monkeypatch):
         )
 
 
-def test_exact_first_even_with_diversification_and_repeated_sentence_matches(tmp_path):
+def test_other_forms_rank_by_their_sentence_and_a_passage_comes_once(tmp_path):
     add_text(tmp_path, "casas bonitas.", video="exact", repeats=3)
-    add_text(tmp_path, "Una casa muy bonita existe aquí.", video="lemma")
+    add_text(tmp_path, "Una casa muy bonita y grande.", video="lemma")
     add_text(tmp_path, "casa y casas y casas.", video="both")
     build_index(data_dir=tmp_path)
     response = Corpus(tmp_path).search("casas", source_language="es", limit=10)
     assert response["total_occurrences"] == 7
     assert response["returned"] == 5
-    assert [r["match_type"] for r in response["results"]] == ["exact"] * 4 + ["lemma"]
+    # The only whole sentence comes first, although it has another form of the word.
+    assert [r["match_type"] for r in response["results"]] == ["lemma"] + ["exact"] * 4
     both = next(r for r in response["results"] if r["video"]["id"] == "both")
     assert both["matched_surface"] == "casas"
 

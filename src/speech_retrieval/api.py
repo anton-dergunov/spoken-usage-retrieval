@@ -272,6 +272,7 @@ def create_app(
             "prefer",
             description="`prefer` ranks the variety first; `only` leaves other varieties out.",
         ),
+        explain: bool = Query(False, description="Say for every result what its score is made of."),
         value: Corpus = Depends(corpus),
     ) -> SearchResponse:
         try:
@@ -284,6 +285,7 @@ def create_app(
                 seed=seed,
                 variety=variety,
                 variety_mode=variety_mode,
+                explain=explain,
             )
         except Exception as error:
             raise translate_domain_error(error) from error

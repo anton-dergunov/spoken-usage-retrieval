@@ -92,6 +92,10 @@ passage-experiments = [
   "tokenizers>=0.20,<1",
   "wtpsplit-lite>=0.2,<1",
 ]
+ranking-experiments = [
+  "numpy>=2,<3",
+  "wordfreq>=3.1,<4", # only a signal that did not help
+]
 speech-span-experiments = [
   "faster-whisper>=1.1,<2",
   "lingua-language-detector>=2.1,<3",

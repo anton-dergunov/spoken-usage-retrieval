@@ -145,6 +145,10 @@ class SearchResult(ContractModel):
     boundary: BoundaryInfo
     quality_score: float
     score: float
+    score_parts: dict[str, float] | None = Field(
+        default=None,
+        description="With `explain`: what each fault takes away from a score of 1. Otherwise null.",
+    )
     rank: int
     video: VideoInfo
 

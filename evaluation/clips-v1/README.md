@@ -2,7 +2,7 @@
 
 **Status:** complete, 28 December 2026. This was Plan 26, which is finished and removed from the roadmap.
 
-995 clips that search gives for 40 Spanish words, each judged: is it a good example, and of which meaning? Two pieces of work use this set: [ranking (Plan 27)](../../plans/27-ranking-features-and-diversification.md) and the prompt with which Acervo's model chooses among the clips.
+995 clips that search gives for 40 Spanish words, each judged: is it a good example, and of which meaning? Two pieces of work use this set: [ranking](../../experiments/ranking-signals/README.md), which is done, and the prompt with which Acervo's model chooses among the clips.
 
 **The judge can be trusted enough to tune with.** Claude judged every clip, and the owner judged 80 of them. The limit was fixed before: a kappa of at least 0.5 for "good or usable" on 50 random clips. **It is 0.63**, with a 95% interval of 0.34 to 0.84. So the judge's prompt was not changed.
 
@@ -109,7 +109,9 @@ The 28 working words, by the judge's answers:
 | 11–20 | 214 | 41% | 77% |
 | Random others | 184 | 24% | 61% |
 
-Today's order is clearly better than chance, but within the first ten it does not put the good ones first.
+Within the first ten, this order does not put the good ones first.
+
+**Corrected on 29 December 2026.** This report first said that the order is clearly better than chance. The table does not show that: the random others were drawn from all countries, while search puts speakers from Spain first, so the two groups come from different channels. Against a random order with the same rule, [the difference is too small to see](../../experiments/ranking-signals/README.md#how-it-was-measured-and-why). The ranking changed after this report, and the ranks here are those of version 0.10.0's index with the old order.
 
 - **Meanings:** 39 of 56 have a good clip in the first 20: 10 of 17 for common words, 16 of 22 for middle ones and 13 of 17 for rare ones. With the random others it is 43. Those are at most 10 per word, so a common word may have more good clips that nobody judged.
 - **The 13 without a good clip:** four have only usable ones (*palillo* for teeth, *pobre* for having little money), three only bad ones, and for six no clip shows the meaning at all (the *hoja* of a knife, *pasta* for money).
@@ -138,7 +140,7 @@ If a share p of a word's passages are good clips of one meaning, about 3/p passa
 - In `candidates.jsonl` it has the same times and text, and rank 13 for *beber*.
 - In `judgements.jsonl` both passes say: meaning 1, bad, `too_short` and `needs_context`. So there was no third pass.
 - The owner could not tell the meaning, called it bad and wrote "Word not present in clip".
-- In `labels.jsonl` it counts as bad for both. A passage of one word should not be at rank 13, which is something for Plan 27.
+- In `labels.jsonl` it counts as bad for both. A passage of one word should not be at rank 13, which the [new ranking](../../experiments/ranking-signals/README.md) only moved to rank 20.
 
 ## Limits
 
@@ -160,7 +162,7 @@ If a share p of a word's passages are good clips of one meaning, about 3/p passa
 | File | Content |
 | --- | --- |
 | `words.json` | the words, their meanings and the split; where the index came from |
-| `candidates.jsonl` | the clips with everything Acervo sees |
+| `candidates.jsonl` | the clips with everything Acervo sees. 382 of them were added for the ranking (`draw` begins with `plan27`), and no number in this report counts them |
 | **`labels.jsonl`** | one row per clip: the judge's final answer, and the owner's where there is one |
 | `judgements.jsonl`, `judge-replies.jsonl` | the answers of every pass, and the raw replies |
 | `owner-labels.json` | the owner's 80 answers, with flags, notes and their order in time |

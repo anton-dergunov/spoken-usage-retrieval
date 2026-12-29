@@ -2243,6 +2243,21 @@
             "title": "Score",
             "type": "number"
           },
+          "score_parts": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "With `explain`: what each fault takes away from a score of 1. Otherwise null.",
+            "title": "Score Parts"
+          },
           "segment_id": {
             "title": "Segment Id",
             "type": "string"
@@ -5315,6 +5330,18 @@
               "description": "`prefer` ranks the variety first; `only` leaves other varieties out.",
               "title": "Variety Mode",
               "type": "string"
+            }
+          },
+          {
+            "description": "Say for every result what its score is made of.",
+            "in": "query",
+            "name": "explain",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Say for every result what its score is made of.",
+              "title": "Explain",
+              "type": "boolean"
             }
           }
         ],

@@ -38,6 +38,8 @@ export interface SearchOptions extends RequestOptions {
   variety?: string;
   /** `prefer` (the default) keeps other varieties after it; `only` leaves them out. */
   varietyMode?: VarietyMode;
+  /** Say for every result what its score is made of, in `score_parts`. */
+  explain?: boolean;
 }
 
 export interface SuggestionOptions extends RequestOptions {
@@ -153,9 +155,9 @@ export function createSpeechRetrievalClient(options: SpeechRetrievalClientOption
   const part = (value: string) => encodeURIComponent(value);
 
   return {
-    search({ query: searchQuery, language, matchMode = "auto", order = "ranked", limit = 20, seed, variety, varietyMode, signal }) {
+    search({ query: searchQuery, language, matchMode = "auto", order = "ranked", limit = 20, seed, variety, varietyMode, explain, signal }) {
       const params = query({
-        q: searchQuery, language, match_mode: matchMode, order, limit, seed, variety, variety_mode: varietyMode,
+        q: searchQuery, language, match_mode: matchMode, order, limit, seed, variety, variety_mode: varietyMode, explain: explain ? "true" : undefined,
       });
       return request<SearchResponse>(`/search?${params}`, { signal });
     },

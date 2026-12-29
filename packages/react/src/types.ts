@@ -102,6 +102,8 @@ export interface SearchResult {
   boundary: { reason: string; confidence: number };
   quality_score: number;
   score: number;
+  /** Only when asked for with `explain`: what each fault takes away from a score of 1. */
+  score_parts?: Record<string, number> | null;
   rank: number;
   video: VideoSource;
 }

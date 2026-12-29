@@ -2152,3 +2152,827 @@
 {"id": "226dc0cd1a5515", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": false, "grade": "usable", "flags": ["needs_context"]}
 {"id": "143c9a84809b85", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": false, "grade": "usable", "flags": ["cut_badly"]}
 {"id": "feca3ca7bd83da", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "usable", "flags": ["hard_to_follow", "needs_context"]}
+{"id": "ebcb3fb8387e9e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "af87588ba7dc92", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "28b222bf73e539", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "527f452291d0ac", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "usable", "flags": []}
+{"id": "ac0ad5a624e6f3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "ebcb3fb8387e9e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "bf0b7c358a106f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "f042261802bef6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "527f452291d0ac", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "55824f4f2f0113", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e3f2e99d12f14e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_short"]}
+{"id": "55824f4f2f0113", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "f62fc1e5797251", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "908f041334932b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "good", "flags": []}
+{"id": "f042261802bef6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "bf0b7c358a106f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "ac0ad5a624e6f3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e3f2e99d12f14e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_short"]}
+{"id": "908f041334932b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "f62fc1e5797251", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "28b222bf73e539", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "af87588ba7dc92", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "1df03484e1ffc9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["hard_to_follow", "needs_context", "cut_badly"]}
+{"id": "7a4869ba9527ce", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_short", "needs_context"]}
+{"id": "0c3d8ef9301211", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "2938f09178f16d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "f50dc7c0cdf5a5", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "e6101a664df685", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "197a7be095b4d4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "450446ad531591", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "ba55557012c5ab", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "9ba6603e550a2c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "43d5324a5e2c2b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "3f12f59219086b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "72a072b1772171", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["cut_badly", "needs_context"]}
+{"id": "25240c51d1b8bd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "cd41000709036a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "bad", "flags": ["cut_badly", "misheard", "too_long"]}
+{"id": "c104af87538427", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["misheard", "too_short", "needs_context"]}
+{"id": "9652b64ad50251", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "f50dc7c0cdf5a5", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "9ba6603e550a2c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "9652b64ad50251", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e6101a664df685", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "ba55557012c5ab", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "3f12f59219086b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "450446ad531591", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "2938f09178f16d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "25240c51d1b8bd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "cd41000709036a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["cut_badly", "hard_to_follow", "misheard"]}
+{"id": "7a4869ba9527ce", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_short", "needs_context"]}
+{"id": "0c3d8ef9301211", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "197a7be095b4d4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "43d5324a5e2c2b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "72a072b1772171", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["cut_badly", "needs_context"]}
+{"id": "c104af87538427", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["misheard", "needs_context", "too_short"]}
+{"id": "1df03484e1ffc9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["cut_badly", "needs_context", "hard_to_follow"]}
+{"id": "908f041334932b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "43d5324a5e2c2b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "9ba6603e550a2c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "20ffe11fb803ec", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "a3ab3eaa07eaf1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "b521a63749f89a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "52f131a74fc6ca", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "bad", "flags": ["cut_badly", "needs_context", "too_long"]}
+{"id": "8a242ca2acb25e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "d46ceefcce4ede", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "bad", "flags": ["hard_to_follow", "needs_context", "cut_badly"]}
+{"id": "3a0e30bb0b2b54", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context", "too_short"]}
+{"id": "aa67cc524cf65a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "40a6150ec96155", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "8fe1c003dfae71", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "68753251c1c023", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "bad", "flags": ["cut_badly", "needs_context", "too_long"]}
+{"id": "445ca6e98ef397", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "bad", "flags": ["cut_badly", "needs_context", "hard_to_follow"]}
+{"id": "6fc7419b572e7a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "bad", "flags": ["misheard", "needs_context"]}
+{"id": "3459d2c71133cf", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "eac25190698aa9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "6d8e87264225e0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "0b0c3307ada997", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "783b260d08cf0d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "usable", "flags": ["needs_context", "cut_badly"]}
+{"id": "b390a35ab61467", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "16f50cac60419e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e6b7ef64a3455b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "22ec8ceec3d0f4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "89c135148d7d91", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "c32fce05514f65", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "da22162fd98b5e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "85e4b04869be70", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "f5ee0bb2328f42", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "6e152859ea0ef9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "7f81fa1760f591", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_short"]}
+{"id": "1368167be83414", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "1ac3de60159db3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard"]}
+{"id": "f2eba89ecf3dc0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "770f5d87dd41ef", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "bad", "flags": ["hard_to_follow", "needs_context"]}
+{"id": "bfb0c50988fe37", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "497408c1fdedfe", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["cut_badly", "needs_context"]}
+{"id": "f19e6aef054885", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "41cf93074e50ad", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "usable", "flags": ["cut_badly", "too_long", "needs_context"]}
+{"id": "55f9b5858591ad", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "cb3bba3383bacc", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "fdca03a7e1495f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "d0f09c4d2d2759", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "9abc98ecfa165e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "8ff5f824da2f45", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "bad", "flags": ["needs_context", "hard_to_follow", "too_short"]}
+{"id": "e71b7db7396ebe", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": ["misheard", "too_long"]}
+{"id": "238c1b23632119", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["too_long"]}
+{"id": "87bb44554e4308", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "6b1593b5ab509e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "bad", "flags": ["hard_to_follow", "cut_badly"]}
+{"id": "53a4c8626983c6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "bad", "flags": ["needs_context", "hard_to_follow", "too_long"]}
+{"id": "c8625195de8471", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "bad", "flags": ["cut_badly", "too_long"]}
+{"id": "3a4744f24e1f0a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context", "cut_badly", "hard_to_follow", "too_long"]}
+{"id": "158ed6a9388aff", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "fa2c4c92382cb3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "ceb39e3a1a2e57", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "9ba50bd50fea23", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "56a2104da2eecb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "f0e26889922ec5", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "d3c70cc16ee9c8", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": ["too_short"]}
+{"id": "770d2428b9508b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "f5ac65e9148873", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e0bc056d1d553c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "55371857b507cf", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "1a91ddfef7c33e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "12ef7a7ad590cc", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "54d7463bf0e18d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": false, "grade": "bad", "flags": ["too_short", "needs_context"]}
+{"id": "01f6194a009e9c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["too_short", "needs_context"]}
+{"id": "d69b2ca4a34abb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "5c84dd7e6269fd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "9bee155a130318", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "2fbc4778096bed", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "usable", "flags": []}
+{"id": "b0d22dafb6c175", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "5741703cc3990c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "63d29e0fc3b199", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "usable", "flags": ["too_long"]}
+{"id": "24a1474fe0f798", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": []}
+{"id": "42b1c54ba79d94", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard", "needs_context"]}
+{"id": "83ea1ec679de6b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["cut_badly", "song_or_noise"]}
+{"id": "32abbf35a422d7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "b6b09aa36a894f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "b4550a636a158a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["misheard", "cut_badly"]}
+{"id": "433b9b1d86b980", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "ea2056ad47a3a6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "61e1bd4c927443", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly", "needs_context"]}
+{"id": "53e35cb1238503", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "bad", "flags": ["needs_context", "hard_to_follow"]}
+{"id": "52bcc7a8ce5c59", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "1c49a63e30ad6c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "9fc834cd6cbbea", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "bad6979bb90429", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": false, "grade": "usable", "flags": ["too_short"]}
+{"id": "7ece0acf89d811", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": false, "grade": "good", "flags": []}
+{"id": "7cd23dd52a9335", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "0302f7756b95dc", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_short", "cut_badly"]}
+{"id": "0ef48fede9741d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "75235196c64a89", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "usable", "flags": ["too_long", "cut_badly"]}
+{"id": "af48db38813cfa", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "bad", "flags": ["hard_to_follow", "needs_context", "cut_badly", "too_long"]}
+{"id": "1b0853000c515c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "c09c8c8cef5d4c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "cfd3f983942967", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "bad", "flags": ["hard_to_follow", "needs_context"]}
+{"id": "c33b4bfb5d588b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "45c94866c73c23", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "bad", "flags": ["too_short", "needs_context"]}
+{"id": "2c582ab0e77fe6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["too_long"]}
+{"id": "e1d77c79781c29", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "usable", "flags": ["too_long"]}
+{"id": "4ceb09d68b0b12", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "802e576ec3713a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": true, "grade": "usable", "flags": ["too_long"]}
+{"id": "3826ac2b99c57f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "7f28bf8709116a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "usable", "flags": []}
+{"id": "a2e7f5e95867e3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "18a54283ae6411", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "6aac89e315b2d3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["hard_to_follow"]}
+{"id": "8042a74f241285", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["needs_context", "too_long"]}
+{"id": "980bcca5b3f238", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "hard_to_follow"]}
+{"id": "9b7d9c034e9685", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "415dee5faf5c4a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "bad", "flags": ["cut_badly", "needs_context", "too_short"]}
+{"id": "73113259b46e5a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "12c12e7efb91d7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "c5a47e63e6e660", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "a3ab3eaa07eaf1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "3a0e30bb0b2b54", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "8a242ca2acb25e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard", "needs_context"]}
+{"id": "d46ceefcce4ede", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["hard_to_follow", "needs_context", "cut_badly"]}
+{"id": "aa67cc524cf65a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "22ec8ceec3d0f4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "0b0c3307ada997", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "misheard"]}
+{"id": "783b260d08cf0d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "usable", "flags": ["cut_badly", "needs_context"]}
+{"id": "eac25190698aa9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "16f50cac60419e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "6d8e87264225e0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "b390a35ab61467", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "e6b7ef64a3455b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "52f131a74fc6ca", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "bad", "flags": ["cut_badly", "needs_context", "too_long"]}
+{"id": "b521a63749f89a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "68753251c1c023", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "cut_badly", "too_long"]}
+{"id": "6fc7419b572e7a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "bad", "flags": ["misheard", "needs_context"]}
+{"id": "8fe1c003dfae71", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["song_or_noise"]}
+{"id": "445ca6e98ef397", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "bad", "flags": ["needs_context", "cut_badly", "hard_to_follow"]}
+{"id": "3459d2c71133cf", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "40a6150ec96155", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "20ffe11fb803ec", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "1368167be83414", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "f2eba89ecf3dc0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "1ac3de60159db3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard"]}
+{"id": "6e152859ea0ef9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "7f81fa1760f591", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_short"]}
+{"id": "c32fce05514f65", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "89c135148d7d91", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["hard_to_follow"]}
+{"id": "85e4b04869be70", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "da22162fd98b5e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "f5ee0bb2328f42", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "d3c70cc16ee9c8", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": ["too_short"]}
+{"id": "9ba50bd50fea23", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "55371857b507cf", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e0bc056d1d553c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["too_long"]}
+{"id": "158ed6a9388aff", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context", "cut_badly"]}
+{"id": "56a2104da2eecb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "bfb0c50988fe37", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "f19e6aef054885", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "usable", "flags": []}
+{"id": "c8625195de8471", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["cut_badly", "too_long", "needs_context"]}
+{"id": "55f9b5858591ad", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "41cf93074e50ad", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "8ff5f824da2f45", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "497408c1fdedfe", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["cut_badly", "needs_context"]}
+{"id": "53a4c8626983c6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "bad", "flags": ["hard_to_follow", "needs_context"]}
+{"id": "87bb44554e4308", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "fa2c4c92382cb3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "770d2428b9508b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "f0e26889922ec5", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "f5ac65e9148873", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "ceb39e3a1a2e57", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "fdca03a7e1495f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "770f5d87dd41ef", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "bad", "flags": ["hard_to_follow", "needs_context"]}
+{"id": "cb3bba3383bacc", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "6b1593b5ab509e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["hard_to_follow", "cut_badly"]}
+{"id": "3a4744f24e1f0a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context", "cut_badly", "hard_to_follow"]}
+{"id": "238c1b23632119", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["too_long"]}
+{"id": "e71b7db7396ebe", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": ["misheard", "too_long"]}
+{"id": "d0f09c4d2d2759", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "9abc98ecfa165e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "d69b2ca4a34abb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "54d7463bf0e18d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "bad", "flags": ["too_short", "needs_context"]}
+{"id": "12ef7a7ad590cc", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "01f6194a009e9c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["too_short", "needs_context"]}
+{"id": "5c84dd7e6269fd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "1a91ddfef7c33e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "1b0853000c515c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "bad6979bb90429", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": false, "grade": "bad", "flags": ["too_short"]}
+{"id": "75235196c64a89", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "af48db38813cfa", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "bad", "flags": ["cut_badly", "hard_to_follow", "needs_context"]}
+{"id": "4ceb09d68b0b12", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "bad", "flags": ["needs_context"]}
+{"id": "0302f7756b95dc", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_short", "cut_badly"]}
+{"id": "7f28bf8709116a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "3826ac2b99c57f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "c33b4bfb5d588b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "802e576ec3713a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": true, "grade": "bad", "flags": ["hard_to_follow", "needs_context"]}
+{"id": "a2e7f5e95867e3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "cfd3f983942967", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "bad", "flags": ["hard_to_follow", "needs_context"]}
+{"id": "e1d77c79781c29", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "2c582ab0e77fe6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["too_long"]}
+{"id": "c09c8c8cef5d4c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "7ece0acf89d811", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": false, "grade": "good", "flags": []}
+{"id": "0ef48fede9741d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "7cd23dd52a9335", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "45c94866c73c23", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["misheard", "needs_context", "cut_badly", "too_short"]}
+{"id": "8042a74f241285", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "6aac89e315b2d3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["hard_to_follow"]}
+{"id": "c5a47e63e6e660", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "61e1bd4c927443", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "9b7d9c034e9685", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context", "too_short"]}
+{"id": "52bcc7a8ce5c59", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "b4550a636a158a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["misheard", "needs_context"]}
+{"id": "980bcca5b3f238", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["needs_context", "hard_to_follow"]}
+{"id": "415dee5faf5c4a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["cut_badly", "needs_context", "too_short"]}
+{"id": "b0d22dafb6c175", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "usable", "flags": ["cut_badly", "too_long"]}
+{"id": "24a1474fe0f798", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "2fbc4778096bed", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "5741703cc3990c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "83ea1ec679de6b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["song_or_noise", "cut_badly", "needs_context", "misheard"]}
+{"id": "9bee155a130318", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "good", "flags": ["hard_to_follow"]}
+{"id": "32abbf35a422d7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "bad", "flags": ["needs_context", "cut_badly"]}
+{"id": "63d29e0fc3b199", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "42b1c54ba79d94", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "433b9b1d86b980", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "1c49a63e30ad6c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "18a54283ae6411", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "73113259b46e5a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "b6b09aa36a894f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "12c12e7efb91d7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "9fc834cd6cbbea", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "hard_to_follow"]}
+{"id": "ea2056ad47a3a6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "53e35cb1238503", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "bad", "flags": ["needs_context", "hard_to_follow"]}
+{"id": "e0bc056d1d553c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "f2eba89ecf3dc0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "85e4b04869be70", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "a3ab3eaa07eaf1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "f19e6aef054885", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "c8625195de8471", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 2, "sure": false, "grade": "bad", "flags": ["cut_badly", "too_long"]}
+{"id": "8ff5f824da2f45", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 2, "sure": false, "grade": "bad", "flags": ["needs_context", "hard_to_follow", "misheard"]}
+{"id": "6d8e87264225e0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "0b0c3307ada997", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "bad", "flags": ["misheard", "needs_context"]}
+{"id": "eac25190698aa9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "54d7463bf0e18d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 3, "sure": false, "grade": "bad", "flags": ["too_short", "needs_context"]}
+{"id": "12ef7a7ad590cc", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "63d29e0fc3b199", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "32abbf35a422d7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "bad", "flags": ["needs_context", "cut_badly", "hard_to_follow"]}
+{"id": "4ceb09d68b0b12", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "802e576ec3713a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 3, "sure": true, "grade": "bad", "flags": ["needs_context", "cut_badly"]}
+{"id": "bad6979bb90429", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": false, "grade": "usable", "flags": ["too_short"]}
+{"id": "9fc834cd6cbbea", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "6aac89e315b2d3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": false, "grade": "bad", "flags": ["hard_to_follow"]}
+{"id": "415dee5faf5c4a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 2, "sure": false, "grade": "bad", "flags": ["too_short", "needs_context", "cut_badly"]}
+{"id": "61e1bd4c927443", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "980bcca5b3f238", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "hard_to_follow"]}
+{"id": "b4550a636a158a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "usable", "flags": ["misheard", "cut_badly"]}
+{"id": "dd40e65fd64e31", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "adee412a9ea094", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "768955e9cf4dbe", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "bad", "flags": ["needs_context"]}
+{"id": "37d7d81d288c50", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "57d6d771c0ad29", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "518500832b6a0c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "bad", "flags": ["needs_context", "hard_to_follow", "too_short"]}
+{"id": "dcf82d7ff66841", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["misheard", "hard_to_follow"]}
+{"id": "52c8ab45c19fd7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "6fb847a3d775a4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "b34471b433e40f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "98e50e4134cb34", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "8374d1f334aea1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["hard_to_follow", "cut_badly"]}
+{"id": "4598315efbbd5b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "ad292158b27f2e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "285428c3509ae2", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "bad", "flags": ["needs_context", "hard_to_follow"]}
+{"id": "ec400ebd4fc2f2", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "15e274f956c28c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "f502a5346db765", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "673b4af384403e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "08c8b213d50d50", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "427d9e3272297c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "bad", "flags": ["misheard", "needs_context", "too_short"]}
+{"id": "54db6d6541d55e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "5189b16db10535", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "7d00cd8c61afc5", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["cut_badly", "needs_context"]}
+{"id": "32bf72b93afb26", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "5451b758b42a80", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "22ae1c10a2b0c6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context", "too_short"]}
+{"id": "e25f064c772c8a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "0a6ed1d9ea94bb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "dd40e65fd64e31", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "48c77c8703a33c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "f0ee60b52c5ed3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "edf4b7f3a3a735", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "d5fccb96edc3ae", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "dd79416e4fb1f1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e26ac06070b52e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "8459a6fbbe2539", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "18de8f335972dc", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly", "needs_context"]}
+{"id": "1a9acfac7c9520", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "916f19098aa8b3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context"]}
+{"id": "c54800db9be04b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "516f53c12e88e1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "dac47c6ee7454c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "7b8185b5b75bf2", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "aa492a16a6b4d9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "bad", "flags": ["misheard", "needs_context"]}
+{"id": "0f036db16d4e5f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "cecd07f8577819", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "cd7797d1c4d968", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "d144bde12daa7f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "835dd7e7e228ae", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "ca2f1a3ec0b29a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_short"]}
+{"id": "676c6193e174ed", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "bad", "flags": ["needs_context"]}
+{"id": "2f402e7434ecce", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "b0e5b7471c0294", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "bad", "flags": ["misheard", "needs_context"]}
+{"id": "15adf58dabfa37", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "d2ec0980e05c8a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context"]}
+{"id": "d4cfca0a9ed38c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "3b2f0b532f4251", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "62af0b9ac4526d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "fd4791b7739c50", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "b8058e0f6ee88d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": true, "grade": "good", "flags": []}
+{"id": "9fb67281f41a8c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "11507b00458d11", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e9dfa096660baf", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "bad", "flags": ["cut_badly", "needs_context"]}
+{"id": "adee412a9ea094", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "57d6d771c0ad29", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "37d7d81d288c50", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "518500832b6a0c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "bad", "flags": ["needs_context", "hard_to_follow", "too_short"]}
+{"id": "768955e9cf4dbe", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "bad", "flags": ["needs_context"]}
+{"id": "82cc4264cf107f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "2d1f569f5dc229", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "9166af26d2c6ef", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "a2fd02e9ea48f3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "c47458cc99653b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "d17cd9b1fb7559", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "5b8f9dff6f77e3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "97fef61befc927", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "01de7a9bce98ac", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "bad", "flags": ["misheard", "needs_context"]}
+{"id": "fe181f179cd179", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "dcf82d7ff66841", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["misheard", "hard_to_follow"]}
+{"id": "52c8ab45c19fd7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "f502a5346db765", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "673b4af384403e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "b34471b433e40f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "ad292158b27f2e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "4598315efbbd5b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "ec400ebd4fc2f2", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "285428c3509ae2", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["misheard", "needs_context"]}
+{"id": "98e50e4134cb34", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "6fb847a3d775a4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "bad", "flags": ["needs_context", "too_short", "hard_to_follow"]}
+{"id": "15e274f956c28c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "8374d1f334aea1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["hard_to_follow", "cut_badly"]}
+{"id": "427d9e3272297c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "bad", "flags": ["misheard", "needs_context", "too_short"]}
+{"id": "08c8b213d50d50", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "54db6d6541d55e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "e25f064c772c8a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "dd79416e4fb1f1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "32bf72b93afb26", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "7d00cd8c61afc5", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["cut_badly", "needs_context"]}
+{"id": "e26ac06070b52e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "48c77c8703a33c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "0a6ed1d9ea94bb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "edf4b7f3a3a735", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "f0ee60b52c5ed3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "d5fccb96edc3ae", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "5189b16db10535", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "8459a6fbbe2539", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "5451b758b42a80", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "22ae1c10a2b0c6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context", "too_short"]}
+{"id": "5b8f9dff6f77e3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "fe181f179cd179", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context"]}
+{"id": "82cc4264cf107f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "c47458cc99653b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "a2fd02e9ea48f3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "15adf58dabfa37", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "cd7797d1c4d968", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "ca2f1a3ec0b29a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "d144bde12daa7f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "9166af26d2c6ef", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "3b2f0b532f4251", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "d4cfca0a9ed38c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context"]}
+{"id": "e9dfa096660baf", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "bad", "flags": ["cut_badly", "needs_context"]}
+{"id": "516f53c12e88e1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "fd4791b7739c50", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "7b8185b5b75bf2", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "1a9acfac7c9520", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "62af0b9ac4526d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "b8058e0f6ee88d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": true, "grade": "good", "flags": []}
+{"id": "916f19098aa8b3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context"]}
+{"id": "aa492a16a6b4d9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["misheard", "needs_context"]}
+{"id": "d2ec0980e05c8a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context"]}
+{"id": "9fb67281f41a8c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "18de8f335972dc", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly", "needs_context"]}
+{"id": "11507b00458d11", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "0f036db16d4e5f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "c54800db9be04b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "dac47c6ee7454c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": true, "grade": "bad", "flags": ["needs_context"]}
+{"id": "b0e5b7471c0294", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "usable", "flags": ["misheard", "needs_context"]}
+{"id": "cecd07f8577819", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "676c6193e174ed", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "2f402e7434ecce", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "d17cd9b1fb7559", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "835dd7e7e228ae", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "01de7a9bce98ac", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "bad", "flags": ["misheard", "needs_context"]}
+{"id": "97fef61befc927", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "2d1f569f5dc229", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "ec400ebd4fc2f2", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "8459a6fbbe2539", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "32bf72b93afb26", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "d4cfca0a9ed38c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "1a9acfac7c9520", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "dac47c6ee7454c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 3, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "c47458cc99653b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "d17cd9b1fb7559", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "676c6193e174ed", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context"]}
+{"id": "b0e5b7471c0294", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": true, "grade": "usable", "flags": ["misheard", "needs_context"]}
+{"id": "fe181f179cd179", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "5b8f9dff6f77e3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "31661f9599134a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "642146c7730b69", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "aeb2a910a75e4a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "3eaf6302238425", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "79ec26d103dcfe", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "1b38f51eef3454", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "1f4dbec4effcfa", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context"]}
+{"id": "ff4d315d46b23a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "usable", "flags": []}
+{"id": "52f835543dd5d4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "b5d30756c96beb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "79966cdcb317a1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "good", "flags": []}
+{"id": "cfcf0a7a0b9213", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "66acff0c246456", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "bad", "flags": ["cut_badly", "needs_context"]}
+{"id": "ae11023d7cc64a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "9a3845f5608db3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "bad", "flags": ["misheard", "needs_context", "hard_to_follow"]}
+{"id": "3a6994d76270d6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "938e9d319bc729", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "1a28bf8b7667fa", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "c38f6c4f58f5bb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["misheard", "needs_context"]}
+{"id": "d72bba9d70945e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "f71d65009ef740", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e0e6966df3ec0f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "baf6ad7c3de15d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "cut_badly"]}
+{"id": "54ddbf7a1e0593", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard"]}
+{"id": "fefc2a2f4c218f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "c809409fb3ee48", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "4f683e46902ab3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "bbd5eba040cff9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "3ae144188ae3bd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "73bc0483382389", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "18504576bb846a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "good", "flags": []}
+{"id": "e3021a6a92b398", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "cc491b0857c64d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "a450b0feee968d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "8b9e34a251109e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "usable", "flags": ["too_short"]}
+{"id": "067df2cd56082e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "71713bde3a79c7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "81bb9f3323fd1d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e676cc5ac50e4b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "92206f2859e262", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "574e0d1ec4b8cb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "2ff94d07f84b80", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "a91706a30363a6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "15290088d625bb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_short"]}
+{"id": "3f43f0b9bebbf4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "75e7bdfb887b05", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "3bcf034571056e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": []}
+{"id": "f7550feb990033", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "904ff5770ddb7d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "90d1facd9e83a9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "6066176b07c309", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "b0218a9e39156f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "307e54fd6467f0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "03fca4bfa26f08", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "03e2d1d21bb5e7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "d61589fc3f7bef", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "955eb55e501d91", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "40a73c13f3887b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "579ea4ca4d97e4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "cut_badly", "too_short"]}
+{"id": "1bac993b0cb82f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard"]}
+{"id": "770fe35514f6ff", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": []}
+{"id": "1be6908c8fad65", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "7f683916c656df", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "2feebae9a48771", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "a9ad547d7e819d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "56848b325e0fd8", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context", "cut_badly"]}
+{"id": "7d4d0c8479231b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "f59b727eb4bfc4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "70164157885f3b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "a9c94e02233751", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "511462ac209832", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "8f443917ff771b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "7b339e46d11a2b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "757ca927081975", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "06833e764e6718", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "b17d29469c2b5f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e64127010ba430", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "37416da0f2212c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "3e790b7f7b6d54", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "94f354f6dac7a4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "001268623b79ee", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "ed739683ee8c4d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "e09dbccee0a8bf", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "cb9816cd39d0aa", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "f0c417bd745182", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "2003cc2b54c7c7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": []}
+{"id": "40413602bba53e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "40089a48fbe84d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "662a8847dfd886", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": false, "grade": "usable", "flags": []}
+{"id": "07a7d872a38e15", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": false, "grade": "good", "flags": []}
+{"id": "010fca588cb4db", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "bad", "flags": ["needs_context"]}
+{"id": "add3578407e966", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "d42e8818688da1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": true, "grade": "good", "flags": []}
+{"id": "5cb0d45ecea3cf", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": true, "grade": "bad", "flags": ["hard_to_follow", "needs_context"]}
+{"id": "d12171f2107da7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "452b65e54ced64", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "1ecc4a336650e4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "31661f9599134a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "af6eb205d67029", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard"]}
+{"id": "c7dc0aa5109521", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "729233c81dc0c7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "8c229cc8c59ba1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context"]}
+{"id": "046195b9e63954", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "08c8d742912793", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly", "needs_context"]}
+{"id": "d2c5782dbe2f2c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "c418fb7968bc06", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "5a96f15ee42267", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "f2ff5f1bd3cd62", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": true, "grade": "good", "flags": []}
+{"id": "8a4ed395d75459", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": false, "grade": "good", "flags": []}
+{"id": "dd88a4cf112637", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": true, "grade": "good", "flags": []}
+{"id": "ebe96004156524", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context"]}
+{"id": "0bcab8a0041ffd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "d74a746c62c102", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "362f39b7bce74c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "15c98a4dcf08fd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": true, "grade": "good", "flags": []}
+{"id": "8424d47938f870", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "c743cfdd0cff32", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "f2f8aa0b24f924", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "5b1d0e6e688406", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "be51477d5cfd25", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "ee874a025848da", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "b3c3d107992b0d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "886c6b832ae373", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "79966cdcb317a1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "good", "flags": []}
+{"id": "3a6994d76270d6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "cfcf0a7a0b9213", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "ae11023d7cc64a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "9a3845f5608db3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "bad", "flags": ["misheard", "needs_context"]}
+{"id": "938e9d319bc729", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "b5d30756c96beb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "66acff0c246456", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["cut_badly", "needs_context"]}
+{"id": "79ec26d103dcfe", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "1b38f51eef3454", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "ff4d315d46b23a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "usable", "flags": []}
+{"id": "52f835543dd5d4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "1f4dbec4effcfa", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context"]}
+{"id": "3eaf6302238425", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "642146c7730b69", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "aeb2a910a75e4a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "1a28bf8b7667fa", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "f71d65009ef740", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e0e6966df3ec0f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "c38f6c4f58f5bb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["misheard", "needs_context"]}
+{"id": "d72bba9d70945e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "73bc0483382389", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "f7550feb990033", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "a91706a30363a6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "3f43f0b9bebbf4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "75e7bdfb887b05", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "a450b0feee968d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "90d1facd9e83a9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "904ff5770ddb7d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e3021a6a92b398", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "18504576bb846a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "good", "flags": []}
+{"id": "baf6ad7c3de15d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "cut_badly"]}
+{"id": "54ddbf7a1e0593", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard"]}
+{"id": "fefc2a2f4c218f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "92206f2859e262", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "e676cc5ac50e4b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "574e0d1ec4b8cb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "c809409fb3ee48", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "4f683e46902ab3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "71713bde3a79c7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "067df2cd56082e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "3bcf034571056e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": []}
+{"id": "2ff94d07f84b80", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "8b9e34a251109e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "usable", "flags": ["too_short"]}
+{"id": "6066176b07c309", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "15290088d625bb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "cut_badly", "too_short"]}
+{"id": "cc491b0857c64d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "81bb9f3323fd1d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "3ae144188ae3bd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "bbd5eba040cff9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "662a8847dfd886", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "0bcab8a0041ffd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "e64127010ba430", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "5a96f15ee42267", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly", "needs_context"]}
+{"id": "40413602bba53e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "362f39b7bce74c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "07a7d872a38e15", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": false, "grade": "good", "flags": []}
+{"id": "cb9816cd39d0aa", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "dd88a4cf112637", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": true, "grade": "good", "flags": []}
+{"id": "5cb0d45ecea3cf", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": true, "grade": "bad", "flags": ["needs_context"]}
+{"id": "1ecc4a336650e4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "37416da0f2212c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": true, "grade": "usable", "flags": []}
+{"id": "f0c417bd745182", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "8f443917ff771b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "15c98a4dcf08fd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": true, "grade": "good", "flags": []}
+{"id": "d12171f2107da7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "7b339e46d11a2b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "add3578407e966", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "b0218a9e39156f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "03fca4bfa26f08", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "70164157885f3b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "a9c94e02233751", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "d61589fc3f7bef", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "307e54fd6467f0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "7d4d0c8479231b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "1bac993b0cb82f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "usable", "flags": ["misheard"]}
+{"id": "511462ac209832", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "579ea4ca4d97e4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "cut_badly", "too_short"]}
+{"id": "b17d29469c2b5f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "757ca927081975", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "3e790b7f7b6d54", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "ebe96004156524", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "bad", "flags": ["needs_context"]}
+{"id": "8a4ed395d75459", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": false, "grade": "good", "flags": []}
+{"id": "e09dbccee0a8bf", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "2003cc2b54c7c7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": []}
+{"id": "d42e8818688da1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": false, "grade": "good", "flags": []}
+{"id": "010fca588cb4db", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "bad", "flags": ["needs_context"]}
+{"id": "94f354f6dac7a4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "bad", "flags": ["needs_context", "too_short"]}
+{"id": "d74a746c62c102", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "06833e764e6718", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "001268623b79ee", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "40089a48fbe84d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "f2ff5f1bd3cd62", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": false, "grade": "good", "flags": []}
+{"id": "452b65e54ced64", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "ed739683ee8c4d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "56848b325e0fd8", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "955eb55e501d91", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "770fe35514f6ff", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "7f683916c656df", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["needs_context", "too_long"]}
+{"id": "40a73c13f3887b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "2feebae9a48771", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "03e2d1d21bb5e7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "f59b727eb4bfc4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "a9ad547d7e819d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "1be6908c8fad65", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "08c8d742912793", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "bad", "flags": ["cut_badly", "needs_context"]}
+{"id": "8424d47938f870", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "c418fb7968bc06", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "729233c81dc0c7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "886c6b832ae373", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "b3c3d107992b0d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "d2c5782dbe2f2c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "c7dc0aa5109521", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "5b1d0e6e688406", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "8c229cc8c59ba1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "f2f8aa0b24f924", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "ee874a025848da", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "af6eb205d67029", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard"]}
+{"id": "046195b9e63954", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "c743cfdd0cff32", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "be51477d5cfd25", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "2ff94d07f84b80", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "15290088d625bb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_short"]}
+{"id": "8c229cc8c59ba1", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "08c8d742912793", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly", "needs_context"]}
+{"id": "cb9816cd39d0aa", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "d12171f2107da7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "757ca927081975", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "66acff0c246456", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context", "cut_badly"]}
+{"id": "938e9d319bc729", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "03e2d1d21bb5e7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "307e54fd6467f0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "03fca4bfa26f08", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "b0218a9e39156f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": false, "grade": "good", "flags": []}
+{"id": "1bac993b0cb82f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": false, "grade": "usable", "flags": []}
+{"id": "70164157885f3b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_long"]}
+{"id": "a2ba1e138d2db0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "76eada2497ec1a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "4dcd90182dabbf", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "b8f13d131adc0a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e47a30efd1f976", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "usable", "flags": []}
+{"id": "ce1d5529aaea12", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "d7fa0b25ef445f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "0a7a530b4d558e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "586bb1ad6cb277", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "2b621ed6e2606d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "0e3be5279dd19a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "33c8fc1e0c53cd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "fa4dc617e92555", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "e7b375fb0e9431", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "31bb766be3621c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "3adc7c03a15852", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "237d49de7ec1b0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "c86cc6bd7c36d6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "usable", "flags": []}
+{"id": "41479282445243", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "6d7f317a51220b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "b32af591df2b41", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "468e46daef3858", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "usable", "flags": ["needs_context", "too_long"]}
+{"id": "dd4a5ee9bb9be9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "7e9dfe93caf157", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "7aaed23bd0ad02", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "703a9459319ce7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 3, "sure": true, "grade": "good", "flags": []}
+{"id": "25a13de7576ccb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 2, "sure": false, "grade": "good", "flags": ["too_short"]}
+{"id": "b2d5027d0bc93d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "bf4909f275d0e6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "76a46aea3410c4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "545c492d7aadbd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard", "cut_badly"]}
+{"id": "151c0d1f797bf4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "5712f042908beb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "97972d7c124090", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "da9427eb70e9e4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "2ed3e12f2899b2", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "5805f8e22adab6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "bad", "flags": ["needs_context", "hard_to_follow"]}
+{"id": "b89be0446b0f33", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "7f81f7fa390621", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "b54a08927ce1a3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "ecc11fc315e9a5", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "d1ff23916b9716", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "107892d66286e3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "a2ba1e138d2db0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "65d34cc4107163", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "33b3b195307efa", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard", "cut_badly"]}
+{"id": "daaafe6eaaefe5", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 0, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "4dcd90182dabbf", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "d7fa0b25ef445f", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "0a7a530b4d558e", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e47a30efd1f976", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": []}
+{"id": "fa4dc617e92555", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "2b621ed6e2606d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "b8f13d131adc0a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "76eada2497ec1a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "33c8fc1e0c53cd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "ce1d5529aaea12", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "0e3be5279dd19a", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "586bb1ad6cb277", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "151c0d1f797bf4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "5712f042908beb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "bf4909f275d0e6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "97972d7c124090", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "545c492d7aadbd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard", "cut_badly"]}
+{"id": "da9427eb70e9e4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["too_short"]}
+{"id": "2ed3e12f2899b2", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "76a46aea3410c4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "d1ff23916b9716", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "107892d66286e3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": ["too_long"]}
+{"id": "b89be0446b0f33", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "ecc11fc315e9a5", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "usable", "flags": ["needs_context"]}
+{"id": "7f81f7fa390621", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": true, "grade": "good", "flags": []}
+{"id": "b54a08927ce1a3", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "good", "flags": []}
+{"id": "b2d5027d0bc93d", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "e7b375fb0e9431", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "b32af591df2b41", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "c86cc6bd7c36d6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "usable", "flags": []}
+{"id": "703a9459319ce7", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 3, "sure": true, "grade": "good", "flags": []}
+{"id": "7aaed23bd0ad02", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "25a13de7576ccb", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "7e9dfe93caf157", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "3adc7c03a15852", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "dd4a5ee9bb9be9", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "237d49de7ec1b0", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "41479282445243", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": true, "grade": "good", "flags": []}
+{"id": "31bb766be3621c", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "6d7f317a51220b", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "468e46daef3858", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 2, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "5805f8e22adab6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": "none", "sure": false, "grade": "bad", "flags": ["needs_context", "hard_to_follow"]}
+{"id": "daaafe6eaaefe5", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": true, "grade": "usable", "flags": []}
+{"id": "33b3b195307efa", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["misheard", "needs_context"]}
+{"id": "65d34cc4107163", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 1, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "daaafe6eaaefe5", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "usable", "flags": []}
+{"id": "5805f8e22adab6", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "bad", "flags": ["needs_context", "hard_to_follow"]}
+{"id": "b89be0446b0f33", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "usable", "flags": ["cut_badly"]}
+{"id": "7f81f7fa390621", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": "none", "sure": true, "grade": "usable", "flags": []}
+{"id": "2ed3e12f2899b2", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}
+{"id": "76a46aea3410c4", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": false, "grade": "usable", "flags": ["needs_context"]}
+{"id": "33c8fc1e0c53cd", "source": "judge", "model": "claude-opus-5-6", "prompt": "e61314af", "pass": 2, "meaning": 1, "sure": true, "grade": "good", "flags": []}

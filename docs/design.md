@@ -294,8 +294,17 @@ little background noise, enough surrounding context, high subtitle confidence, n
 representative use of the target expression, moderate length, few obscure named entities, and a good
 match to the learner's intended dialect.
 
-The current implementation combines a few of those signals in a hand-designed deterministic score.
-That is a baseline to beat, not a design: the intended shape is
+**What the score is now** (`ranking.py`). It counts faults that the text and the times give away: cut by the
+length limit, no sentence mark, long, fast, only a few words, repeated words, words no dictionary has, and
+other accents than the query's. All weigh the same, and the score is 1 minus their mean, so `explain` can
+show what it is made of. It is computed while searching, from what the index holds anyway. The form that
+was typed has no advantage over other forms of the word. On 12 words that nothing was tuned on, good clips
+in the first five went from 47% to 60% ([evidence](../experiments/ranking-signals/README.md)). A learned
+model with the same signals was not clearly better.
+
+`quality_score` in the index is the older score of a passage. Only a clip fetched by its ID still shows it.
+
+The intended shape stays
 
 ```text
 query + candidate segment → usefulness score
@@ -426,10 +435,9 @@ horizontal overflow.
 What the baseline cannot yet answer. Each linked plan carries the method:
 
 - Is speech recognition on a small server good enough for Chinese? [Postponed](../plans/postponed/README.md), because creator captions suffice for now.
-- Half of the first ten Spanish results are good examples
-  ([judged clips](../evaluation/clips-v1/README.md)). Can any ranker beat this baseline
-  ([Plan 27](../plans/27-ranking-features-and-diversification.md),
-  [Plan 33](../plans/33-learned-multilingual-reranker.md))?
+- Many passages of a common word have no fault the score can see, and most bad clips among the first five
+  cannot be understood without their context. Which signals tell those apart
+  ([Plan 41](../plans/41-ranking-research.md), [Plan 33](../plans/33-learned-multilingual-reranker.md))?
 - Would embedding retrieval add candidates that exact and lemma lookup miss? Not planned yet; it
   needs the evaluation set before it can be measured at all.
 
@@ -452,7 +460,7 @@ not a side effect of a feature.
 - **Search.** `Corpus.search` accepts `source_language`, `match_mode`, `order` (`ranked` or a
   reproducible seeded `random`), `limit`, and an optional `variety` with `variety_mode` (`prefer` or
   `only`); a limit always bounds materialized results. A preferred variety is a constraint on the
-  order, not a score: all its clips come first, and each part is ranked and diversified as usual. Exact
+  order, not a score: all its clips come first, and each part is ranked and diversified as usual. `explain` adds what each score is made of. Exact
   search works without external models; `auto` adds morphology when it is available. Results expose
   the stable segment ID, matched surface and offsets, match type, source provenance, video/channel
   metadata, timing, ranking details, and what is said just before and after.

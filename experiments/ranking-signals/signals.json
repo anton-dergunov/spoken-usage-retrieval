@@ -1,0 +1,145 @@
+{
+ "cut_by_limit": {
+  "clips_with_it": 119,
+  "good_with_it": 0.08403361344537816,
+  "good_without_it": 0.4409221902017291,
+  "auc": 0.5852551260436732,
+  "auc_p10": 0.5581449011858114,
+  "auc_p90": 0.6098977387749179,
+  "auc_inside_a_channel": 0.5883814368073628,
+  "auc_owner": null,
+  "kept": true
+ },
+ "fast": {
+  "clips_with_it": 87,
+  "good_with_it": 0.2413793103448276,
+  "good_without_it": 0.40633608815426997,
+  "auc": 0.5625591869894891,
+  "auc_p10": 0.5271792650236248,
+  "auc_p90": 0.5965943251422033,
+  "auc_inside_a_channel": 0.5377356537740136,
+  "auc_owner": 0.5291375291375291,
+  "kept": true
+ },
+ "fixed_npmi": {
+  "clips_with_it": 120,
+  "good_with_it": 0.43333333333333335,
+  "good_without_it": 0.38095238095238093,
+  "auc": 0.4749933045708378,
+  "auc_p10": 0.44952308523679896,
+  "auc_p90": 0.4998129910575072,
+  "auc_inside_a_channel": 0.4951879352276177,
+  "auc_owner": null,
+  "kept": false
+ },
+ "fixed_share": {
+  "clips_with_it": 92,
+  "good_with_it": 0.41304347826086957,
+  "good_without_it": 0.3855755894590846,
+  "auc": 0.5164704107791114,
+  "auc_p10": 0.48613412753041574,
+  "auc_p90": 0.543973494447647,
+  "auc_inside_a_channel": 0.5150295865705918,
+  "auc_owner": null,
+  "kept": false
+ },
+ "long": {
+  "clips_with_it": 126,
+  "good_with_it": 0.11904761904761904,
+  "good_without_it": 0.438136826783115,
+  "auc": 0.5815449483627574,
+  "auc_p10": 0.5606461984068835,
+  "auc_p90": 0.6023669343605939,
+  "auc_inside_a_channel": 0.5771266011080826,
+  "auc_owner": 0.5770396270396271,
+  "kept": true
+ },
+ "no_marks": {
+  "clips_with_it": 253,
+  "good_with_it": 0.21739130434782608,
+  "good_without_it": 0.4660714285714286,
+  "auc": 0.6099732006592962,
+  "auc_p10": 0.5810049338209688,
+  "auc_p90": 0.6374856168406503,
+  "auc_inside_a_channel": 0.6125854221224591,
+  "auc_owner": 0.5772727272727273,
+  "kept": true
+ },
+ "rare_wordfreq": {
+  "clips_with_it": 318,
+  "good_with_it": 0.34276729559748426,
+  "good_without_it": 0.41818181818181815,
+  "auc": 0.5172831561626913,
+  "auc_p10": 0.468386373599888,
+  "auc_p90": 0.5663588358439577,
+  "auc_inside_a_channel": 0.5514598961688909,
+  "auc_owner": 0.46923076923076923,
+  "kept": false
+ },
+ "repeats": {
+  "clips_with_it": 57,
+  "good_with_it": 0.2982456140350877,
+  "good_without_it": 0.3955026455026455,
+  "auc": 0.5433360248844571,
+  "auc_p10": 0.5187057042479182,
+  "auc_p90": 0.5673163818082368,
+  "auc_inside_a_channel": 0.504160438327105,
+  "auc_owner": 0.4903263403263403,
+  "kept": true
+ },
+ "short": {
+  "clips_with_it": 68,
+  "good_with_it": 0.25,
+  "good_without_it": 0.40134228187919463,
+  "auc": 0.517533464842282,
+  "auc_p10": 0.4961986812489577,
+  "auc_p90": 0.5390758041713631,
+  "auc_inside_a_channel": 0.5294674179925503,
+  "auc_owner": 0.5550116550116551,
+  "kept": false
+ },
+ "sound": {
+  "clips_with_it": 50,
+  "good_with_it": 0.38,
+  "good_without_it": 0.3892529488859764,
+  "auc": 0.49320853153048294,
+  "auc_p10": 0.4813678531073327,
+  "auc_p90": 0.5045694608038404,
+  "auc_inside_a_channel": 0.5052622240585204,
+  "auc_owner": 0.4920745920745921,
+  "kept": false
+ },
+ "sound_near": {
+  "clips_with_it": 120,
+  "good_with_it": 0.4583333333333333,
+  "good_without_it": 0.37662337662337664,
+  "auc": 0.4654107651007195,
+  "auc_p10": 0.4450733429260437,
+  "auc_p90": 0.486546216929668,
+  "auc_inside_a_channel": 0.4553510995177662,
+  "auc_owner": null,
+  "kept": false
+ },
+ "unknown_simplemma": {
+  "clips_with_it": 257,
+  "good_with_it": 0.3424124513618677,
+  "good_without_it": 0.41007194244604317,
+  "auc": 0.5447547130840452,
+  "auc_p10": 0.5146488848952834,
+  "auc_p90": 0.575798286690648,
+  "auc_inside_a_channel": 0.5220175917067451,
+  "auc_owner": 0.4677156177156177,
+  "kept": true
+ },
+ "very_few_words": {
+  "clips_with_it": 13,
+  "good_with_it": 0.0,
+  "good_without_it": 0.395,
+  "auc": 0.512798327664399,
+  "auc_p10": 0.5080605158730159,
+  "auc_p90": 0.5177380952380952,
+  "auc_inside_a_channel": 0.5155398785028414,
+  "auc_owner": 0.5151515151515151,
+  "kept": true
+ }
+}

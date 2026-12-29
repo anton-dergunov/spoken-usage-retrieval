@@ -1,0 +1,98 @@
+{
+  "written": "2026-12-29, before any clip was judged for this experiment",
+  "seed": 27,
+  "random_order_seed": 27,
+  "variety": "es-ES",
+  "gains": {
+    "good": 1.0,
+    "usable": 0.5,
+    "bad": 0.0
+  },
+  "decides": "ndcg@10",
+  "must_not_fall": "meanings with a good clip in the top 20",
+  "also_reported": [
+    "good@5",
+    "good@20"
+  ],
+  "bootstrap": {
+    "unit": "word",
+    "draws": 5000,
+    "interval": 0.95
+  },
+  "signals": {
+    "comment": "Each is a fault between 0 and 1. A pair [a, b] is a ramp: 0 at a, 1 at b. Directions and ramps come from the reasons in Plan 27.",
+    "long": [
+      25,
+      33
+    ],
+    "short": [
+      10,
+      4
+    ],
+    "one_or_few_words": 3,
+    "fast": [
+      3.0,
+      5.0
+    ],
+    "repeats": [
+      0.0,
+      0.25
+    ],
+    "variants": {
+      "fixed expression": [
+        "fixed_share",
+        "fixed_npmi"
+      ],
+      "rare words": [
+        "unknown_simplemma",
+        "rare_wordfreq"
+      ],
+      "sound label": [
+        "sound",
+        "sound_near"
+      ]
+    },
+    "rare_wordfreq": [
+      4.0,
+      2.0
+    ],
+    "unknown_simplemma": [
+      0.0,
+      0.2
+    ],
+    "at_most_one_variant_is_kept": "the one with the higher auc",
+    "fixed_npmi": [
+      0.3,
+      0.7
+    ],
+    "fixed_phrase": "2 or 3 words around the match, said at least 3 times among the word's passages"
+  },
+  "keep_a_signal_if": {
+    "auc_inside_a_word": "the 10th percentile of the bootstrap is above 0.5",
+    "auc_inside_a_word_and_channel": "above 0.5",
+    "auc_on_the_owners_labels": "not below 0.45, where the signal occurs there"
+  },
+  "adjusted_order": "1 minus the mean of the faults kept: every signal has the same weight",
+  "learned_order": {
+    "model": "pairwise logistic regression without intercept",
+    "pairs": "clips of the same word with different grades; each word has the same total weight",
+    "signals": "all signals tested, not only those kept",
+    "penalties": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "outer_folds": "one word left out",
+    "inner_folds": "one word left out of the rest, chooses the penalty by ndcg@10",
+    "trained_on": "clips judged before the learned order brought up any of its own"
+  },
+  "rules": {
+    "adjusted_beats_today": "the 95% interval of the paired difference in ndcg@10 is above 0",
+    "learned_beats_adjusted": "the same, against the adjusted order; otherwise the simpler one wins",
+    "words_kept_aside": "looked at once, for the winner only; ndcg@10 and the meanings covered must not fall"
+  }
+}

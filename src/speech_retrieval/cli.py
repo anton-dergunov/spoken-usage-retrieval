@@ -154,6 +154,7 @@ def _search(args: argparse.Namespace) -> int:
             seed=args.seed,
             variety=args.variety,
             variety_mode=args.variety_mode,
+            explain=args.explain,
         )
     if args.json:
         _emit(result, True)
@@ -163,6 +164,9 @@ def _search(args: argparse.Namespace) -> int:
             print(f"{result.variety_occurrences} of them are {result.variety}")
         for item in result.results:
             print(f"{item.rank}. [{item.video.channel}] {item.sentence}")
+            if item.score_parts is not None:
+                against = [f"{name} {part:+.2f}" for name, part in item.score_parts.items() if part]
+                print(f"   {item.score:.2f}: {', '.join(against) or 'no fault found'}")
     return 0
 
 
@@ -563,6 +567,7 @@ def _parser() -> argparse.ArgumentParser:
     search.add_argument("--seed", type=int)
     search.add_argument("--variety", help="Rank this country's speakers first, for example es-MX.")
     search.add_argument("--variety-mode", choices=("prefer", "only"), default="prefer")
+    search.add_argument("--explain", action="store_true", help="Say what every score is made of.")
     search.add_argument("--json", action="store_true")
     search.set_defaults(handler=_search)
 

@@ -25,8 +25,8 @@ downloaded, and no audio is downloaded unless it is explicitly enabled.
   captions written by the creator, whose word times are estimated from the time of each line;
 - timestamp-aware reconstruction of complete utterances from caption events;
 - accent-tolerant surface and morphological retrieval of words and contiguous 1–5-word phrases,
-  with related word forms enabled by default and exact matches ranked first;
-- deterministic ranking, cross-video diversification, and a JSON API;
+  with related word forms enabled by default;
+- deterministic ranking that was [tested on judged clips](experiments/ranking-signals/README.md) and can explain every score, cross-video diversification, and a JSON API;
 - a React viewer that plays only the relevant excerpt, renders progressive subtitles, and lazily
   adds an optional aligned translation in a caller-selected language.
 

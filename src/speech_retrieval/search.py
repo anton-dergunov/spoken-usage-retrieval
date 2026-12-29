@@ -31,6 +31,7 @@ from .contracts import (
 )
 from .identity import DATABASE_SCHEMA_VERSION
 from .packing import unpack
+from .ranking import faults, parts, score
 from .sentence_model import MODEL, unavailable_reason
 from .service import activity_is_alive, read_update_state
 from .settings import Settings
@@ -267,11 +268,13 @@ class Corpus:
         seed: int | None = None,
         variety: str | None = None,
         variety_mode: str = "prefer",
+        explain: bool = False,
     ) -> SearchResponse:
         """Search the corpus, optionally putting one regional variety's speakers first.
 
         `variety` is a tag naming a country, such as `es-MX`. Clips from channels whose regions
         include it rank before all others; `variety_mode="only"` leaves the others out.
+        With `explain`, every result says what its score is made of.
         """
         source_language = self._source_language(source_language)
         if match_mode not in ("exact", "lemma", "auto"):
@@ -476,8 +479,8 @@ class Corpus:
             segment_ids = sorted({match["segment_id"] for match in matches.values()})
             rows = connection.execute(
                 """
-                SELECT s.segment_id, s.text, s.clip_start, s.quality_score, v.video_key,
-                       v.regions_json
+                SELECT s.segment_id, s.text, s.clip_start, s.start, s.end, s.token_count,
+                       s.boundary_reason, v.video_key, v.regions_json
                 FROM segments s
                 JOIN videos v ON v.video_key = s.video_key
                 WHERE s.segment_id IN (SELECT value FROM json_each(?))
@@ -520,15 +523,27 @@ class Corpus:
             key for key, value in matches.items() if match_mode == "auto" or value[match_mode]
         ]
         candidates: list[dict[str, Any]] = []
+        # Thousands of passages share a few forms and a few lists of regions.
+        same_accents: dict[str, bool] = {}
+        in_region: dict[str, bool] = {}
         for occurrence_id in selected_ids:
             match = matches[occurrence_id]
             row = segment_rows[match["segment_id"]]
             surface = row["text"][match["char_start"] : match["char_end"]]
-            accent_exact = accent_key(surface) == query_accent_key
-            center = (match["token_start"] + match["n"] / 2) / max(match["token_count"], 1)
-            center_bonus = 0.03 * max(0.0, 1 - abs(0.5 - center) * 2)
-            score = min(
-                0.99, 0.9 * row["quality_score"] + (0.04 if accent_exact else 0) + center_bonus
+            if surface not in same_accents:
+                same_accents[surface] = accent_key(surface) == query_accent_key
+            accent_exact = same_accents[surface]
+            regions = row["regions_json"]
+            if regions not in in_region:
+                in_region[regions] = region is not None and region in json.loads(regions)
+            against = faults(
+                row["text"],
+                found=surface,
+                seconds=row["end"] - row["start"],
+                word_count=row["token_count"],
+                boundary_reason=row["boundary_reason"],
+                language=source_language,
+                other_accents=match["exact"] and not accent_exact,
             )
             candidates.append(
                 {
@@ -541,32 +556,38 @@ class Corpus:
                     "char_end": match["char_end"],
                     "accent_exact": accent_exact,
                     "clip_start": row["clip_start"],
-                    "quality_score": round(score, 4),
+                    "faults": against,
+                    "quality_score": round(score(against), 4),
                     "video_key": row["video_key"],
-                    "in_variety": region is not None and region in json.loads(row["regions_json"]),
+                    "in_variety": in_region[regions],
                 }
             )
         variety_occurrences = (
             None if region is None else sum(item["in_variety"] for item in candidates)
         )
+        # Each passage once, with the form that was typed if it has it, then the best passages first.
         candidates.sort(
             key=lambda item: (
                 item["splits_words"],
                 item["match_type"] != "exact",
                 -item["quality_score"],
-                item["video_key"],
-                item["clip_start"],
                 item["char_start"],
                 item["occurrence_id"],
             )
         )
-        # Keep the strongest evidence in each sentence, then diversify within match tiers.
-        seen_segments: set[str] = set()
-        unique = []
+        of_passage: dict[str, dict[str, Any]] = {}
         for candidate in candidates:
-            if candidate["segment_id"] not in seen_segments:
-                unique.append(candidate)
-                seen_segments.add(candidate["segment_id"])
+            of_passage.setdefault(candidate["segment_id"], candidate)
+        unique = sorted(
+            of_passage.values(),
+            key=lambda item: (
+                item["splits_words"],
+                -item["quality_score"],
+                item["video_key"],
+                item["clip_start"],
+                item["occurrence_id"],
+            ),
+        )
         effective_seed = seed
         if order == "random":
             if effective_seed is None:
@@ -587,16 +608,9 @@ class Corpus:
             if order == "random":
                 selected += group[: limit - len(selected)]
                 continue
-            for splits_words, match_type in (
-                (False, "exact"),
-                (False, "lemma"),
-                (True, "exact"),
-            ):
-                tier = [
-                    c
-                    for c in group
-                    if c["match_type"] == match_type and c["splits_words"] == splits_words
-                ]
+            # Other forms of a word are as good examples as the form that was typed.
+            for splits_words in (False, True):
+                tier = [c for c in group if c["splits_words"] == splits_words]
                 selected += self._diversify(tier, limit - len(selected))
         selected_segment_ids = [item["segment_id"] for item in selected]
         with closing(self._connect()) as connection:
@@ -675,6 +689,11 @@ class Corpus:
                         "confidence": row["boundary_confidence"],
                     },
                     "quality_score": candidate["quality_score"],
+                    "score_parts": {
+                        name: round(-value, 4) for name, value in parts(candidate["faults"]).items()
+                    }
+                    if explain
+                    else None,
                     "video": {
                         "video_key": row["video_key"],
                         "provider": row["provider"],
