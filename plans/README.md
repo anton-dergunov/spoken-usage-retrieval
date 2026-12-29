@@ -55,14 +55,14 @@ videos give more to choose from (every update now adds some), search **ranks** t
 in time with the voice. What is said just before and after it comes along as context. The captions are YouTube's automatic ones, except in Chinese, where they come from the creators:
 [the experiment behind this](../experiments/caption-sources/README.md).
 
-**Next: Acervo's clip prompt.** It makes the final choice, and only it can refuse. The new ranking is done, so its candidates have to be drawn again before tuning.
+**Acervo's clip prompt is measured** (`experiments/clip-selection/` in its repository). On 116 new words in 19 languages, the stronger model picks better clips with it, and it is now shown the context before and after each passage. For most of the owner's words without a clip the corpus holds too few passages or none, so **more videos help most now**.
 
 Everything that needs audio models on the server is [postponed](postponed/README.md): forced alignment (29), deployment portability (30), target-language speech spans (34), Chinese
 speech recognition (35) and the job queue (36). The times of Chinese words are estimated from the creators' caption lines, which the owner [found useful enough](../experiments/chinese-word-timing/README.md#second-round-slow-channels).
 
 | Plan | Status | Depends on | Needs the owner | Outcome |
 | --- | --- | --- | --- | --- |
-| Acervo's clip prompt (`docs/plans/clip-prompt.md` in its repository) | Planned | — | No | Its model chooses better among the 20, or refuses. |
+| Clips again (`docs/plans/clip-prompt.md` in Acervo's repository) | Later | a larger corpus | A little | The words without a clip searched once more, and the choice measured in more languages. |
 | [31 · Release and public evidence](31-release-and-public-evidence.md) | Planned | — | Little | Documentation, licenses and reports ready for the public. |
 | [33 · Learned reranker](33-learned-multilingual-reranker.md) | Optional | 41 (track 1) | No | A neural ranker. The experiment may run for the research; it ships only for a clear gain. |
 | [41 · Ranking research](41-ranking-research.md) | Later | about 1,500 Spanish videos | A little | What makes a good example, tried in depth: more judged words, learned rankers, meanings, sound, other languages. |
